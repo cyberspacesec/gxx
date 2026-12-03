@@ -206,7 +206,7 @@ cd cmd/gxx-ide && go run . -headless -port 9527   # 仅启动后端 API
 
 macOS 包要求 macOS 13 及以上：Go 1.27 编译的程序不能在更早的系统上运行，`build/darwin/Info.plist` 声明的 `LSMinimumSystemVersion` 为 13.0，`scripts/packager` 与发布流水线按 13.0 链接（Wails 默认 10.13）。
 
-`scripts/packager` 的行为：产物写入仓库根 `build/`，命名与 CLI 一致（`gxx-ide_mac_arm64_1.8.0.zip`、`gxx-ide_win_x64_1.8.0.zip`）；版本号默认读取 `wails.json`；`--clean` 只删除 `build/gxx-ide_*.zip`；每个平台构建前清空 `cmd/gxx-ide/build/bin/`。
+`scripts/packager` 的行为：产物写入仓库根 `build/`，命名与 CLI 一致（`gxx-ide_mac_arm64_1.8.1.zip`、`gxx-ide_win_x64_1.8.1.zip`）；版本号默认读取 `wails.json`；`--clean` 只删除 `build/gxx-ide_*.zip`；每个平台构建前清空 `cmd/gxx-ide/build/bin/`。
 
 ---
 
