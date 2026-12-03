@@ -449,9 +449,7 @@ func (e *Engine) GetBaseInfo(ctx context.Context, target string) (*BaseInfo, err
 		Icon:        convertIcon(base.Icon),
 		Resources:   convertResources(base.Resources),
 	}
-	if base.Server != nil {
-		info.Server = convertServerInfo(base.Server)
-	}
+	info.Server = convertServerInfo(base.Server)
 	if base.Wappalyzer != nil {
 		info.TechStack = convertTechStack(base.Wappalyzer)
 	}
@@ -517,21 +515,20 @@ func (e *Engine) convertTargetResult(r *runner.TargetResult) *TargetResult {
 	if r.LastResponse != nil {
 		tr.Headers = string(r.LastResponse.RawHeader)
 	}
-	if r.Server != nil {
-		tr.Server = convertServerInfo(r.Server)
-	}
+	tr.Server = convertServerInfo(r.Server)
 	if r.Wappalyzer != nil {
 		tr.TechStack = convertTechStack(r.Wappalyzer)
 	}
 	if len(r.Certs) > 0 {
 		tr.Certs = convertCerts(r.Certs)
 	}
+	meta := e.metadataContext()
 	for _, m := range r.Matches {
 		if m == nil || m.Finger == nil {
 			continue
 		}
 		tr.Matches = append(tr.Matches, FingerMatch{
-			Info:             e.convertFingerInfo(finger.Metadata{ID: m.Finger.Id, Info: m.Finger.Info, Source: m.Finger.Source}),
+			Info:             meta.fingerInfo(finger.Metadata{ID: m.Finger.Id, Info: m.Finger.Info, Source: m.Finger.Source}),
 			Result:           m.Result,
 			Expression:       m.Finger.Expression,
 			ProductVersion:   m.ProductVersion,
@@ -546,6 +543,9 @@ func (e *Engine) convertTargetResult(r *runner.TargetResult) *TargetResult {
 }
 
 func convertServerInfo(s *types.ServerInfo) *ServerInfo {
+	if s == nil {
+		return nil
+	}
 	return &ServerInfo{
 		OriginalServer: s.OriginalServer,
 		ServerType:     s.ServerType,

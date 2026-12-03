@@ -6,6 +6,7 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -173,5 +174,92 @@ func TestObserverConcurrentScansAreIsolated(t *testing.T) {
 				t.Fatalf("扫描 %d 收到了其他扫描的记录: %s", i, ex.URL)
 			}
 		}
+	}
+}
+
+// 请求正文：HTTP 请求（含 307 跳转保留的正文）、原始报文与 TCP 数据都记录发出的内容，
+// 超过 MaxBody 时截断，MaxBody 为负数时不复制；没有正文的请求不标记截断。
+func TestObserverRecordsRequestBody(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/redirect307" {
+			http.Redirect(w, r, "/echo", http.StatusTemporaryRedirect)
+			return
+		}
+		_, _ = w.Write([]byte("ok"))
+	}))
+	defer server.Close()
+	listener := bannerServer(t, "127.0.0.1:0")
+	_, port, _ := net.SplitHostPort(listener.Addr().String())
+	rule := func(id, request, expression string) string {
+		return "id: " + id + "\ninfo:\n  name: " + id + "\nrules:\n  r0:\n    request:\n" + request + "    expression: " + expression + "\nexpression: r0()\n"
+	}
+	rules := map[string]string{
+		"post-body":     rule("post-body", "      method: POST\n      path: /echo\n      body: \"user=admin&pass=x\"\n", "response.status == 200"),
+		"post-redirect": rule("post-redirect", "      method: POST\n      path: /redirect307\n      follow_redirects: true\n      body: \"keep=1\"\n", "response.status == 200"),
+		"raw-body":      rule("raw-body", "      raw: |\n        POST /raw HTTP/1.1\n        Host: {{Hostname}}\n        Content-Type: text/plain\n\n        raw-payload\n", "response.status == 200"),
+		"tcp-data":      rule("tcp-data", "      type: tcp\n      host: \"127.0.0.1:"+port+"\"\n      data: \"68656c6c6f\"\n      data-type: hex\n", "response.raw.bcontains(b\"SSH-\")"),
+		"get-page":      rule("get-page", "      method: GET\n      path: /page\n", "response.status == 200"),
+	}
+	e := newRuleEngine(t, rules)
+	scan := func(limits sdk.ExchangeLimits) *exchangeLog {
+		t.Helper()
+		var log exchangeLog
+		result, err := e.ScanWith(context.Background(), server.URL, sdk.ScanObserver(log.observe, limits))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(result.Matches) != len(rules) {
+			t.Fatalf("命中 %v，应当全部命中", resultIDs(result))
+		}
+		return &log
+	}
+	one := func(log *exchangeLog, match func(sdk.Exchange) bool) sdk.Exchange {
+		t.Helper()
+		found := log.find(func(ex sdk.Exchange) bool { return !ex.Cached && match(ex) })
+		if len(found) != 1 {
+			t.Fatalf("应当恰好一条记录，实际 %d", len(found))
+		}
+		return found[0]
+	}
+	byRule := func(id string) func(sdk.Exchange) bool {
+		return func(ex sdk.Exchange) bool { return ex.RuleID == id }
+	}
+
+	log := scan(sdk.ExchangeLimits{})
+	for id, want := range map[string]string{"post-body": "user=admin&pass=x", "tcp-data": "hello"} {
+		if ex := one(log, byRule(id)); string(ex.RequestBody) != want || ex.RequestBodyTruncated {
+			t.Fatalf("%s: body=%q truncated=%v", id, ex.RequestBody, ex.RequestBodyTruncated)
+		}
+	}
+	if ex := one(log, byRule("raw-body")); ex.Kind != sdk.RequestRaw || !strings.HasPrefix(string(ex.RequestBody), "raw-payload") || ex.RequestBodyTruncated {
+		t.Fatalf("raw-body: kind=%s body=%q truncated=%v", ex.Kind, ex.RequestBody, ex.RequestBodyTruncated)
+	}
+	redirected := log.find(func(ex sdk.Exchange) bool { return ex.RuleID == "post-redirect" && !ex.Cached })
+	if len(redirected) != 2 || redirected[0].Redirect || !redirected[1].Redirect || !strings.HasSuffix(redirected[1].URL, "/echo") {
+		t.Fatalf("307 跳转记录: %+v", redirected)
+	}
+	for _, ex := range redirected {
+		if string(ex.RequestBody) != "keep=1" || ex.Method != http.MethodPost {
+			t.Fatalf("307 跳转应保留 POST 正文: %s %s %q", ex.Method, ex.URL, ex.RequestBody)
+		}
+	}
+	if ex := one(log, byRule("get-page")); ex.RequestBody != nil || ex.RequestBodyTruncated {
+		t.Fatalf("GET 请求不应有正文: %q %v", ex.RequestBody, ex.RequestBodyTruncated)
+	}
+
+	short := scan(sdk.ExchangeLimits{MaxBody: 4})
+	for id, want := range map[string]string{"post-body": "user", "tcp-data": "hell"} {
+		if ex := one(short, byRule(id)); string(ex.RequestBody) != want || !ex.RequestBodyTruncated {
+			t.Fatalf("MaxBody=4 %s: body=%q truncated=%v", id, ex.RequestBody, ex.RequestBodyTruncated)
+		}
+	}
+	none := scan(sdk.ExchangeLimits{MaxBody: -1})
+	for _, id := range []string{"post-body", "raw-body", "tcp-data"} {
+		if ex := one(none, byRule(id)); ex.RequestBody != nil || !ex.RequestBodyTruncated {
+			t.Fatalf("MaxBody=-1 %s: body=%q truncated=%v", id, ex.RequestBody, ex.RequestBodyTruncated)
+		}
+	}
+	if ex := one(none, byRule("get-page")); ex.RequestBodyTruncated {
+		t.Fatal("没有正文的请求不应标记截断")
 	}
 }

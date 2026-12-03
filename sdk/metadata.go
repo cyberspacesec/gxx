@@ -179,29 +179,13 @@ func (e *Engine) RuleCatalog(ctx context.Context) ([]RuleMetadata, error) {
 	}
 	defer done()
 	metadata := e.runner.RuleMetadata()
+	meta := e.metadataContext()
 	result := make([]RuleMetadata, len(metadata))
 	for index, value := range metadata {
 		if err := ctx.Err(); err != nil {
 			return nil, err
 		}
-		current := RuleMetadata{Info: e.convertFingerInfo(value), Expression: value.Expression}
-		versionExtractor := false
-		for _, rule := range value.Detection {
-			transport := strings.ToLower(strings.TrimSpace(rule.Transport))
-			if transport == "" {
-				transport = "http"
-			}
-			if current.Transport == "" {
-				current.Transport = transport
-			} else if current.Transport != transport {
-				current.Transport = "mixed"
-			}
-			current.Detection = append(current.Detection, DetectionRule{Key: rule.Key, Transport: transport, Method: rule.Method, Path: rule.Path, Expression: rule.Expression, Output: rule.Output})
-			_, exists := rule.Output["product_version"]
-			versionExtractor = versionExtractor || exists
-		}
-		current.MissingMetadata = missingMetadata(current, versionExtractor)
-		result[index] = current
+		result[index] = meta.ruleMetadata(value)
 	}
 	return result, nil
 }
@@ -251,7 +235,41 @@ func missingMetadata(rule RuleMetadata, versionExtractor bool) []string {
 	return missing
 }
 
-func (e *Engine) convertFingerInfo(metadata finger.Metadata) FingerInfo {
+// metadataContext 是把规则元数据转为 SDK 类型所需的配置：WithProductCatalog 的覆盖、
+// 专项样本记录与自有规则的来源版本。Engine 与 InspectRule 共用同一套转换。
+type metadataContext struct {
+	productOverrides map[string]ProductInfo
+	assessments      map[string]RuleAssessment
+	sourceVersion    string
+}
+
+func (e *Engine) metadataContext() metadataContext {
+	return metadataContext{productOverrides: e.productOverrides, assessments: e.assessments, sourceVersion: e.cfg.ruleSourceVersion}
+}
+
+// ruleMetadata 返回一条规则的元数据、检测条件与待补充数据项（RuleCatalog 的单条结果）。
+func (m metadataContext) ruleMetadata(value finger.Metadata) RuleMetadata {
+	current := RuleMetadata{Info: m.fingerInfo(value), Expression: value.Expression}
+	versionExtractor := false
+	for _, rule := range value.Detection {
+		transport := strings.ToLower(strings.TrimSpace(rule.Transport))
+		if transport == "" {
+			transport = "http"
+		}
+		if current.Transport == "" {
+			current.Transport = transport
+		} else if current.Transport != transport {
+			current.Transport = "mixed"
+		}
+		current.Detection = append(current.Detection, DetectionRule{Key: rule.Key, Transport: transport, Method: rule.Method, Path: rule.Path, Expression: rule.Expression, Output: rule.Output})
+		_, exists := rule.Output["product_version"]
+		versionExtractor = versionExtractor || exists
+	}
+	current.MissingMetadata = missingMetadata(current, versionExtractor)
+	return current
+}
+
+func (m metadataContext) fingerInfo(metadata finger.Metadata) FingerInfo {
 	info := metadata.Info
 	result := FingerInfo{ID: metadata.ID, Name: info.Name, Author: info.Author,
 		Description: info.Description, Tags: splitTags(info.Tags), Created: info.Created,
@@ -269,9 +287,9 @@ func (e *Engine) convertFingerInfo(metadata finger.Metadata) FingerInfo {
 	if metadata.Source.Builtin {
 		result.Source.Version = Version
 	} else {
-		result.Source.Version = e.cfg.ruleSourceVersion
+		result.Source.Version = m.sourceVersion
 	}
-	if product, exists := e.ruleProduct(metadata.ID, info.Product); exists {
+	if product, exists := m.ruleProduct(metadata.ID, info.Product); exists {
 		result.Product, result.Vendor = &product, product.Vendor
 		for _, tag := range product.Tags {
 			if !slices.Contains(result.Tags, tag) {
@@ -284,7 +302,7 @@ func (e *Engine) convertFingerInfo(metadata finger.Metadata) FingerInfo {
 			}
 		}
 	}
-	if assessment, exists := e.assessments[metadata.ID]; exists && strings.EqualFold(assessment.RuleSHA256, metadata.Source.SHA256) {
+	if assessment, exists := m.assessments[metadata.ID]; exists && strings.EqualFold(assessment.RuleSHA256, metadata.Source.SHA256) {
 		result.Validation = assessment.Validation
 		if assessment.Confidence != nil {
 			confidence := *assessment.Confidence
@@ -363,8 +381,8 @@ func catalogOverrides(definitions []ProductDefinition) map[string]ProductInfo {
 
 // ruleProduct 返回规则的产品信息：WithProductCatalog 按规则标识的覆盖优先，否则取规则
 // 自带的声明；声明没有产品标识时视为未声明。返回值是独立副本。
-func (e *Engine) ruleProduct(ruleID string, declared *finger.Product) (ProductInfo, bool) {
-	if product, exists := e.productOverrides[ruleID]; exists {
+func (m metadataContext) ruleProduct(ruleID string, declared *finger.Product) (ProductInfo, bool) {
+	if product, exists := m.productOverrides[ruleID]; exists {
 		return cloneProduct(product), true
 	}
 	if declared == nil || declared.ID == "" {

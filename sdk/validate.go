@@ -1,6 +1,9 @@
 package sdk
 
 import (
+	"strings"
+	"sync"
+
 	"github.com/cyberspacesec/gxx/pkg/finger"
 )
 
@@ -39,10 +42,11 @@ func WithRulePolicy(policy RulePolicy) Option {
 
 // Diagnostic 是规则校验发现的一处问题。Severity 为 "error" 或 "warning"；Line、Column 从 1
 // 开始，无法定位时为 0；Field 是字段路径，列表项用序号表示（如 info.services.0.ports）。
-// Code 取值：yaml（无法解析，含不支持的请求类型）、unknown-key、missing-id、missing-name、
-// missing-rules、missing-expression、expression-compile、invalid-product（产品声明缺少
-// 必填项或取值不合规）、missing-services（TCP/UDP 规则没有声明服务）、invalid-service，
-// 以及规则策略的 policy-type、policy-raw、policy-reverse、policy-sleep、policy-sub-rules。
+// Code 取值：yaml（无法解析，含不支持的请求类型）、unknown-key、missing-id、invalid-id（规则
+// 标识不合规）、missing-name、missing-rules、missing-expression、expression-compile、
+// missing-product（没有产品声明）、invalid-product（产品声明缺少必填项或取值不合规）、
+// missing-services（TCP/UDP 规则没有声明服务）、invalid-service，以及规则策略的
+// policy-type、policy-raw、policy-reverse、policy-sleep、policy-sub-rules。
 type Diagnostic struct {
 	Code     string `json:"code"`
 	Field    string `json:"field,omitempty"`
@@ -74,3 +78,44 @@ func ValidateRule(content []byte, opts ValidateOptions) []Diagnostic {
 	}
 	return out
 }
+
+// RuleInspection 是 InspectRule 的结果。Metadata 为 nil 表示使用同样 Policy 的 NewEngine 会拒绝
+// 加载这条规则（YAML 无法解析、不支持的请求类型或违反规则策略），原因见 Diagnostics。
+type RuleInspection struct {
+	Metadata    *RuleMetadata `json:"metadata,omitempty"`
+	Diagnostics []Diagnostic  `json:"diagnostics"`
+}
+
+// InspectRule 不创建 Engine、不发请求，校验一条规则并返回与 Engine.RuleCatalog 相同的元数据：
+// 规则自带的产品声明、内置专项样本记录（按规则标识与内容摘要匹配）以及待补充数据项。
+// Diagnostics 与 ValidateRule(content, opts) 相同。适合逐个文件检查规则目录，单个文件
+// 无法加载不影响其他文件；跨规则的检查（同一产品的声明一致、规则数上限）不在其中。
+// 不应用 WithProductCatalog、WithRuleAssessments 与 WithRuleSourceVersion，Source.Path
+// 与 Source.Version 为空；需要这些配置时使用 Engine.RuleCatalog。
+func InspectRule(content []byte, opts ValidateOptions) RuleInspection {
+	out := RuleInspection{Diagnostics: ValidateRule(content, opts)}
+	for _, d := range out.Diagnostics {
+		if d.Code == finger.CodeYAML || strings.HasPrefix(d.Code, "policy-") {
+			return out
+		}
+	}
+	fg, err := finger.Parse(content, "")
+	if err != nil {
+		return out
+	}
+	metadata := builtinMetadataContext().ruleMetadata(finger.NewMetadata(fg))
+	out.Metadata = &metadata
+	return out
+}
+
+// builtinMetadataContext 是只含内置专项样本记录的转换配置，首次使用时构建，之后只读共享；
+// 内置目录无法解析时不附加记录。
+var builtinMetadataContext = sync.OnceValue(func() metadataContext {
+	context := metadataContext{assessments: map[string]RuleAssessment{}}
+	if loadCatalog() == nil {
+		for _, assessment := range builtinCatalog.Validations {
+			context.assessments[assessment.RuleID] = assessment
+		}
+	}
+	return context
+})
