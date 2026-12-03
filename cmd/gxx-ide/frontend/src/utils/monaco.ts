@@ -22,33 +22,41 @@ import editorWorker from 'monaco-editor/editor/editor.worker?worker'
 
 let initialization: Promise<void> | undefined
 
+/**
+ * CEL 函数补全，与引擎实际提供的函数一致（pkg/cel，见《指纹规则格式说明》的“辅助函数”）。
+ * 接收者写法（如 bcontains）在 `.` 之后补全；全局写法带完整参数占位。
+ */
 const CEL_FUNCTIONS = [
-  { label: 'icontains', detail: '(s, sub) string -> bool', insertText: 'icontains("$1")$0' },
-  { label: 'substr', detail: '(s, start, length) -> string', insertText: 'substr($1, $2, $3)' },
-  { label: 'replaceAll', detail: '(s, old, new) -> string', insertText: 'replaceAll("$1", "$2", "$3")' },
-  { label: 'printable', detail: '(s) -> string', insertText: 'printable($1)' },
-  { label: 'toUintString', detail: '(s, direction) -> string', insertText: 'toUintString($1, $2)' },
-  { label: 'bcontains', detail: '(bytes, bytes) -> bool', insertText: 'bcontains(b"$1")' },
-  { label: 'ibcontains', detail: '(bytes, bytes) -> bool', insertText: 'ibcontains(b"$1")' },
-  { label: 'bstartsWith', detail: '(bytes, bytes) -> bool', insertText: 'bstartsWith(b"$1")' },
-  { label: 'bmatches', detail: '(pattern, bytes) -> bool', insertText: 'bmatches("$1")' },
-  { label: 'submatch', detail: '(pattern, string) -> map', insertText: 'submatch("$1")' },
-  { label: 'bsubmatch', detail: '(pattern, bytes) -> map', insertText: 'bsubmatch("$1")' },
-  { label: 'md5', detail: '(string) -> string', insertText: 'md5("$1")' },
-  { label: 'base64', detail: '(string|bytes) -> string', insertText: 'base64($1)' },
-  { label: 'base64Decode', detail: '(string|bytes) -> string', insertText: 'base64Decode($1)' },
-  { label: 'urlencode', detail: '(string|bytes) -> string', insertText: 'urlencode($1)' },
-  { label: 'urldecode', detail: '(string|bytes) -> string', insertText: 'urldecode($1)' },
-  { label: 'hexdecode', detail: '(string) -> string', insertText: 'hexdecode($1)' },
-  { label: 'faviconHash', detail: '(string|bytes) -> int', insertText: 'faviconHash($1)' },
-  { label: 'randomInt', detail: '(min, max) -> int', insertText: 'randomInt($1, $2)' },
-  { label: 'randomLowercase', detail: '(length) -> string', insertText: 'randomLowercase($1)' },
-  { label: 'year', detail: '() -> string (4 位年份)', insertText: 'year(0)' },
-  { label: 'shortyear', detail: '() -> string (2 位年份)', insertText: 'shortyear(0)' },
-  { label: 'month', detail: '() -> string', insertText: 'month(0)' },
-  { label: 'day', detail: '() -> string', insertText: 'day(0)' },
-  { label: 'timestamp_second', detail: '() -> string', insertText: 'timestamp_second(0)' },
-  { label: 'sleep', detail: '(seconds)', insertText: 'sleep($1)' },
+  { label: 'bcontains', detail: 'bytes.bcontains(bytes) -> bool 字节包含，区分大小写', insertText: 'bcontains(b"$1")' },
+  { label: 'ibcontains', detail: 'bytes.ibcontains(bytes) -> bool 字节包含，不区分大小写（推荐）', insertText: 'ibcontains(b"$1")' },
+  { label: 'bstartsWith', detail: 'bytes.bstartsWith(bytes) -> bool 字节前缀', insertText: 'bstartsWith(b"$1")' },
+  { label: 'bmatches', detail: 'bytes.bmatches("正则") / "正则".bmatches(bytes) -> bool', insertText: 'bmatches("$1")' },
+  { label: 'submatch', detail: 'submatch("正则", string) -> map 命名捕获', insertText: 'submatch("${1:(?<v>[0-9.]+)}", ${2:string})["${3:v}"]' },
+  { label: 'bsubmatch', detail: 'bsubmatch("正则", bytes) -> map 命名捕获', insertText: 'bsubmatch("${1:(?<v>[0-9.]+)}", ${2:response.body})["${3:v}"]' },
+  { label: 'contains', detail: 'string.contains(string) -> bool', insertText: 'contains("$1")' },
+  { label: 'matches', detail: 'string.matches("正则") -> bool（RE2）', insertText: 'matches("$1")' },
+  { label: 'startsWith', detail: 'string.startsWith(string) -> bool', insertText: 'startsWith("$1")' },
+  { label: 'endsWith', detail: 'string.endsWith(string) -> bool', insertText: 'endsWith("$1")' },
+  { label: 'icontains', detail: 'string.icontains(string) -> bool 不区分大小写', insertText: 'icontains("$1")' },
+  { label: 'substr', detail: 'substr(s, start, length) -> string', insertText: 'substr(${1:s}, ${2:0}, ${3:1})' },
+  { label: 'replaceAll', detail: 'replaceAll(s, old, new) -> string', insertText: 'replaceAll(${1:s}, "${2:old}", "${3:new}")' },
+  { label: 'printable', detail: 'printable(s) -> string 只保留可打印字符', insertText: 'printable($1)' },
+  { label: 'toUintString', detail: 'toUintString(s, direction) -> string', insertText: 'toUintString(${1:s}, "${2:>}")' },
+  { label: 'md5', detail: 'md5(string) -> string', insertText: 'md5($1)' },
+  { label: 'base64', detail: 'base64(string|bytes) -> string', insertText: 'base64($1)' },
+  { label: 'base64Decode', detail: 'base64Decode(string|bytes) -> string', insertText: 'base64Decode($1)' },
+  { label: 'urlencode', detail: 'urlencode(string|bytes) -> string', insertText: 'urlencode($1)' },
+  { label: 'urldecode', detail: 'urldecode(string|bytes) -> string', insertText: 'urldecode($1)' },
+  { label: 'hexdecode', detail: 'hexdecode(string) -> string', insertText: 'hexdecode($1)' },
+  { label: 'faviconHash', detail: 'faviconHash(string|bytes) -> int', insertText: 'faviconHash($1)' },
+  { label: 'randomInt', detail: 'randomInt(min, max) -> int（set 中使用）', insertText: 'randomInt(${1:800000000}, ${2:1000000000})' },
+  { label: 'randomLowercase', detail: 'randomLowercase(length) -> string（set 中使用）', insertText: 'randomLowercase(${1:8})' },
+  { label: 'year', detail: 'year(0) -> string 4 位年份', insertText: 'year(0)' },
+  { label: 'shortyear', detail: 'shortyear(0) -> string 2 位年份', insertText: 'shortyear(0)' },
+  { label: 'month', detail: 'month(0) -> string', insertText: 'month(0)' },
+  { label: 'day', detail: 'day(0) -> string', insertText: 'day(0)' },
+  { label: 'timestamp_second', detail: 'timestamp_second(0) -> string Unix 秒', insertText: 'timestamp_second(0)' },
+  { label: 'sleep', detail: 'sleep(seconds) 阻塞，谨慎使用', insertText: 'sleep(${1:1})' },
 ]
 
 const REQUEST_FIELDS = [
@@ -173,7 +181,7 @@ async function initializeMonaco() {
     })
   }
 
-  const { isDark } = await import('./useTheme')
+  const { isDark } = await import('@/composables/useTheme')
   monaco.editor.setTheme(isDark.value ? 'github-dark' : 'github-light')
 
   const { watch } = await import('vue')
@@ -229,7 +237,7 @@ async function initializeMonaco() {
           label: `r${i}()`,
           kind: monaco.languages.CompletionItemKind.Function,
           insertText: `r${i}()`,
-          detail: '子规则 ${i} 结果引用',
+          detail: `子规则 r${i} 的结果`,
           range,
         })
       }

@@ -13,7 +13,11 @@ interface SharedState extends RunTargetConfig {
   lastRequestRaw: string
   lastResponseRaw: string
   lastResponseTitle: string
+  /** 指纹管理最近打开的目录，为空时使用默认指纹库。 */
+  libraryRoot: string
 }
+
+const LIBRARY_ROOT_KEY = 'gxx-ide-library-root'
 
 const defaultTargetConfig = (): RunTargetConfig => ({
   target: 'https://example.com',
@@ -31,6 +35,7 @@ export const useSharedStore = defineStore('shared', {
     lastRequestRaw: '',
     lastResponseRaw: '',
     lastResponseTitle: '',
+    libraryRoot: localStorage.getItem(LIBRARY_ROOT_KEY) ?? '',
   }),
   actions: {
     updateFromResponse(payload: Partial<Pick<SharedState, 'lastRequestRaw' | 'lastResponseRaw' | 'lastResponseTitle' | 'target'>>) {
@@ -38,6 +43,10 @@ export const useSharedStore = defineStore('shared', {
     },
     updateTargetConfig(payload: Partial<RunTargetConfig>) {
       Object.assign(this, payload)
+    },
+    setLibraryRoot(dir: string) {
+      this.libraryRoot = dir
+      localStorage.setItem(LIBRARY_ROOT_KEY, dir)
     },
   },
 })

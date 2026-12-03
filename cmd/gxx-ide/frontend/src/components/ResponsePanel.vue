@@ -12,14 +12,15 @@
  * 选择 Monaco 而非纯 `<pre>` 是因为大 body 需要虚拟滚动、查找、自动换行控制。
  */
 import { computed, defineAsyncComponent, ref } from 'vue'
+import { copyText } from '@/utils/desktop'
 import type { CertName, SendRequestOutput } from '@/types/api'
 import {
   httpBodyWordWrap,
   pickHttpRawLanguage,
   type HttpEditorLanguage,
-} from '@/composables/httpLanguage'
+} from '@/utils/httpLanguage'
 
-const MonacoYamlEditor = defineAsyncComponent(() => import('@/components/MonacoYamlEditor.vue'))
+const CodeEditor = defineAsyncComponent(() => import('@/components/CodeEditor.vue'))
 
 const props = defineProps<{ response: SendRequestOutput }>()
 
@@ -205,7 +206,7 @@ async function copyCurrent() {
   const text = editorContent.value
   if (!text) return
   try {
-    await navigator.clipboard.writeText(text)
+    await copyText(text)
     copyHint.value = '已复制'
   } catch {
     copyHint.value = '复制失败'
@@ -280,7 +281,7 @@ async function copyCurrent() {
 
     <section class="resp-body">
       <div v-if="editorTabs.includes(activeTab)" class="editor-wrap">
-        <MonacoYamlEditor
+        <CodeEditor
           v-if="editorContent"
           :key="activeTab"
           :model-value="editorContent"

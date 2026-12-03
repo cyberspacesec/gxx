@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import ToastHost from '@/components/ToastHost.vue'
 import { isDark, toggleTheme } from '@/composables/useTheme'
+import { openAPIDocs } from '@/utils/desktop'
 
 const route = useRoute()
 const router = useRouter()
@@ -15,10 +17,6 @@ const tabs = computed(() =>
       title: (r.meta as Record<string, string>)?.title || r.path,
     })),
 )
-
-// Swagger UI 走相对路径：wails 模式由 AssetServer fallback 到 Gin；
-// 浏览器开发模式由 vite proxy 转发到 Gin server。
-const swaggerURL = '/swagger/index.html'
 </script>
 
 <template>
@@ -39,11 +37,13 @@ const swaggerURL = '/swagger/index.html'
       <button class="theme-toggle" :title="isDark ? '切换到亮色' : '切换到暗色'" @click="toggleTheme">
         {{ isDark ? '☀️' : '🌙' }}
       </button>
-      <a :href="swaggerURL" target="_blank" rel="noopener" class="swagger-link"> API 文档 </a>
+      <!-- 桌面窗口用系统浏览器打开本机端口的 Swagger；开发模式经 vite 代理在新标签页打开。 -->
+      <button type="button" class="swagger-link" @click="openAPIDocs">API 文档</button>
     </header>
     <main class="app-main">
       <router-view />
     </main>
+    <ToastHost />
   </div>
 </template>
 
@@ -117,9 +117,12 @@ const swaggerURL = '/swagger/index.html'
   background: var(--color-primary-soft);
 }
 .swagger-link {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
   color: var(--color-text-muted);
   font-size: 12px;
-  text-decoration: none;
   white-space: nowrap;
 }
 .swagger-link:hover {

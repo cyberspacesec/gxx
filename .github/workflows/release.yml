@@ -149,6 +149,8 @@ jobs:
           args=(build -platform "$RELEASE_PLATFORM" -clean -skipbindings -s -tags embed)
           if [[ "$RUNNER_OS" == macOS ]]; then
             args+=(-compiler "$PWD/scripts/wails-go")
+            # Go 1.27 编译的程序需要 macOS 13，与 build/darwin/Info.plist 一致；Wails 默认按 10.13 链接。
+            export CGO_CFLAGS="-mmacosx-version-min=13.0" CGO_LDFLAGS="-mmacosx-version-min=13.0"
           else
             binary+=.exe
           fi

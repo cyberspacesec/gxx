@@ -354,6 +354,10 @@ func archiveBinDir(binDir, zipPath string, entries []os.DirEntry) error {
 	return nil
 }
 
+// macOSMinimum 是桌面版支持的最低 macOS 版本：Go 1.27 编译的程序需要 macOS 13，与
+// build/darwin/Info.plist 的 LSMinimumSystemVersion 一致。Wails 默认按 10.13 链接。
+const macOSMinimum = "13.0"
+
 func buildEnv(goos, goarch string) []string {
 	env := os.Environ()
 	upserts := map[string]string{
@@ -366,7 +370,25 @@ func buildEnv(goos, goarch string) []string {
 			upserts["CGO_ENABLED"] = "0"
 		}
 	}
+	if goos == "darwin" {
+		for _, key := range []string{"CGO_CFLAGS", "CGO_LDFLAGS"} {
+			if value := envValue(env, key); !strings.Contains(value, "-mmacosx-version-min") {
+				upserts[key] = strings.TrimSpace(value + " -mmacosx-version-min=" + macOSMinimum)
+			}
+		}
+	}
 	return overrideEnv(env, upserts)
+}
+
+// envValue 返回环境变量 key 的值，没有时为空。
+func envValue(env []string, key string) string {
+	prefix := key + "="
+	for _, e := range env {
+		if strings.HasPrefix(e, prefix) {
+			return e[len(prefix):]
+		}
+	}
+	return ""
 }
 
 func runtimeOSArch() (string, string) {

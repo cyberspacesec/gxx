@@ -1,9 +1,9 @@
 /*
 GXX IDE - 指纹规则可视化开发工具。
 
-启动后台 Gin HTTP server 提供 RESTful API（含 Swagger UI），
-前台 Wails app 把内置 webview 指向后端端口，从而既能本地 GUI 使用，
-又能让外部工具直接通过 HTTP 调用后端能力。
+Gin 提供 RESTful API（含 Swagger UI），规则校验、运行与指纹库元数据均通过 gxx SDK 完成。
+桌面模式下 Wails 窗口经 AssetServer 直接调用同一个 Gin handler，本机端口只供外部工具使用；
+headless 模式只启动 HTTP API。
 
 技术栈：Wails v2 + Gin + Swag + Vue 3 + Vite + TypeScript + Monaco Editor。
 
@@ -43,13 +43,10 @@ import (
 	"github.com/wailsapp/wails/v2/pkg/options/assetserver"
 
 	docs "github.com/cyberspacesec/gxx/cmd/gxx-ide/docs"
+	"github.com/cyberspacesec/gxx/cmd/gxx-ide/internal/handler"
 	"github.com/cyberspacesec/gxx/cmd/gxx-ide/internal/server"
+	"github.com/cyberspacesec/gxx/cmd/gxx-ide/internal/service"
 )
-
-// APISession 将令牌通过 Wails 原生绑定交给当前桌面窗口。
-type APISession struct{ server *server.Server }
-
-func (s *APISession) Token() string { return s.server.Token() }
 
 //go:embed all:frontend/dist
 var assets embed.FS
@@ -63,7 +60,14 @@ func main() {
 	headless := flag.Bool("headless", false, "仅启动后端 HTTP server（不打开 Wails 窗口），适合纯 API 调用 / docker 场景")
 	flag.Parse()
 
-	srv, err := server.New(*port, *debug)
+	library := service.NewLibraryService()
+	handlers := handler.NewHandlers(library)
+	srv, err := server.New(*port, *debug, handlers)
+	if err != nil && !*headless {
+		// 桌面窗口不经过本机端口访问 API，端口被占用（如已有实例在运行）时改用随机端口。
+		log.Printf("[gxx-ide] %v，改用随机端口", err)
+		srv, err = server.New(0, *debug, handlers)
+	}
 	if err != nil {
 		log.Fatalf("启动 HTTP server 失败: %v", err)
 	}
@@ -118,19 +122,22 @@ func main() {
 	// AssetServer.Handler 注入 Gin engine：
 	//   - 静态资源（HTML/JS/CSS/图片）由 wails 从 embed.FS 提供
 	//   - /api/v1/* /swagger/* /healthz 在 embed.FS 中不存在 → fallback 到 Gin
-	// 这样 webview 内的 fetch 全部走相对路径，不再依赖独立监听的 9527 端口，
-	// 即便 -port=0（系统随机端口）或端口冲突也能正常工作。
+	// 这样 webview 内的 fetch 全部走相对路径，不依赖本机端口。
+	app := NewApp(srv, library)
 	runErr := wails.Run(&options.App{
-		Title:  "GXX 指纹规则编辑器",
-		Bind:   []interface{}{&APISession{server: srv}},
-		Width:  1440,
-		Height: 900,
+		Title:     "GXX 指纹规则编辑器",
+		Bind:      []any{app},
+		Width:     1440,
+		Height:    900,
+		MinWidth:  1024,
+		MinHeight: 640,
 		AssetServer: &assetserver.Options{
 			Assets:  assets,
 			Handler: srv.Handler(),
 		},
 		BackgroundColour: &options.RGBA{R: 27, G: 38, B: 54, A: 1},
-		OnStartup: func(_ context.Context) {
+		OnStartup: func(ctx context.Context) {
+			app.startup(ctx)
 			log.Printf("[gxx-ide] Wails GUI 已启动，后端 API: http://127.0.0.1:%d", srv.Port())
 		},
 		OnShutdown: func(_ context.Context) {

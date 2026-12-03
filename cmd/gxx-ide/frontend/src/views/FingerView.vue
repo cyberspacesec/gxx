@@ -2,44 +2,50 @@
 /**
  * 指纹编辑视图（IDE 的核心工作台）。
  *
- * 三栏布局（可拖拽中分）：
- * 1. **表单编辑器** —— FingerFormEditor 提供可视化字段。
- * 2. **YAML 预览** —— 由表单实时生成（debounced），只读。
- * 3. **结果面板** —— 规则结果 / 变量 / CEL 调试 tab。
+ * 三栏布局（表单与 YAML 之间可拖拽调整宽度）：
+ * 1. **表单编辑器** —— FingerFormEditor 提供可视化字段，校验诊断显示在对应字段下方。
+ * 2. **YAML 预览** —— 由表单实时生成，只读；可一键复制、从剪贴板导入，诊断以波浪线标出。
+ * 3. **运行结果** —— RunResultPanel 展示 SDK DebugRule 的子规则结论、请求记录与 CEL 调试。
  *
- * 关键能力：
- * - `MonacoYamlEditor` / `PacketDetailDialog` 通过 {@link defineAsyncComponent} 懒加载。
- * - YAML 校验请求支持 `AbortController`，新一次 keystroke 来时 abort 上一次未完成校验。
- * - 运行指纹也支持 AbortController：连点「运行」按钮时丢弃旧结果。
- * - 目标 / TLS / 代理 / 超时直接绑定到 Pinia store，与 RequestView 共享配置。
+ * 文件：桌面窗口用系统对话框打开、保存与另存为；浏览器开发模式用文件选择框读取本地文件。
+ * 路由参数 `?path=` 指定要打开的文件（从指纹管理跳转过来）。
  */
-import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
-import { evaluateCEL, isCanceledError, runFingerprint, validateYAML } from '@/api'
-import { defaultLibraryDir, listLibrary, loadYAML, saveYAML } from '@/api/library'
-import {
-  buildSavePath,
-  defaultFingerForm,
-  formToYaml,
-  yamlToForm,
-  type FingerFormModel,
-} from '@/composables/fingerForm'
+import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { isCanceledError, runFingerprint, validateYAML } from '@/api'
+import { defaultLibraryDir, listLibrary, loadYAML, openLibraryRoot, saveYAML } from '@/api/library'
+import { buildSavePath, defaultFingerForm, formToYaml, importRule, ruleFileName, type FingerFormModel } from '@/utils/fingerForm'
 import { useHorizontalSplit } from '@/composables/useHorizontalSplit'
-import type { EvaluateCELOutput, FingerFileMeta, RuleRun, RunFingerprintOutput, ValidateYAMLOutput } from '@/types/api'
+import { useToast } from '@/composables/useToast'
+import type { Diagnostic, RuleFile, RunFingerprintOutput, ValidateYAMLOutput } from '@/types/api'
 import FingerFormEditor from '@/components/FingerFormEditor.vue'
 import TargetConfigBar from '@/components/TargetConfigBar.vue'
-import { VAR_TEMPLATES } from '@/composables/fingerHints'
+import DiagnosticList from '@/components/DiagnosticList.vue'
+import RunResultPanel from '@/components/RunResultPanel.vue'
 import { useSharedStore, type RunTargetConfig } from '@/stores/shared'
+import { confirmAction, copyText, isDesktop, pickRuleFile, pickSavePath, readClipboardText, readLocalFile } from '@/utils/desktop'
+import { describeDiagnostic, diagnosticMarkers } from '@/utils/diagnostics'
+import { displayName, filterFiles } from '@/utils/ruleCatalog'
 
-const MonacoYamlEditor = defineAsyncComponent(() => import('@/components/MonacoYamlEditor.vue'))
-const PacketDetailDialog = defineAsyncComponent(() => import('@/components/PacketDetailDialog.vue'))
+const CodeEditor = defineAsyncComponent(() => import('@/components/CodeEditor.vue'))
 
+const route = useRoute()
+const router = useRouter()
 const shared = useSharedStore()
+const toast = useToast()
+
 const form = ref<FingerFormModel>(defaultFingerForm())
-const libraryRoot = ref('')
-const currentPath = ref('')
 const generatedYaml = ref(formToYaml(form.value))
+/** 最近一次载入或保存时的 YAML，用于判断是否有未保存的修改。 */
+const savedYaml = ref(generatedYaml.value)
+const currentPath = ref('')
+const libraryRoot = ref('')
+const dirty = computed(() => generatedYaml.value !== savedYaml.value)
 
 const validation = ref<ValidateYAMLOutput | null>(null)
+const showDiagnostics = ref(false)
+const markers = computed(() => (validation.value ? diagnosticMarkers(validation.value.errors, validation.value.warnings) : []))
+const allDiagnostics = computed<Diagnostic[]>(() => (validation.value ? [...validation.value.errors, ...validation.value.warnings] : []))
 
 /** 目标 / TLS / 代理 / 超时绑定 store；TargetConfigBar 通过 v-model 双向同步。 */
 const targetConfig = computed<RunTargetConfig>({
@@ -57,89 +63,25 @@ const targetConfig = computed<RunTargetConfig>({
 const runLoading = ref(false)
 const runResult = ref<RunFingerprintOutput | null>(null)
 const runError = ref('')
-const saveMessage = ref('')
-const openDialog = ref(false)
-const libraryFiles = ref<FingerFileMeta[]>([])
-const sideTab = ref<'rules' | 'vars' | 'cel'>('rules')
 
-const packetDialog = ref({
-  open: false,
-  title: '',
-  subtitle: '',
-  raw: '',
-  packetKind: undefined as 'request' | 'response' | undefined,
-  fields: [] as { name: string; type: string; desc: string }[],
-  celExamples: [] as string[],
-})
-
-function openRulePacket(rule: RuleRun, kind: 'request' | 'response') {
-  const tpl = VAR_TEMPLATES.find((t) => t.id === kind)
-  packetDialog.value = {
-    open: true,
-    title: `${rule.key} · ${kind === 'request' ? '请求包' : '响应包'}`,
-    subtitle: `${rule.method} ${rule.urlEvaluated || rule.path}`,
-    raw: kind === 'request' ? rule.requestRaw : rule.responseRaw,
-    packetKind: kind,
-    fields: tpl?.fields ?? [],
-    celExamples: tpl?.celExamples ?? [],
-  }
-}
-
-function openVarPacket(key: string) {
-  const tpl = VAR_TEMPLATES.find((t) => t.id === key)
-  if (!tpl || !runResult.value) return
-  const ruleWithData = [...runResult.value.rules].reverse().find((r) =>
-    key === 'request' ? r.requestRaw : r.responseRaw,
-  )
-  packetDialog.value = {
-    open: true,
-    title: tpl.title,
-    subtitle: ruleWithData ? `来自 rule ${ruleWithData.key}` : tpl.summary,
-    raw: (key === 'request' ? ruleWithData?.requestRaw : ruleWithData?.responseRaw) ?? tpl.sampleRaw ?? '',
-    packetKind: key === 'request' || key === 'response' ? key : undefined,
-    fields: tpl.fields,
-    celExamples: tpl.celExamples ?? [],
-  }
-}
-
-function closePacketDialog() {
-  packetDialog.value.open = false
-}
-
-const celForm = reactive({
-  expression: 'response.status == 200',
-  variablesJSON: `{
-  "response": { "status": 200, "body": "" }
-}`,
-})
-const celResult = ref<EvaluateCELOutput | null>(null)
-const celError = ref('')
+const yamlEditor = ref<{ revealLine(line: number, column?: number): void } | null>(null)
+const fileInput = ref<HTMLInputElement | null>(null)
 
 const workspaceRef = ref<HTMLElement | null>(null)
-const FORM_MIN_WIDTH = 420
-const YAML_MIN_WIDTH = 320
-const RESULT_PANEL_WIDTH = 260
-
+const RESULT_PANEL_WIDTH = 340
 const { leftWidth, dragging, onResizeStart } = useHorizontalSplit(workspaceRef, {
   storageKey: 'gxx-ide-finger-form-width',
-  defaultWidth: 560,
-  minWidth: FORM_MIN_WIDTH,
+  defaultWidth: 520,
+  minWidth: 400,
   reservedRight: RESULT_PANEL_WIDTH + 12,
-  minFlexWidth: YAML_MIN_WIDTH,
+  minFlexWidth: 300,
 })
 
+watch(form, () => (generatedYaml.value = formToYaml(form.value)), { deep: true })
+
+// 校验随 YAML 变化去抖执行；新的校验开始时取消未完成的旧请求。
 let validateTimer: ReturnType<typeof setTimeout> | null = null
 let validateController: AbortController | null = null
-
-watch(
-  form,
-  () => {
-    generatedYaml.value = formToYaml(form.value)
-  },
-  { deep: true, immediate: true },
-)
-
-// immediate：表单初始内容也要校验一次，否则打开页面后一直停在“校验中…”。
 watch(
   generatedYaml,
   () => {
@@ -150,16 +92,14 @@ watch(
       validateController = controller
       try {
         const out = await validateYAML(generatedYaml.value, { signal: controller.signal })
-        if (validateController === controller) {
-          validation.value = out
-        }
+        if (validateController === controller) validation.value = out
       } catch (err) {
         if (isCanceledError(err) || validateController !== controller) return
         validation.value = {
           valid: false,
-          errors: [{ line: 0, column: 0, message: (err as Error).message }],
+          standard: false,
+          errors: [{ code: 'request', message: (err as Error).message, line: 0, column: 0 }],
           warnings: [],
-          outline: null,
         }
       }
     }, 400)
@@ -167,44 +107,210 @@ watch(
   { immediate: true },
 )
 
-let runController: AbortController | null = null
-
-onMounted(async () => {
-  libraryRoot.value = (await defaultLibraryDir()).path
+const validationBanner = computed(() => {
+  const v = validation.value
+  if (!v) return { level: '', text: '校验中…' }
+  if (!v.valid) {
+    const first = v.errors[0]
+    const where = first?.line ? `第 ${first.line} 行：` : ''
+    return { level: 'err', text: `${v.errors.length} 个错误 · ${where}${first ? describeDiagnostic(first).split('\n')[0] : ''}` }
+  }
+  if (v.warnings.length) return { level: 'warn', text: `可以运行 · ${v.warnings.length} 条标准格式提示（不能入库）` }
+  return { level: 'ok', text: '符合指纹标准格式' }
 })
 
-function onNew() {
+function locateDiagnostic(d: Diagnostic) {
+  yamlEditor.value?.revealLine(d.line, d.column)
+}
+
+onMounted(async () => {
+  // 与指纹管理使用同一个目录：最近打开的目录（重新登记，后端只在进程内存中保存目录），
+  // 目录已不存在时退回默认指纹库。
+  try {
+    libraryRoot.value = (await openLibraryRoot(shared.libraryRoot)).path
+  } catch {
+    try {
+      libraryRoot.value = (await defaultLibraryDir()).path
+      shared.setLibraryRoot('')
+    } catch (err) {
+      toast.show(`读取默认指纹库失败：${(err as Error).message}`, 'err')
+    }
+  }
+  const path = typeof route.query.path === 'string' ? route.query.path : ''
+  if (path) await openPath(path)
+})
+
+// 已在本视图时，从指纹管理再次跳转打开其他文件。
+watch(
+  () => route.query.path,
+  (path) => {
+    if (typeof path === 'string' && path && path !== currentPath.value) void openPath(path)
+  },
+)
+
+/** 有未保存的修改时请用户确认放弃。 */
+async function confirmDiscard(): Promise<boolean> {
+  return !dirty.value || confirmAction('放弃未保存的修改？', '当前规则有未保存的修改，继续操作将丢失这些修改。')
+}
+
+/** 用导入的内容替换表单。path 为空表示内容不来自指纹目录中的文件。 */
+function applyImport(content: string, path: string, source: string): boolean {
+  try {
+    const { form: imported, notices } = importRule(content)
+    form.value = imported
+    // 换了一条规则：清除上一条规则的校验结果，避免在新规则上显示旧诊断。
+    validation.value = null
+    generatedYaml.value = formToYaml(imported)
+    // 迁移了旧写法时编辑器内容已与文件不同，标记为未保存，提示保存迁移后的规则。
+    savedYaml.value = path && !notices.length ? generatedYaml.value : ''
+    currentPath.value = path
+    runResult.value = null
+    runError.value = ''
+    toast.show(notices.length ? `已从${source}导入\n${notices.join('\n')}` : `已从${source}导入`, notices.length ? 'warn' : 'ok')
+    return true
+  } catch (err) {
+    toast.show(`${source}的内容无法导入：${(err as Error).message}`, 'err')
+    return false
+  }
+}
+
+async function openPath(path: string) {
+  if (!(await confirmDiscard())) return
+  try {
+    const loaded = await loadYAML(path)
+    applyImport(loaded.content, loaded.path, '文件')
+  } catch (err) {
+    toast.show(`打开失败：${(err as Error).message}`, 'err')
+  }
+}
+
+async function onNew() {
+  if (!(await confirmDiscard())) return
   form.value = defaultFingerForm()
+  validation.value = null
+  generatedYaml.value = formToYaml(form.value)
+  savedYaml.value = generatedYaml.value
   currentPath.value = ''
   runResult.value = null
   runError.value = ''
-  saveMessage.value = ''
 }
 
-async function onOpenDialog() {
-  openDialog.value = true
-  libraryFiles.value = await listLibrary(libraryRoot.value, true)
+/** 打开本地 YAML：桌面窗口用系统对话框，浏览器开发模式用文件选择框。 */
+async function onOpenLocal() {
+  if (!isDesktop()) {
+    fileInput.value?.click()
+    return
+  }
+  try {
+    const path = await pickRuleFile(currentPath.value ? currentPath.value.replace(/[/\\][^/\\]*$/, '') : libraryRoot.value)
+    if (path) await openPath(path)
+  } catch (err) {
+    toast.show(`打开失败：${(err as Error).message}`, 'err')
+  }
 }
 
-async function openFile(file: FingerFileMeta) {
-  const loaded = await loadYAML(file.path)
-  form.value = yamlToForm(loaded.content)
-  currentPath.value = loaded.path
-  openDialog.value = false
-  saveMessage.value = ''
+async function onFileSelected(event: Event) {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  input.value = ''
+  if (!file || !(await confirmDiscard())) return
+  try {
+    applyImport(await readLocalFile(file), '', `本地文件 ${file.name} `)
+  } catch (err) {
+    toast.show(`读取 ${file.name} 失败：${(err as Error).message}`, 'err')
+  }
+}
+
+async function onPaste() {
+  let text: string
+  try {
+    text = await readClipboardText()
+  } catch (err) {
+    toast.show(`读取剪贴板失败：${(err as Error).message}`, 'err')
+    return
+  }
+  if (!(await confirmDiscard())) return
+  applyImport(text, '', '剪贴板')
+}
+
+async function onCopy() {
+  try {
+    await copyText(generatedYaml.value)
+    toast.show('已复制 YAML')
+  } catch (err) {
+    toast.show(`复制失败：${(err as Error).message}`, 'err')
+  }
+}
+
+async function saveTo(path: string) {
+  try {
+    const saved = await saveYAML(path, generatedYaml.value)
+    currentPath.value = saved.path
+    savedYaml.value = generatedYaml.value
+    toast.show(`已保存到 ${saved.path}`)
+  } catch (err) {
+    toast.show(`保存失败：${(err as Error).message}`, 'err')
+  }
+}
+
+/** 新规则的默认保存位置：默认指纹库下的 <产品分类>/<规则标识>.yaml。 */
+function defaultSavePath(): string {
+  const category = form.value.info.product.declared || form.value.info.product.id ? form.value.info.product.category : ''
+  return buildSavePath(libraryRoot.value, form.value.id, category)
+}
+
+async function onSaveAs() {
+  if (isDesktop()) {
+    const target = defaultSavePath()
+    const dir = currentPath.value ? currentPath.value.replace(/[/\\][^/\\]*$/, '') : target.replace(/\/[^/]*$/, '')
+    try {
+      const path = await pickSavePath(dir, ruleFileName(form.value.id))
+      if (path) await saveTo(path)
+    } catch (err) {
+      toast.show(`保存失败：${(err as Error).message}`, 'err')
+    }
+    return
+  }
+  const path = window.prompt('保存到（须位于已打开的指纹目录内）', currentPath.value || defaultSavePath())
+  if (path?.trim()) await saveTo(path.trim())
 }
 
 async function onSave() {
-  saveMessage.value = ''
-  const path = currentPath.value || buildSavePath(libraryRoot.value, form.value.id)
+  if (currentPath.value) await saveTo(currentPath.value)
+  else if (isDesktop()) await onSaveAs()
+  else await saveTo(defaultSavePath())
+}
+
+// ---- 从指纹库打开 ----
+const libraryDialog = ref(false)
+const libraryFiles = ref<RuleFile[]>([])
+const libraryQuery = ref('')
+const libraryLoading = ref(false)
+const libraryMatches = computed(() => filterFiles(libraryFiles.value, libraryQuery.value, 'all').slice(0, 300))
+
+async function onOpenLibrary() {
+  libraryDialog.value = true
+  libraryLoading.value = true
   try {
-    await saveYAML(path, generatedYaml.value)
-    currentPath.value = path
-    saveMessage.value = `已保存到 ${path}`
+    libraryFiles.value = (await listLibrary(libraryRoot.value)).files
   } catch (err) {
-    saveMessage.value = (err as Error).message
+    toast.show(`读取指纹库失败：${(err as Error).message}`, 'err')
+  } finally {
+    libraryLoading.value = false
   }
 }
+
+async function openLibraryFile(file: RuleFile) {
+  libraryDialog.value = false
+  await openPath(file.path)
+}
+
+function openInManager() {
+  void router.push({ name: 'library', query: currentPath.value ? { path: currentPath.value } : {} })
+}
+
+// ---- 运行 ----
+let runController: AbortController | null = null
 
 async function onRun() {
   runController?.abort()
@@ -213,10 +319,7 @@ async function onRun() {
   runError.value = ''
   runLoading.value = true
   try {
-    const result = await runFingerprint(
-      { yaml: generatedYaml.value, ...targetConfig.value },
-      { signal: controller.signal },
-    )
+    const result = await runFingerprint({ yaml: generatedYaml.value, ...targetConfig.value }, { signal: controller.signal })
     if (runController === controller) runResult.value = result
   } catch (err) {
     if (isCanceledError(err) || runController !== controller) return
@@ -226,45 +329,23 @@ async function onRun() {
   }
 }
 
+function onKeydown(e: KeyboardEvent) {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') {
+    e.preventDefault()
+    void (e.shiftKey ? onSaveAs() : onSave())
+  }
+}
+
+onMounted(() => window.addEventListener('keydown', onKeydown))
+
 onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKeydown)
   if (validateTimer) clearTimeout(validateTimer)
   validateController?.abort()
   runController?.abort()
 })
 
-async function onRunCEL() {
-  celError.value = ''
-  let vars: Record<string, unknown> = {}
-  try {
-    vars = celForm.variablesJSON.trim() ? JSON.parse(celForm.variablesJSON) : {}
-  } catch (err) {
-    celError.value = '变量 JSON 解析失败: ' + String(err)
-    return
-  }
-  try {
-    celResult.value = await evaluateCEL({ expression: celForm.expression, variables: vars })
-  } catch (err) {
-    celError.value = (err as Error).message
-  }
-}
-
-const validationBanner = computed(() => {
-  if (!validation.value) return null
-  if (validation.value.valid) {
-    const o = validation.value.outline
-    const summary = `校验通过 · ID="${o?.id || ''}" · ${o?.rules?.length ?? 0} 条 rule`
-    // 格式提示不影响运行，但不符合指纹标准格式（产品声明、服务声明、规则标识等）。
-    const warnings = validation.value.warnings ?? []
-    if (warnings.length) {
-      const first = warnings[0]
-      const where = first.line ? `第 ${first.line} 行：` : ''
-      return { level: 'warn' as const, text: `${summary} · ${warnings.length} 条格式提示 · ${where}${first.message}` }
-    }
-    return { level: 'ok' as const, text: summary }
-  }
-  const err = validation.value.errors[0]
-  return { level: 'err' as const, text: err ? `第 ${err.line} 行：${err.message}` : '解析失败' }
-})
+const fileLabel = computed(() => currentPath.value || '未保存的新规则')
 </script>
 
 <template>
@@ -272,24 +353,33 @@ const validationBanner = computed(() => {
     <div class="top-bar panel">
       <div class="top-bar-main">
         <div class="actions">
-          <button type="button" class="btn btn-primary" @click="onNew">新建</button>
-          <button type="button" class="btn" @click="onOpenDialog">打开</button>
-          <button type="button" class="btn btn-primary" @click="onSave">保存</button>
+          <button type="button" class="btn" @click="onNew">新建</button>
+          <button type="button" class="btn" title="打开本地 YAML 指纹文件" @click="onOpenLocal">打开文件</button>
+          <button type="button" class="btn" @click="onOpenLibrary">从指纹库打开</button>
+          <button type="button" class="btn btn-primary" title="保存（⌘/Ctrl+S）" @click="onSave">保存</button>
+          <button type="button" class="btn" title="另存为（⌘/Ctrl+Shift+S）" @click="onSaveAs">另存为</button>
         </div>
-        <div class="validation" :class="validationBanner?.level">
-          {{ validationBanner?.text ?? '校验中…' }}
+        <div class="file-label" :title="fileLabel">
+          <bdi><span v-if="dirty" class="dirty-dot" title="有未保存的修改">●</span>{{ fileLabel }}</bdi>
         </div>
+        <button type="button" class="validation" :class="validationBanner.level" :title="validationBanner.text" @click="showDiagnostics = !showDiagnostics">
+          {{ validationBanner.text }}
+        </button>
         <div class="spacer" />
-        <button class="btn btn-primary btn-run" :disabled="runLoading" @click="onRun">
+        <button type="button" class="btn btn-primary btn-run" :disabled="runLoading" @click="onRun">
           {{ runLoading ? '运行中…' : '运行指纹' }}
         </button>
+      </div>
+      <div v-if="showDiagnostics && validation" class="diagnostics-row">
+        <DiagnosticList v-if="allDiagnostics.length" :errors="validation.errors" :warnings="validation.warnings" @locate="locateDiagnostic" />
+        <div v-else class="muted">没有问题：规则符合指纹标准格式。</div>
       </div>
       <div class="target-row">
         <TargetConfigBar v-model="targetConfig" />
       </div>
     </div>
 
-    <div v-if="saveMessage" class="save-msg panel">{{ saveMessage }}</div>
+    <input ref="fileInput" type="file" accept=".yaml,.yml" class="hidden-input" @change="onFileSelected" />
 
     <div ref="workspaceRef" class="workspace" :class="{ 'is-resizing': dragging }">
       <section class="form-panel panel" :style="{ width: `${leftWidth}px` }">
@@ -297,141 +387,63 @@ const validationBanner = computed(() => {
           <span class="panel-badge form">表单</span>
           规则编辑器
         </div>
-        <FingerFormEditor v-model="form" />
+        <FingerFormEditor v-model="form" :diagnostics="allDiagnostics" />
       </section>
 
-      <div
-        class="split-gutter"
-        :class="{ 'is-dragging': dragging }"
-        title="拖动调整宽度"
-        @mousedown.prevent="onResizeStart"
-      />
+      <div class="split-gutter" :class="{ 'is-dragging': dragging }" title="拖动调整宽度" @mousedown.prevent="onResizeStart" />
 
       <section class="yaml-panel panel">
         <div class="panel-title panel-header-yaml">
           <span class="panel-badge yaml">YAML</span>
-          预览（自动生成）
+          <span class="panel-title-text">预览（由表单生成）</span>
+          <div class="panel-actions">
+            <button type="button" class="btn btn-small" title="从剪贴板导入指纹 YAML" @click="onPaste">从剪贴板导入</button>
+            <button type="button" class="btn btn-small" title="复制 YAML 到剪贴板" @click="onCopy">复制</button>
+            <button type="button" class="btn btn-small" title="在指纹管理中查看" @click="openInManager">指纹管理</button>
+          </div>
         </div>
         <div class="editor-body">
-          <MonacoYamlEditor v-model="generatedYaml" language="yaml" :min-height="420" :readonly="true" />
+          <CodeEditor ref="yamlEditor" v-model="generatedYaml" language="yaml" :min-height="420" :readonly="true" :markers="markers" />
         </div>
       </section>
 
-      <aside class="result-panel panel">
-        <nav class="side-tabs panel-header-result">
-          <button :class="{ active: sideTab === 'rules' }" @click="sideTab = 'rules'">规则结果</button>
-          <button :class="{ active: sideTab === 'vars' }" @click="sideTab = 'vars'">变量面板</button>
-          <button :class="{ active: sideTab === 'cel' }" @click="sideTab = 'cel'">CEL 调试</button>
-        </nav>
-
-        <section v-if="sideTab === 'rules'" class="side-content">
-          <div v-if="!runResult" class="empty">运行指纹后查看各 rule 的中间结果</div>
-          <template v-else>
-            <div class="overall" :class="{ ok: runResult.finalResult }">
-              <div>最终表达式：<code>{{ runResult.finalExpression }}</code></div>
-              <div>
-                结果：<b>{{ runResult.finalResult ? '命中' : '未命中' }}</b>
-                <span v-if="runResult.expressionError" class="err-text">{{ runResult.expressionError }}</span>
-              </div>
-            </div>
-            <article v-for="r in runResult.rules" :key="r.key" class="rule-card" :class="{ ok: r.result }">
-              <header>
-                <strong>{{ r.key }}</strong>
-                <span class="pill" :class="{ ok: r.result }">{{ r.result ? '命中' : '未命中' }}</span>
-                <span v-if="r.statusCode" class="tag">{{ r.statusCode }}</span>
-              </header>
-              <div class="expr"><code>{{ r.expression }}</code></div>
-              <div v-if="r.requestRaw || r.responseRaw" class="packet-actions">
-                <button v-if="r.requestRaw" type="button" class="btn btn-small" @click="openRulePacket(r, 'request')">
-                  查看请求包
-                </button>
-                <button v-if="r.responseRaw" type="button" class="btn btn-small" @click="openRulePacket(r, 'response')">
-                  查看响应包
-                </button>
-              </div>
-              <div v-if="r.httpError" class="err-text">HTTP：{{ r.httpError }}</div>
-              <div v-if="r.celError" class="err-text">CEL：{{ r.celError }}</div>
-            </article>
-          </template>
-        </section>
-
-        <section v-else-if="sideTab === 'vars'" class="side-content">
-          <div v-if="!runResult" class="empty">运行指纹后查看 varMap</div>
-          <table v-else class="var-table">
-            <thead><tr><th>变量</th><th>类型</th><th>值</th></tr></thead>
-            <tbody>
-              <tr
-                v-for="v in runResult.variables"
-                :key="v.key"
-                :class="{ clickable: v.key === 'request' || v.key === 'response' }"
-                @click="(v.key === 'request' || v.key === 'response') && openVarPacket(v.key)"
-              >
-                <td>
-                  {{ v.key }}
-                  <span v-if="v.key === 'request' || v.key === 'response'" class="view-link">查看包</span>
-                </td>
-                <td class="muted">{{ v.type }}</td>
-                <td>{{ v.value }}</td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
-
-        <section v-else class="side-content cel-panel">
-          <label>CEL 表达式</label>
-          <textarea v-model="celForm.expression" class="field-input textarea" rows="2"></textarea>
-          <label>变量 JSON</label>
-          <textarea v-model="celForm.variablesJSON" class="field-input textarea" rows="5"></textarea>
-          <button class="btn btn-primary" @click="onRunCEL">运行表达式</button>
-          <div v-if="celError" class="err-text">{{ celError }}</div>
-          <div v-if="celResult && !celError" class="cel-result">
-            <div>类型：<code>{{ celResult.type }}</code></div>
-            <pre>{{ celResult.result }}</pre>
-          </div>
-        </section>
+      <aside class="result-panel panel" :style="{ width: `${RESULT_PANEL_WIDTH}px` }">
+        <div v-if="runError" class="run-error">{{ runError }}</div>
+        <RunResultPanel :result="runResult" />
       </aside>
     </div>
 
-    <div v-if="runError" class="run-error panel">{{ runError }}</div>
-
     <Teleport to="body">
       <Transition name="dialog-fade">
-        <div v-if="openDialog" class="open-dialog-mask" role="presentation" @click.self="openDialog = false">
-          <div class="dialog-panel panel" role="dialog" aria-modal="true" aria-label="打开指纹文件">
+        <div v-if="libraryDialog" class="open-dialog-mask" role="presentation" @click.self="libraryDialog = false">
+          <div class="dialog-panel panel" role="dialog" aria-modal="true" aria-label="从指纹库打开">
             <header>
-              <strong>打开指纹文件</strong>
-              <span class="muted">{{ libraryRoot }}</span>
-              <button type="button" class="btn btn-small" @click="openDialog = false">关闭</button>
+              <strong>从指纹库打开</strong>
+              <span class="muted dialog-root" :title="libraryRoot">{{ libraryRoot }}</span>
+              <button type="button" class="btn btn-small" @click="libraryDialog = false">关闭</button>
             </header>
-            <ul class="file-list">
+            <div class="dialog-search">
+              <input v-model="libraryQuery" class="field-input" placeholder="搜索规则标识、名称、产品、厂商、标签或路径" autofocus />
+            </div>
+            <div v-if="libraryLoading" class="empty">读取中…</div>
+            <ul v-else class="file-list">
               <li
-                v-for="f in libraryFiles"
+                v-for="f in libraryMatches"
                 :key="f.path"
                 class="file-item"
                 tabindex="0"
-                @click="openFile(f)"
-                @keydown.enter="openFile(f)"
-                @keydown.space.prevent="openFile(f)"
+                @click="openLibraryFile(f)"
+                @keydown.enter="openLibraryFile(f)"
               >
-                <div class="name">{{ f.outline?.name || f.name }}</div>
+                <div class="name">{{ displayName(f) }}<span v-if="f.rule?.product?.vendor" class="muted"> · {{ f.rule.product.vendor }}</span></div>
                 <div class="sub">{{ f.relPath }}</div>
               </li>
+              <li v-if="!libraryMatches.length" class="empty">没有匹配的规则</li>
             </ul>
           </div>
         </div>
       </Transition>
     </Teleport>
-
-    <PacketDetailDialog
-      :open="packetDialog.open"
-      :title="packetDialog.title"
-      :subtitle="packetDialog.subtitle"
-      :raw="packetDialog.raw"
-      :packet-kind="packetDialog.packetKind"
-      :fields="packetDialog.fields"
-      :cel-examples="packetDialog.celExamples"
-      @close="closePacketDialog"
-    />
   </div>
 </template>
 
@@ -448,12 +460,14 @@ const validationBanner = computed(() => {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  flex-shrink: 0;
 }
 .top-bar-main {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 10px 16px;
+  min-width: 0;
 }
 .target-row {
   border-top: 1px solid var(--color-border-light);
@@ -465,21 +479,51 @@ const validationBanner = computed(() => {
   padding: 8px 16px;
   gap: 12px;
 }
+.diagnostics-row {
+  border-top: 1px solid var(--color-border-light);
+  padding: 8px 16px;
+  max-height: 180px;
+  overflow: auto;
+}
 .actions {
   display: flex;
   gap: 6px;
+  flex-shrink: 0;
+}
+.file-label {
+  min-width: 0;
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: rtl;
+  text-align: left;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  color: var(--color-text-secondary);
+}
+.dirty-dot {
+  color: var(--color-warning);
+  margin-right: 4px;
 }
 .btn-run {
   padding: 6px 20px;
   font-weight: 600;
+  flex-shrink: 0;
 }
 .validation {
+  min-width: 0;
+  max-width: 460px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   padding: 4px 10px;
   border-radius: var(--radius-sm);
   font-size: 12px;
   background: var(--color-bg);
   border: 1px solid var(--color-border-light);
   color: var(--color-text-secondary);
+  cursor: pointer;
 }
 .validation.ok {
   background: var(--color-success-bg);
@@ -493,16 +537,14 @@ const validationBanner = computed(() => {
 }
 .validation.warn {
   background: var(--color-warning-bg);
-  color: var(--color-text-secondary);
+  color: var(--color-warning);
   border-color: var(--color-warning-border);
 }
 .spacer {
   flex: 1;
 }
-.save-msg {
-  padding: 6px 12px;
-  font-size: 12px;
-  color: var(--color-text-secondary);
+.hidden-input {
+  display: none;
 }
 .workspace {
   display: flex;
@@ -517,15 +559,13 @@ const validationBanner = computed(() => {
 }
 .form-panel {
   flex-shrink: 0;
-  min-width: 420px;
-  max-width: calc(100% - 420px - 260px);
+  min-width: 400px;
 }
 .yaml-panel {
   flex: 1;
-  min-width: 320px;
+  min-width: 300px;
 }
 .result-panel {
-  width: 260px;
   flex-shrink: 0;
   margin-left: 10px;
 }
@@ -536,6 +576,32 @@ const validationBanner = computed(() => {
   flex-direction: column;
   min-height: 0;
   overflow: hidden;
+}
+.panel-header-yaml {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.panel-title-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* 面板较窄时按钮整体换到下一行，不逐字折行。 */
+.panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.editor-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
 }
 .panel-badge {
   display: inline-block;
@@ -556,163 +622,24 @@ const validationBanner = computed(() => {
   color: var(--color-success);
   border: 1px solid var(--color-panel-yaml-border);
 }
-.panel-badge.result {
-  background: var(--color-panel-result);
-  color: #7c3aed;
-  border: 1px solid var(--color-panel-result-border);
-}
-.side-tabs {
-  display: flex;
-  border-bottom: 1px solid var(--color-border-light);
-  background: linear-gradient(180deg, var(--color-surface-muted) 0%, var(--color-surface) 100%);
-}
-.side-tabs.panel-header-result {
-  background: linear-gradient(180deg, var(--color-panel-result) 0%, var(--color-surface) 100%);
-  border-bottom-color: var(--color-panel-result-border);
-}
-.side-tabs button {
-  flex: 1;
-  padding: 8px 4px;
-  border: none;
-  background: transparent;
-  color: var(--color-text-secondary);
-  cursor: pointer;
+.run-error {
+  padding: 8px 12px;
+  color: var(--color-error);
+  background: var(--color-error-bg);
+  border-bottom: 1px solid var(--color-error-border);
   font-size: 12px;
-  border-bottom: 2px solid transparent;
+  word-break: break-word;
 }
-.side-tabs button.active {
-  color: var(--color-primary);
-  border-bottom-color: var(--color-primary);
-}
-.side-content {
-  padding: 10px 12px;
-  overflow: auto;
-  flex: 1;
+.muted {
+  color: var(--color-text-muted);
+  font-size: 12px;
 }
 .empty {
   color: var(--color-text-muted);
   font-size: 12px;
   text-align: center;
   padding: 24px 12px;
-}
-.overall {
-  background: var(--color-bg);
-  padding: 8px 10px;
-  border-radius: var(--radius-sm);
-  font-size: 12px;
-  margin-bottom: 10px;
-  border: 1px solid var(--color-border-light);
-}
-.overall.ok {
-  background: var(--color-success-bg);
-  border-color: var(--color-success-border);
-}
-.overall code,
-.expr code {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--color-primary);
-}
-.rule-card {
-  background: var(--color-bg);
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-sm);
-  padding: 8px 10px;
-  margin-bottom: 8px;
-  font-size: 12px;
-}
-.rule-card.ok {
-  border-color: var(--color-success-border);
-}
-.rule-card header {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.pill {
-  padding: 0 6px;
-  border-radius: 10px;
-  font-size: 11px;
-  background: var(--color-error-bg);
-  color: var(--color-error);
-}
-.pill.ok {
-  background: var(--color-success-bg);
-  color: var(--color-success);
-}
-.tag {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-light);
-  padding: 0 6px;
-  border-radius: 8px;
-  font-size: 11px;
-}
-.expr {
-  margin-top: 4px;
-  color: var(--color-text-secondary);
-}
-.packet-actions {
-  display: flex;
-  gap: 6px;
-  margin-top: 6px;
-  flex-wrap: wrap;
-}
-.var-table tr.clickable {
-  cursor: pointer;
-}
-.var-table tr.clickable:hover {
-  background: var(--color-primary-soft);
-}
-.view-link {
-  margin-left: 6px;
-  font-size: 10px;
-  color: var(--color-primary);
-}
-.err-text {
-  color: var(--color-error);
-  font-size: 12px;
-  margin-top: 4px;
-}
-.var-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12px;
-}
-.var-table th,
-.var-table td {
-  padding: 4px 6px;
-  border-bottom: 1px solid var(--color-border-light);
-  text-align: left;
-}
-.muted {
-  color: var(--color-text-muted);
-}
-.cel-panel label {
-  display: block;
-  margin: 8px 0 4px;
-  font-size: 12px;
-  color: var(--color-text-secondary);
-}
-.textarea {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  resize: vertical;
-}
-.cel-result {
-  margin-top: 10px;
-  padding: 8px;
-  background: var(--color-success-bg);
-  border: 1px solid var(--color-success-border);
-  border-radius: var(--radius-sm);
-  font-size: 12px;
-}
-.run-error {
-  padding: 8px 12px;
-  color: var(--color-error);
-  background: var(--color-error-bg);
-  border-color: var(--color-error-border);
-  font-size: 12px;
+  list-style: none;
 }
 /* 与 PacketDetailDialog 一致的轻量蒙层：避免 native <dialog> 默认黑色 ::backdrop。 */
 .open-dialog-mask {
@@ -728,8 +655,8 @@ const validationBanner = computed(() => {
   padding: 16px;
 }
 .dialog-panel {
-  width: 520px;
-  max-height: 70vh;
+  width: 620px;
+  max-height: 76vh;
   display: flex;
   flex-direction: column;
   box-shadow:
@@ -744,8 +671,15 @@ const validationBanner = computed(() => {
   border-bottom: 1px solid var(--color-border-light);
   background: linear-gradient(180deg, var(--color-surface-muted) 0%, var(--color-surface) 100%);
 }
-.dialog-panel header strong {
+.dialog-root {
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dialog-search {
+  padding: 8px 14px 0;
 }
 .file-list {
   list-style: none;
@@ -765,6 +699,15 @@ const validationBanner = computed(() => {
   background: var(--color-primary-soft);
   border-color: var(--color-panel-form-border);
 }
+.file-list .name {
+  font-size: 13px;
+  color: var(--color-text);
+}
+.file-list .sub {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--color-text-muted);
+}
 .dialog-fade-enter-active,
 .dialog-fade-leave-active {
   transition: opacity 0.15s ease-out;
@@ -772,14 +715,6 @@ const validationBanner = computed(() => {
 .dialog-fade-enter-from,
 .dialog-fade-leave-to {
   opacity: 0;
-}
-.file-list .name {
-  font-size: 13px;
-  color: var(--color-text);
-}
-.file-list .sub {
-  font-size: 11px;
-  color: var(--color-text-muted);
 }
 .btn-small {
   padding: 2px 10px;

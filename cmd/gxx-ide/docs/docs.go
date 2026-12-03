@@ -29,7 +29,7 @@ const docTemplate = `{
                         "ApiToken": []
                     }
                 ],
-                "description": "支持注入用户自定义变量后求值，便于快速验证 CEL 写法",
+                "description": "用 sdk.EvaluateExpression 在给定的 request、response 与 set 变量上求值表达式：CEL 环境、自定义函数与派生字段的构造与扫描相同，返回结果、类型与匹配证据",
                 "consumes": [
                     "application/json"
                 ],
@@ -37,7 +37,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "finger"
+                    "cel"
                 ],
                 "summary": "CEL 表达式调试求值",
                 "parameters": [
@@ -86,7 +86,7 @@ const docTemplate = `{
                         "ApiToken": []
                     }
                 ],
-                "description": "返回每条 rule 的请求 / 响应 / CEL 结果以及最终表达式判定",
+                "description": "用 SDK 按扫描的方式只执行这条规则，返回每条子规则的结果、证据、输出、失败原因与全部交换记录",
                 "consumes": [
                     "application/json"
                 ],
@@ -96,7 +96,7 @@ const docTemplate = `{
                 "tags": [
                     "finger"
                 ],
-                "summary": "逐 rule 执行 YAML 指纹",
+                "summary": "对目标运行一条指纹规则",
                 "parameters": [
                     {
                         "description": "运行参数",
@@ -168,7 +168,7 @@ const docTemplate = `{
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/model.DefaultLibraryDirOutput"
+                                            "$ref": "#/definitions/model.PathOutput"
                                         }
                                     }
                                 }
@@ -191,7 +191,7 @@ const docTemplate = `{
                 "tags": [
                     "library"
                 ],
-                "summary": "删除指定 YAML 文件",
+                "summary": "删除 YAML 文件",
                 "parameters": [
                     {
                         "type": "string",
@@ -205,7 +205,19 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/response.APIResponse"
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.APIResponse"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/model.PathOutput"
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     },
                     "400": {
@@ -230,24 +242,19 @@ const docTemplate = `{
                         "ApiToken": []
                     }
                 ],
+                "description": "逐个文件用 SDK 校验并读取规则元数据（产品、厂商、分类、服务、标签等），并检查跨文件的规则标识重复与产品声明冲突",
                 "produces": [
                     "application/json"
                 ],
                 "tags": [
                     "library"
                 ],
-                "summary": "列出指纹库下全部 yaml 文件",
+                "summary": "列出指纹目录下的全部规则",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "指纹库根目录，默认 fingerYaml/",
+                        "description": "指纹目录，默认 fingerYaml/",
                         "name": "rootDir",
-                        "in": "query"
-                    },
-                    {
-                        "type": "boolean",
-                        "description": "是否解析每个文件的 outline",
-                        "name": "includeOutline",
                         "in": "query"
                     }
                 ],
@@ -263,10 +270,7 @@ const docTemplate = `{
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "type": "array",
-                                            "items": {
-                                                "$ref": "#/definitions/model.FingerFileMeta"
-                                            }
+                                            "$ref": "#/definitions/model.LibraryCatalog"
                                         }
                                     }
                                 }
@@ -301,11 +305,11 @@ const docTemplate = `{
                 "tags": [
                     "library"
                 ],
-                "summary": "加载指定 YAML 文件内容",
+                "summary": "读取 YAML 文件",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "绝对或相对路径",
+                        "description": "文件路径，须位于已选择的指纹目录内",
                         "name": "path",
                         "in": "query",
                         "required": true
@@ -345,13 +349,14 @@ const docTemplate = `{
                 }
             }
         },
-        "/api/v1/library/save": {
+        "/api/v1/library/open": {
             "post": {
                 "security": [
                     {
                         "ApiToken": []
                     }
                 ],
+                "description": "登记目录为可读写的指纹目录并返回绝对路径，rootDir 为空时使用默认目录；不读取规则",
                 "consumes": [
                     "application/json"
                 ],
@@ -361,7 +366,64 @@ const docTemplate = `{
                 "tags": [
                     "library"
                 ],
-                "summary": "保存 YAML 文件（写入前会先校验合法性）",
+                "summary": "打开指纹目录",
+                "parameters": [
+                    {
+                        "description": "目录",
+                        "name": "payload",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/model.OpenLibraryInput"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.APIResponse"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/model.PathOutput"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/response.APIResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/library/save": {
+            "post": {
+                "security": [
+                    {
+                        "ApiToken": []
+                    }
+                ],
+                "description": "原子写入；引擎无法加载的内容（YAML 无法解析、不支持的请求类型）不会写入",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "library"
+                ],
+                "summary": "保存 YAML 文件",
                 "parameters": [
                     {
                         "description": "保存参数",
@@ -377,7 +439,19 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/response.APIResponse"
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.APIResponse"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/model.PathOutput"
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     },
                     "400": {
@@ -402,7 +476,7 @@ const docTemplate = `{
                         "ApiToken": []
                     }
                 ],
-                "description": "支持 URL 参数模式与原始 HTTP raw 报文模式，自动提取标题/Server/证书/favicon hash",
+                "description": "用 sdk.SendRequest 按规则请求的方式发送：URL 模式与 HTTP 规则相同，Raw 模式与 raw 规则相同；提取标题、Server、证书与图标哈希",
                 "consumes": [
                     "application/json"
                 ],
@@ -465,7 +539,7 @@ const docTemplate = `{
                         "ApiToken": []
                     }
                 ],
-                "description": "返回是否合法、错误位置（行号 / 列号）以及 finger 概要",
+                "description": "用 SDK 严格校验规则：errors 使规则无法加载或求值，warnings 是不符合指纹标准格式的地方，均带字段路径与行列号",
                 "consumes": [
                     "application/json"
                 ],
@@ -475,7 +549,7 @@ const docTemplate = `{
                 "tags": [
                     "yaml"
                 ],
-                "summary": "校验指纹 YAML 并提取概要",
+                "summary": "校验指纹 YAML",
                 "parameters": [
                     {
                         "description": "YAML 内容",
@@ -517,6 +591,87 @@ const docTemplate = `{
         }
     },
     "definitions": {
+        "model.CELRequest": {
+            "type": "object",
+            "properties": {
+                "body": {
+                    "type": "string"
+                },
+                "headers": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "method": {
+                    "type": "string",
+                    "example": "GET"
+                },
+                "url": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.CELResponse": {
+            "type": "object",
+            "properties": {
+                "body": {
+                    "type": "string"
+                },
+                "cipher_suite": {
+                    "type": "string"
+                },
+                "encoding": {
+                    "type": "string",
+                    "enum": [
+                        "base64"
+                    ]
+                },
+                "header_order": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "headers": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "icon_hash": {
+                    "type": "string"
+                },
+                "ja3s": {
+                    "type": "string"
+                },
+                "jarm": {
+                    "type": "string"
+                },
+                "latency": {
+                    "type": "integer"
+                },
+                "raw": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "integer",
+                    "example": 200
+                },
+                "tls_version": {
+                    "type": "string"
+                },
+                "url": {
+                    "type": "string"
+                }
+            }
+        },
         "model.CertName": {
             "type": "object",
             "properties": {
@@ -626,10 +781,24 @@ const docTemplate = `{
                 }
             }
         },
-        "model.DefaultLibraryDirOutput": {
+        "model.Diagnostic": {
             "type": "object",
             "properties": {
-                "path": {
+                "code": {
+                    "type": "string",
+                    "example": "invalid-product"
+                },
+                "column": {
+                    "type": "integer"
+                },
+                "field": {
+                    "type": "string",
+                    "example": "info.product.category"
+                },
+                "line": {
+                    "type": "integer"
+                },
+                "message": {
                     "type": "string"
                 }
             }
@@ -638,7 +807,14 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "expression": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "response.status == 200"
+                },
+                "request": {
+                    "$ref": "#/definitions/model.CELRequest"
+                },
+                "response": {
+                    "$ref": "#/definitions/model.CELResponse"
                 },
                 "variables": {
                     "type": "object",
@@ -649,6 +825,12 @@ const docTemplate = `{
         "model.EvaluateCELOutput": {
             "type": "object",
             "properties": {
+                "evidence": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.Evidence"
+                    }
+                },
                 "result": {
                     "type": "string"
                 },
@@ -657,73 +839,144 @@ const docTemplate = `{
                 }
             }
         },
-        "model.FingerFileMeta": {
+        "model.Evidence": {
             "type": "object",
             "properties": {
-                "modifiedAt": {
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "outline": {
-                    "$ref": "#/definitions/model.FingerOutline"
-                },
-                "parseError": {
-                    "type": "string"
-                },
-                "path": {
-                    "type": "string"
-                },
-                "relPath": {
-                    "type": "string"
-                },
-                "sizeBytes": {
-                    "type": "integer"
-                }
-            }
-        },
-        "model.FingerOutline": {
-            "type": "object",
-            "properties": {
-                "author": {
-                    "type": "string"
-                },
-                "description": {
+                "encoding": {
                     "type": "string"
                 },
                 "expression": {
                     "type": "string"
                 },
-                "id": {
+                "field": {
                     "type": "string"
                 },
-                "name": {
+                "matched": {
+                    "type": "boolean"
+                },
+                "snippet": {
                     "type": "string"
                 },
-                "ruleKeys": {
+                "truncated": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "model.Exchange": {
+            "type": "object",
+            "properties": {
+                "bodyBytes": {
+                    "type": "integer"
+                },
+                "bodyTruncated": {
+                    "type": "boolean"
+                },
+                "cached": {
+                    "type": "boolean"
+                },
+                "error": {
+                    "type": "string"
+                },
+                "kind": {
+                    "type": "string",
+                    "enum": [
+                        "http",
+                        "raw",
+                        "tcp",
+                        "udp",
+                        "icon",
+                        "resource",
+                        "tls"
+                    ],
+                    "example": "http"
+                },
+                "latencyMs": {
+                    "type": "integer"
+                },
+                "method": {
+                    "type": "string"
+                },
+                "redirect": {
+                    "type": "boolean"
+                },
+                "requestBodyTruncated": {
+                    "type": "boolean"
+                },
+                "requestRaw": {
+                    "type": "string"
+                },
+                "responseBodyBase64": {
+                    "type": "string"
+                },
+                "responseRaw": {
+                    "type": "string"
+                },
+                "sequence": {
+                    "type": "integer"
+                },
+                "statusCode": {
+                    "type": "integer"
+                },
+                "subRule": {
+                    "type": "string"
+                },
+                "url": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.Failure": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                },
+                "stage": {
+                    "type": "string"
+                },
+                "subRule": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.LibraryCatalog": {
+            "type": "object",
+            "properties": {
+                "files": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.RuleFile"
+                    }
+                },
+                "issues": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.LibraryIssue"
+                    }
+                },
+                "root": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.LibraryIssue": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string",
+                    "enum": [
+                        "duplicate-id",
+                        "product-conflict"
+                    ]
+                },
+                "message": {
+                    "type": "string"
+                },
+                "paths": {
                     "type": "array",
                     "items": {
                         "type": "string"
                     }
-                },
-                "rules": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/model.RuleOutline"
-                    }
-                },
-                "setVars": {
-                    "type": "array",
-                    "items": {
-                        "type": "string"
-                    }
-                },
-                "severity": {
-                    "type": "string"
-                },
-                "tags": {
-                    "type": "string"
                 }
             }
         },
@@ -734,6 +987,72 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "path": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.OpenLibraryInput": {
+            "type": "object",
+            "properties": {
+                "rootDir": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.PathOutput": {
+            "type": "object",
+            "properties": {
+                "path": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.Product": {
+            "type": "object",
+            "properties": {
+                "aliases": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "assurance": {
+                    "type": "string"
+                },
+                "category": {
+                    "type": "string"
+                },
+                "cpe": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "description": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "identity": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "references": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "vendor": {
                     "type": "string"
                 }
             }
@@ -749,67 +1068,104 @@ const docTemplate = `{
                 "RequestModeRaw"
             ]
         },
-        "model.RuleOutline": {
+        "model.RuleFile": {
             "type": "object",
             "properties": {
-                "expression": {
+                "errors": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.Diagnostic"
+                    }
+                },
+                "modifiedAt": {
                     "type": "string"
                 },
-                "key": {
-                    "type": "string"
-                },
-                "method": {
+                "name": {
                     "type": "string"
                 },
                 "path": {
                     "type": "string"
                 },
-                "type": {
+                "relPath": {
                     "type": "string"
+                },
+                "rule": {
+                    "$ref": "#/definitions/model.RuleSummary"
+                },
+                "sizeBytes": {
+                    "type": "integer"
+                },
+                "warnings": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.Diagnostic"
+                    }
                 }
             }
         },
-        "model.RuleRun": {
+        "model.RuleSummary": {
             "type": "object",
             "properties": {
-                "celError": {
+                "author": {
+                    "type": "string"
+                },
+                "created": {
+                    "type": "string"
+                },
+                "description": {
                     "type": "string"
                 },
                 "expression": {
                     "type": "string"
                 },
-                "httpError": {
+                "id": {
                     "type": "string"
                 },
-                "key": {
+                "metadata": {
+                    "type": "object",
+                    "additionalProperties": {}
+                },
+                "missing": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "name": {
                     "type": "string"
                 },
-                "latency": {
-                    "type": "integer"
+                "product": {
+                    "$ref": "#/definitions/model.Product"
                 },
-                "method": {
+                "references": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "services": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.Service"
+                    }
+                },
+                "subRules": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "transport": {
                     "type": "string"
                 },
-                "nonBoolResult": {
+                "verified": {
                     "type": "boolean"
-                },
-                "path": {
-                    "type": "string"
-                },
-                "requestRaw": {
-                    "type": "string"
-                },
-                "responseRaw": {
-                    "type": "string"
-                },
-                "result": {
-                    "type": "boolean"
-                },
-                "statusCode": {
-                    "type": "integer"
-                },
-                "urlEvaluated": {
-                    "type": "string"
                 }
             }
         },
@@ -820,10 +1176,12 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "target": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "https://example.com"
                 },
                 "timeoutSeconds": {
-                    "type": "integer"
+                    "type": "integer",
+                    "example": 10
                 },
                 "verifyTls": {
                     "type": "boolean"
@@ -836,29 +1194,53 @@ const docTemplate = `{
         "model.RunFingerprintOutput": {
             "type": "object",
             "properties": {
-                "expressionError": {
-                    "type": "string"
-                },
-                "finalExpression": {
-                    "type": "string"
-                },
-                "finalResult": {
+                "completed": {
                     "type": "boolean"
                 },
-                "fingerOutline": {
-                    "$ref": "#/definitions/model.FingerOutline"
-                },
-                "rules": {
+                "exchanges": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/model.RuleRun"
+                        "$ref": "#/definitions/model.Exchange"
                     }
                 },
-                "variables": {
+                "exchangesTruncated": {
+                    "type": "boolean"
+                },
+                "expression": {
+                    "type": "string"
+                },
+                "failures": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/model.VarEntry"
+                        "$ref": "#/definitions/model.Failure"
                     }
+                },
+                "matched": {
+                    "type": "boolean"
+                },
+                "product": {
+                    "$ref": "#/definitions/model.Product"
+                },
+                "productVersion": {
+                    "type": "string"
+                },
+                "productVersions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "ruleId": {
+                    "type": "string"
+                },
+                "subRules": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.SubRuleRun"
+                    }
+                },
+                "versionConflict": {
+                    "type": "boolean"
                 }
             }
         },
@@ -984,6 +1366,58 @@ const docTemplate = `{
                 }
             }
         },
+        "model.Service": {
+            "type": "object",
+            "properties": {
+                "ports": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "protocol": {
+                    "type": "string"
+                },
+                "transport": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.SubRuleRun": {
+            "type": "object",
+            "properties": {
+                "evidence": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.Evidence"
+                    }
+                },
+                "exchanges": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "expression": {
+                    "type": "string"
+                },
+                "failure": {
+                    "$ref": "#/definitions/model.Failure"
+                },
+                "key": {
+                    "type": "string"
+                },
+                "outputs": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    }
+                },
+                "result": {
+                    "type": "boolean"
+                }
+            }
+        },
         "model.ValidateYAMLInput": {
             "type": "object",
             "properties": {
@@ -998,11 +1432,11 @@ const docTemplate = `{
                 "errors": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/model.YAMLValidationError"
+                        "$ref": "#/definitions/model.Diagnostic"
                     }
                 },
-                "outline": {
-                    "$ref": "#/definitions/model.FingerOutline"
+                "standard": {
+                    "type": "boolean"
                 },
                 "valid": {
                     "type": "boolean"
@@ -1010,39 +1444,8 @@ const docTemplate = `{
                 "warnings": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/model.YAMLValidationError"
+                        "$ref": "#/definitions/model.Diagnostic"
                     }
-                }
-            }
-        },
-        "model.VarEntry": {
-            "type": "object",
-            "properties": {
-                "key": {
-                    "type": "string"
-                },
-                "type": {
-                    "type": "string"
-                },
-                "value": {
-                    "type": "string"
-                }
-            }
-        },
-        "model.YAMLValidationError": {
-            "type": "object",
-            "properties": {
-                "column": {
-                    "type": "integer"
-                },
-                "field": {
-                    "type": "string"
-                },
-                "line": {
-                    "type": "integer"
-                },
-                "message": {
-                    "type": "string"
                 }
             }
         },

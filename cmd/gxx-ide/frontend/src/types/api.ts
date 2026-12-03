@@ -66,40 +66,23 @@ export interface ValidateYAMLInput {
   content: string
 }
 
-export interface YAMLValidationError {
-  line: number
-  column: number
+/** 规则校验的一处问题（sdk.ValidateRule）。line、column 从 1 开始，无法定位时为 0。 */
+export interface Diagnostic {
+  code: string
   field?: string
   message: string
-}
-
-export interface RuleOutline {
-  key: string
-  type: string
-  method: string
-  path: string
-  expression: string
-}
-
-export interface FingerOutline {
-  id: string
-  name: string
-  author: string
-  severity: string
-  tags: string
-  description: string
-  expression: string
-  ruleKeys: string[]
-  rules: RuleOutline[]
-  setVars: string[]
+  line: number
+  column: number
 }
 
 export interface ValidateYAMLOutput {
+  /** 没有使规则无法加载或无法求值的错误。 */
   valid: boolean
-  errors: YAMLValidationError[]
-  // 不符合指纹标准格式的地方，不影响 valid。
-  warnings: YAMLValidationError[]
-  outline?: FingerOutline | null
+  /** 同时没有标准格式提示，规则可以入库。 */
+  standard: boolean
+  errors: Diagnostic[]
+  /** 不符合指纹标准格式的地方，不影响运行。 */
+  warnings: Diagnostic[]
 }
 
 export interface RunFingerprintInput {
@@ -110,55 +93,195 @@ export interface RunFingerprintInput {
   verifyTls: boolean
 }
 
-export interface RuleRun {
-  key: string
-  expression: string
-  method: string
-  path: string
-  urlEvaluated: string
+export type ExchangeKind = 'http' | 'raw' | 'tcp' | 'udp' | 'icon' | 'resource' | 'tls'
+
+/** 运行期间的一次请求与响应。requestRaw 含请求正文（TCP、UDP 与 TLS 探测为发送的数据）；请求正文与响应正文超过 64 KiB 时截断。 */
+export interface Exchange {
+  sequence: number
+  kind: ExchangeKind
+  subRule?: string
+  method?: string
+  url: string
+  redirect?: boolean
+  statusCode?: number
+  latencyMs: number
+  cached?: boolean
+  error?: string
   requestRaw: string
   responseRaw: string
-  statusCode: number
-  latency: number
-  result: boolean
-  httpError: string
-  celError: string
-  nonBoolResult: boolean
+  bodyBytes: number
+  bodyTruncated?: boolean
+  requestBodyTruncated?: boolean
+  /** 响应正文不是文本时的 Base64 编码（responseRaw 中是十六进制转储）。 */
+  responseBodyBase64?: string
 }
 
-export interface VarEntry {
+export interface Evidence {
+  expression: string
+  field?: string
+  matched: boolean
+  snippet?: string
+  encoding?: string
+  truncated?: boolean
+}
+
+export type FailureStage = 'request' | 'expression' | 'non_bool' | 'extract' | 'regex_timeout' | 'panic' | 'budget'
+
+export interface Failure {
+  subRule?: string
+  stage: FailureStage
+  message: string
+}
+
+export interface SubRuleRun {
   key: string
-  type: string
-  value: string
+  expression: string
+  /** null：没有得到布尔结论（请求失败、表达式出错或运行取消）。 */
+  result: boolean | null
+  evidence?: Evidence[]
+  outputs?: Record<string, string>
+  failure?: Failure
+  /** 使用的交换记录编号。 */
+  exchanges: number[]
+}
+
+export interface Product {
+  id: string
+  name: string
+  vendor?: string
+  category?: string
+  identity?: string
+  assurance?: string
+  tags?: string[]
+  aliases?: string[]
+  cpe?: string[]
+  references?: string[]
+  description?: string
 }
 
 export interface RunFingerprintOutput {
-  finalExpression: string
-  finalResult: boolean
-  expressionError: string
-  rules: RuleRun[]
-  variables: VarEntry[]
-  fingerOutline?: FingerOutline | null
+  ruleId: string
+  expression: string
+  matched: boolean
+  completed: boolean
+  product?: Product
+  productVersion?: string
+  productVersions?: string[]
+  versionConflict?: boolean
+  subRules: SubRuleRun[]
+  failures?: Failure[]
+  exchanges: Exchange[]
+  exchangesTruncated?: boolean
+}
+
+/** CEL 中 request 变量的来源；小写的 headers、content_type、raw_header 与 raw 由 SDK 按扫描的方式生成。 */
+export interface CELRequest {
+  url: string
+  method?: string
+  headers?: Record<string, string[]>
+  body?: string
+}
+
+/**
+ * CEL 中 response 变量的来源。status 为 0 表示 TCP / UDP 响应，只使用 raw；header_order 每行响应头一项；
+ * encoding 为 base64 时 body 与 raw 是 Base64 编码的二进制内容；latency 单位为毫秒。
+ */
+export interface CELResponse {
+  url?: string
+  status?: number
+  headers?: Record<string, string[]>
+  header_order?: string[]
+  body?: string
+  raw?: string
+  encoding?: 'base64'
+  latency?: number
+  icon_hash?: string
+  tls_version?: string
+  cipher_suite?: string
+  ja3s?: string
+  jarm?: string
 }
 
 export interface EvaluateCELInput {
   expression: string
-  variables: Record<string, unknown>
+  request?: CELRequest
+  response?: CELResponse
+  /** set 中定义的变量：字符串、数字、布尔、字符串数组或字符串映射。 */
+  variables?: Record<string, unknown>
 }
 
 export interface EvaluateCELOutput {
   result: string
   type: string
+  evidence?: Evidence[]
 }
 
-export interface FingerFileMeta {
+export interface Service {
+  protocol: string
+  transport: string
+  ports?: number[]
+}
+
+/** 规则元数据（sdk.InspectRule，与 sdk.Engine.RuleCatalog 相同）。transport 为 http、tcp、udp 或 mixed。 */
+export interface RuleSummary {
+  id: string
+  name: string
+  author?: string
+  description?: string
+  tags?: string[]
+  references?: string[]
+  created?: string
+  verified: boolean | null
+  product?: Product
+  services?: Service[]
+  metadata?: Record<string, unknown>
+  transport: string
+  subRules: string[]
+  expression: string
+  /** 尚需补充或核实的数据项（sdk.MissingMetadata）。 */
+  missing?: string[]
+}
+
+export interface RuleFile {
   path: string
   relPath: string
   name: string
   sizeBytes: number
   modifiedAt: string
-  outline?: FingerOutline | null
-  parseError?: string
+  /** null：规则无法加载，原因见 errors。 */
+  rule?: RuleSummary | null
+  errors: Diagnostic[]
+  warnings: Diagnostic[]
+}
+
+export interface LibraryIssue {
+  code: 'duplicate-id' | 'product-conflict'
+  message: string
+  paths: string[]
+}
+
+export interface LibraryCatalog {
+  root: string
+  files: RuleFile[]
+  issues: LibraryIssue[]
+}
+
+export interface OpenLibraryInput {
+  rootDir: string
+}
+
+export interface SaveYAMLInput {
+  path: string
+  content: string
+}
+
+export interface PathOutput {
+  path: string
+}
+
+export interface LoadYAMLOutput {
+  path: string
+  content: string
 }
 
 export interface APIResponse<T = unknown> {

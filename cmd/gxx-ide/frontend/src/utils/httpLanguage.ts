@@ -4,7 +4,7 @@
  * 两类编辑器场景：
  * 1. 完整请求 / 响应原始报文（含 start-line + headers + body）
  *    → 使用自定义 `http` 语言（在 `monaco.ts` 注册）整体上色。
- * 2. 仅 body 文本（已剥离 headers，例如 ResponseView 的「Body」tab）
+ * 2. 仅 body 文本（已剥离 headers，例如 ResponsePanel 的「Body」tab）
  *    → 根据 Content-Type / 内容嗅探落到 `json` / `html` / `xml` / `plaintext`。
  *
  * 两个分支分别由 {@link pickHttpRawLanguage} 与 {@link detectHttpBodyLanguage} 处理。

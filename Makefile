@@ -59,6 +59,8 @@ WAILS      := $(GOPATH_BIN)/wails
 SWAG       := $(GOPATH_BIN)/swag
 WAILS_GO   := $(CURDIR)/cmd/gxx-ide/scripts/wails-go
 GUI_ENV    := GOSUMDB=sum.golang.google.cn GOPROXY=https://goproxy.cn,direct
+# swag CLI 与 IDE 依赖的 swaggo/swag 库保持同一版本，生成的 docs.go 才与库兼容。
+SWAG_VERSION := $(shell cd cmd/gxx-ide && go list -m -f '{{.Version}}' github.com/swaggo/swag 2>/dev/null)
 
 # 确保 wails CLI 可用（未安装则自动 go install）
 ensure-wails:
@@ -67,11 +69,11 @@ ensure-wails:
 		$(GUI_ENV) go install github.com/wailsapp/wails/v2/cmd/wails@latest; \
 	fi
 
-# 确保 swag CLI 可用
+# 确保 swag CLI 可用，且版本与 cmd/gxx-ide/go.mod 中的 swaggo/swag 一致
 ensure-swag:
-	@if [ ! -x "$(SWAG)" ]; then \
-		echo "==> 安装 swag CLI 到 $(GOPATH_BIN)..."; \
-		$(GUI_ENV) go install github.com/swaggo/swag/cmd/swag@latest; \
+	@if [ ! -x "$(SWAG)" ] || ! "$(SWAG)" --version 2>/dev/null | grep -q "$(SWAG_VERSION)"; then \
+		echo "==> 安装 swag CLI $(SWAG_VERSION) 到 $(GOPATH_BIN)..."; \
+		$(GUI_ENV) go install github.com/swaggo/swag/cmd/swag@$(SWAG_VERSION); \
 	fi
 
 # 安装 GUI 前后端依赖 + CLI 工具

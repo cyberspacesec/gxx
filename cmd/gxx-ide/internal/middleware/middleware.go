@@ -40,17 +40,44 @@ func Recovery() gin.HandlerFunc {
 	}
 }
 
+// Wails 内置 WebView 访问后端时使用的 Host：macOS / Linux 通过 wails://wails/ 加载前端，
+// 请求 Host 为 wails；Windows 通过 http://wails.localhost/ 加载，Host 为 wails.localhost。
+const (
+	wailsHost        = "wails"
+	wailsWindowsHost = "wails.localhost"
+)
+
+// isLoopbackHost 判断 host 是否为本机回环地址（开发服务器与 headless API）。
+func isLoopbackHost(host string) bool {
+	return host == "localhost" || host == "127.0.0.1" || host == "::1"
+}
+
+// isTrustedHost 判断请求 Host（不含端口）是否来自本机或 Wails 内置 WebView，用于防止 DNS rebinding。
+func isTrustedHost(host string) bool {
+	return isLoopbackHost(host) || host == wailsHost || host == wailsWindowsHost
+}
+
+// isTrustedOrigin 判断浏览器 Origin 是否为 Wails 内置页面或本机开发页面。
+func isTrustedOrigin(origin string) bool {
+	u, err := url.Parse(origin)
+	if err != nil {
+		return false
+	}
+	switch u.Scheme {
+	case "wails":
+		return u.Host == wailsHost
+	case "http", "https":
+		host := u.Hostname()
+		return isLoopbackHost(host) || host == wailsWindowsHost
+	default:
+		return false
+	}
+}
+
 // CORS 允许 Wails 与本机开发页面，拒绝来自其他网站的浏览器请求。
 func CORS() gin.HandlerFunc {
 	return cors.New(cors.Config{
-		AllowOriginFunc: func(origin string) bool {
-			u, err := url.Parse(origin)
-			if err != nil {
-				return false
-			}
-			host := u.Hostname()
-			return origin == "wails://wails.localhost" || ((u.Scheme == "http" || u.Scheme == "https") && (host == "localhost" || host == "127.0.0.1" || host == "::1" || host == "wails.localhost"))
-		},
+		AllowOriginFunc:  isTrustedOrigin,
 		AllowMethods:     []string{"GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"},
 		AllowHeaders:     []string{"Origin", "Content-Type", "Accept", "Authorization", "X-Requested-With"},
 		ExposeHeaders:    []string{"Content-Length"},
@@ -83,7 +110,7 @@ func Authorize(token string) gin.HandlerFunc {
 		if h, _, err := net.SplitHostPort(host); err == nil {
 			host = h
 		}
-		if host != "localhost" && host != "127.0.0.1" && host != "::1" && host != "wails.localhost" {
+		if !isTrustedHost(host) {
 			c.AbortWithStatus(http.StatusForbidden)
 			return
 		}

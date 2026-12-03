@@ -1,29 +1,82 @@
 package router_test
 
 import (
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+
 	"github.com/cyberspacesec/gxx/cmd/gxx-ide/internal/handler"
 	"github.com/cyberspacesec/gxx/cmd/gxx-ide/internal/router"
-	"net/http/httptest"
-	"testing"
+	"github.com/cyberspacesec/gxx/cmd/gxx-ide/internal/service"
 )
 
+func newRouter() http.Handler {
+	return router.Setup(handler.NewHandlers(service.NewLibraryService()), false, "test-token")
+}
+
 func TestAPIAccess(t *testing.T) {
-	r := router.Setup(handler.NewHandlers(), false, "test-token")
+	r := newRouter()
+	const validate = "/api/v1/yaml/validate"
+	const defaultDir = "/api/v1/library/default"
 	for _, tt := range []struct {
-		name, host, origin, token string
-		want                      int
-	}{{"missing token", "127.0.0.1", "", "", 401}, {"untrusted site", "127.0.0.1", "https://untrusted.example.com", "test-token", 403}, {"DNS rebinding", "evil.example.com", "", "test-token", 403}, {"native GUI", "wails.localhost", "wails://wails.localhost", "test-token", 200}, {"localhost dev", "127.0.0.1", "http://localhost:5173", "test-token", 200}} {
+		name, method, path, host, origin, token string
+		want                                    int
+	}{
+		{"missing token", http.MethodGet, defaultDir, "127.0.0.1", "", "", http.StatusUnauthorized},
+		{"untrusted site", http.MethodGet, defaultDir, "127.0.0.1", "https://untrusted.example.com", "test-token", http.StatusForbidden},
+		{"untrusted custom scheme", http.MethodPost, validate, "wails", "wails://evil", "test-token", http.StatusForbidden},
+		{"DNS rebinding", http.MethodGet, defaultDir, "evil.example.com", "", "test-token", http.StatusForbidden},
+		// macOS / Linux：Wails 以 wails://wails/ 加载前端，请求 Host 为 wails。
+		{"macOS GUI GET", http.MethodGet, defaultDir, "wails", "", "test-token", http.StatusOK},
+		{"macOS GUI POST", http.MethodPost, validate, "wails", "wails://wails", "test-token", http.StatusOK},
+		// Windows：Wails 以 http://wails.localhost/ 加载前端。
+		{"Windows GUI GET", http.MethodGet, defaultDir, "wails.localhost", "", "test-token", http.StatusOK},
+		{"Windows GUI POST", http.MethodPost, validate, "wails.localhost", "http://wails.localhost", "test-token", http.StatusOK},
+		{"localhost dev", http.MethodGet, defaultDir, "127.0.0.1:9527", "http://localhost:5173", "test-token", http.StatusOK},
+		{"localhost dev POST", http.MethodPost, validate, "127.0.0.1:9527", "http://127.0.0.1:5173", "test-token", http.StatusOK},
+	} {
 		t.Run(tt.name, func(t *testing.T) {
-			req := httptest.NewRequest("GET", "http://"+tt.host+"/api/v1/library/default", nil)
-			req.Header.Set("Origin", tt.origin)
+			var body *strings.Reader
+			if tt.method == http.MethodPost {
+				body = strings.NewReader(`{"content":"id: demo-rule\n"}`)
+			} else {
+				body = strings.NewReader("")
+			}
+			req := httptest.NewRequest(tt.method, "http://"+tt.host+tt.path, body)
+			req.Host = tt.host
+			if tt.method == http.MethodPost {
+				req.Header.Set("Content-Type", "application/json")
+			}
+			if tt.origin != "" {
+				req.Header.Set("Origin", tt.origin)
+			}
 			if tt.token != "" {
 				req.Header.Set("Authorization", "Bearer "+tt.token)
 			}
 			w := httptest.NewRecorder()
 			r.ServeHTTP(w, req)
 			if w.Code != tt.want {
-				t.Fatalf("%d %s", w.Code, w.Body.String())
+				t.Fatalf("status = %d, want %d: %s", w.Code, tt.want, w.Body.String())
 			}
 		})
+	}
+}
+
+func TestPreflightFromWailsOrigin(t *testing.T) {
+	r := newRouter()
+	for _, origin := range []string{"wails://wails", "http://wails.localhost", "http://127.0.0.1:5173"} {
+		req := httptest.NewRequest(http.MethodOptions, "http://127.0.0.1:9527/api/v1/yaml/validate", nil)
+		req.Header.Set("Origin", origin)
+		req.Header.Set("Access-Control-Request-Method", http.MethodPost)
+		req.Header.Set("Access-Control-Request-Headers", "authorization,content-type")
+		w := httptest.NewRecorder()
+		r.ServeHTTP(w, req)
+		if w.Code != http.StatusNoContent {
+			t.Fatalf("%s preflight status = %d", origin, w.Code)
+		}
+		if got := w.Header().Get("Access-Control-Allow-Origin"); got != origin {
+			t.Fatalf("%s preflight allow-origin = %q", origin, got)
+		}
 	}
 }

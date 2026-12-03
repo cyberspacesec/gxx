@@ -16,8 +16,8 @@ import (
 //   - 全局中间件：logger / recovery / cors
 //   - /healthz：健康检查
 //   - /swagger/*：Swagger UI
-//   - /api/v1/*：业务路由
-func Setup(h *handler.Handlers, debug bool, tokens ...string) *gin.Engine {
+//   - /api/v1/*：业务路由，须携带 token（Authorization: Bearer <token>）
+func Setup(h *handler.Handlers, debug bool, token string) *gin.Engine {
 	if !debug {
 		gin.SetMode(gin.ReleaseMode)
 	}
@@ -33,10 +33,6 @@ func Setup(h *handler.Handlers, debug bool, tokens ...string) *gin.Engine {
 	})
 	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 
-	token := ""
-	if len(tokens) > 0 {
-		token = tokens[0]
-	}
 	api := r.Group("/api/v1", middleware.Authorize(token))
 	{
 		req := api.Group("/request")
@@ -49,11 +45,12 @@ func Setup(h *handler.Handlers, debug bool, tokens ...string) *gin.Engine {
 		finger.POST("/run", h.Finger.Run)
 
 		cel := api.Group("/cel")
-		cel.POST("/evaluate", h.Finger.EvaluateCEL)
+		cel.POST("/evaluate", h.CEL.Evaluate)
 
 		lib := api.Group("/library")
 		{
 			lib.GET("/default", h.Library.DefaultDir)
+			lib.POST("/open", h.Library.Open)
 			lib.GET("/list", h.Library.List)
 			lib.GET("/load", h.Library.Load)
 			lib.POST("/save", h.Library.Save)

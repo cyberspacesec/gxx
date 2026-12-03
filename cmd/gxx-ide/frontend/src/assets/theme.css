@@ -18,6 +18,7 @@
   --color-error: #dc2626;
   --color-error-bg: #fef2f2;
   --color-error-border: #fecaca;
+  --color-warning: #b45309;
   --color-warning-bg: #fffbeb;
   --color-warning-border: #fde68a;
   --color-panel-form: #eef2ff;
@@ -59,6 +60,7 @@
   --color-error: #f87171;
   --color-error-bg: rgba(248, 113, 113, 0.1);
   --color-error-border: rgba(248, 113, 113, 0.3);
+  --color-warning: #fbbf24;
   --color-warning-bg: rgba(251, 191, 36, 0.1);
   --color-warning-border: rgba(251, 191, 36, 0.3);
   --color-panel-form: rgba(99, 102, 241, 0.1);
@@ -124,6 +126,7 @@ textarea {
   cursor: pointer;
   font-size: 13px;
   line-height: 1.5;
+  white-space: nowrap;
   transition: all 0.15s;
 }
 .btn:hover:not(:disabled) {

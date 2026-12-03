@@ -1,4 +1,4 @@
-import { onBeforeUnmount, ref, type Ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref, type Ref } from 'vue'
 
 export interface SplitPaneOptions {
   /** localStorage key for persisting width */
@@ -11,6 +11,10 @@ export interface SplitPaneOptions {
   minFlexWidth: number
 }
 
+/**
+ * 左右分栏的可拖拽宽度。宽度持久化到 localStorage；挂载与窗口缩放时按容器宽度重新约束，
+ * 避免在更窄的窗口中沿用旧宽度把右侧面板挤出可视区域。
+ */
 export function useHorizontalSplit(
   containerRef: Ref<HTMLElement | null>,
   options: SplitPaneOptions,
@@ -69,8 +73,18 @@ export function useHorizontalSplit(
     persist()
   }
 
+  function onWindowResize() {
+    leftWidth.value = clampWidth(leftWidth.value)
+  }
+
+  onMounted(() => {
+    onWindowResize()
+    window.addEventListener('resize', onWindowResize)
+  })
+
   onBeforeUnmount(() => {
     stopDragging?.()
+    window.removeEventListener('resize', onWindowResize)
   })
 
   return { leftWidth, dragging, onResizeStart, clampWidth, resetWidth }

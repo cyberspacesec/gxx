@@ -1,17 +1,21 @@
 <script setup lang="ts">
-import { onBeforeUnmount, reactive, watch } from 'vue'
-import type { FingerFormModel, MatchPart, MatchType, RuleFormItem } from '@/composables/fingerForm'
+/**
+ * 指纹规则的可视化表单。校验结果由父组件传入（SDK 严格校验的诊断），按字段路径显示在
+ * 对应的输入项下方：规则标识、名称、产品与服务声明、各子规则与总表达式。
+ */
+import { reactive } from 'vue'
+import type { FingerFormModel, MatchPart, MatchType, RuleFormItem } from '@/utils/fingerForm'
 import {
   MATCH_PART_LABELS,
   MATCH_TYPE_LABELS,
   buildFinalExpression,
-  compileMatchers,
   defaultMatcher,
+  ruleExpression,
   defaultRule,
   defaultService,
   nextRuleKey,
   type FinalLogic,
-} from '@/composables/fingerForm'
+} from '@/utils/fingerForm'
 import CollapsiblePanel from '@/components/CollapsiblePanel.vue'
 import {
   CEL_SNIPPETS,
@@ -24,12 +28,35 @@ import {
   VAR_TEMPLATES,
   VAR_USAGE_TIP,
   type VarTemplate,
-} from '@/composables/fingerHints'
+} from '@/utils/fingerHints'
 import HintChipList from '@/components/HintChipList.vue'
 import PacketDetailDialog from '@/components/PacketDetailDialog.vue'
-import { evaluateCEL, isCanceledError } from '@/api'
+import type { Diagnostic } from '@/types/api'
 
 const form = defineModel<FingerFormModel>({ required: true })
+
+const props = withDefaults(defineProps<{ diagnostics?: Diagnostic[] }>(), { diagnostics: () => [] })
+
+/** 字段路径为 field 或以 field. 开头的诊断。 */
+function diagnosticsFor(...fields: string[]): Diagnostic[] {
+  return props.diagnostics.filter((d) => d.field && fields.some((f) => d.field === f || d.field!.startsWith(`${f}.`)))
+}
+
+/** 诊断的单行说明：表达式编译错误只保留第一行，去掉 CEL 的 <input> 位置前缀。 */
+function diagnosticText(d: Diagnostic): string {
+  return d.message.split('\n')[0].replace(/ERROR: <input>:\d+:\d+: /, '')
+}
+
+/** 下拉框与 verified 三态的对应：未声明（null）与明确的 false 不同。 */
+const verifiedValue = {
+  get(): string {
+    const v = form.value.info.verified
+    return v === null ? '' : String(v)
+  },
+  set(value: string) {
+    form.value.info.verified = value === '' ? null : value === 'true'
+  },
+}
 
 const templateDialog = reactive<{ open: boolean; tpl: VarTemplate | null }>({ open: false, tpl: null })
 
@@ -40,7 +67,6 @@ const sectionOpen = reactive({
   services: false,
   set: true,
   templates: false,
-  payloads: false,
   rules: true,
 })
 
@@ -141,24 +167,6 @@ function removeService(index: number) {
   form.value.info.services.splice(index, 1)
 }
 
-function togglePayloads(enabled: boolean) {
-  form.value.payloads.enabled = enabled
-  if (enabled && form.value.payloads.groups.length === 0) {
-    form.value.payloads.groups.push({ key: 'set1', vars: [{ key: 'path', value: '/admin' }] })
-  }
-}
-
-function addPayloadGroup() {
-  form.value.payloads.groups.push({
-    key: `set${form.value.payloads.groups.length + 1}`,
-    vars: [{ key: 'path', value: '/' }],
-  })
-}
-
-function addPayloadVar(groupIndex: number) {
-  form.value.payloads.groups[groupIndex].vars.push({ key: '', value: '' })
-}
-
 function addRule() {
   const key = nextRuleKey(form.value.rules)
   form.value.rules.push(defaultRule(key))
@@ -206,61 +214,25 @@ function onPartChange(matcher: { part: MatchPart; type: MatchType }) {
   else if (matcher.type === 'status_eq') matcher.type = 'contains'
 }
 
+/** 切换到高级模式时带上当前匹配器对应的表达式，避免显示载入时的旧表达式。 */
+function onModeChange(rule: RuleFormItem, mode: string) {
+  if (mode === 'advanced' && rule.expressionMode === 'matchers') rule.expression = ruleExpression(rule)
+  rule.expressionMode = mode === 'advanced' ? 'advanced' : 'matchers'
+}
+
 function previewExpression(rule: RuleFormItem): string {
-  return rule.expressionMode === 'advanced' ? rule.expression : compileMatchers(rule.matchers, rule.matcherLogic)
+  return ruleExpression(rule)
 }
 
-interface CelLintResult { valid: boolean; error: string }
-const celLintResults = reactive<Record<string, CelLintResult | null>>({})
-const lintTimers: Record<string, ReturnType<typeof setTimeout>> = {}
-const lintControllers: Record<string, AbortController> = {}
-
-const dummyVars = {
-  response: { status: 200, body: '', headers: {}, raw_header: '', icon_hash: '', latency: 0, raw: '' },
-  request: { method: 'GET', url: { scheme: 'https', host: 'example.com', domain: 'example.com', path: '/', query: '', fragment: '' }, headers: {}, body: '', raw: '', raw_header: '', content_type: '' },
-}
-
-function lintExpression(key: string, expr: string) {
-  if (lintTimers[key]) clearTimeout(lintTimers[key])
-  lintControllers[key]?.abort()
-  const trimmed = expr.trim()
-  if (!trimmed) { celLintResults[key] = null; return }
-  lintTimers[key] = setTimeout(async () => {
-    const controller = new AbortController()
-    lintControllers[key] = controller
-    try {
-      await evaluateCEL({ expression: trimmed, variables: dummyVars })
-      if (lintControllers[key] === controller) celLintResults[key] = { valid: true, error: '' }
-    } catch (err) {
-      if (isCanceledError(err) || lintControllers[key] !== controller) return
-      celLintResults[key] = { valid: false, error: (err as Error).message }
-    }
-  }, 600)
-}
-
-watch(
-  () => form.value.rules.map(r => ({ key: r.key, expr: r.expression, mode: r.expressionMode })),
-  (rules) => {
-    for (const r of rules) {
-      if (r.mode === 'advanced' && r.expr.trim()) lintExpression(r.key, r.expr)
-      else celLintResults[r.key] = null
-    }
-  },
-  { deep: true },
-)
-
-onBeforeUnmount(() => {
-  for (const key of Object.keys(lintTimers)) clearTimeout(lintTimers[key])
-  for (const key of Object.keys(lintControllers)) lintControllers[key]?.abort()
-})
 </script>
 
 <template>
   <div class="finger-form">
     <CollapsiblePanel v-model:open="sectionOpen.basic" title="基本信息">
       <label class="field">
-        <span>规则 ID</span>
-        <input v-model="form.id" class="field-input" />
+        <span class="field-label-required">规则标识</span>
+        <input v-model="form.id" class="field-input mono-input" placeholder="小写字母、数字与连字符，如 acme-portal" />
+        <span v-for="d in diagnosticsFor('id')" :key="d.code + d.message" class="field-diag">{{ diagnosticText(d) }}</span>
       </label>
       <label class="field">
         <span>规则组合逻辑</span>
@@ -300,14 +272,23 @@ onBeforeUnmount(() => {
           :readonly="form.finalLogic !== 'custom'"
         />
         <span v-if="form.finalLogic !== 'custom'" class="field-hint">根据上方组合逻辑自动生成</span>
+        <span v-for="d in diagnosticsFor('expression')" :key="d.code + d.message" class="field-diag err">{{ diagnosticText(d) }}</span>
       </label>
     </CollapsiblePanel>
 
-    <CollapsiblePanel v-model:open="sectionOpen.meta" title="元数据信息">
-      <label class="field"><span>名称</span><input v-model="form.info.name" class="field-input" /></label>
-      <label class="field"><span>作者</span><input v-model="form.info.author" class="field-input" /></label>
-      <label class="field check-field">
-        <span>是否验证</span><input v-model="form.info.verified" type="checkbox" />
+    <CollapsiblePanel v-model:open="sectionOpen.meta" title="元数据信息 info">
+      <label class="field">
+        <span class="field-label-required">名称</span><input v-model="form.info.name" class="field-input" />
+        <span v-for="d in diagnosticsFor('info.name')" :key="d.code + d.message" class="field-diag">{{ diagnosticText(d) }}</span>
+      </label>
+      <label class="field"><span>作者</span><input v-model="form.info.author" class="field-input" placeholder="规则作者，不是产品厂商" /></label>
+      <label class="field">
+        <span>验证声明 verified</span>
+        <select class="field-input" :value="verifiedValue.get()" @change="verifiedValue.set(($event.target as HTMLSelectElement).value)">
+          <option value="">未声明（状态未知）</option>
+          <option value="true">true · 规则来源已验证</option>
+          <option value="false">false · 未验证</option>
+        </select>
       </label>
       <label class="field">
         <span>描述</span><textarea v-model="form.info.description" class="field-input textarea" rows="2"></textarea>
@@ -316,24 +297,18 @@ onBeforeUnmount(() => {
         <span>参考链接</span>
         <textarea v-model="form.info.reference" class="field-input textarea" rows="2" placeholder="每行一个"></textarea>
       </label>
-      <label class="field"><span>标签</span><input v-model="form.info.tags" class="field-input" /></label>
       <div class="field-row">
-        <label class="field"><span>创建日期</span><input v-model="form.info.created" class="field-input" /></label>
-        <label class="field">
-          <span>严重级别</span>
-          <select v-model="form.info.severity" class="field-input">
-            <option value="info">info</option>
-            <option value="low">low</option>
-            <option value="medium">medium</option>
-            <option value="high">high</option>
-            <option value="critical">critical</option>
-          </select>
-        </label>
+        <label class="field"><span>标签</span><input v-model="form.info.tags" class="field-input" placeholder="逗号分隔，如 web,oa" /></label>
+        <label class="field"><span>创建日期</span><input v-model="form.info.created" class="field-input" placeholder="YYYY/MM/DD" /></label>
       </div>
+      <span v-for="d in diagnosticsFor('info.description', 'info.reference', 'info.tags', 'info.created', 'info.metadata')" :key="d.field + d.message" class="field-diag">{{ diagnosticText(d) }}</span>
     </CollapsiblePanel>
 
     <CollapsiblePanel v-model:open="sectionOpen.product" title="产品声明 product">
       <div class="tip-box">{{ PRODUCT_TIP }}</div>
+      <span v-for="d in diagnosticsFor('info.product')" :key="d.field + d.message" class="field-diag">
+        <code v-if="d.field && d.field !== 'info.product'">{{ d.field.replace('info.product.', '') }}</code>{{ diagnosticText(d) }}
+      </span>
       <div class="field-row">
         <label class="field">
           <span class="field-label-required">产品标识</span>
@@ -395,6 +370,7 @@ onBeforeUnmount(() => {
         <button type="button" class="btn btn-small" @click="addService">+ 添加服务</button>
       </template>
       <div class="tip-box">{{ SERVICE_TIP }}</div>
+      <span v-for="d in diagnosticsFor('info.services')" :key="d.field + d.message" class="field-diag">{{ diagnosticText(d) }}</span>
       <div v-for="(service, i) in form.info.services" :key="uidFor(service)" class="var-row">
         <label class="field compact grow">
           <span class="field-label-required">协议</span>
@@ -459,32 +435,6 @@ onBeforeUnmount(() => {
       </div>
     </CollapsiblePanel>
 
-    <CollapsiblePanel v-model:open="sectionOpen.payloads" title="payloads 多组探测">
-      <template #actions>
-        <label class="check-field compact-check" @click.stop>
-          <input :checked="form.payloads.enabled" type="checkbox" @change="togglePayloads(($event.target as HTMLInputElement).checked)" />
-          启用
-        </label>
-      </template>
-      <template v-if="form.payloads.enabled">
-        <label class="check-field">
-          <input v-model="form.payloads.continue" type="checkbox" /> 命中后继续下一组
-        </label>
-        <div v-for="(g, gi) in form.payloads.groups" :key="uidFor(g)" class="sub-block">
-          <div class="inline-row">
-            <span class="sub-label">组名</span>
-            <input v-model="g.key" class="field-input" placeholder="set1" />
-            <button type="button" class="btn btn-small" @click="addPayloadVar(gi)">添加字段</button>
-          </div>
-          <div v-for="pv in g.vars" :key="uidFor(pv)" class="inline-row">
-            <input v-model="pv.key" class="field-input" placeholder="path" />
-            <input v-model="pv.value" class="field-input grow" placeholder="/admin/login" />
-          </div>
-        </div>
-        <button type="button" class="btn btn-small" @click="addPayloadGroup">添加 payload 组</button>
-      </template>
-    </CollapsiblePanel>
-
     <CollapsiblePanel v-model:open="sectionOpen.rules" title="规则条件">
       <template #actions>
         <button type="button" class="btn btn-small btn-primary" @click="addRule">添加规则</button>
@@ -522,6 +472,9 @@ onBeforeUnmount(() => {
             </select>
           </label>
         </div>
+        <span v-for="d in diagnosticsFor(`rules.${rule.key}`)" :key="d.field + d.message" class="field-diag" :class="{ err: d.code === 'expression-compile' || d.code === 'yaml' }">
+          <code>{{ d.field?.replace(`rules.${rule.key}.`, '') }}</code>{{ diagnosticText(d) }}
+        </span>
 
         <template v-if="rule.requestType === 'http'">
           <div class="field-row">
@@ -572,7 +525,7 @@ onBeforeUnmount(() => {
 
         <div class="section-head">
           <span class="sub-label">匹配器</span>
-          <select v-model="rule.expressionMode" class="field-input mode-select">
+          <select :value="rule.expressionMode" class="field-input mode-select" @change="onModeChange(rule, ($event.target as HTMLSelectElement).value)">
             <option value="matchers">可视化匹配</option>
             <option value="advanced">高级 CEL 表达式</option>
           </select>
@@ -636,9 +589,6 @@ onBeforeUnmount(() => {
           <label class="field">
             <span>CEL 表达式</span>
             <textarea v-model="rule.expression" class="field-input textarea mono" rows="3"></textarea>
-            <div v-if="celLintResults[rule.key]" class="cel-lint" :class="{ ok: celLintResults[rule.key]?.valid, err: !celLintResults[rule.key]?.valid }">
-              {{ celLintResults[rule.key]?.valid ? '✓ 语法正确' : `✗ ${celLintResults[rule.key]?.error}` }}
-            </div>
             <HintChipList
               title="插入常用表达式片段："
               :items="CEL_SNIPPETS.map((s) => ({ label: s.label, value: s.value, desc: s.value }))"
@@ -732,9 +682,19 @@ onBeforeUnmount(() => {
 .tpl-badge.request { background: var(--color-panel-form); color: var(--color-primary-active); }
 .tpl-badge.response { background: var(--color-panel-yaml); color: var(--color-success); }
 .tpl-badge.set { background: var(--color-warning-bg); color: var(--color-status-redirect); }
-.cel-lint { padding: 4px 8px; margin-top: 4px; border-radius: var(--radius-sm); font-size: 11px; font-family: var(--font-mono); word-break: break-all; }
-.cel-lint.ok { color: var(--color-success); background: var(--color-success-bg); }
-.cel-lint.err { color: var(--color-error); background: var(--color-error-bg); }
+.field-diag {
+  display: block;
+  padding: 4px 8px;
+  margin: 2px 0 6px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--color-warning);
+  background: var(--color-warning-bg);
+  word-break: break-word;
+}
+.field-diag.err { color: var(--color-error); background: var(--color-error-bg); }
+.field-diag code { font-family: var(--font-mono); margin-right: 6px; opacity: 0.85; }
 .finger-form :deep(.collapse-panel .collapse-panel) {
   border-color: var(--color-border-light);
   box-shadow: none;

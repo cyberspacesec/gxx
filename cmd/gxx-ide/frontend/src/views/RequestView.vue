@@ -12,14 +12,14 @@
  * 并发保护：每次发送前 `abort` 旧请求的 `AbortController`，避免快速连点后
  * 旧响应覆盖新响应造成 UI 与实际请求不一致。
  *
- * 性能：`MonacoYamlEditor` / `ResponseView` 通过 {@link defineAsyncComponent} 懒加载，
+ * 性能：`CodeEditor` / `ResponsePanel` 通过 {@link defineAsyncComponent} 懒加载，
  * 让首屏体积大幅缩小（Monaco ~2MB 不在初始 chunk 中）。
  */
 import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { isCanceledError, sendRequest } from '@/api'
 import { useSharedStore, type RunTargetConfig } from '@/stores/shared'
 import type { RequestMode, SendRequestInput, SendRequestOutput } from '@/types/api'
-import { pickHttpRawLanguage } from '@/composables/httpLanguage'
+import { pickHttpRawLanguage } from '@/utils/httpLanguage'
 
 const configCollapsed = ref(false)
 const methodOpen = ref(false)
@@ -49,8 +49,8 @@ function handleClickOutside(e: MouseEvent) {
 }
 
 
-const ResponseView = defineAsyncComponent(() => import('@/components/ResponseView.vue'))
-const MonacoYamlEditor = defineAsyncComponent(() => import('@/components/MonacoYamlEditor.vue'))
+const ResponsePanel = defineAsyncComponent(() => import('@/components/ResponsePanel.vue'))
+const CodeEditor = defineAsyncComponent(() => import('@/components/CodeEditor.vue'))
 
 const shared = useSharedStore()
 
@@ -252,7 +252,7 @@ onBeforeUnmount(() => {
             <button type="button" class="btn btn-ghost" @click="pasteExample">填充示例报文</button>
           </div>
           <div class="raw-editor-host">
-            <MonacoYamlEditor
+            <CodeEditor
               :model-value="rawModel"
               :language="rawLanguage"
               :min-height="200"
@@ -267,7 +267,7 @@ onBeforeUnmount(() => {
     </div>
 
     <div class="response-area">
-      <ResponseView v-if="response" :response="response" />
+      <ResponsePanel v-if="response" :response="response" />
       <div v-else class="empty">点击右上角的「发送请求」获取响应数据。</div>
     </div>
   </div>

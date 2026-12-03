@@ -17,16 +17,18 @@ type Handlers struct {
 	Request *RequestHandler
 	YAML    *YAMLHandler
 	Finger  *FingerHandler
+	CEL     *CELHandler
 	Library *LibraryHandler
 }
 
-// NewHandlers 创建 Handlers 实例。
-func NewHandlers() *Handlers {
+// NewHandlers 创建 Handlers。library 与桌面窗口共用，使系统对话框中选择的文件和目录可以通过 API 访问。
+func NewHandlers(library *service.LibraryService) *Handlers {
 	return &Handlers{
 		Request: &RequestHandler{Svc: service.NewRequestService()},
-		YAML:    &YAMLHandler{Svc: service.NewYamlService()},
+		YAML:    &YAMLHandler{Svc: service.NewYAMLService()},
 		Finger:  &FingerHandler{Svc: service.NewFingerService()},
-		Library: &LibraryHandler{Svc: service.NewLibraryService()},
+		CEL:     &CELHandler{Svc: service.NewCELService()},
+		Library: &LibraryHandler{Svc: library},
 	}
 }
 
@@ -38,7 +40,7 @@ type RequestHandler struct {
 // Send godoc
 //
 //	@Summary		发送 HTTP 请求获取响应
-//	@Description	支持 URL 参数模式与原始 HTTP raw 报文模式，自动提取标题/Server/证书/favicon hash
+//	@Description	用 sdk.SendRequest 按规则请求的方式发送：URL 模式与 HTTP 规则相同，Raw 模式与 raw 规则相同；提取标题、Server、证书与图标哈希
 //	@Tags			request
 //	@Accept			json
 //	@Produce		json
@@ -64,13 +66,13 @@ func (h *RequestHandler) Send(c *gin.Context) {
 
 // YAMLHandler 处理 YAML 校验 API。
 type YAMLHandler struct {
-	Svc *service.YamlService
+	Svc *service.YAMLService
 }
 
 // Validate godoc
 //
-//	@Summary		校验指纹 YAML 并提取概要
-//	@Description	返回是否合法、错误位置（行号 / 列号）以及 finger 概要
+//	@Summary		校验指纹 YAML
+//	@Description	用 SDK 严格校验规则：errors 使规则无法加载或求值，warnings 是不符合指纹标准格式的地方，均带字段路径与行列号
 //	@Tags			yaml
 //	@Accept			json
 //	@Produce		json
@@ -85,19 +87,18 @@ func (h *YAMLHandler) Validate(c *gin.Context) {
 		response.BadRequest(c, err.Error())
 		return
 	}
-	out := h.Svc.Validate(in.Content)
-	response.OK(c, out)
+	response.OK(c, h.Svc.Validate(in.Content))
 }
 
-// FingerHandler 处理指纹运行与 CEL 调试 API。
+// FingerHandler 处理指纹运行 API。
 type FingerHandler struct {
 	Svc *service.FingerService
 }
 
 // Run godoc
 //
-//	@Summary		逐 rule 执行 YAML 指纹
-//	@Description	返回每条 rule 的请求 / 响应 / CEL 结果以及最终表达式判定
+//	@Summary		对目标运行一条指纹规则
+//	@Description	用 SDK 按扫描的方式只执行这条规则，返回每条子规则的结果、证据、输出、失败原因与全部交换记录
 //	@Tags			finger
 //	@Accept			json
 //	@Produce		json
@@ -121,11 +122,16 @@ func (h *FingerHandler) Run(c *gin.Context) {
 	response.OK(c, out)
 }
 
-// EvaluateCEL godoc
+// CELHandler 处理 CEL 调试 API。
+type CELHandler struct {
+	Svc *service.CELService
+}
+
+// Evaluate godoc
 //
 //	@Summary		CEL 表达式调试求值
-//	@Description	支持注入用户自定义变量后求值，便于快速验证 CEL 写法
-//	@Tags			finger
+//	@Description	用 sdk.EvaluateExpression 在给定的 request、response 与 set 变量上求值表达式：CEL 环境、自定义函数与派生字段的构造与扫描相同，返回结果、类型与匹配证据
+//	@Tags			cel
 //	@Accept			json
 //	@Produce		json
 //	@Param			payload	body		model.EvaluateCELInput			true	"表达式 + 变量"
@@ -133,13 +139,13 @@ func (h *FingerHandler) Run(c *gin.Context) {
 //	@Failure		400		{object}	response.APIResponse
 //	@Security		ApiToken
 //	@Router			/api/v1/cel/evaluate [post]
-func (h *FingerHandler) EvaluateCEL(c *gin.Context) {
+func (h *CELHandler) Evaluate(c *gin.Context) {
 	var in model.EvaluateCELInput
 	if err := c.ShouldBindJSON(&in); err != nil {
 		response.BadRequest(c, err.Error())
 		return
 	}
-	out, err := h.Svc.EvaluateCELContext(c.Request.Context(), &in)
+	out, err := h.Svc.Evaluate(c.Request.Context(), &in)
 	if err != nil {
 		response.FromError(c, err)
 		return
@@ -147,7 +153,7 @@ func (h *FingerHandler) EvaluateCEL(c *gin.Context) {
 	response.OK(c, out)
 }
 
-// LibraryHandler 处理指纹库 CRUD API。
+// LibraryHandler 处理指纹库 API。
 type LibraryHandler struct {
 	Svc *service.LibraryService
 }
@@ -157,23 +163,49 @@ type LibraryHandler struct {
 //	@Summary		查询默认指纹库目录
 //	@Tags			library
 //	@Produce		json
-//	@Success		200		{object}	response.APIResponse{data=model.DefaultLibraryDirOutput}
+//	@Success		200		{object}	response.APIResponse{data=model.PathOutput}
 //	@Security		ApiToken
 //	@Router			/api/v1/library/default [get]
 func (h *LibraryHandler) DefaultDir(c *gin.Context) {
-	response.OK(c, model.DefaultLibraryDirOutput{Path: h.Svc.DefaultDir()})
+	response.OK(c, model.PathOutput{Path: h.Svc.DefaultDir()})
+}
+
+// Open godoc
+//
+//	@Summary		打开指纹目录
+//	@Description	登记目录为可读写的指纹目录并返回绝对路径，rootDir 为空时使用默认目录；不读取规则
+//	@Tags			library
+//	@Accept			json
+//	@Produce		json
+//	@Param			payload	body		model.OpenLibraryInput			true	"目录"
+//	@Success		200		{object}	response.APIResponse{data=model.PathOutput}
+//	@Failure		400		{object}	response.APIResponse
+//	@Security		ApiToken
+//	@Router			/api/v1/library/open [post]
+func (h *LibraryHandler) Open(c *gin.Context) {
+	var in model.OpenLibraryInput
+	if err := c.ShouldBindJSON(&in); err != nil {
+		response.BadRequest(c, err.Error())
+		return
+	}
+	path, err := h.Svc.OpenRoot(in.RootDir)
+	if err != nil {
+		response.FromError(c, err)
+		return
+	}
+	response.OK(c, model.PathOutput{Path: path})
 }
 
 // List godoc
 //
-//	@Summary		列出指纹库下全部 yaml 文件
+//	@Summary		列出指纹目录下的全部规则
+//	@Description	逐个文件用 SDK 校验并读取规则元数据（产品、厂商、分类、服务、标签等），并检查跨文件的规则标识重复与产品声明冲突
 //	@Tags			library
 //	@Produce		json
-//	@Param			rootDir			query		string	false	"指纹库根目录，默认 fingerYaml/"
-//	@Param			includeOutline	query		bool	false	"是否解析每个文件的 outline"
-//	@Success		200				{object}	response.APIResponse{data=[]model.FingerFileMeta}
-//	@Failure		400				{object}	response.APIResponse
-//	@Failure		500				{object}	response.APIResponse
+//	@Param			rootDir	query		string	false	"指纹目录，默认 fingerYaml/"
+//	@Success		200		{object}	response.APIResponse{data=model.LibraryCatalog}
+//	@Failure		400		{object}	response.APIResponse
+//	@Failure		500		{object}	response.APIResponse
 //	@Security		ApiToken
 //	@Router			/api/v1/library/list [get]
 func (h *LibraryHandler) List(c *gin.Context) {
@@ -182,7 +214,7 @@ func (h *LibraryHandler) List(c *gin.Context) {
 		response.BadRequest(c, err.Error())
 		return
 	}
-	out, err := h.Svc.List(in.RootDir, in.IncludeOutline)
+	out, err := h.Svc.Catalog(c.Request.Context(), in.RootDir)
 	if err != nil {
 		response.FromError(c, err)
 		return
@@ -192,18 +224,17 @@ func (h *LibraryHandler) List(c *gin.Context) {
 
 // Load godoc
 //
-//	@Summary		加载指定 YAML 文件内容
+//	@Summary		读取 YAML 文件
 //	@Tags			library
 //	@Produce		json
-//	@Param			path	query		string	true	"绝对或相对路径"
+//	@Param			path	query		string	true	"文件路径，须位于已选择的指纹目录内"
 //	@Success		200		{object}	response.APIResponse{data=model.LoadYAMLOutput}
 //	@Failure		400		{object}	response.APIResponse
 //	@Failure		500		{object}	response.APIResponse
 //	@Security		ApiToken
 //	@Router			/api/v1/library/load [get]
 func (h *LibraryHandler) Load(c *gin.Context) {
-	path := c.Query("path")
-	out, err := h.Svc.Load(path)
+	out, err := h.Svc.Load(c.Query("path"))
 	if err != nil {
 		response.FromError(c, err)
 		return
@@ -213,12 +244,13 @@ func (h *LibraryHandler) Load(c *gin.Context) {
 
 // Save godoc
 //
-//	@Summary		保存 YAML 文件（写入前会先校验合法性）
+//	@Summary		保存 YAML 文件
+//	@Description	原子写入；引擎无法加载的内容（YAML 无法解析、不支持的请求类型）不会写入
 //	@Tags			library
 //	@Accept			json
 //	@Produce		json
 //	@Param			payload	body		model.SaveYAMLInput				true	"保存参数"
-//	@Success		200		{object}	response.APIResponse
+//	@Success		200		{object}	response.APIResponse{data=model.PathOutput}
 //	@Failure		400		{object}	response.APIResponse
 //	@Failure		500		{object}	response.APIResponse
 //	@Security		ApiToken
@@ -233,16 +265,16 @@ func (h *LibraryHandler) Save(c *gin.Context) {
 		response.FromError(c, err)
 		return
 	}
-	response.OK(c, gin.H{"path": in.Path})
+	response.OK(c, model.PathOutput{Path: in.Path})
 }
 
 // Delete godoc
 //
-//	@Summary		删除指定 YAML 文件
+//	@Summary		删除 YAML 文件
 //	@Tags			library
 //	@Produce		json
 //	@Param			path	query		string	true	"要删除的文件路径"
-//	@Success		200		{object}	response.APIResponse
+//	@Success		200		{object}	response.APIResponse{data=model.PathOutput}
 //	@Failure		400		{object}	response.APIResponse
 //	@Failure		500		{object}	response.APIResponse
 //	@Security		ApiToken
@@ -253,5 +285,5 @@ func (h *LibraryHandler) Delete(c *gin.Context) {
 		response.FromError(c, err)
 		return
 	}
-	response.OK(c, gin.H{"path": path})
+	response.OK(c, model.PathOutput{Path: path})
 }

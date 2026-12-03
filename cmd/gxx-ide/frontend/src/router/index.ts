@@ -18,7 +18,7 @@ const routes = [
     path: '/library',
     name: 'library',
     component: () => import('@/views/LibraryView.vue'),
-    meta: { title: '指纹库', description: '管理本地 fingerYaml/ 目录下的指纹' },
+    meta: { title: '指纹管理', description: '读取本地指纹目录，按厂商、产品、分类等维度分类浏览、校验与编辑' },
   },
 ]
 

@@ -20,22 +20,6 @@ export interface SetVarFormItem {
   value: string
 }
 
-export interface PayloadVarFormItem {
-  key: string
-  value: string
-}
-
-export interface PayloadGroupFormItem {
-  key: string
-  vars: PayloadVarFormItem[]
-}
-
-export interface PayloadsFormModel {
-  enabled: boolean
-  continue: boolean
-  groups: PayloadGroupFormItem[]
-}
-
 export type RequestType = 'http' | 'tcp' | 'udp'
 
 export interface RuleFormItem {
@@ -94,19 +78,18 @@ export interface FingerFormModel {
   info: {
     name: string
     author: string
-    verified: boolean
+    /** 规则来源的验证声明；null 表示未声明（状态未知），与 false 不同。 */
+    verified: boolean | null
     description: string
     reference: string
     tags: string
     created: string
-    severity: string
     product: ProductFormModel
     services: ServiceFormItem[]
-    // 表单未展示的元信息字段（metadata、classification、affected、solutions 等）。
+    // 表单未展示的元信息字段（如 metadata），原样保留。
     extra: Record<string, unknown>
   }
   setVars: SetVarFormItem[]
-  payloads: PayloadsFormModel
   rules: RuleFormItem[]
   finalLogic: FinalLogic
   expression: string
@@ -185,18 +168,16 @@ export function defaultFingerForm(): FingerFormModel {
     info: {
       name: '',
       author: '',
-      verified: false,
+      verified: null,
       description: '',
       reference: '',
       tags: '',
       created: todayString(),
-      severity: 'info',
       product: defaultProduct(),
       services: [],
       extra: {},
     },
     setVars: [],
-    payloads: { enabled: false, continue: true, groups: [] },
     rules: [defaultRule('r0')],
     finalLogic: 'and',
     expression: 'r0()',
@@ -253,11 +234,17 @@ export function compileMatcher(m: MatcherFormItem): string {
   }
 }
 
+/**
+ * 子规则写出的表达式。匹配器模式下，匹配器与载入时的原表达式等价（仅空白与外层括号不同）
+ * 时保留原写法，打开再保存不改动文件；修改匹配器后使用重新生成的表达式。
+ */
 export function ruleExpression(rule: RuleFormItem): string {
   if (rule.expressionMode === 'advanced') {
     return rule.expression.trim() || 'true'
   }
-  return compileMatchers(rule.matchers, rule.matcherLogic)
+  const compiled = compileMatchers(rule.matchers, rule.matcherLogic)
+  const original = rule.expression.trim()
+  return original && normalizeExpression(compiled) === normalizeExpression(original) ? original : compiled
 }
 
 function parseMapSlice(raw: unknown): SetVarFormItem[] {
@@ -280,30 +267,74 @@ function parseMapSlice(raw: unknown): SetVarFormItem[] {
   return items
 }
 
-function parsePayloads(raw: unknown): PayloadsFormModel {
-  const empty: PayloadsFormModel = { enabled: false, continue: true, groups: [] }
-  const root = asRecord(raw)
-  if (!root) return empty
-  const groupsRaw = asRecord(root.payloads) ?? root
-  const groups: PayloadGroupFormItem[] = []
-  for (const [key, val] of Object.entries(groupsRaw)) {
-    if (key === 'continue') continue
-    groups.push({ key, vars: parseMapSlice(val).map((v) => ({ key: v.key, value: v.value })) })
-  }
-  return {
-    enabled: groups.length > 0,
-    continue: root.continue !== false,
-    groups,
-  }
-}
-
 function parseHeaders(raw: unknown): HeaderFormItem[] {
   const obj = asRecord(raw)
   if (!obj) return []
   return Object.entries(obj).map(([key, value]) => ({ key, value: asString(value) }))
 }
 
-function tryParseMatchersFromExpression(expr: string): {
+/** 把 CEL 字符串字面量的转义还原为原文（compileMatcher 的逆操作）。 */
+function unescapeStr(s: string): string {
+  return s.replace(/\\(["\\])/g, '$1')
+}
+
+/**
+ * 规范化表达式用于比较：去掉字面量之外的空白，以及包住整个表达式的一层括号。
+ * 字符串与字节字面量内部原样保留。
+ */
+export function normalizeExpression(expr: string): string {
+  let out = ''
+  let quote = ''
+  for (let i = 0; i < expr.length; i++) {
+    const ch = expr[i]
+    if (quote) {
+      out += ch
+      if (ch === '\\' && i + 1 < expr.length) out += expr[++i]
+      else if (ch === quote) quote = ''
+    } else if (ch === '"' || ch === "'") {
+      quote = ch
+      out += ch
+    } else if (!/\s/.test(ch)) {
+      out += ch
+    }
+  }
+  return stripOuterParens(out)
+}
+
+function stripOuterParens(expr: string): string {
+  if (!expr.startsWith('(') || !expr.endsWith(')')) return expr
+  let depth = 0
+  let quote = ''
+  for (let i = 0; i < expr.length; i++) {
+    const ch = expr[i]
+    if (quote) {
+      if (ch === '\\') i++
+      else if (ch === quote) quote = ''
+      continue
+    }
+    if (ch === '"' || ch === "'") quote = ch
+    else if (ch === '(') depth++
+    else if (ch === ')' && --depth === 0 && i < expr.length - 1) return expr
+  }
+  return expr.slice(1, -1)
+}
+
+const MATCHER_PATTERNS: { re: RegExp; build: (m: RegExpExecArray) => MatcherFormItem }[] = [
+  { re: /response\.status\s*==\s*(\d+)/g, build: (m) => ({ type: 'status_eq', part: 'status', headerName: '', value: m[1] }) },
+  { re: /response\.(body|raw_header)\.(i?)bcontains\(\s*b"((?:\\.|[^"\\])*)"\s*\)/g,
+    build: (m) => ({ type: m[2] ? 'icontains' : 'contains', part: m[1] as MatchPart, headerName: '', value: unescapeStr(m[3]) }) },
+  { re: /"((?:\\.|[^"\\])*)"\.bmatches\(\s*response\.(body|raw_header)\s*\)/g,
+    build: (m) => ({ type: 'regex', part: m[2] as MatchPart, headerName: '', value: unescapeStr(m[1]) }) },
+  { re: /response\.headers\["([^"]+)"\]\.contains\(\s*"((?:\\.|[^"\\])*)"\s*\)/g,
+    build: (m) => ({ type: 'header_contains', part: 'header', headerName: m[1], value: unescapeStr(m[2]) }) },
+]
+
+/**
+ * 尝试把表达式还原为可视化匹配器。只有匹配器重新生成的表达式与原表达式等价（仅空白与
+ * 最外层括号不同）时才使用匹配器模式，否则保留原表达式并使用高级模式，保证打开再保存
+ * 不改变规则含义。
+ */
+export function parseMatchers(expr: string): {
   matchers: MatcherFormItem[]
   logic: 'and' | 'or'
   mode: 'matchers' | 'advanced'
@@ -312,63 +343,28 @@ function tryParseMatchersFromExpression(expr: string): {
   if (!trimmed) {
     return { matchers: [defaultMatcher()], logic: 'and', mode: 'matchers' }
   }
-
-  const logic: 'and' | 'or' = trimmed.includes('||') ? 'or' : 'and'
-  const matchers: MatcherFormItem[] = []
-
-  const statusRe = /response\.status\s*==\s*(\d+)/g
-  let m: RegExpExecArray | null
-  while ((m = statusRe.exec(trimmed)) !== null) {
-    matchers.push({ type: 'status_eq', part: 'status', headerName: '', value: m[1] })
+  const found: { index: number; matcher: MatcherFormItem }[] = []
+  for (const { re, build } of MATCHER_PATTERNS) {
+    re.lastIndex = 0
+    let m: RegExpExecArray | null
+    while ((m = re.exec(trimmed)) !== null) found.push({ index: m.index, matcher: build(m) })
   }
-
-  const bcontainsRe = /response\.body\.bcontains\(\s*b"((?:\\.|[^"\\])*)"\s*\)/g
-  while ((m = bcontainsRe.exec(trimmed)) !== null) {
-    matchers.push({
-      type: 'contains',
-      part: 'body',
-      headerName: '',
-      value: m[1].replace(/\\"/g, '"').replace(/\\\\/g, '\\'),
-    })
-  }
-
-  const ibcontainsRe = /response\.body\.ibcontains\(\s*b"((?:\\.|[^"\\])*)"\s*\)/g
-  while ((m = ibcontainsRe.exec(trimmed)) !== null) {
-    matchers.push({
-      type: 'icontains',
-      part: 'body',
-      headerName: '',
-      value: m[1].replace(/\\"/g, '"').replace(/\\\\/g, '\\'),
-    })
-  }
-
-  const headerRe = /response\.headers\["([^"]+)"\]\.contains\("((?:\\.|[^"\\])*)"\)/g
-  while ((m = headerRe.exec(trimmed)) !== null) {
-    matchers.push({
-      type: 'header_contains',
-      part: 'header',
-      headerName: m[1],
-      value: m[2].replace(/\\"/g, '"').replace(/\\\\/g, '\\'),
-    })
-  }
-
-  const bmatchesRe = /"((?:\\.|[^"\\])*)"\.bmatches\(response\.body\)/g
-  while ((m = bmatchesRe.exec(trimmed)) !== null) {
-    matchers.push({
-      type: 'regex',
-      part: 'body',
-      headerName: '',
-      value: m[1].replace(/\\"/g, '"').replace(/\\\\/g, '\\'),
-    })
-  }
-
-  if (matchers.length > 0) {
-    return { matchers, logic, mode: 'matchers' }
+  found.sort((a, b) => a.index - b.index)
+  const matchers = found.map((item) => item.matcher)
+  const target = normalizeExpression(trimmed)
+  for (const logic of ['and', 'or'] as const) {
+    if (matchers.length && normalizeExpression(compileMatchers(matchers, logic)) === target) {
+      return { matchers, logic, mode: 'matchers' }
+    }
   }
   return { matchers: [defaultMatcher()], logic: 'and', mode: 'advanced' }
 }
 
-const INFO_FIELDS = ['name', 'author', 'verified', 'description', 'reference', 'tags', 'created', 'severity', 'product', 'services']
+const INFO_FIELDS = ['name', 'author', 'verified', 'description', 'reference', 'tags', 'created', 'product', 'services']
+/** 规则格式已不再包含的漏洞模板字段，载入时删除。 */
+const LEGACY_INFO_FIELDS = ['severity', 'affected', 'solutions', 'classification']
+/** 引擎实现的请求类型。 */
+const REQUEST_TYPES: RequestType[] = ['http', 'tcp', 'udp']
 const PRODUCT_FIELDS = ['id', 'name', 'vendor', 'category', 'identity', 'assurance', 'tags', 'aliases', 'cpe', 'references', 'description']
 const SERVICE_FIELDS = ['protocol', 'transport', 'ports']
 
@@ -462,18 +458,13 @@ function extraFields(record: Record<string, unknown>, known: string[]): Record<s
 }
 
 /**
- * 归一化请求类型。引擎只实现 http / tcp / udp，TLS 由 host 的协议前缀决定；
- * 旧写法 `type: ssl` / `type: tls` 等价于 TCP 加 `ssl://` 前缀，其余未知类型
- * 按 TCP 展示，保存后由引擎在加载时校验。
+ * 返回表单使用的请求类型。引擎只实现 http（默认）、tcp、udp；其余取值（如已不再支持的
+ * ssl、tls）在表单中按 tcp 展示，载入时由 {@link findLegacySyntax} 提示。
  */
-export function normalizeRequestType(rawType: string, host: string): { type: RequestType; host: string } {
-  const type = rawType.trim().toLowerCase()
-  if (type === '' || type === 'http') return { type: 'http', host }
-  if (type === 'udp') return { type: 'udp', host }
-  if ((type === 'ssl' || type === 'tls') && host && !host.includes('://')) {
-    return { type: 'tcp', host: `ssl://${host}` }
-  }
-  return { type: 'tcp', host }
+function requestType(raw: unknown): RequestType {
+  const type = asString(raw).trim().toLowerCase()
+  if (type === '') return 'http'
+  return REQUEST_TYPES.includes(type as RequestType) ? (type as RequestType) : 'tcp'
 }
 
 function parseRules(rulesRaw: unknown): RuleFormItem[] {
@@ -482,15 +473,14 @@ function parseRules(rulesRaw: unknown): RuleFormItem[] {
     const rule = asRecord(val) ?? {}
     const req = asRecord(rule.request) ?? {}
     const expr = asString(rule.expression, 'true')
-    const parsed = tryParseMatchersFromExpression(expr)
-    const transport = normalizeRequestType(asString(req.type), asString(req.host))
+    const parsed = parseMatchers(expr)
     rules.push({
       key,
-      requestType: transport.type,
+      requestType: requestType(req.type),
       method: asString(req.method, 'GET').toUpperCase(),
       path: asString(req.path, '/'),
       body: asString(req.body),
-      host: transport.host,
+      host: asString(req.host),
       data: asString(req.data),
       headers: parseHeaders(req.headers),
       followRedirects: req.follow_redirects !== false,
@@ -518,6 +508,25 @@ function parseRules(rulesRaw: unknown): RuleFormItem[] {
   return rules.length ? rules : [defaultRule()]
 }
 
+/**
+ * 把外部 YAML（本地文件、剪贴板）导入为表单。内容不是 YAML 映射、或没有 id、info、rules
+ * 中的任何一项时抛出错误，不会用默认表单覆盖当前内容；notices 是载入时删除或替换的旧写法。
+ */
+export function importRule(content: string): { form: FingerFormModel; notices: string[] } {
+  if (!content.trim()) throw new Error('内容为空')
+  let doc: unknown
+  try {
+    doc = parseYaml(content)
+  } catch (err) {
+    throw new Error(`YAML 解析失败：${(err as Error).message}`)
+  }
+  const root = asRecord(doc)
+  if (!root || !('id' in root || 'info' in root || 'rules' in root)) {
+    throw new Error('内容不是指纹规则：缺少 id、info 与 rules')
+  }
+  return { form: yamlToForm(content), notices: findLegacySyntax(content) }
+}
+
 export function yamlToForm(content: string): FingerFormModel {
   const doc = parseYaml(content)
   const root = asRecord(doc)
@@ -541,18 +550,16 @@ export function yamlToForm(content: string): FingerFormModel {
     info: {
       name: asString(info.name),
       author: asString(info.author),
-      verified: Boolean(info.verified),
+      verified: typeof info.verified === 'boolean' ? info.verified : null,
       description: asString(info.description),
       reference,
-      tags: asString(info.tags),
-      created: asString(info.created, todayString()),
-      severity: asString(info.severity, 'info'),
+      tags: listText(info.tags, ','),
+      created: asString(info.created),
       product: parseProduct(info.product),
       services: parseServices(info.services),
-      extra: extraFields(info, INFO_FIELDS),
+      extra: extraFields(info, [...INFO_FIELDS, ...LEGACY_INFO_FIELDS]),
     },
     setVars: parseMapSlice(root.set),
-    payloads: parsePayloads(root.payloads),
     rules,
     finalLogic,
     expression,
@@ -586,13 +593,12 @@ function buildInfoBlock(form: FingerFormModel, refs: string[]): Record<string, u
   const info: Record<string, unknown> = {
     name: form.info.name,
     author: form.info.author,
-    verified: form.info.verified,
   }
+  if (form.info.verified !== null) info.verified = form.info.verified
   if (form.info.description.trim()) info.description = form.info.description.trim()
   if (refs.length) info.reference = refs
   if (form.info.tags.trim()) info.tags = form.info.tags.trim()
   if (form.info.created.trim()) info.created = form.info.created.trim()
-  if (form.info.severity && form.info.severity !== 'info') info.severity = form.info.severity
   const product = buildProduct(form.info.product)
   if (product) info.product = product
   const services = buildServices(form.info.services)
@@ -617,21 +623,6 @@ export function formToYaml(form: FingerFormModel): string {
       if (v.key.trim()) setObj[v.key.trim()] = v.value
     }
     if (Object.keys(setObj).length) doc.set = setObj
-  }
-
-  if (form.payloads.enabled && form.payloads.groups.length) {
-    const payloadMap: Record<string, Record<string, string>> = {}
-    for (const g of form.payloads.groups) {
-      if (!g.key.trim()) continue
-      const vars: Record<string, string> = {}
-      for (const v of g.vars) {
-        if (v.key.trim()) vars[v.key.trim()] = v.value
-      }
-      payloadMap[g.key.trim()] = vars
-    }
-    if (Object.keys(payloadMap).length) {
-      doc.payloads = { continue: form.payloads.continue, payloads: payloadMap }
-    }
   }
 
   const rulesObj: Record<string, unknown> = {}
@@ -662,9 +653,50 @@ export function nextRuleKey(rules: RuleFormItem[]): string {
   return `r${rules.length}`
 }
 
-export function buildSavePath(rootDir: string, id: string): string {
-  const safe = (id.trim() || 'new-rule-id').replace(/[^\w.-]+/g, '-')
-  return `${rootDir.replace(/[/\\]+$/, '')}/${safe}.yaml`
+/** 规则文件名：规则标识加 .yaml，非法字符替换为连字符。 */
+export function ruleFileName(id: string): string {
+  return `${(id.trim() || 'new-rule-id').replace(/[^\w.-]+/g, '-')}.yaml`
+}
+
+/**
+ * 新规则在指纹库中的保存路径。与内置库的目录结构一致：`<目录>/<产品分类>/<规则标识>.yaml`，
+ * 没有产品分类时直接放在目录下。
+ */
+export function buildSavePath(rootDir: string, id: string, category = ''): string {
+  const root = rootDir.replace(/[/\\]+$/, '')
+  const folder = category.trim().replace(/[^\w.-]+/g, '-')
+  return folder ? `${root}/${folder}/${ruleFileName(id)}` : `${root}/${ruleFileName(id)}`
+}
+
+/**
+ * 找出规则中已不再支持的旧写法，返回给用户的说明。载入表单时这些写法会被删除或替换：
+ * 漏洞模板字段（severity、affected、solutions、classification）、根级 transport 与 payloads
+ * 删除；http、tcp、udp 以外的请求类型按 tcp 载入。
+ */
+export function findLegacySyntax(content: string): string[] {
+  let root: Record<string, unknown> | null
+  try {
+    root = asRecord(parseYaml(content))
+  } catch {
+    return []
+  }
+  if (!root) return []
+  const notices: string[] = []
+  const info = asRecord(root.info) ?? {}
+  const removed = LEGACY_INFO_FIELDS.filter((key) => key in info).map((key) => `info.${key}`)
+  if ('transport' in root) removed.push('transport')
+  if (removed.length) notices.push(`已删除规则格式不再包含的字段：${removed.join('、')}`)
+  if ('payloads' in root) {
+    notices.push('已删除 payloads：规则格式不再支持多组载荷，多条路径请写成多条子规则并用 || 组合')
+  }
+  const rules = asRecord(root.rules) ?? {}
+  for (const [key, value] of Object.entries(rules)) {
+    const type = asString(asRecord(asRecord(value)?.request)?.type).trim().toLowerCase()
+    if (type && !REQUEST_TYPES.includes(type as RequestType)) {
+      notices.push(`子规则 ${key} 的请求类型 "${type}" 已不再支持，已按 tcp 载入；TLS 连接请在 host 前加 ssl://`)
+    }
+  }
+  return notices
 }
 
 export const MATCH_PART_LABELS: Record<MatchPart, string> = {

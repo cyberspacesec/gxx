@@ -2,24 +2,29 @@ package service
 
 import (
 	"context"
+	"encoding/base64"
 	"fmt"
-	"github.com/cyberspacesec/gxx/cmd/gxx-ide/internal/model"
+	"io"
 	"net"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
+
+	"github.com/cyberspacesec/gxx/cmd/gxx-ide/internal/model"
+	"github.com/cyberspacesec/gxx/cmd/gxx-ide/internal/response"
 )
 
 func TestLibraryRestrictsPathsAndPreservesFailedSaves(t *testing.T) {
 	dir := t.TempDir()
 	outside := t.TempDir()
 	s := NewLibraryService()
-	if _, e := s.List(dir, false); e != nil {
+	if _, e := s.Catalog(context.Background(), dir); e != nil {
 		t.Fatal(e)
 	}
 	path := filepath.Join(dir, "a.yaml")
@@ -78,9 +83,52 @@ func TestCELDebugCanBeCanceled(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Millisecond)
 	defer cancel()
 	start := time.Now()
-	_, err := NewFingerService().EvaluateCELContext(ctx, &model.EvaluateCELInput{Expression: "sleep(1000)"})
+	_, err := NewCELService().Evaluate(ctx, &model.EvaluateCELInput{Expression: "sleep(1000)"})
 	if err == nil || time.Since(start) > time.Second {
 		t.Fatalf("%v %v", time.Since(start), err)
+	}
+}
+
+// CEL 调试由 SDK 按扫描的方式构造请求与响应：响应头的键转为小写、多值以 ", " 连接，raw_header 按给出的顺序；
+// set 变量按类型传入；二进制内容以 Base64 传入；布尔结果带匹配证据。
+func TestCELEvaluatesWithSDK(t *testing.T) {
+	evaluate := func(in *model.EvaluateCELInput) *model.EvaluateCELOutput {
+		t.Helper()
+		out, err := NewCELService().Evaluate(context.Background(), in)
+		if err != nil {
+			t.Fatalf("%s: %v", in.Expression, err)
+		}
+		return out
+	}
+	out := evaluate(&model.EvaluateCELInput{
+		Expression: `response.status == 200 && response.headers["set-cookie"] == "a=1, b=2" && response.body.ibcontains(b"HELLO") && ` +
+			`response.raw_header.bcontains(b"HTTP/1.1 200 OK\nX-B: 2\nSet-Cookie: a=1\nSet-Cookie: b=2\n") && response.latency == 35 && ` +
+			`request.method == "POST" && request.body == b"q=1" && domain == "example.com" && n == 5 && "x" in names && flags["a"] == "1"`,
+		Response: &model.CELResponse{URL: "http://example.com/", Status: 200, Headers: map[string][]string{"x-b": {"2"}, "set-cookie": {"a=1", "b=2"}, "content-type": {"text/html"}},
+			HeaderOrder: []string{"X-B", "Set-Cookie", "Set-Cookie", "Content-Type"}, Body: "hello", Latency: 35},
+		Request:   &model.CELRequest{URL: "http://example.com/", Method: "POST", Body: "q=1"},
+		Variables: map[string]any{"domain": "example.com", "n": float64(5), "names": []any{"x"}, "flags": map[string]any{"a": "1"}},
+	})
+	if out.Result != "true" || out.Type != "bool" || len(out.Evidence) == 0 || !out.Evidence[0].Matched {
+		t.Fatalf("%+v", out)
+	}
+	tcp := evaluate(&model.EvaluateCELInput{Expression: `response.raw.bcontains(b"\x00\x01\xff") && response.status == 0`,
+		Response: &model.CELResponse{Raw: base64.StdEncoding.EncodeToString([]byte{0x00, 0x01, 0xff}), Encoding: "base64"}})
+	if tcp.Result != "true" {
+		t.Fatalf("二进制 TCP 响应: %+v", tcp)
+	}
+	if url := evaluate(&model.EvaluateCELInput{Expression: `response.url`, Response: &model.CELResponse{URL: "https://example.com:8443/a?b=1", Status: 200}}); !strings.Contains(url.Result, `"port": "8443"`) || url.Type != "proto.UrlType" {
+		t.Fatalf("对象结果应为 JSON: %+v", url)
+	}
+	for _, in := range []*model.EvaluateCELInput{
+		{Expression: "response.status =="},
+		{Expression: "true", Variables: map[string]any{"bad": []any{1}}},
+		{Expression: "true", Response: &model.CELResponse{Body: "!", Encoding: "base64"}},
+		{Expression: "true", Variables: map[string]any{"response": "x"}},
+	} {
+		if _, err := NewCELService().Evaluate(context.Background(), in); err == nil {
+			t.Fatalf("%+v 应报错", in)
+		}
 	}
 }
 
@@ -93,23 +141,18 @@ func TestFingerprintOutputsRequireSuccessfulRuleAndExtraction(t *testing.T) {
 	for _, extract := range []string{`"version/(?<version>[0-9.]+)".bsubmatch(response.body)["version"]`, `"[".bsubmatch(response.body)["version"]`} {
 		yaml := "id: output\ninfo:\n  name: 输出测试\nrules:\n  r0:\n    request:\n      method: GET\n      path: /\n    expression: false\n    output:\n      unmatch_output: '\"incorrect\"'\n  r1:\n    request:\n      method: GET\n      path: /\n    expression: true\n    output:\n      product_version: '" + extract + "'\nexpression: r1()\n"
 		result, err := NewFingerService().Run(context.Background(), &model.RunFingerprintInput{YAML: yaml, Target: server.URL, TimeoutSeconds: 2})
-		if err != nil || !result.FinalResult {
+		if err != nil || !result.Matched || len(result.SubRules) != 2 {
 			t.Fatalf("%+v %v", result, err)
 		}
-		found := false
-		for _, variable := range result.Variables {
-			if variable.Key == "unmatch_output" {
-				t.Fatal("未命中子规则输出出现在调试变量中")
-			}
-			if variable.Key == "product_version" {
-				found = true
-				if !strings.Contains(variable.Value, "1.2.3") {
-					t.Fatalf("提取表达式原文成为版本: %+v", variable)
-				}
-			}
+		if _, exists := result.SubRules[0].Outputs["unmatch_output"]; exists {
+			t.Fatal("未命中子规则的输出出现在结果中")
 		}
-		if found == strings.Contains(extract, `"["`) {
-			t.Fatalf("提取失败仍返回版本或成功版本缺失: %+v", result.Variables)
+		failed := strings.Contains(extract, `"["`)
+		if version := result.SubRules[1].Outputs["product_version"]; failed != (version == "") || !failed && (version != "1.2.3" || result.ProductVersion != "1.2.3") {
+			t.Fatalf("提取失败仍返回版本或成功版本缺失: %+v", result)
+		}
+		if failed && (result.SubRules[1].Failure == nil || result.SubRules[1].Failure.Stage != "extract") {
+			t.Fatalf("提取失败应报告 extract 阶段: %+v", result.SubRules[1])
 		}
 	}
 }
@@ -118,32 +161,28 @@ func TestFingerprintOutputsRequireSuccessfulRuleAndExtraction(t *testing.T) {
 // 回归点：ensurePort 用 strings.Contains(":") 判断端口，裸 IPv6（含括号）
 // 必然含冒号，导致不补端口直接拨号；hostOnly 用 LastIndex(":") 切分，
 // 把 "[::1]" 截成 "[:" 当作 TLS ServerName。
-func TestEnsurePortAndHostOnlyHandleIPv6(t *testing.T) {
+// Raw 报文的目标取 Host 头，没有时取 target；不带方括号的 IPv6 地址补上方括号。
+func TestRawTargetHandlesIPv6(t *testing.T) {
 	for _, tc := range []struct {
-		name     string
-		host     string
-		tls      bool
-		wantAddr string
-		wantSNI  string
+		raw, target string
+		tls         bool
+		want        string
 	}{
-		{name: "裸IPv6带括号补80", host: "[::1]", wantAddr: "[::1]:80", wantSNI: "::1"},
-		{name: "裸IPv6带括号补443", host: "[::1]", tls: true, wantAddr: "[::1]:443", wantSNI: "::1"},
-		{name: "裸IPv6无括号补齐", host: "::1", wantAddr: "[::1]:80", wantSNI: "::1"},
-		{name: "IPv6显式端口保留", host: "[::1]:8080", wantAddr: "[::1]:8080", wantSNI: "::1"},
-		{name: "IPv6带zone", host: "[fe80::1%25eth0]", wantAddr: "[fe80::1%25eth0]:80", wantSNI: "fe80::1%25eth0"},
-		{name: "域名补80", host: "example.com", wantAddr: "example.com:80", wantSNI: "example.com"},
-		{name: "域名补443", host: "example.com", tls: true, wantAddr: "example.com:443", wantSNI: "example.com"},
-		{name: "域名显式端口保留", host: "example.com:8443", wantAddr: "example.com:8443", wantSNI: "example.com"},
-		{name: "IPv4补80", host: "127.0.0.1", wantAddr: "127.0.0.1:80", wantSNI: "127.0.0.1"},
+		{raw: "GET / HTTP/1.1\nHost: [::1]\n\n", want: "http://[::1]"},
+		{raw: "GET / HTTP/1.1\r\nhost: ::1\r\n\r\n", tls: true, want: "https://[::1]"},
+		{raw: "GET / HTTP/1.1\nHost: [::1]:8080\n\n", want: "http://[::1]:8080"},
+		{raw: "GET / HTTP/1.1\nHost: [fe80::1%25eth0]\n\n", want: "http://[fe80::1%25eth0]"},
+		{raw: "GET / HTTP/1.1\nHost: example.com:8443\n\n", tls: true, want: "https://example.com:8443"},
+		{raw: "GET / HTTP/1.1\nX-A: 1\n\nHost: body", target: "https://127.0.0.1:9000/path", want: "http://127.0.0.1:9000"},
+		{raw: "GET / HTTP/1.1\n\n", target: "example.com", tls: true, want: "https://example.com"},
 	} {
-		t.Run(tc.name, func(t *testing.T) {
-			if addr := ensurePort(tc.host, tc.tls); addr != tc.wantAddr {
-				t.Errorf("ensurePort(%q, %v) = %q，期望 %q", tc.host, tc.tls, addr, tc.wantAddr)
-			}
-			if sni := hostOnly(tc.host); sni != tc.wantSNI {
-				t.Errorf("hostOnly(%q) = %q，期望 %q", tc.host, sni, tc.wantSNI)
-			}
-		})
+		got, err := rawTarget(tc.raw, tc.target, tc.tls)
+		if err != nil || got != tc.want {
+			t.Errorf("rawTarget(%q, %q, %v) = %q, %v，期望 %q", tc.raw, tc.target, tc.tls, got, err, tc.want)
+		}
+	}
+	if _, err := rawTarget("GET / HTTP/1.1\n\n", "", false); err == nil {
+		t.Error("没有 Host 头与目标时应报错")
 	}
 }
 
@@ -175,8 +214,8 @@ func TestRunResolvesTargetVariablesInSet(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !out.FinalResult {
-		t.Fatalf("TCP 规则未命中: %+v", out.Rules)
+	if !out.Matched {
+		t.Fatalf("TCP 规则未命中: %+v", out.SubRules)
 	}
 }
 
@@ -196,29 +235,40 @@ func TestRunEvaluatesEveryEntryPage(t *testing.T) {
 	rule := func(expression string) string {
 		return "id: demo\ninfo:\n  name: demo\nrules:\n  r0:\n    request:\n      method: GET\n      path: /\n    expression: '" + expression + "'\nexpression: r0()\n"
 	}
-	run := func(yaml string) *model.RunFingerprintOutput {
+	run := func(yaml string) (*model.RunFingerprintOutput, model.Exchange) {
 		t.Helper()
 		out, err := NewFingerService().Run(context.Background(), &model.RunFingerprintInput{YAML: yaml, Target: server.URL, TimeoutSeconds: 3})
 		if err != nil {
 			t.Fatal(err)
 		}
-		return out
+		if len(out.SubRules) != 1 || len(out.SubRules[0].Exchanges) == 0 {
+			t.Fatalf("子规则缺少交换记录: %+v", out)
+		}
+		sequence := out.SubRules[0].Exchanges[len(out.SubRules[0].Exchanges)-1]
+		index := slices.IndexFunc(out.Exchanges, func(ex model.Exchange) bool { return ex.Sequence == sequence })
+		if index < 0 {
+			t.Fatalf("交换记录 %d 不在结果中: %+v", sequence, out.Exchanges)
+		}
+		return out, out.Exchanges[index]
 	}
 
-	// 入口的 302 响应本身命中，状态码与地址指向 302 那一页。
-	out := run(rule(`response.status == 302 && response.raw_header.ibcontains(b"Location: /owa/")`))
-	if !out.FinalResult || out.Rules[0].StatusCode != 302 || out.Rules[0].URLEvaluated != server.URL {
-		t.Fatalf("入口 302 未参与匹配: %+v", out.Rules[0])
+	// 入口的 302 响应本身命中，交换记录指向 302 那一页。
+	out, ex := run(rule(`response.status == 302 && response.raw_header.ibcontains(b"Location: /owa/")`))
+	if !out.Matched || ex.StatusCode != 302 || strings.TrimSuffix(ex.URL, "/") != server.URL {
+		t.Fatalf("入口 302 未参与匹配: %+v %+v", out.SubRules[0], ex)
+	}
+	if !strings.HasPrefix(ex.ResponseRaw, "HTTP/1.1 302 Found\r\n") || !strings.Contains(ex.ResponseRaw, "Location: /owa/") {
+		t.Fatalf("响应报文不完整: %q", ex.ResponseRaw)
 	}
 	// 最后一页同样可以命中，且优先于更早的页面。
-	out = run(rule(`response.body.bcontains(b"Outlook")`))
-	if !out.FinalResult || out.Rules[0].StatusCode != 200 || !strings.HasSuffix(out.Rules[0].URLEvaluated, "/owa/") {
-		t.Fatalf("最后一页未命中: %+v", out.Rules[0])
+	out, ex = run(rule(`response.body.bcontains(b"Outlook")`))
+	if !out.Matched || ex.StatusCode != 200 || !strings.HasSuffix(ex.URL, "/owa/") || len(out.SubRules[0].Evidence) == 0 {
+		t.Fatalf("最后一页未命中: %+v %+v", out.SubRules[0], ex)
 	}
 	// 都不满足时展示最后一页的结果。
-	out = run(rule(`response.status == 500`))
-	if out.FinalResult || out.Rules[0].StatusCode != 200 {
-		t.Fatalf("未命中时应展示最后一页: %+v", out.Rules[0])
+	out, ex = run(rule(`response.status == 500`))
+	if out.Matched || ex.StatusCode != 200 {
+		t.Fatalf("未命中时应展示最后一页: %+v %+v", out.SubRules[0], ex)
 	}
 	// 入口页规则复用跳转链上的响应，不再另发请求。
 	rootHits.Store(0)
@@ -227,26 +277,35 @@ func TestRunEvaluatesEveryEntryPage(t *testing.T) {
 		t.Fatalf("入口被请求了 %d 次", n)
 	}
 	// 规则声明不跟随时只看第一个响应。
-	out = run(strings.Replace(rule(`response.status == 302`), "      path: /\n", "      path: /\n      follow_redirects: false\n", 1))
-	if !out.FinalResult || out.Rules[0].StatusCode != 302 {
-		t.Fatalf("关闭跟随后应匹配 302: %+v", out.Rules[0])
+	out, ex = run(strings.Replace(rule(`response.status == 302`), "      path: /\n", "      path: /\n      follow_redirects: false\n", 1))
+	if !out.Matched || ex.StatusCode != 302 {
+		t.Fatalf("关闭跟随后应匹配 302: %+v %+v", out.SubRules[0], ex)
 	}
 }
 
-// 校验不仅检查 YAML 结构，也编译每条表达式并指出所在行。
+// 无法加载的规则返回 400，原因与校验一致；不支持的 ssl 类型不会退回 HTTP。
+func TestRunRejectsUnloadableRule(t *testing.T) {
+	yaml := "id: legacy\ninfo:\n  name: legacy\nrules:\n  r0:\n    request:\n      type: ssl\n      host: 127.0.0.1:1\n    expression: response.raw.bcontains(b\"x\")\nexpression: r0()\n"
+	_, err := NewFingerService().Run(context.Background(), &model.RunFingerprintInput{YAML: yaml, Target: "http://127.0.0.1:1", TimeoutSeconds: 1})
+	if _, isBadRequest := err.(response.BadRequestError); !isBadRequest || !strings.Contains(err.Error(), "ssl") {
+		t.Fatalf("应返回说明请求类型的 400 错误: %v", err)
+	}
+}
+
+// 校验不仅检查 YAML 结构，也编译每条表达式并指出字段与所在行。
 func TestValidateReportsExpressionErrors(t *testing.T) {
 	yaml := "id: demo\ninfo:\n  name: demo\nrules:\n  r0:\n    request:\n      method: GET\n      path: /\n    expression: 'response.status == '\n  r1:\n    request:\n      method: GET\n      path: /\n    expression: response.status == 200\nexpression: r0() || r2()\n"
-	out := NewYamlService().Validate(yaml)
-	if out.Valid || len(out.Errors) != 2 || out.Outline == nil {
+	out := NewYAMLService().Validate(yaml)
+	if out.Valid || out.Standard || len(out.Errors) != 2 {
 		t.Fatalf("应报告 r0 与总表达式: %+v", out.Errors)
 	}
-	if out.Errors[0].Line != 9 || !strings.Contains(out.Errors[0].Message, "规则 r0") || strings.Contains(out.Errors[0].Message, "<input>") {
-		t.Fatalf("r0 的错误位置或说明不对: %+v", out.Errors[0])
+	if out.Errors[0].Field != "rules.r0.expression" || out.Errors[0].Line != 9 || out.Errors[0].Code != "expression-compile" {
+		t.Fatalf("r0 的错误位置不对: %+v", out.Errors[0])
 	}
-	if out.Errors[1].Line != 15 || !strings.Contains(out.Errors[1].Message, "总表达式") {
+	if out.Errors[1].Field != "expression" || out.Errors[1].Line != 15 || !strings.Contains(out.Errors[1].Message, "r2") {
 		t.Fatalf("总表达式的错误位置或说明不对: %+v", out.Errors[1])
 	}
-	if out = NewYamlService().Validate(strings.Replace(strings.Replace(yaml, "'response.status == '", "response.status == 302", 1), "r2()", "r1()", 1)); !out.Valid {
+	if out = NewYAMLService().Validate(strings.Replace(strings.Replace(yaml, "'response.status == '", "response.status == 302", 1), "r2()", "r1()", 1)); !out.Valid {
 		t.Fatalf("合法的指纹被报错: %+v", out.Errors)
 	}
 }
@@ -254,10 +313,10 @@ func TestValidateReportsExpressionErrors(t *testing.T) {
 // TLS 指纹变量与其他响应字段一样可以通过校验；拼错的字段仍然报错。
 func TestValidateAcceptsTLSVariables(t *testing.T) {
 	yaml := "id: demo\ninfo:\n  name: demo\nrules:\n  r0:\n    request:\n      method: GET\n      path: /\n    expression: response.tls_version == \"TLS 1.3\" && response.cipher_suite != \"\" && response.ja3s != \"\" && response.jarm == \"\"\nexpression: r0()\n"
-	if out := NewYamlService().Validate(yaml); !out.Valid {
+	if out := NewYAMLService().Validate(yaml); !out.Valid {
 		t.Fatalf("TLS 变量被报错: %+v", out.Errors)
 	}
-	if out := NewYamlService().Validate(strings.Replace(yaml, "response.ja3s", "response.ja3", 1)); out.Valid {
+	if out := NewYAMLService().Validate(strings.Replace(yaml, "response.ja3s", "response.ja3", 1)); out.Valid {
 		t.Fatal("不存在的字段应报错")
 	}
 }
@@ -265,10 +324,10 @@ func TestValidateAcceptsTLSVariables(t *testing.T) {
 // 校验认识指纹标准格式：产品声明与服务声明的问题作为格式提示返回，不影响 Valid。
 func TestValidateReportsStandardFormatWarnings(t *testing.T) {
 	standard := "id: acme-portal\ninfo:\n  name: portal\n  product:\n    id: acme.portal\n    name: Acme Portal\n    category: application\n    identity: product\n    assurance: inferred\n  metadata:\n    owner: {team: a}\nrules:\n  r0:\n    request:\n      method: GET\n      path: /\n    expression: response.status == 200\nexpression: r0()\n"
-	if out := NewYamlService().Validate(standard); !out.Valid || len(out.Errors) != 0 || len(out.Warnings) != 0 {
+	if out := NewYAMLService().Validate(standard); !out.Valid || !out.Standard || len(out.Errors) != 0 || len(out.Warnings) != 0 {
 		t.Fatalf("标准格式不应有错误或提示: %+v", out)
 	}
-	find := func(out *model.ValidateYAMLOutput, field string) *model.YAMLValidationError {
+	find := func(out *model.ValidateYAMLOutput, field string) *model.Diagnostic {
 		for index := range out.Warnings {
 			if out.Warnings[index].Field == field {
 				return &out.Warnings[index]
@@ -276,17 +335,251 @@ func TestValidateReportsStandardFormatWarnings(t *testing.T) {
 		}
 		return nil
 	}
-	out := NewYamlService().Validate(strings.Replace(standard, "category: application", "category: portal", 1))
-	if warning := find(out, "info.product.category"); !out.Valid || warning == nil || warning.Line != 7 || !strings.Contains(warning.Message, "portal") {
+	out := NewYAMLService().Validate(strings.Replace(standard, "category: application", "category: portal", 1))
+	if warning := find(out, "info.product.category"); !out.Valid || out.Standard || warning == nil || warning.Line != 7 || !strings.Contains(warning.Message, "portal") {
 		t.Fatalf("产品分类不合规应提示并定位: %+v", out)
 	}
-	out = NewYamlService().Validate(strings.Replace(strings.Replace(standard, "id: acme-portal", "id: Acme_Portal", 1), "    assurance: inferred\n", "    assurance: verified\n", 1))
+	out = NewYAMLService().Validate(strings.Replace(strings.Replace(standard, "id: acme-portal", "id: Acme_Portal", 1), "    assurance: inferred\n", "    assurance: verified\n", 1))
 	if find(out, "id") == nil || find(out, "info.product.references") == nil {
 		t.Fatalf("规则标识与 verified 缺少参考链接应提示: %+v", out.Warnings)
 	}
 	missing := "id: tcp-rule\ninfo:\n  name: tcp\nrules:\n  r0:\n    request:\n      type: tcp\n      host: 127.0.0.1:22\n    expression: response.raw.bcontains(b\"SSH-\")\nexpression: r0()\n"
-	out = NewYamlService().Validate(missing)
+	out = NewYAMLService().Validate(missing)
 	if !out.Valid || find(out, "info.product") == nil || find(out, "info.services") == nil {
 		t.Fatalf("缺少产品与服务声明应提示: %+v", out.Warnings)
+	}
+	// 规则格式已不再包含 severity 等漏洞模板字段，出现时作为未知键提示。
+	legacy := NewYAMLService().Validate(strings.Replace(standard, "  name: portal\n", "  name: portal\n  severity: high\n", 1))
+	if warning := find(legacy, "info.severity"); !legacy.Valid || warning == nil || warning.Code != "unknown-key" {
+		t.Fatalf("severity 应作为未知键提示: %+v", legacy.Warnings)
+	}
+}
+
+const standardRule = `id: %s
+info:
+  name: %s
+  author: tester
+  description: demo
+  created: 2026/01/01
+  product:
+    id: %s
+    name: %s
+    vendor: Acme
+    category: %s
+    identity: product
+    assurance: inferred
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.status == 200
+expression: r0()
+`
+
+// 指纹目录逐个文件用 SDK 读取元数据与诊断，并报告跨文件的标识重复与产品冲突。
+func TestLibraryCatalogClassifiesRules(t *testing.T) {
+	dir := t.TempDir()
+	write := func(rel, content string) {
+		t.Helper()
+		path := filepath.Join(dir, filepath.FromSlash(rel))
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("application/acme-portal.yaml", fmt.Sprintf(standardRule, "acme-portal", "Acme Portal", "acme.portal", "Acme Portal", "application"))
+	write("application/acme-portal-login.yaml", fmt.Sprintf(standardRule, "acme-portal-login", "Acme Portal 登录页", "acme.portal", "Acme 门户", "application"))
+	write("cms/copy.yml", fmt.Sprintf(standardRule, "acme-portal", "副本", "acme.cms", "Acme CMS", "cms"))
+	write("broken.yaml", "id: broken\nrules: [\n")
+	write("legacy.yaml", "id: legacy\ninfo:\n  name: legacy\nrules:\n  r0:\n    request:\n      type: ssl\n    expression: \"true\"\nexpression: r0()\n")
+	write(".git/hooks.yaml", "id: hidden\n")
+	write("application/.gxx-temp.yaml", "id: temp\n")
+	write("notes.txt", "not a rule")
+
+	catalog, err := NewLibraryService().Catalog(context.Background(), dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	paths := make([]string, 0, len(catalog.Files))
+	for _, file := range catalog.Files {
+		paths = append(paths, file.RelPath)
+	}
+	if want := []string{"application/acme-portal-login.yaml", "application/acme-portal.yaml", "broken.yaml", "cms/copy.yml", "legacy.yaml"}; !slices.Equal(paths, want) {
+		t.Fatalf("列出的文件 = %v，期望 %v", paths, want)
+	}
+	portal := catalog.Files[1]
+	if portal.Rule == nil || portal.Rule.Product == nil || portal.Rule.Product.Vendor != "Acme" || portal.Rule.Product.Category != "application" ||
+		portal.Rule.Transport != "http" || !slices.Equal(portal.Rule.SubRules, []string{"r0"}) || len(portal.Errors) != 0 || len(portal.Warnings) != 0 {
+		t.Fatalf("标准规则的元数据不对: %+v", portal)
+	}
+	if broken := catalog.Files[2]; broken.Rule != nil || len(broken.Errors) == 0 || broken.Errors[0].Code != "yaml" {
+		t.Fatalf("无法解析的文件应只有错误: %+v", broken)
+	}
+	if legacy := catalog.Files[4]; legacy.Rule != nil || len(legacy.Errors) == 0 || !strings.Contains(legacy.Errors[0].Message, "ssl") {
+		t.Fatalf("不支持的请求类型应报告错误: %+v", legacy)
+	}
+	codes := map[string]int{}
+	for _, issue := range catalog.Issues {
+		codes[issue.Code]++
+	}
+	if codes["duplicate-id"] != 1 || codes["product-conflict"] != 1 {
+		t.Fatalf("应报告一处标识重复与一处产品冲突: %+v", catalog.Issues)
+	}
+}
+
+// 系统对话框选择的文件登记其目录后可以读写；未登记的目录仍然拒绝。
+func TestAllowFileRegistersDirectory(t *testing.T) {
+	s := NewLibraryService()
+	dir := t.TempDir()
+	path := filepath.Join(dir, "picked.yaml")
+	if err := os.WriteFile(path, []byte("id: picked\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.Load(path); err == nil {
+		t.Fatal("未登记的目录被读取")
+	}
+	if err := s.AllowFile(filepath.Join(dir, "picked.txt")); err == nil {
+		t.Fatal("非 YAML 文件被登记")
+	}
+	if err := s.AllowFile(path); err != nil {
+		t.Fatal(err)
+	}
+	if loaded, err := s.Load(path); err != nil || loaded.Content != "id: picked\n" {
+		t.Fatalf("%+v %v", loaded, err)
+	}
+	if err := s.Save(&model.SaveYAMLInput{Path: filepath.Join(dir, "sub", "new.yaml"), Content: "id: new\n"}); err != nil {
+		t.Fatal(err)
+	}
+	// 引擎无法加载的规则不写入。
+	if err := s.Save(&model.SaveYAMLInput{Path: path, Content: "rules:\n  r0:\n    request:\n      type: tls\n    expression: \"true\"\n"}); err == nil {
+		t.Fatal("不支持的请求类型被保存")
+	}
+}
+
+// 前端启动时恢复上次的目录：登记后可以读写，不存在的目录报错，空值使用默认目录。
+func TestOpenRootRestoresDirectory(t *testing.T) {
+	s := NewLibraryService()
+	dir := t.TempDir()
+	path := filepath.Join(dir, "a.yaml")
+	if err := s.Save(&model.SaveYAMLInput{Path: path, Content: "id: a\n"}); err == nil {
+		t.Fatal("未登记的目录被写入")
+	}
+	if got, err := s.OpenRoot(dir); err != nil || got != dir {
+		t.Fatalf("%q %v", got, err)
+	}
+	if err := s.Save(&model.SaveYAMLInput{Path: path, Content: "id: a\n"}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.OpenRoot(filepath.Join(dir, "missing")); err == nil {
+		t.Fatal("不存在的目录被登记")
+	}
+	if _, err := s.OpenRoot(path); err == nil {
+		t.Fatal("文件被当作目录登记")
+	}
+}
+
+// 二进制响应以十六进制转储展示，文本原样展示。
+func TestDisplayBody(t *testing.T) {
+	if got := displayBody([]byte("SSH-2.0-OpenSSH_9.6\r\n")); got != "SSH-2.0-OpenSSH_9.6\r\n" {
+		t.Fatalf("文本被转换: %q", got)
+	}
+	if got := displayBody([]byte{0x12, 0x34, 0x81, 0x80, 0x00, 0x01}); !strings.HasPrefix(got, "00000000  12 34 81 80 00 01") {
+		t.Fatalf("二进制应显示为十六进制: %q", got)
+	}
+}
+
+// 请求报文包含请求正文；TCP 规则的请求是写入连接的数据（二进制以十六进制转储展示）。
+func TestRunShowsRequestBody(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { fmt.Fprint(w, "ok") }))
+	defer server.Close()
+	listener, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer listener.Close()
+	go func() {
+		for {
+			conn, err := listener.Accept()
+			if err != nil {
+				return
+			}
+			go func() {
+				defer conn.Close()
+				buffer := make([]byte, 64)
+				if _, err := conn.Read(buffer); err == nil {
+					_, _ = conn.Write([]byte("PONG"))
+				}
+			}()
+		}
+	}()
+	run := func(request, expression string) model.Exchange {
+		t.Helper()
+		yaml := "id: demo\ninfo:\n  name: demo\nrules:\n  r0:\n    request:\n" + request + "    expression: " + expression + "\nexpression: r0()\n"
+		out, err := NewFingerService().Run(context.Background(), &model.RunFingerprintInput{YAML: yaml, Target: server.URL, TimeoutSeconds: 3})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !out.Matched || len(out.SubRules) != 1 || len(out.SubRules[0].Exchanges) != 1 {
+			t.Fatalf("运行结果: %+v", out)
+		}
+		sequence := out.SubRules[0].Exchanges[0]
+		index := slices.IndexFunc(out.Exchanges, func(ex model.Exchange) bool { return ex.Sequence == sequence })
+		return out.Exchanges[index]
+	}
+	ex := run("      method: POST\n      path: /login\n      body: \"user=admin&pass=x\"\n", "response.status == 200")
+	if !strings.HasPrefix(ex.RequestRaw, "POST /login HTTP/1.1\r\n") || !strings.HasSuffix(ex.RequestRaw, "\r\n\r\nuser=admin&pass=x") || ex.RequestBodyTruncated {
+		t.Fatalf("HTTP 请求报文: %q", ex.RequestRaw)
+	}
+	port := listener.Addr().(*net.TCPAddr).Port
+	ex = run(fmt.Sprintf("      type: tcp\n      host: \"127.0.0.1:%d\"\n      data: \"0001ff\"\n      data-type: hex\n", port), `response.raw.bcontains(b"PONG")`)
+	if !strings.HasPrefix(ex.RequestRaw, "00000000  00 01 ff") || ex.ResponseRaw != "PONG" {
+		t.Fatalf("TCP 请求与响应: %q %q", ex.RequestRaw, ex.ResponseRaw)
+	}
+}
+
+// 请求测试经 SDK 发送：返回标题、Server、按服务器顺序的响应头与实际发出的请求报文（含请求体）。
+func TestRequestSendsThroughSDK(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Server", "nginx")
+		w.Header().Set("Content-Type", "text/html")
+		body := make([]byte, r.ContentLength)
+		_, _ = io.ReadFull(r.Body, body)
+		fmt.Fprintf(w, "<title>%s %s</title>", r.Method, body)
+	}))
+	defer server.Close()
+	host := strings.TrimPrefix(server.URL, "http://")
+	out, err := NewRequestService().Send(context.Background(), &model.SendRequestInput{Mode: model.RequestModeURL, Target: host + "/login", Method: "POST", Body: "user=admin", Headers: map[string]string{"X-Test": "1"}, TimeoutSeconds: 3})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if out.Status != 200 || out.StatusText != "200 OK" || out.Title != "POST user=admin" || out.Server != "nginx" || !strings.HasPrefix(out.RawHeader, "HTTP/1.1 200 OK\r\n") || out.FinalURL != server.URL+"/login" {
+		t.Fatalf("%+v", out)
+	}
+	if !strings.HasPrefix(out.RequestRaw, "POST /login HTTP/1.1\r\n") || !strings.Contains(out.RequestRaw, "X-Test: 1\r\n") || !strings.HasSuffix(out.RequestRaw, "\r\n\r\nuser=admin") {
+		t.Fatalf("请求报文: %q", out.RequestRaw)
+	}
+	raw, err := NewRequestService().Send(context.Background(), &model.SendRequestInput{Mode: model.RequestModeRaw, Raw: "PUT /raw HTTP/1.1\nHost: " + host + "\n\npayload", TimeoutSeconds: 3})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if raw.Title != "PUT payload" || !strings.HasPrefix(raw.RequestRaw, "PUT /raw HTTP/1.1\r\n") {
+		t.Fatalf("Raw: %+v", raw)
+	}
+	if _, err := NewRequestService().Send(context.Background(), &model.SendRequestInput{Mode: model.RequestModeURL, Target: "ftp://example.com"}); err == nil {
+		t.Fatal("非 http(s) 地址应报错")
+	}
+}
+
+// 报文头按给出的顺序写出并保留名称的大小写；没有列出的头按名称顺序写在最后。
+func TestWriteHeadersKeepsOrderAndCase(t *testing.T) {
+	var b strings.Builder
+	header := http.Header{"x-b": {"2"}, "X-A": {"1"}, "Set-Cookie": {"a=1", "b=2"}, "Zed": {"z"}}
+	writeHeaders(&b, header, []string{"x-b", "x-a", "Set-Cookie", "Set-Cookie"})
+	want := "x-b: 2\r\nx-a: 1\r\nSet-Cookie: a=1\r\nSet-Cookie: b=2\r\nZed: z\r\n"
+	if b.String() != want {
+		t.Fatalf("%q", b.String())
 	}
 }

@@ -5,11 +5,13 @@
  * - **单例 axios**：所有领域模块共享同一个 `apiClient`（共用 interceptor / 默认 timeout）。
  * - **统一响应**：后端 `{code, message, data}` 结构由响应拦截器解构，业务错误抛 {@link APIClientError}。
  * - **相对路径 baseURL**：dev 走 vite proxy，prod 走 Wails AssetServer fallback；无固定端口耦合。
+ * - **访问令牌**：桌面窗口由 Go 端绑定提供，开发模式取 VITE_GXX_IDE_TOKEN，见 `@/utils/desktop`。
  * - **AbortSignal 支持**：所有 helper 接受 `RequestOptions.signal`，调用方可在新请求到来时
  *   `controller.abort()` 旧请求，避免响应竞态覆盖结果。
  */
 import axios, { type AxiosInstance, AxiosError, type AxiosRequestConfig } from 'axios'
 import type { APIResponse } from '@/types/api'
+import { apiToken } from '@/utils/desktop'
 
 const API_BASE = ''
 
@@ -48,8 +50,7 @@ function createClient(): AxiosInstance {
   })
 
   instance.interceptors.request.use(async (config) => {
-    const bridge = (window as Window & { go?: { main?: { APISession?: { Token(): Promise<string> } } } }).go?.main?.APISession
-    const token = bridge ? await bridge.Token() : import.meta.env.VITE_GXX_IDE_TOKEN
+    const token = await apiToken()
     if (token) config.headers.set('Authorization', `Bearer ${token}`)
     return config
   })

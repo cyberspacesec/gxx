@@ -1,31 +1,32 @@
 import { getJSON, postJSON, deleteJSON, type RequestOptions } from './client'
-import type { FingerFileMeta } from '@/types/api'
+import type { LibraryCatalog, LoadYAMLOutput, OpenLibraryInput, PathOutput, SaveYAMLInput } from '@/types/api'
 
-/** 默认指纹库目录路径（与主项目 fingerYaml/ 对齐）。 */
+/** 默认指纹库目录（与主项目 fingerYaml/ 对齐）。 */
 export function defaultLibraryDir(options?: RequestOptions) {
-  return getJSON<{ path: string }>('/api/v1/library/default', undefined, options)
+  return getJSON<PathOutput>('/api/v1/library/default', undefined, options)
 }
 
-/** 列出指纹库下所有 .yaml/.yml 文件元信息（可选 outline）。 */
-export function listLibrary(rootDir: string, includeOutline = true, options?: RequestOptions) {
-  return getJSON<FingerFileMeta[]>('/api/v1/library/list', { rootDir, includeOutline }, options)
+/** 登记指纹目录并返回绝对路径（不读取规则）；rootDir 为空时为默认目录。 */
+export function openLibraryRoot(rootDir: string, options?: RequestOptions) {
+  return postJSON<OpenLibraryInput, PathOutput>('/api/v1/library/open', { rootDir }, options)
 }
 
-/** 加载单个指纹文件内容。 */
+/** 列出指纹目录下的全部规则：每个文件的规则元数据、诊断，以及跨文件的问题。 */
+export function listLibrary(rootDir: string, options?: RequestOptions) {
+  return getJSON<LibraryCatalog>('/api/v1/library/list', { rootDir }, options)
+}
+
+/** 读取指纹文件；文件须位于已选择的目录内。 */
 export function loadYAML(path: string, options?: RequestOptions) {
-  return getJSON<{ path: string; content: string }>('/api/v1/library/load', { path }, options)
+  return getJSON<LoadYAMLOutput>('/api/v1/library/load', { path }, options)
 }
 
-/** 保存指纹文件内容（后端会先校验 YAML 合法性）。 */
+/** 保存指纹文件；引擎无法加载的内容不会写入。 */
 export function saveYAML(path: string, content: string, options?: RequestOptions) {
-  return postJSON<{ path: string; content: string }, { path: string }>(
-    '/api/v1/library/save',
-    { path, content },
-    options,
-  )
+  return postJSON<SaveYAMLInput, PathOutput>('/api/v1/library/save', { path, content }, options)
 }
 
-/** 删除指纹文件（后端会校验路径在指纹库下）。 */
+/** 删除指纹文件。 */
 export function deleteYAML(path: string, options?: RequestOptions) {
-  return deleteJSON<{ path: string }>('/api/v1/library/delete', { path }, options)
+  return deleteJSON<PathOutput>('/api/v1/library/delete', { path }, options)
 }

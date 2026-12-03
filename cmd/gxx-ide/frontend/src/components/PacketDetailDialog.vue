@@ -12,9 +12,11 @@
  * 避免在 Wails WebView 中产生硬边阴影。
  */
 import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, ref, watch } from 'vue'
-import { httpBodyWordWrap, pickHttpRawLanguage } from '@/composables/httpLanguage'
+import { httpBodyWordWrap, pickHttpRawLanguage } from '@/utils/httpLanguage'
+import { copyText } from '@/utils/desktop'
+import { useToast } from '@/composables/useToast'
 
-const MonacoYamlEditor = defineAsyncComponent(() => import('@/components/MonacoYamlEditor.vue'))
+const CodeEditor = defineAsyncComponent(() => import('@/components/CodeEditor.vue'))
 
 /** 单个字段在 schema 中的描述。 */
 export interface FieldDoc {
@@ -53,6 +55,17 @@ watch(
 )
 
 const rawText = computed(() => props.raw ?? '')
+
+const toast = useToast()
+
+async function copyRaw() {
+  try {
+    await copyText(rawText.value)
+    toast.show('已复制数据包')
+  } catch (err) {
+    toast.show((err as Error).message, 'err')
+  }
+}
 
 const rawLanguage = computed(() => pickHttpRawLanguage(rawText.value))
 
@@ -111,6 +124,7 @@ onBeforeUnmount(() => {
               <strong>{{ title }}</strong>
               <span v-if="subtitle" class="muted">{{ subtitle }}</span>
             </div>
+            <button v-if="rawText" type="button" class="btn btn-small" @click="copyRaw">复制</button>
             <button ref="closeBtnRef" type="button" class="btn btn-small" @click="emit('close')">关闭</button>
           </header>
 
@@ -137,7 +151,7 @@ onBeforeUnmount(() => {
 
           <section class="dialog-body">
             <div v-if="activeTab === 'raw'" class="raw-editor">
-              <MonacoYamlEditor
+              <CodeEditor
                 v-if="rawText"
                 :key="`packet-${packetKind ?? 'generic'}`"
                 :model-value="rawText"

@@ -1,25 +1,19 @@
 <script setup lang="ts">
 /**
- * Monaco 编辑器统一封装（YAML / CEL / HTTP / 其它静态语言）。
+ * Monaco 编辑器封装，承载全部代码编辑与展示场景（YAML / CEL / HTTP 报文等）。
  *
- * 命名沿用 `MonacoYamlEditor` 是历史遗留：实际承载所有 Monaco 使用场景。
- * 通过 `language` prop 切换语言，HTTP 报文场景会同时切换到自定义主题 `gxx-http`，
- * 让 method/header/status 等 token 拿到独立配色。
+ * - `language` 切换语言，HTTP 报文使用 Shiki 的 TextMate 高亮；
+ * - `markers` 把校验诊断显示为行内波浪线（错误为红色，格式提示为黄色）；
+ * - 通过 ref 调用 `revealLine` 跳转到诊断所在行。
  */
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import * as monaco from 'monaco-editor/editor/editor.api'
-import { setupMonaco } from '@/composables/monaco'
+import { setupMonaco } from '@/utils/monaco'
 import { isDark } from '@/composables/useTheme'
+import type { EditorMarker } from '@/types/editor'
 
 /** 支持的编辑器语言。`http` 用于 HTTP 报文高亮（请求 / 响应均适用）。 */
-export type SupportedLanguage =
-  | 'yaml'
-  | 'cel'
-  | 'plaintext'
-  | 'html'
-  | 'json'
-  | 'xml'
-  | 'http'
+export type SupportedLanguage = 'yaml' | 'cel' | 'plaintext' | 'html' | 'json' | 'xml' | 'http'
 
 const props = withDefaults(
   defineProps<{
@@ -30,6 +24,7 @@ const props = withDefaults(
     wordWrap?: 'on' | 'off'
     /** Tab 切换时传入新 key，仅此时滚到顶部 */
     resetScrollKey?: string | number
+    markers?: EditorMarker[]
   }>(),
   {
     language: 'yaml',
@@ -37,6 +32,7 @@ const props = withDefaults(
     minHeight: 240,
     wordWrap: 'on',
     resetScrollKey: undefined,
+    markers: () => [],
   },
 )
 
@@ -53,6 +49,38 @@ function revealTop() {
   editor.setScrollTop(0)
   editor.setScrollLeft(0)
   editor.revealLineNearTop(1, monaco.editor.ScrollType.Immediate)
+}
+
+/** 跳转到 line 行并把光标放到 column 列。 */
+function revealLine(line: number, column = 1) {
+  if (!editor || line < 1) return
+  editor.revealLineInCenter(line)
+  editor.setPosition({ lineNumber: line, column: Math.max(column, 1) })
+  editor.focus()
+}
+
+defineExpose({ revealLine })
+
+function applyMarkers() {
+  const model = editor?.getModel()
+  if (!model) return
+  const lineCount = model.getLineCount()
+  monaco.editor.setModelMarkers(
+    model,
+    'gxx-validate',
+    props.markers.map((m) => {
+      const line = Math.min(Math.max(m.line, 1), lineCount)
+      const startColumn = Math.max(m.column, 1)
+      return {
+        startLineNumber: line,
+        startColumn,
+        endLineNumber: line,
+        endColumn: Math.max(model.getLineMaxColumn(line), startColumn + 1),
+        message: m.message,
+        severity: m.severity === 'error' ? monaco.MarkerSeverity.Error : monaco.MarkerSeverity.Warning,
+      }
+    }),
+  )
 }
 
 function createEditor() {
@@ -88,6 +116,7 @@ function createEditor() {
     const v = editor.getValue()
     if (v !== props.modelValue) emit('update:modelValue', v)
   })
+  applyMarkers()
   requestAnimationFrame(revealTop)
 }
 
@@ -100,25 +129,40 @@ onMounted(async () => {
   }
 })
 
-watch(() => props.modelValue, (v) => {
-  if (editor && editor.getValue() !== v) {
-    editor.setValue(v)
-  }
-})
+watch(
+  () => props.modelValue,
+  (v) => {
+    if (editor && editor.getValue() !== v) {
+      editor.setValue(v)
+      applyMarkers()
+    }
+  },
+)
 
-watch(() => props.language, (lang) => {
-  if (!editor) return
-  const model = editor.getModel()
-  if (model) monaco.editor.setModelLanguage(model, lang ?? 'yaml')
-})
+watch(
+  () => props.language,
+  (lang) => {
+    const model = editor?.getModel()
+    if (model) monaco.editor.setModelLanguage(model, lang ?? 'yaml')
+  },
+)
 
-watch(() => props.wordWrap, (wrap) => {
-  editor?.updateOptions({ wordWrap: wrap })
-})
+watch(
+  () => props.wordWrap,
+  (wrap) => editor?.updateOptions({ wordWrap: wrap }),
+)
 
-watch(() => props.resetScrollKey, () => {
-  requestAnimationFrame(revealTop)
-})
+watch(
+  () => props.readonly,
+  (readOnly) => editor?.updateOptions({ readOnly }),
+)
+
+watch(() => props.markers, applyMarkers, { deep: true })
+
+watch(
+  () => props.resetScrollKey,
+  () => requestAnimationFrame(revealTop),
+)
 
 onBeforeUnmount(() => {
   resizeObserver?.disconnect()
@@ -129,11 +173,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div
-    ref="container"
-    class="monaco-host"
-    :style="{ minHeight: `${minHeight ?? 240}px` }"
-  />
+  <div ref="container" class="monaco-host" :style="{ minHeight: `${minHeight ?? 240}px` }" />
 </template>
 
 <style scoped>
