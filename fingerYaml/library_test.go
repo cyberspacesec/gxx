@@ -117,7 +117,7 @@ func readCSV(t *testing.T, name string) [][]string {
 }
 
 // 标识对照表覆盖全部 2,349 条旧规则：每条现有规则恰好由一条 renamed 记录对应，被合并的规则
-// 指向保留规则，旧标识与旧路径不重复；核对表与对照表逐行对应，产品信息与规则声明一致。
+// 指向保留规则，旧标识与旧路径不重复；核对表与对照表逐行对应，产品信息与规则声明一致，每行写有归属依据。
 func TestBuiltinLibraryIDMapCoversAllOldRules(t *testing.T) {
 	rules := builtinRules(t)
 	idMap := readCSV(t, "指纹标识对照表.csv")
@@ -162,7 +162,7 @@ func TestBuiltinLibraryIDMapCoversAllOldRules(t *testing.T) {
 	}
 
 	review := readCSV(t, "指纹核对表.csv")
-	if !slices.Equal(review[0], []string{"old_id", "new_id", "product_id", "product_name", "vendor", "category", "identity", "assurance", "confidence", "doubt"}) {
+	if !slices.Equal(review[0], []string{"old_id", "new_id", "product_id", "product_name", "vendor", "category", "identity", "assurance", "confidence", "doubt", "basis"}) {
 		t.Fatalf("核对表表头不符: %v", review[0])
 	}
 	if len(review) != len(idMap) {
@@ -171,7 +171,8 @@ func TestBuiltinLibraryIDMapCoversAllOldRules(t *testing.T) {
 	for index, row := range review[1:] {
 		product := rules[row[1]].Info.Product
 		if row[0] != rows[index][0] || row[1] != rows[index][2] || row[2] != product.ID || row[3] != product.Name || row[4] != product.Vendor ||
-			row[5] != product.Category || row[6] != product.Identity || row[7] != product.Assurance || !slices.Contains([]string{"high", "medium", "low"}, row[8]) {
+			row[5] != product.Category || row[6] != product.Identity || row[7] != product.Assurance || !slices.Contains([]string{"high", "medium", "low"}, row[8]) ||
+			strings.TrimSpace(row[10]) == "" {
 			t.Fatalf("核对表第 %d 行与规则不一致: %v", index+2, row)
 		}
 	}
