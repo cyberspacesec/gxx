@@ -92,6 +92,9 @@ func main() {
 | `(*Engine).RuleCatalog(ctx) ([]RuleMetadata, error)` | 全部规则来源、产品与服务声明、检测条件与质量缺项 |
 | `ProductCatalog() ([]ProductDefinition, error)` | 内置产品目录的独立副本，由内置规则的产品声明生成 |
 | `ValidateRule(content []byte, opts ValidateOptions) []Diagnostic` | 不发请求校验一条规则，结论与 `NewEngine` 加载一致 |
+| `InspectRule(content []byte, opts ValidateOptions) RuleInspection` | 不创建 Engine，校验一条规则并返回与 `RuleCatalog` 相同的元数据 |
+| `EvaluateExpression(ctx, in ExpressionInput) (ExpressionResult, error)` | 不发请求，在给定的请求、响应与变量上求值一个 CEL 表达式，环境与扫描相同 |
+| `SendRequest(ctx, req HTTPRequest, opts RequestOptions) (*HTTPResponse, error)` | 不需要 Engine 与规则，按规则请求的方式发送一次 HTTP / Raw 请求，提取标题、Server、证书、TLS 与图标哈希 |
 | `(*Engine).PoolStats() PoolStats` | 规则池统计快照 |
 | `(*Engine).IsClosed() bool` | 引擎是否已 Close |
 | `(*Engine).Close() error` | 释放所有资源（线程安全，可重复调用） |
@@ -148,15 +151,17 @@ func main() {
 
 ```go
 var (
-    ErrEmptyTarget       error // 目标 URL 为空
-    ErrEngineClosed      error // 引擎已 Close
-    ErrEngineNotReady    error // 引擎未就绪
-    ErrFingerNotLoaded   error // 指纹库未加载
-    ErrScanFailed        error // 扫描失败
-    ErrInvalidOption     error // 选项参数非法
-    ErrEmptyResult       error // 空结果
-    ErrLoadFinger        error // 指纹加载失败
-    ErrRulePolicy        error // 规则违反 WithRulePolicy；errors.As 取 *RulePolicyError
+    ErrEmptyTarget            error // 目标 URL 为空
+    ErrEngineClosed           error // 引擎已 Close
+    ErrEngineNotReady         error // 引擎未就绪
+    ErrFingerNotLoaded        error // 指纹库未加载
+    ErrScanFailed             error // 扫描失败
+    ErrInvalidOption          error // 选项参数非法
+    ErrEmptyResult            error // 空结果
+    ErrLoadFinger             error // 指纹加载失败
+    ErrRulePolicy             error // 规则违反 WithRulePolicy；errors.As 取 *RulePolicyError
+    ErrInvalidRequest         error // SendRequest 的输入无效（URL 不是 http / https 地址、选项非法）
+    ErrInvalidExpressionInput error // EvaluateExpression 的输入无效（表达式为空、地址无法解析、变量不受支持）
 )
 ```
 
@@ -240,7 +245,6 @@ type FingerInfo struct {
     ID                 string         `json:"id"`
     Name               string         `json:"name"`
     Author             string         `json:"author,omitempty"`
-    Severity           string         `json:"severity,omitempty"`
     Description        string         `json:"description,omitempty"`
     Tags               []string       `json:"tags,omitempty"`
     Vendor             string         `json:"vendor,omitempty"`
@@ -425,27 +429,32 @@ type EvaluationFailure struct {
 
 ```go
 type Exchange struct {
-    Sequence            int         // 按回调顺序从 1 递增
-    Kind                RequestKind // http raw tcp udp icon resource tls
-    RuleID, SubRule     string      // 规则请求时为所属规则
-    Method, URL         string
-    Redirect            bool
-    StatusCode          int
-    RequestHeader       http.Header
-    ResponseHeader      http.Header
-    ResponseHeaderOrder []string
-    ResponseBody        []byte      // 前 MaxBody 字节
-    BodyTruncated       bool
-    BodyBytes           int64       // 实际读取的完整正文字节数（经分块与压缩解码）
-    BodySHA256          string      // 实际读取的完整正文的摘要
-    Certificates        []*x509.Certificate
-    Latency             time.Duration
-    Cached              bool        // 规则复用了本次扫描已有的响应
-    Err                 error
+    Sequence             int         // 按回调顺序从 1 递增
+    Kind                 RequestKind // http raw tcp udp icon resource tls
+    RuleID, SubRule      string      // 规则请求时为所属规则
+    Method, URL          string
+    Redirect             bool
+    StatusCode           int
+    RequestHeader        http.Header
+    RequestHeaderOrder   []string    // Raw 请求实际发送请求头的顺序（每行一项），其他请求为空
+    RequestBody          []byte      // 请求正文的前 MaxBody 字节
+    RequestBodyTruncated bool
+    ResponseHeader       http.Header
+    ResponseHeaderOrder  []string
+    ResponseBody         []byte      // 响应正文的前 MaxBody 字节
+    BodyTruncated        bool
+    BodyBytes            int64       // 实际读取的完整响应正文字节数（经分块与压缩解码）
+    BodySHA256           string      // 实际读取的完整响应正文的摘要
+    Certificates         []*x509.Certificate
+    Latency              time.Duration
+    Cached               bool        // 规则复用了本次扫描已有的响应
+    Err                  error
 }
 
 type ExchangeLimits struct{ MaxBody, MaxHeader, MaxExchanges int } // 零值取 64 KiB / 64 KiB / 10000
 ```
+
+`RequestBody` 是发出的请求正文：HTTP 请求（含 307 / 308 跳转后重发的正文）、Raw 报文的请求体、TCP / UDP 规则写入连接的数据（`data-type: hex` 时为解码后的字节）、TLS 探测的 ClientHello。`MaxBody` 分别限制请求正文与响应正文；正文超过上限时 `RequestBodyTruncated` 为 `true`，`MaxBody` 为负数时不复制正文，有正文的记录标记截断。
 
 回调在发出请求的协程中串行执行，应尽快返回；记录中的切片与映射只读，多条记录可能共用同一份数据，需要保留时自行复制。并发的多次扫描各自回调，互不串扰。
 
@@ -470,7 +479,7 @@ type SubRuleDebug struct {
 
 入口跳转链上有多页时，`SubRules` 描述决定结果的那次评估：命中的那一页，未命中时为最后一页。调试总是采集证据，结果不交给 Writer。
 
-### RulePolicy / ValidateRule
+### RulePolicy / ValidateRule / InspectRule
 
 ```go
 type RulePolicy struct {
@@ -495,7 +504,93 @@ type Diagnostic struct {
 
 `RulePolicy` 的零值表示不限制；任一字段非零时策略生效，未允许的能力一律拒绝。只允许 HTTP 写成 `RulePolicy{AllowTypes: []string{"http"}}`；允许全部类型但禁止 Raw、反连与 sleep 写成 `RulePolicy{AllowTypes: []string{"http", "tcp", "udp"}}`。加载与 `LoadFingerOptions` 重新加载时检查，内置规则库同样受检查。
 
-`ValidateRule` 不发请求。非严格模式下存在 `error` 当且仅当使用同样 `Policy` 的 `NewEngine` 拒绝加载这条规则（YAML 无法解析、不支持的请求类型、违反规则策略）；其余问题为 `warning`。严格模式把未知键（`info.metadata` 内部除外）、缺少 `id` / `info.name` / 子规则 / 总表达式、规则标识不合规、缺少或不合规的产品声明、TCP/UDP 规则缺少服务声明、表达式无法编译也报告为 `error`。`Code` 取值：`yaml`、`unknown-key`、`missing-id`、`invalid-id`、`missing-name`、`missing-product`、`invalid-product`、`missing-services`、`invalid-service`、`missing-rules`、`missing-expression`、`expression-compile`、`policy-type`、`policy-raw`、`policy-reverse`、`policy-sleep`、`policy-sub-rules`。`Field` 是字段路径，列表项用序号表示，如 `info.product.tags.1`、`info.services.0.ports`。规则集级的检查（规则数上限、同一产品声明一致）不适用于单条规则。
+`ValidateRule` 不发请求。非严格模式下存在 `error` 当且仅当使用同样 `Policy` 的 `NewEngine` 拒绝加载这条规则（YAML 无法解析、不支持的请求类型、违反规则策略）；其余问题为 `warning`。严格模式把未知键（`info.metadata` 内部除外）、缺少 `id` / `info.name` / 子规则 / 总表达式、规则标识不合规、缺少或不合规的产品声明、TCP/UDP 规则缺少服务声明、表达式无法编译也报告为 `error`。规则格式已不包含的 `info.severity`、`affected`、`solutions`、`classification`、根级 `transport` 与 `payloads` 报告为 `unknown-key`。`Code` 取值：`yaml`、`unknown-key`、`missing-id`、`invalid-id`、`missing-name`、`missing-product`、`invalid-product`、`missing-services`、`invalid-service`、`missing-rules`、`missing-expression`、`expression-compile`、`policy-type`、`policy-raw`、`policy-reverse`、`policy-sleep`、`policy-sub-rules`。`Field` 是字段路径，列表项用序号表示，如 `info.product.tags.1`、`info.services.0.ports`。规则集级的检查（规则数上限、同一产品声明一致）不适用于单条规则。
+
+```go
+type RuleInspection struct {
+    Metadata    *RuleMetadata // nil：同样 Policy 的 NewEngine 会拒绝加载
+    Diagnostics []Diagnostic  // 与 ValidateRule(content, opts) 相同
+}
+```
+
+`InspectRule` 不创建 Engine、不发请求，返回与 `RuleCatalog` 相同的元数据：规则自带的产品声明、按规则标识与内容摘要匹配的内置专项样本记录、待补充数据项。适合逐个文件检查规则目录，单个文件无法加载不影响其他文件；跨规则的检查（同一产品声明一致、规则数上限）需要整体加载。它不应用 `WithProductCatalog`、`WithRuleAssessments` 与 `WithRuleSourceVersion`，`Source.Path` 与 `Source.Version` 为空。
+
+### EvaluateExpression
+
+```go
+type ExpressionInput struct {
+    Expression string
+    Request    *ExpressionRequest  // nil：request 的字段取零值
+    Response   *ExpressionResponse // nil：response 的字段取零值
+    Variables  map[string]any      // set / output 中的变量：string bool int int64 float64 []byte []string map[string]string
+}
+
+type ExpressionRequest struct {
+    URL, Method string // Method 默认 GET
+    Header      http.Header
+    Body        []byte
+}
+
+type ExpressionResponse struct {
+    URL         string
+    Status      int         // 0 表示 TCP / UDP 响应，只使用 Raw 与 TLS、JARM 字段
+    Header      http.Header
+    HeaderOrder []string    // 响应头按服务器发送的顺序，每行一项（同 Exchange.ResponseHeaderOrder），决定 raw_header 的行序
+    Body        []byte
+    Raw         []byte      // TCP / UDP 读到的数据
+    Latency     time.Duration
+    IconHash, TLSVersion, CipherSuite, JA3S, JARM string
+}
+
+type ExpressionResult struct {
+    Value             any    // bool int64 uint64 float64 string []byte []any map[string]any；null 为 nil
+    Type              string // CEL 类型名
+    Evidence          []MatchEvidence
+    EvidenceTruncated bool
+}
+```
+
+`EvaluateExpression` 使用与扫描相同的 CEL 环境与自定义函数，`request`、`response` 的派生字段按扫描的方式生成：`headers` 的键为小写、同名的多个值以 `, ` 连接，`content_type` 取 `Content-Type`，`raw_header` 是状态行与按 `HeaderOrder` 顺序写出的响应头（以 `\n` 分隔，多值头各占一行），`raw` 是 `raw_header`、空行与正文；HTML 正文按声明的字符集转为 UTF-8。用 `ScanObserver` 记录的 `Exchange` 填写 `ExpressionResponse`（`URL`、`StatusCode`、`ResponseHeader`、`ResponseHeaderOrder`、`ResponseBody`），可以离线复现规则在该响应上的结论；`ResponseBody` 超过 `MaxBody` 时只有前面的部分。对象类型的结果（如 `response.url`）转为字段名到值的映射，`Evidence` 与扫描的命中证据相同。表达式无法编译或运行出错时返回 CEL 的错误。
+
+### SendRequest
+
+```go
+type HTTPRequest struct {
+    URL             string
+    Method          string            // 默认 GET；Raw 不为空时取报文中的方法
+    Header          map[string]string // 覆盖同名的默认请求头或报文中的请求头
+    Body            string
+    Raw             string            // 原始 HTTP 报文，发往 URL 的主机
+    FollowRedirects bool
+}
+
+type RequestOptions struct {
+    Proxy              string
+    Timeout            time.Duration // 每次连接与请求的超时，默认 10 秒
+    InsecureSkipVerify bool
+    BodyLimit          int64         // 响应正文的读取上限，默认 512 KiB
+    NetworkPolicy      NetworkPolicy
+}
+
+type HTTPResponse struct {
+    URL           string      // 最终地址
+    StatusCode    int
+    Status, Proto string      // "200 OK"、"HTTP/1.1"
+    Header        http.Header
+    HeaderOrder   []string    // 每行响应头一项，按服务器发送的顺序
+    Body          []byte      // 解码分块与压缩后的正文，前 BodyLimit 字节
+    BodyTruncated bool
+    Title         string
+    Server        *ServerInfo
+    Certs         []CertInfo
+    TLS           *TLSInfo
+    IconHash      string      // HTML 页面图标的 mmh3，与 response.icon_hash 相同；没有可用的图标时为空（CEL 中为 "0"）
+    Latency       time.Duration
+    Exchanges     []Exchange  // 本次的全部交换：第一条是发出的请求，其后是跳转、标题脚本与图标
+}
+```
+
+`SendRequest` 的请求方式与规则请求相同：URL 模式带与 HTTP 规则相同的默认请求头（随机 User-Agent 等）；Raw 模式与 `raw:` 规则相同，请求头按报文中的顺序发送，`Host` 与 `Content-Length` 由客户端按 URL 与请求体生成。代理、超时、证书校验与 `NetworkPolicy` 按 `RequestOptions`，没有限速。URL 为空时返回 `ErrEmptyTarget`，不是 http / https 地址时返回 `ErrInvalidRequest`；请求被网络策略拒绝时可用 `errors.As` 取 `*DeniedError`。
 
 ### TechStack
 
@@ -721,6 +816,11 @@ engine, err := sdk.NewEngine(ctx, sdk.WithRuleFS(rules, "."))
 for _, d := range sdk.ValidateRule(content, sdk.ValidateOptions{Strict: true}) {
     fmt.Printf("%s 第 %d 行 %s：%s\n", d.Severity, d.Line, d.Field, d.Message)
 }
+
+// 逐个文件读取元数据（不创建 Engine）
+if inspection := sdk.InspectRule(content, sdk.ValidateOptions{Strict: true}); inspection.Metadata != nil {
+    fmt.Println(inspection.Metadata.Info.ID, inspection.Metadata.Info.Vendor, inspection.Metadata.MissingMetadata)
+}
 ```
 
 ### 5.10 网络策略、求值报告与交换观察
@@ -750,6 +850,19 @@ debug, err := engine.DebugRule(ctx, target, "wordpress")
 for _, sub := range debug.SubRules {
     fmt.Println(sub.Key, sub.Result, len(sub.Exchanges), sub.Failure)
 }
+
+// 不创建 Engine，按规则请求的方式发送一次请求
+page, err := sdk.SendRequest(ctx, sdk.HTTPRequest{URL: "https://example.com/login", FollowRedirects: true}, sdk.RequestOptions{Timeout: 10 * time.Second})
+fmt.Println(page.StatusCode, page.Title, page.IconHash, len(page.Exchanges))
+
+// 在记录的响应上调试表达式，不重新发请求
+ex := debug.SubRules[0].Exchanges[0]
+out, err := sdk.EvaluateExpression(ctx, sdk.ExpressionInput{
+    Expression: `response.status == 200 && response.body.bcontains(b"wp-content")`,
+    Response: &sdk.ExpressionResponse{URL: ex.URL, Status: ex.StatusCode, Header: ex.ResponseHeader,
+        HeaderOrder: ex.ResponseHeaderOrder, Body: ex.ResponseBody, Latency: ex.Latency},
+})
+fmt.Println(out.Value, out.Type, out.Evidence)
 ```
 
 ---

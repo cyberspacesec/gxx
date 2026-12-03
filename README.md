@@ -13,8 +13,8 @@ GXX 是一款高性能指纹识别工具，基于 YAML 配置的 CEL 表达式�
 - **多格式输出** - TXT / CSV / JSON，支持 Unix Domain Socket 实时推送
 - **SDK 接口** - 独立 SDK 包，所有对外类型自包含，支持 `context.Context`；自带实例化 Writer 抽象（`WithOutputFile` / `WithWriter`），多 Engine 互不影响
 - **内存优化** - 有界 CEL / 正则缓存 + 响应复用 + 请求缓存字节预算
-- **GXX IDE** - 可视化指纹规则编辑器（Wails + Gin + Vue 3 + Monaco），
-  内置 HTTP / CEL 自定义语法高亮、请求测试、逐 rule 调试、Swagger API，
+- **GXX IDE** - 可视化指纹规则编辑器（Wails + Gin + Vue 3 + Monaco）：表单编写规则，经 SDK 严格校验与运行调试，
+  读取本地指纹目录并按厂商、产品、分类、标签等分类管理，支持剪贴板导入 / 一键复制、请求测试与 Swagger API，
   详见 [GXX-IDE.md](GXX-IDE.md)
 
 构建需要 **Go 1.27.0+**。IDE 前端需要 Node.js 20.19+、22.13+ 或 24+。
@@ -175,33 +175,35 @@ gxx -f targets.txt --rpm 6000 --host-rate 20
 
 ```
 gxx/
-├── cmd/                       # CLI 入口
-│   ├── main.go               # 主程序
-│   └── cli/                  # 命令行处理
-├── sdk/                       # SDK 对外接口（所有对外类型均在此定义）
-│   ├── sdk.go                # 业务 API
-│   ├── sdk.md                # SDK 文档
-│   └── debug/                # 运维/调试 API（内存监控、GC等）
+├── cmd/
+│   ├── main.go               # CLI 入口
+│   ├── cli/                  # 命令行处理
+│   └── gxx-ide/              # GXX IDE（独立 Go module，见 GXX-IDE.md）
+├── sdk/                       # SDK 对外接口（所有对外类型均在此定义，文档见 sdk/sdk.md）
 ├── pkg/                       # 核心引擎
 │   ├── cel/                  # CEL 表达式引擎（有界环境与 Program 缓存）
-│   ├── finger/               # 指纹规则解析与执行
+│   ├── finger/               # 指纹规则解析、校验与执行
 │   ├── runner/               # 扫描调度器（工作池、缓存、监控）
-│   ├── network/              # 网络请求层（HTTP/TCP/UDP）
+│   ├── network/              # 网络请求层（HTTP/TCP/UDP、代理、网络策略）
 │   └── wappalyzer/           # Wappalyzer 技术栈识别
+├── internal/                  # 内部工具（大小写折叠、字面量索引、生命周期、产品目录生成）
 ├── types/                     # 公共类型定义
 ├── utils/                     # 基础设施
-│   ├── logger/               # 日志系统（延迟格式化，高并发友好）
-│   ├── output/               # 多格式输出
 │   ├── common/               # 通用工具
-│   ├── config/               # 配置管理
-│   └── proto/                # Protobuf 协议定义
+│   ├── logger/               # 日志系统（延迟格式化，高并发友好）
+│   ├── progress/             # 终端进度条
+│   └── proto/                # Protobuf 协议定义（CEL 的 request / response 模型）
 ├── fingerYaml/                # 内置指纹规则库：<分类>/<规则标识>.yaml（embed.go / loader.go）
+├── docs/                      # 规则格式、网络策略、构建发布等专题文档
+├── test/                      # 端到端测试
 └── example/                   # 示例代码
     ├── basic_scan/           # 基本扫描
     ├── api_scan_baidu/       # API 调用示例
     ├── file_target_scan/     # 文件批量扫描
     ├── proxy_scan/           # 代理扫描
-    └── wappalyzer_scan/      # 技术栈识别
+    ├── output_writer/        # 文件与自定义 Writer 输出
+    ├── wappalyzer_scan/      # 技术栈识别
+    └── rules/                # HTTP / TCP / UDP 规则示例（标准格式）
 ```
 
 ## 执行流程

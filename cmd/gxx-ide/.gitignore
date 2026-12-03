@@ -1,4 +1,13 @@
-build/
+# Wails 构建目录只跟踪应用图标与 macOS 的 Info.plist（最低系统版本 13）；build/bin/ 为编译输出，
+# darwin/ 与 windows/ 下的其他文件由 Wails 按默认模板生成
+build/*
+!build/appicon.png
+!build/darwin/
+build/darwin/*
+!build/darwin/Info.plist
+!build/windows/
+build/windows/*
+!build/windows/icon.ico
 # 跨平台 zip 产物在仓库根 build/（见 scripts/packager）
 frontend/node_modules/
 frontend/wailsjs/

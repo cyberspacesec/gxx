@@ -58,6 +58,18 @@
 - `sdk.WithWriter(...)` 注入自定义 Writer（计数 / Kafka / Webhook 等）
 - Writer 与 `ScanCallback` 同时启用，Engine.Close 自动 flush
 
+### 7. [规则示例](rules/)
+
+按指纹标准格式编写的 HTTP / TCP / UDP 规则，均通过 `sdk.ValidateRule` 严格校验：
+
+| 文件 | 演示要点 |
+|------|----------|
+| `http_demo.yml` | 产品声明、`set` 随机路径、多条子规则用 `&&` 组合 |
+| `tcp_demo.yml` | 读取 SSH 横幅识别 OpenSSH，`info.services` 服务声明，`output.product_version` 提取版本 |
+| `udp_demo.yml` | `data-type: hex` 发送 DNS `version.bind` 查询，按应答识别 dnsmasq 并提取版本 |
+
+用 `gxx -u <目标> -p example/rules/tcp_demo.yml` 运行单条规则，或在 GXX IDE 中打开后对目标运行调试。
+
 ---
 
 ## 运行示例

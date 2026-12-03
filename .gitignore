@@ -29,7 +29,8 @@ result_*
 *.txt
 
 # ---- GXX IDE（cmd/gxx-ide/）GUI 子项目产物 ----
-cmd/gxx-ide/build/
+# Wails 构建目录：跟踪应用图标与 macOS 的 Info.plist（规则见 cmd/gxx-ide/.gitignore），其余为编译输出与 Wails 生成的默认配置
+!cmd/gxx-ide/build/
 # IDE zip 与 CLI 同在 build/（根 .gitignore 已忽略 build/）
 cmd/gxx-ide/.gocache/
 cmd/gxx-ide/.wails-go.log

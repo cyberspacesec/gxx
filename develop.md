@@ -54,11 +54,15 @@ gxx/
 │       ├── targets.go                # 目标加载：保序去重、注释、按资产入口判重
 │       ├── console.go                # 终端结果行与进度条
 │       └── options.go                # CLI 参数定义与校验（基于标准库 flag）
+│   └── gxx-ide/                      # GXX IDE：Wails + Gin + Vue 的规则编辑器（独立 Go module，经 SDK 调用引擎，见 GXX-IDE.md）
 │
 ├── sdk/                              # ② SDK 对外层（全实例化 API）
 │   ├── sdk.go                        # 对外类型 + NewFingerOptions
 │   ├── engine.go / options.go / errors.go
 │   ├── metadata.go                   # 产品信息、规则目录、专项样本记录
+│   ├── validate.go                   # ValidateRule / InspectRule：不创建 Engine 校验单条规则并读取元数据
+│   ├── expression.go                 # EvaluateExpression：在给定请求与响应上求值 CEL 表达式
+│   ├── request.go                    # SendRequest：按规则请求的方式发送单个 HTTP / Raw 请求
 │   ├── catalog.json                  # 内置产品目录（go generate ./sdk 由 fingerYaml/ 生成）
 │   ├── validations.json              # 专项样本记录（样本测试 -update-validations 据实写入）
 │   ├── writer.go / writer_test.go    # 实例化 Writer 抽象（File/Sock/Multi/Nop）
@@ -76,7 +80,8 @@ gxx/
 │   ├── finger/                       # 指纹规则解析与执行
 │   │   ├── yaml.go                   # Finger / Rule / RuleMap 结构 + YAML 加载（保序）
 │   │   ├── runner.go                 # SendRequest：HTTP/TCP/UDP/Raw 协议分发
-│   │   ├── req.go                    # formatPath/formatBody + buildProtoRequest/Response
+│   │   ├── req.go                    # formatPath/formatBody + CEL request / response 对象的构造
+│   │   ├── raw.go                    # raw 规则：发送原始报文并构造 request / response
 │   │   ├── eval.go                   # IsFuzzSet（set 变量解析）+ SetVariableMap（{{var}} 替换）
 │   │   ├── title.go                  # 网页标题提取（含字符集探测 / i18n JS 兜底）
 │   │   ├── redirect.go               # meta refresh 与跳转壳脚本跳转的静态识别
@@ -97,7 +102,7 @@ gxx/
 │   │   ├── endpoint.go               # ParseEndpoint：TCP/UDP 连接地址唯一解析入口（主机/端口/TLS）
 │   │   ├── network.go                # TCP/UDP Client 实现（含 TLS / 代理 / 重试 / 分段接收）
 │   │   ├── proxy.go                  # HTTP CONNECT、SOCKS5 UDP ASSOCIATE 与代理 TLS 策略
-│   │   ├── raw_http.go               # rawhttp 原始 HTTP 请求
+│   │   ├── raw_context.go            # 原始 HTTP 报文的发送（代理、TLS、限流、跳转与取消）
 │   │   ├── raw.go                    # 原始报文解析（用于 raw 规则）
 │   │   └── raw_parse.go              # TCP/UDP 响应封装为 proto.Request/Response
 │   │
@@ -265,15 +270,15 @@ sdk.NewEngine → *runner.Runner（字段一一对应，无全局共享状态）
 
 ```go
 Finger {
-  Id         string         // 规则 ID
-  Transport  string         // http/tcp/udp
+  Id         string         // 规则标识
   Set        yaml.MapSlice  // 全局变量（保序）
-  Payloads   Payloads       // 多 payload 探测
-  Rules      []RuleMap      // 子规则集合（保序，靠 order 字段）
+  Rules      RuleMapSlice   // 子规则集合（保序）；请求类型由每条子规则的 request.type 决定
   Expression string         // 最终判定表达式，如 "r0() && (r1() || r2())"
-  Info       Info           // 元信息（name/author/severity/tags/cvss...）
+  Info       Info           // 元信息：name/author/verified/description/reference/tags/created/product/services/metadata
 }
 ```
+
+规则格式不包含 `severity`、`affected`、`solutions`、`classification`、根级 `transport` 与 `payloads`，出现时严格校验报告为未知键，见[指纹规则格式说明](docs/指纹规则格式说明.md#已不再支持的写法)。
 
 **保序解析**：`RuleMapSlice.UnmarshalYAML` 在当前调用内读取 `yaml.MapSlice` 的顺序和类型化规则，保证 `r0/r1/r2` 按源文件顺序加载；重复名称采用最后一次定义及其位置。解析不依赖包级计数器或锁。
 
@@ -286,7 +291,7 @@ Finger {
 | `http`（默认） | `(*network.HTTPClient).SendRequestHttp` | 实例客户端，支持 307/308 重定向 |
 | `tcp` | `network.NewClientContext` | 可选 TLS，支持 hex 数据及取消 |
 | `udp` | `network.NewClientContext` | UDP 客户端，遵循超时和取消 |
-| `raw` (HTTP) | `network.SendRawRequest` | 原始报文编解码，遵循实例代理、TLS、限流和取消 |
+| `raw` (HTTP) | `(*network.HTTPClient).SendRawRequest` | 原始报文编解码，遵循实例代理、TLS、限流和取消；`response` 的构造与 `http` 相同 |
 
 #### 5.3.3 信息提取子模块
 
@@ -458,7 +463,7 @@ expression: r0()
 # 字符串匹配
 response.body.ibcontains(b"特征")        # 字节、忽略大小写（推荐）
 response.body.bcontains(b"特征")         # 字节、区分大小写
-response.headers["Server"].contains("X") # 字符串、区分大小写
+response.headers["server"].contains("X") # 字符串、区分大小写；响应头的 key 一律小写
 
 # 正则
 response.raw_header.bmatches(b"Server:\\s*nginx/\\d+")
@@ -472,7 +477,7 @@ faviconHash(response.body) == -1234567890
 r0() && (r1() || r2())
 ```
 
-### 7.4 变量与 payload
+### 7.4 变量
 
 ```yaml
 set:
@@ -482,8 +487,11 @@ set:
 rules:
   r0:
     request:
+      method: POST
       path: /{{num}}.php
       body: '{"data":"{{payload}}"}'
+    expression: response.status == 404
+expression: r0()
 ```
 
 `{{var}}` 在 `formatPath` / `formatBody` 中被 `SetVariableMap` 替换；CEL 表达式内则可直接引用 `num` / `payload`。

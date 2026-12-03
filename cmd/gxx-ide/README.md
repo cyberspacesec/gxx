@@ -1,27 +1,21 @@
 # GXX IDE — 指纹规则可视化开发工具
 
-详细介绍请见根目录 [GXX-IDE.md](../../GXX-IDE.md)。
+指纹编辑、指纹管理与请求测试的桌面 IDE，规则校验、运行与元数据通过 gxx SDK 完成。
+功能、目录结构与设计见根目录 [GXX-IDE.md](../../GXX-IDE.md)。
 
 ## 快速命令
 
 ```bash
-# 一次性安装依赖（需 wails CLI / Node 20.19+、22.13+ 或 24+）
-go install github.com/wailsapp/wails/v2/cmd/wails@latest
-go install github.com/swaggo/swag/cmd/swag@latest
+# 一次性安装依赖（需 Node 20.19+、22.13+ 或 24+；wails 与 swag CLI 由 make 自动安装）
 make gui-deps      # 在主仓库根目录运行
 
-# 生成 swagger
-make swagger
+make swagger       # 生成 Swagger 文档
+make dev-gui       # 桌面 GUI 热重载
+make build-gui     # 当前平台打包 → build/gxx-ide_<平台>_<架构>_<版本>.zip
+make package-gui   # macOS + Windows 批量打包
 
-# 开发热重载
-make dev-gui
-
-# 单平台构建
-make build-gui
-
-# 跨平台批量打包（产物写入仓库根 build/，与 gxx CLI 同目录）
-make package-gui
-# 例如 build/gxx-ide_mac_arm64_1.8.0.zip
+# 浏览器开发（API + Vite，访问 http://127.0.0.1:5173）
+./ide-dev.sh all
 ```
 
 ## 仅启动后端 API
@@ -34,10 +28,22 @@ go run . -headless -port 9527
 # 浏览器访问 http://127.0.0.1:9527/swagger/index.html
 ```
 
+## 测试
+
+```bash
+cd cmd/gxx-ide && go vet ./... && go test -race ./...
+cd cmd/gxx-ide/frontend && npm test && npm run type-check && npm run lint && npm run build
+```
+
 ## API 会话认证
 
-`/api/v1/*` 需要 `Authorization: Bearer <令牌>`。桌面窗口通过 Wails 原生绑定获取当前会话令牌；`./ide-dev.sh all` 自动为 API 和 Vite 配置同一会话。Swagger 的 Authorize 中填写完整的 `Bearer <令牌>`。
+`/api/v1/*` 需要 `Authorization: Bearer <令牌>`。桌面窗口通过 Wails 绑定 `App.Token()` 获取当前会话令牌；`./ide-dev.sh all` 自动为 API 和 Vite 配置同一会话。Swagger 的 Authorize 中填写完整的 `Bearer <令牌>`。
 
 独立启动 API 时可设置 `GXX_IDE_TOKEN`；未设置时生成随机令牌并写入权限为 `0600` 的临时文件，启动日志只显示文件路径。正常退出时删除该文件。分别启动 Vite 与 API 时，将 `VITE_GXX_IDE_TOKEN` 设为相同令牌；该变量仅用于本机开发环境。
 
-接口仅监听本机地址，浏览器来源限本机与 Wails。指纹库文件须位于通过默认目录或目录列表选定的根目录内，仅允许 `.yaml` / `.yml` 普通文件，单文件上限 4 MiB；拒绝通过符号链接访问目录外的文件。
+## 访问范围
+
+- 接口仅监听本机地址；请求 Host 与浏览器 Origin 只接受本机回环地址与 Wails 内置页面（macOS / Linux 为 `wails://wails`，Windows 为 `http://wails.localhost`），其他网站与 DNS rebinding 请求返回 403。
+- 指纹文件须位于已登记的目录内：默认指纹库、列出或打开（`/api/v1/library/open`）的目录、系统对话框中选择的文件与目录。目录登记只保存在进程内存中，前端启动时恢复上次使用的目录。
+- 仅允许 `.yaml` / `.yml` 普通文件，单文件上限 4 MiB；通过 `os.Root` 访问，符号链接不能逃出目录。
+- 默认指纹库依次查找当前工作目录与程序所在目录（含上三级，覆盖 macOS `.app` 包外的同级目录）下的 `fingerYaml/`；都不存在时在当前工作目录创建；工作目录为 `/`（如从访达启动）或不可写时使用 `~/Documents/GXX/fingerYaml`，不写入应用包内部。
