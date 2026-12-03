@@ -18,8 +18,6 @@ import (
 	"go.yaml.in/yaml/v2"
 )
 
-// FingerFile 配置poc文件目录
-const FingerFile = "fingerYaml"
 const (
 	HttpType = "http"
 	TcpType  = "tcp"
@@ -41,11 +39,10 @@ func normalizeRuleType(raw string) (string, error) {
 	return "", fmt.Errorf("不支持的请求类型 %q（支持 http、tcp、udp；TLS 由 host 的 ssl:// 前缀或 443 端口决定）", raw)
 }
 
+// Finger 是一条指纹规则。请求类型由每条子规则的 request.type 决定，规则本身没有传输方式字段。
 type Finger struct {
-	Id         string        `yaml:"id"`        //  脚本名称
-	Transport  string        `yaml:"transport"` // 传输方式，该字段用于指定发送数据包的协议，该字段用于指定发送数据包的协议:①tcp ②udp ③http
-	Set        yaml.MapSlice `yaml:"set"`       // 全局变量定义，该字段用于定义全局变量。比如随机数，反连平台等
-	Payloads   Payloads      `yaml:"payloads"`
+	Id         string        `yaml:"id"`  // 规则标识
+	Set        yaml.MapSlice `yaml:"set"` // 全局变量，如随机数、目标地址、反连平台
 	Rules      RuleMapSlice  `yaml:"rules"`
 	Expression string        `yaml:"expression"`
 	Info       Info          `yaml:"info"`
@@ -57,10 +54,6 @@ type Source struct {
 	Path    string
 	SHA256  string
 	Builtin bool
-}
-type Payloads struct {
-	Continue bool          `yaml:"continue"`
-	Payloads yaml.MapSlice `yaml:"payloads"`
 }
 
 // RuleMap 用于帮助yaml解析，保证Rule有序
@@ -99,20 +92,16 @@ func (r RuleRequest) ShouldFollowRedirects() bool {
 	return r.FollowRedirects == nil || *r.FollowRedirects
 }
 
-// Info 以下开始是 信息部分
+// Info 是规则的元信息，字段与《指纹规则格式说明》的 info 一节一致。
 type Info struct {
-	Name             string         `yaml:"name"`
-	Author           string         `yaml:"author"`
-	Severity         string         `yaml:"severity"`
-	Verified         bool           `yaml:"verified"`
-	VerifiedDeclared bool           `yaml:"-"`
-	Description      string         `yaml:"description"`
-	Reference        []string       `yaml:"reference"`
-	Affected         string         `yaml:"affected"`  // 影响版本
-	Solutions        string         `yaml:"solutions"` // 解决方案
-	Tags             string         `yaml:"tags"`      // 标签
-	Classification   Classification `yaml:"classification"`
-	Created          string         `yaml:"created"` // create time
+	Name             string   `yaml:"name"`
+	Author           string   `yaml:"author"`
+	Verified         bool     `yaml:"verified"`
+	VerifiedDeclared bool     `yaml:"-"`
+	Description      string   `yaml:"description"`
+	Reference        []string `yaml:"reference"`
+	Tags             string   `yaml:"tags"`    // 逗号分隔的标签
+	Created          string   `yaml:"created"` // 创建日期，格式 YYYY/MM/DD
 	// Product 是规则声明的产品信息，未声明时为 nil；调用方自有规则可以不声明。
 	Product *Product `yaml:"product"`
 	// Services 是 TCP/UDP 规则识别的服务；HTTP 规则可以省略。
@@ -141,13 +130,6 @@ func (i *Info) UnmarshalYAML(unmarshal func(any) error) error {
 		i.Metadata = normalizeMetadata(i.Metadata).(map[string]any)
 	}
 	return nil
-}
-
-type Classification struct {
-	CvssMetrics string  `yaml:"cvss-metrics"`
-	CvssScore   float64 `yaml:"cvss-score"`
-	CveId       string  `yaml:"cve-id"`
-	CweId       string  `yaml:"cwe-id"`
 }
 
 // Load 加载yaml文件

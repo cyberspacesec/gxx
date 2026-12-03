@@ -103,7 +103,6 @@ func CheckPolicy(fg *Finger, policy RulePolicy) []*PolicyError {
 		}
 	}
 	checkSet("set", yamlPairs(fg.Set))
-	checkSet("payloads.payloads", yamlPairs(fg.Payloads.Payloads))
 	for _, rule := range fg.Rules {
 		prefix := "rules." + rule.Key
 		kind := rule.Value.Request.Type

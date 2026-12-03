@@ -5,7 +5,7 @@ go 1.27.0
 toolchain go1.27.4
 
 require (
-	cel.dev/cel-go v0.33.2
+	cel.dev/cel-go v0.33.4
 	github.com/chainreactors/proxyclient v1.1.0
 	github.com/dlclark/regexp2 v1.12.0
 	github.com/fatih/color v1.19.0

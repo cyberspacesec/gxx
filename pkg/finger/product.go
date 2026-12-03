@@ -79,18 +79,6 @@ func (p Product) Clone() Product {
 	return p
 }
 
-// CloneServices 返回不与原值共享端口列表的副本。
-func CloneServices(services []Service) []Service {
-	if services == nil {
-		return nil
-	}
-	result := slices.Clone(services)
-	for index := range result {
-		result[index].Ports = slices.Clone(result[index].Ports)
-	}
-	return result
-}
-
 // CloneMetadata 深拷贝 info.metadata。解析后的取值只含映射、列表与标量，见 normalizeMetadata。
 func CloneMetadata(metadata map[string]any) map[string]any {
 	if metadata == nil {

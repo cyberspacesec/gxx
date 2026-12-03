@@ -189,7 +189,7 @@ func (fs *FingerStore) prepare() {
 	plans := make([]fingerExecutionPlan, len(fs.fingers))
 	for i, fg := range fs.fingers {
 		plans[i].finger = fg
-		if len(fg.Set) > 0 || len(fg.Payloads.Payloads) > 0 {
+		if len(fg.Set) > 0 {
 			continue
 		}
 		keys := make([]string, 0, len(fg.Rules))
@@ -247,24 +247,7 @@ func (fs *FingerStore) Metadata() []finger.Metadata {
 	defer fs.mu.RUnlock()
 	result := make([]finger.Metadata, len(fs.fingers))
 	for index, rule := range fs.fingers {
-		result[index] = finger.Metadata{ID: rule.Id, Info: rule.Info, Source: rule.Source}
-		result[index].Info.Reference = append([]string(nil), rule.Info.Reference...)
-		result[index].Transport, result[index].Expression = rule.Transport, rule.Expression
-		result[index].Detection = make([]finger.DetectionRule, len(rule.Rules))
-		for position, subrule := range rule.Rules {
-			value := finger.DetectionRule{Key: subrule.Key, Transport: subrule.Value.Request.Type, Method: subrule.Value.Request.Method, Path: subrule.Value.Request.Path, Expression: subrule.Value.Expression}
-			for _, output := range subrule.Value.Output {
-				key, keyOK := output.Key.(string)
-				expression, expressionOK := output.Value.(string)
-				if keyOK && expressionOK {
-					if value.Output == nil {
-						value.Output = make(map[string]string)
-					}
-					value.Output[key] = expression
-				}
-			}
-			result[index].Detection[position] = value
-		}
+		result[index] = finger.NewMetadata(rule)
 	}
 	return result
 }

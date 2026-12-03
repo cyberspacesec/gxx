@@ -566,3 +566,21 @@ func TestDefaultFaviconRetriedOnce(t *testing.T) {
 		}
 	}
 }
+
+// 页面声明的图标就是 /favicon.ico 且请求失败时，不再把同一地址当作默认图标重复请求。
+func TestDeclaredDefaultFaviconNotRequestedTwice(t *testing.T) {
+	var calls atomic.Int64
+	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/favicon.ico" {
+			calls.Add(1)
+		}
+		http.NotFound(w, r)
+	}))
+	defer s.Close()
+	c := network.NewHTTPClient()
+	defer c.Close()
+	got := GetPageIconHash(context.Background(), c, s.URL, []byte(`<link rel="icon" href="/favicon.ico">`), network.OptionsRequest{Timeout: time.Second})
+	if got != "0" || calls.Load() != 1 {
+		t.Fatalf("hash=%s calls=%d，期望只请求一次", got, calls.Load())
+	}
+}

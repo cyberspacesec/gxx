@@ -1,6 +1,7 @@
 package network
 
 import (
+	"bufio"
 	"context"
 	"errors"
 	"fmt"
@@ -8,6 +9,8 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"net/textproto"
+	"slices"
 	"testing"
 	"time"
 )
@@ -400,5 +403,51 @@ func TestReceiveHonorsReadTimeout(t *testing.T) {
 	// 留一倍余量吸收调度抖动；回归时此处是 5s 以上。
 	if elapsed > 2*readTimeout {
 		t.Fatalf("Receive 耗时 %v 超出 ReadTimeout %v 的约束", elapsed, readTimeout)
+	}
+}
+
+// 原始报文的请求头按报文中的顺序发送，同名的多行都保留；自定义请求头覆盖同名的头（不区分大小写），
+// 其余追加在后；Host 与 Content-Length 由客户端生成。
+func TestRawRequestKeepsHeaderOrder(t *testing.T) {
+	listener, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer listener.Close()
+	received := make(chan []string, 1)
+	go func() {
+		conn, err := listener.Accept()
+		if err != nil {
+			return
+		}
+		defer conn.Close()
+		reader := textproto.NewReader(bufio.NewReader(conn))
+		var lines []string
+		for {
+			line, err := reader.ReadLine()
+			if err != nil || line == "" {
+				break
+			}
+			lines = append(lines, line)
+		}
+		received <- lines
+		_, _ = conn.Write([]byte("HTTP/1.1 204 No Content\r\nConnection: close\r\n\r\n"))
+	}()
+	client := NewHTTPClient()
+	defer client.Close()
+	raw := "GET /path HTTP/1.1\r\nHost: ignored\r\nX-B: 2\r\nx-a: 1\r\nX-Dup: 1\r\nX-Dup: 2\r\nX-Over: a\r\nX-Over: b\r\n\r\n"
+	var recorded []Exchange
+	ctx := WithRecorder(context.Background(), NewRecorder(func(ex Exchange) { recorded = append(recorded, ex) }, ExchangeLimits{}))
+	resp, err := client.SendRawRequest(ctx, raw, "http://"+listener.Addr().String(), OptionsRequest{Timeout: 2 * time.Second, CustomHeaders: map[string]string{"X-A": "override", "X-New": "n", "x-over": "c"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp.Body.Close()
+	if len(recorded) != 1 || !slices.Equal(recorded[0].RequestHeaderOrder, []string{"X-B", "x-a", "X-Dup", "X-Dup", "X-Over", "X-New", "Host"}) {
+		t.Fatalf("记录的请求头顺序: %+v", recorded)
+	}
+	want := []string{"GET /path HTTP/1.1", "X-B: 2", "x-a: override", "X-Dup: 1", "X-Dup: 2", "X-Over: c", "X-New: n", "Host: " + listener.Addr().String(), "Content-Length: 0"}
+	if got := <-received; !slices.Equal(got, want) {
+		t.Fatalf("发送的请求头\n%q\n应为\n%q", got, want)
 	}
 }

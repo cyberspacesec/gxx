@@ -14,7 +14,6 @@ import (
 	"github.com/cyberspacesec/gxx/types"
 	"github.com/cyberspacesec/gxx/utils/common"
 	"github.com/cyberspacesec/gxx/utils/logger"
-	"github.com/cyberspacesec/gxx/utils/proto"
 )
 
 // maxNavigationHops 是入口最多跟随的跳数（HTTP 30x 与客户端跳转合计）。
@@ -184,33 +183,6 @@ func optionsFor(origin, page *url.URL, options network.OptionsRequest) network.O
 		options.CustomHeaders = nil
 	}
 	return options
-}
-
-// EntryPage 是入口跳转链上的一页，以及规则在这一页上看到的请求与响应。
-type EntryPage struct {
-	URL      string
-	Request  *proto.Request
-	Response *proto.Response
-}
-
-// EntryChain 按扫描时的方式请求入口并跟随跳转，返回链上各页（入口在前，
-// 最后一页在后）与每一跳的记录。调试工具用它逐页评估规则，结果与扫描一致。
-func EntryChain(ctx context.Context, client *network.HTTPClient, target string, options network.OptionsRequest) ([]EntryPage, []Redirect, error) {
-	if options.Timeout <= 0 {
-		options.Timeout = 5 * time.Second
-	}
-	options.FollowRedirects = true
-	navCtx, cancel := context.WithTimeout(ctx, 2*options.Timeout)
-	defer cancel()
-	base, err := walkEntry(ctx, navCtx, client, logger.Current(), target, options, entryOptions{})
-	if err != nil {
-		return nil, nil, err
-	}
-	pages := make([]EntryPage, len(base.pages))
-	for i, page := range base.pages {
-		pages[i] = EntryPage{URL: page.url, Request: page.request, Response: page.response}
-	}
-	return pages, base.Redirects, nil
 }
 
 // IsEntryPageRule 判断规则匹配的是否就是入口页：对根路径的、跟随跳转的普通 GET。

@@ -57,7 +57,7 @@ func TestGramFilterNeverRejectsExistingSubstrings(t *testing.T) {
 
 func TestIndexedContainsPreservesByteAndUnicodeSemantics(t *testing.T) {
 	p, needles := indexedLibrary(t)
-	ctx := WithResponseCache(context.Background())
+	ctx := WithResponseCacheBudget(context.Background(), 0)
 	for _, size := range []int{0, 32, 4096, 32768} {
 		for _, suffix := range []string{"none", "NEEDLE word-07中文iKσς", strings.Join(needles, "|")} {
 			body := []byte(strings.Repeat("a ", size) + suffix)
@@ -91,7 +91,7 @@ func TestIndexedContainsPreservesByteAndUnicodeSemantics(t *testing.T) {
 
 func TestIndexedContainsConcurrentAndBudgetFallback(t *testing.T) {
 	_, needles := indexedLibrary(t)
-	ctx := WithResponseCache(context.Background())
+	ctx := WithResponseCacheBudget(context.Background(), 0)
 	body := []byte(strings.Repeat("x", 8192) + strings.Join(needles, "|"))
 	var wg sync.WaitGroup
 	for i := 0; i < 16; i++ {

@@ -36,7 +36,7 @@ func TestEvidenceUsesExecutedLogicalBranches(t *testing.T) {
 		t.Run(test.expression, func(t *testing.T) {
 			lib := gcel.NewCustomLib()
 			lib.SetEvidenceEnabled(true)
-			lib.SetContext(gcel.WithResponseCache(context.Background()))
+			lib.SetContext(gcel.WithResponseCacheBudget(context.Background(), 0))
 			variables := map[string]any{"response": &proto.Response{Body: test.body, Status: 200, Headers: map[string]string{"server": "Apache/2.4.62"}}}
 			out, err := lib.Evaluate(test.expression, variables)
 			if err != nil || out.Value() != true {
@@ -82,6 +82,29 @@ func TestEvidenceUsesExecutedLogicalBranches(t *testing.T) {
 				t.Fatalf("未回传实际执行的字段: %+v", evidence)
 			}
 		})
+	}
+}
+
+// 证据中的字节字面量以原文显示；控制字符写成 \xNN 等转义，不显示不可见字符。
+func TestEvidenceExpressionShowsReadableBytes(t *testing.T) {
+	lib := gcel.NewCustomLib()
+	lib.SetEvidenceEnabled(true)
+	lib.SetContext(gcel.WithResponseCacheBudget(context.Background(), 0))
+	variables := map[string]any{"response": &proto.Response{Body: []byte("Example \"Portal\" 门户 a\\b \x01"), Status: 200}}
+	out, err := lib.Evaluate(`response.body.ibcontains(b"example \"portal\"") && response.body.bcontains(b"门户 a\\b") && response.body.bcontains(b"\x01")`, variables)
+	if err != nil || out.Value() != true {
+		t.Fatalf("value=%v error=%v", out, err)
+	}
+	evidence, _ := lib.Evidence(variables)
+	var expressions []string
+	for _, item := range evidence {
+		expressions = append(expressions, item.Expression)
+	}
+	joined := strings.Join(expressions, "\n")
+	for _, want := range []string{`response.body.ibcontains(b"example \"portal\"")`, `response.body.bcontains(b"门户 a\\b")`, `response.body.bcontains(b"\x01")`} {
+		if !strings.Contains(joined, want) {
+			t.Fatalf("证据表达式缺少 %s：\n%s", want, joined)
+		}
 	}
 }
 

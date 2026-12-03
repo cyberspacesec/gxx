@@ -251,10 +251,13 @@ func pageIcon(ctx context.Context, client *network.HTTPClient, pageURL string, b
 	}
 	urls, declared := collectIconURLs(pageURL, body)
 	attempted := min(declared, maxIconAttempts)
+	// 失败的抓取不进入缓存；记录已请求过的地址，页面声明的图标就是默认地址时不再重复请求。
+	tried := make(map[string]bool, attempted+1)
 	for _, raw := range urls[:attempted] {
 		if iconContextExpired(ctx) {
 			return "0", nil
 		}
+		tried[normalizeIconURL(raw)] = true
 		if hash, captured, ok := fetch(raw, pageIconHeaders(pageURL, raw, options.CustomHeaders)); ok {
 			return hash, captured
 		}
@@ -262,7 +265,7 @@ func pageIcon(ctx context.Context, client *network.HTTPClient, pageURL string, b
 	if iconContextExpired(ctx) {
 		return "0", nil
 	}
-	if raw := defaultFaviconURL(pageURL); raw != "" {
+	if raw := defaultFaviconURL(pageURL); raw != "" && !tried[normalizeIconURL(raw)] {
 		headers := pageIconHeaders(pageURL, raw, options.CustomHeaders)
 		if hash, captured, ok := fetch(raw, headers); ok {
 			return hash, captured

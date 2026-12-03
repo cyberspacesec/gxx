@@ -24,7 +24,7 @@ func TestEmbeddedFingerprintsCompile(t *testing.T) {
 	}
 	expressions := 0
 	for _, f := range rules {
-		if len(f.Set) > 0 || len(f.Payloads.Payloads) > 0 {
+		if len(f.Set) > 0 {
 			continue
 		}
 		lib := gcel.NewCustomLib()

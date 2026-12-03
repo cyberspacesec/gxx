@@ -13,9 +13,15 @@ import (
 )
 
 // Exchange 是一次请求与响应的记录。Cached 为 true 表示规则复用了本次扫描中已取得的
-// 响应，没有发出新请求；此时正文与响应头与原始记录相同。
+// 响应，没有发出新请求；此时请求与响应的内容与原始记录相同。
 //
-// BodyBytes 与 BodySHA256 覆盖引擎实际读取的全部正文（经 net/http 的分块与压缩解码），
+// RequestHeaderOrder 是 Raw 请求实际发送请求头的顺序，每行一项；其他请求为空（net/http 按名称排序发送）。
+//
+// RequestBody 是请求正文的前 MaxBody 字节：HTTP 请求取自 http.Request.GetBody，原始报文
+// 是规则中的请求体，TCP、UDP 与 TLS 探测是写入连接的数据。RequestBodyTruncated 为 true
+// 表示请求正文长于 RequestBody，或请求没有 GetBody、无法在不消耗正文的情况下复制。
+//
+// BodyBytes 与 BodySHA256 覆盖引擎实际读取的全部响应正文（经 net/http 的分块与压缩解码），
 // ResponseBody 是其中前 MaxBody 字节；BodyTruncated 为 true 表示 ResponseBody 短于
 // BodyBytes，或正文达到引擎的读取上限、没有读到结尾。
 //
@@ -23,31 +29,34 @@ import (
 //
 // 记录中的切片与映射只读，多个记录可能共用同一份数据；回调需要保留时自行复制。
 type Exchange struct {
-	Sequence            int
-	Kind                RequestKind
-	RuleID              string
-	SubRule             string
-	Method              string
-	URL                 string
-	Redirect            bool
-	StatusCode          int
-	RequestHeader       http.Header
-	ResponseHeader      http.Header
-	ResponseHeaderOrder []string
-	ResponseBody        []byte
-	BodyTruncated       bool
-	BodyBytes           int64
-	BodySHA256          string
-	Certificates        []*x509.Certificate
-	Latency             time.Duration
-	Cached              bool
-	Err                 error
+	Sequence             int
+	Kind                 RequestKind
+	RuleID               string
+	SubRule              string
+	Method               string
+	URL                  string
+	Redirect             bool
+	StatusCode           int
+	RequestHeader        http.Header
+	RequestHeaderOrder   []string
+	RequestBody          []byte
+	RequestBodyTruncated bool
+	ResponseHeader       http.Header
+	ResponseHeaderOrder  []string
+	ResponseBody         []byte
+	BodyTruncated        bool
+	BodyBytes            int64
+	BodySHA256           string
+	Certificates         []*x509.Certificate
+	Latency              time.Duration
+	Cached               bool
+	Err                  error
 }
 
 // ExchangeLimits 限制交换记录的大小与数量。零值字段取默认值；MaxBody、MaxHeader
-// 为负数时不复制正文或响应头（BodyBytes 与 BodySHA256 照常计算）。
+// 为负数时不复制正文或请求头与响应头（BodyBytes 与 BodySHA256 照常计算）。
 type ExchangeLimits struct {
-	MaxBody      int // 每条记录复制的正文字节上限，默认 64 KiB
+	MaxBody      int // 每条记录复制的请求正文与响应正文各自的字节上限，默认 64 KiB
 	MaxHeader    int // 每条记录复制的请求头与响应头各自的字节上限，默认 64 KiB
 	MaxExchanges int // 一次扫描最多回调的记录数，默认 10000
 }
@@ -181,7 +190,33 @@ func truncateText(text string, limit int) string {
 // requestExchange 由请求生成记录的公共字段。
 func (r *Recorder) requestExchange(ctx context.Context, kind RequestKind, req *http.Request, redirect bool) Exchange {
 	info := RequestInfoFrom(ctx)
-	return Exchange{Kind: kind, RuleID: info.RuleID, SubRule: info.SubRule, Method: req.Method, URL: req.URL.String(), Redirect: redirect || info.Redirect, RequestHeader: r.copyHeader(req.Header)}
+	ex := Exchange{Kind: kind, RuleID: info.RuleID, SubRule: info.SubRule, Method: req.Method, URL: req.URL.String(), Redirect: redirect || info.Redirect, RequestHeader: r.copyHeader(req.Header)}
+	ex.RequestBody, ex.RequestBodyTruncated = r.requestBody(req)
+	return ex
+}
+
+// requestBody 复制请求正文的前 MaxBody 字节。GetBody 返回独立的读取器，不消耗发送用的正文；
+// 没有 GetBody 的请求不复制，记为截断。
+func (r *Recorder) requestBody(req *http.Request) ([]byte, bool) {
+	if req.Body == nil || req.Body == http.NoBody {
+		return nil, false
+	}
+	if r.limits.MaxBody < 0 || req.GetBody == nil {
+		return nil, true
+	}
+	reader, err := req.GetBody()
+	if err != nil {
+		return nil, true
+	}
+	defer reader.Close()
+	data, err := io.ReadAll(io.LimitReader(reader, int64(r.limits.MaxBody)+1))
+	if len(data) > r.limits.MaxBody {
+		return data[:r.limits.MaxBody:r.limits.MaxBody], true
+	}
+	if len(data) == 0 {
+		data = nil
+	}
+	return data, err != nil
 }
 
 // failed 记录没有得到响应的请求。
@@ -248,12 +283,16 @@ func (r *Recorder) Cached(ctx context.Context, value any, fallback Exchange) {
 	r.emit(ex)
 }
 
-// Data 记录 TCP、UDP 与 TLS 探测这类没有 HTTP 语义的交换。
-func (r *Recorder) Data(ex Exchange, response []byte, start time.Time, err error) {
+// Data 记录 TCP、UDP 与 TLS 探测这类没有 HTTP 语义的交换：request 是要写入连接的数据，
+// response 是读到的数据（没有读到时为 nil）。
+func (r *Recorder) Data(ex Exchange, request, response []byte, start time.Time, err error) {
 	if r == nil {
 		return
 	}
 	ex.Latency, ex.Err = time.Since(start), boundedError(err)
+	if len(request) > 0 {
+		ex.RequestBody, ex.RequestBodyTruncated = r.clip(request)
+	}
 	if response != nil {
 		sum := sha256.Sum256(response)
 		ex.BodyBytes, ex.BodySHA256 = int64(len(response)), hex.EncodeToString(sum[:])

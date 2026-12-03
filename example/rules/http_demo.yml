@@ -1,24 +1,37 @@
-id: fingerYaml demo
+# HTTP 指纹示例：演示规则的基本结构，按《指纹规则格式说明》的标准格式编写。
+id: example-portal
 
 info:
-  name: fingerYaml demo test
+  name: Example Portal
   author: zhizhuo
   description: |
-    指纹对应的系统描述
+    演示用 HTTP 指纹：首页包含产品名称，随机路径返回 404。
+    编写真实规则时把产品声明与参考链接替换为目标产品的信息。
   reference:
-    - 对应产品的官网or开元地址
+    - https://github.com/cyberspacesec/gxx
+  tags: web,demo
   created: 2023/06/16
+  product:
+    id: example.portal
+    name: Example Portal
+    category: application
+    identity: product
+    assurance: inferred
 
 set:
   num: randomInt(800000000, 1000000000)
-  payload: randomLowercase(20)
+
 rules:
   r0:
     request:
-      type: http # 请求类型，可以不写默认就是http
-      method: GET # 请求方式，默认GET
-      path: / # 请求路径，默认/
-#      follow_redirects: false # 是否跟随重定向，默认 true（跟随）；设为 false 则不跟随，可直接匹配 301/302/307 响应
-    expression: response.status == 302 || response.body.bcontains(b'123') # 匹配规则
+      method: GET # 默认 GET，可省略
+      path: /
+      # follow_redirects: false # 默认跟随 30x；设为 false 时只匹配第一个响应
+    expression: response.status == 200 && response.body.ibcontains(b"example portal")
+  r1:
+    request:
+      method: GET
+      path: /{{num}}.php # 引用 set 中的变量
+    expression: response.status == 404
 
-expression: r0()
+expression: r0() && r1()

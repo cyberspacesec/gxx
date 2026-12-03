@@ -6,6 +6,7 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -180,5 +181,32 @@ func TestRawRedirectFollowsAcrossHosts(t *testing.T) {
 	want := "GET /landing token= host=" + strings.TrimPrefix(foreign.URL, "http://")
 	if got := <-seen; resp.StatusCode != http.StatusOK || string(body) != "foreign" || got != want {
 		t.Fatalf("status=%d body=%q 对方收到: %q", resp.StatusCode, body, got)
+	}
+}
+
+// Raw 请求的相对跳转按本次请求的地址解析；交换记录与响应的地址是实际请求的地址（含报文中的路径）。
+func TestRawRedirectResolvesAgainstRequestPath(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/admin/login" {
+			w.Header().Set("Location", "dashboard?x=1")
+			w.WriteHeader(http.StatusFound)
+			return
+		}
+		_, _ = io.WriteString(w, r.URL.RequestURI())
+	}))
+	defer server.Close()
+	var urls []string
+	rec := NewRecorder(func(ex Exchange) { urls = append(urls, ex.URL) }, ExchangeLimits{})
+	client := NewHTTPClient()
+	defer client.Close()
+	resp, err := client.SendRawRequest(WithRecorder(context.Background(), rec), "GET /admin/login HTTP/1.1\r\nHost: x\r\n\r\n", server.URL, OptionsRequest{Timeout: 3 * time.Second, FollowRedirects: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	body, _ := io.ReadAll(resp.Body)
+	resp.Body.Close()
+	want := []string{server.URL + "/admin/login", server.URL + "/admin/dashboard?x=1"}
+	if string(body) != "/admin/dashboard?x=1" || resp.Request.URL.String() != want[1] || !slices.Equal(urls, want) {
+		t.Fatalf("body=%q url=%s 记录=%q", body, resp.Request.URL, urls)
 	}
 }

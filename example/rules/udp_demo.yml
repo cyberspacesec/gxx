@@ -1,31 +1,40 @@
-id: CVE-2001-1473-udp
+# UDP 指纹示例：发送 version.bind CHAOS TXT 查询，按应答中的版本串识别 dnsmasq。
+id: dnsmasq-version-bind
 
 info:
-  name: Deprecated SSHv1 Protocol Detection
-  author: iamthefrogy
-  severity: high
-  description: SSHv1 is deprecated and has known cryptographic issues.
+  name: Dnsmasq
+  author: zhizhuo
+  description: 向 UDP 53 端口发送 version.bind CHAOS TXT 查询，应答含 dnsmasq 版本串时识别为 dnsmasq 并提取版本。
   reference:
-    - https://www.kb.cert.org/vuls/id/684820
-    - https://nvd.nist.gov/vuln/detail/CVE-2001-1473
-  solutions: Upgrade to SSH 2.4 or later.
-  tags: cve,cve2001,network,ssh,openssh
+    - https://thekelleys.org.uk/dnsmasq/doc.html
+  tags: network,dns
   created: 2022/01/21
+  product:
+    id: thekelleys.dnsmasq
+    name: Dnsmasq
+    vendor: Simon Kelley
+    category: application
+    identity: product
+    assurance: inferred
+    tags: [dns]
+  services:
+    - protocol: dns
+      transport: udp
+      ports: [53]
 
 set:
-  hostname: request.url.host
   domain: request.url.domain
+
 rules:
   r0:
     request:
       type: udp
-      host: "{{hostname}}"
-      data: "test\n"
-    expression: response.raw.bcontains(b'SSH-')
-  r1:
-    request:
-      type: udp
       host: "[{{domain}}]:53"
-      data: "\n"
-    expression: response.raw.bcontains(b'SSH-')
-expression: r0() || r1() 
+      data-type: hex # data 按十六进制解码：事务 ID 0x1234 的 version.bind CH TXT 查询
+      data: "1234010000010000000000000776657273696f6e0462696e640000100003"
+      read-size: 512
+    expression: response.raw.bstartsWith(b"\x12\x34") && response.raw.ibcontains(b"dnsmasq-")
+    output:
+      product_version: '"dnsmasq-(?<version>[0-9][0-9.]*)".bsubmatch(response.raw)["version"]'
+
+expression: r0()

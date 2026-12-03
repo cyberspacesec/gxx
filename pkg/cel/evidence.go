@@ -81,7 +81,7 @@ func newEvidencePlan(tree *cel.Ast) *evidencePlan {
 		}
 		text, _ := parser.Unparse(expression, tree.NativeRep().SourceInfo())
 		p.indices[expression.ID()] = len(p.nodes)
-		node := evidenceNode{text: clipEvidenceText(text, 512)}
+		node := evidenceNode{text: clipEvidenceText(readableBytesLiterals(text), 512)}
 		node.field, node.operation, node.literal = predicateParts(expression)
 		if expression.Kind() == ast.LiteralKind {
 			node.kind, node.value = evidenceLiteral, 1
@@ -518,6 +518,49 @@ func setEvidenceSnippet(evidence *Evidence, data []byte, start, end int) {
 	}
 	evidence.Start, evidence.End, evidence.SnippetStart = start, end, from
 	evidence.Truncated = end > to
+}
+
+// octalBytesLiteral 匹配 CEL 反解析器写出的字节字面量：每个字节都写成三位八进制转义。
+var octalBytesLiteral = regexp.MustCompile(`b"((?:\\[0-7]{3})+)"`)
+
+// readableBytesLiterals 把字节字面量还原为易读的写法（b"\156\147" 写成 b"ng"），只改变证据的显示，
+// 不改变语义：可打印的 UTF-8 字符原样写出，换行、回车与制表写成 \n、\r、\t，其余字节写成 \xNN。
+func readableBytesLiterals(text string) string {
+	return octalBytesLiteral.ReplaceAllStringFunc(text, func(literal string) string {
+		escaped := literal[2 : len(literal)-1]
+		decoded := make([]byte, 0, len(escaped)/4)
+		for i := 0; i+4 <= len(escaped); i += 4 {
+			value := (escaped[i+1]-'0')<<6 | (escaped[i+2]-'0')<<3 | (escaped[i+3] - '0')
+			decoded = append(decoded, value)
+		}
+		var b strings.Builder
+		b.WriteString(`b"`)
+		for len(decoded) > 0 {
+			r, size := utf8.DecodeRune(decoded)
+			switch {
+			case r == utf8.RuneError && size <= 1:
+				fmt.Fprintf(&b, `\x%02x`, decoded[0])
+			case r == '"' || r == '\\':
+				b.WriteByte('\\')
+				b.WriteRune(r)
+			case r == '\n':
+				b.WriteString(`\n`)
+			case r == '\r':
+				b.WriteString(`\r`)
+			case r == '\t':
+				b.WriteString(`\t`)
+			case unicode.IsPrint(r):
+				b.WriteRune(r)
+			default:
+				for _, c := range decoded[:size] {
+					fmt.Fprintf(&b, `\x%02x`, c)
+				}
+			}
+			decoded = decoded[size:]
+		}
+		b.WriteByte('"')
+		return b.String()
+	})
 }
 
 func clipEvidenceText(value string, limit int) string {

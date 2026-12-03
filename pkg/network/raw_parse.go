@@ -20,6 +20,5 @@ func RawParse(nc *Client, data []byte, res []byte, variableMap map[string]any) e
 		response.TlsVersion, response.CipherSuite, response.Ja3S = info.Version, info.CipherSuite, info.JA3S
 	}
 	variableMap["response"] = response
-	variableMap["fulltarget"] = nc.address
 	return nil
 }

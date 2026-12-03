@@ -253,7 +253,7 @@ func missingMetadata(rule RuleMetadata, versionExtractor bool) []string {
 
 func (e *Engine) convertFingerInfo(metadata finger.Metadata) FingerInfo {
 	info := metadata.Info
-	result := FingerInfo{ID: metadata.ID, Name: info.Name, Author: info.Author, Severity: info.Severity,
+	result := FingerInfo{ID: metadata.ID, Name: info.Name, Author: info.Author,
 		Description: info.Description, Tags: splitTags(info.Tags), Created: info.Created,
 		References: validReferences(info.Reference), Source: RuleSource{Path: metadata.Source.Path, SHA256: metadata.Source.SHA256},
 		VerificationStatus: "unknown", Validation: ValidationInfo{Status: "not-tested"},

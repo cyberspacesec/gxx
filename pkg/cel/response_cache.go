@@ -36,15 +36,10 @@ type literalBodyKey struct {
 // DefaultResponseCacheBudget 是一次扫描的响应归一化缓存默认预算。
 const DefaultResponseCacheBudget = 8 << 20
 
-// WithResponseCache 让同一次扫描共享只读响应的归一化结果与预筛选位图。
-// 输入字节在该 context 生命周期内必须保持只读。输入、归一化结果和位图
-// 共用 8 MiB 估算预算，全部随扫描 context 释放，不构成进程 RSS 硬限制。
-func WithResponseCache(ctx context.Context) context.Context {
-	return WithResponseCacheBudget(ctx, DefaultResponseCacheBudget)
-}
-
-// WithResponseCacheBudget 与 WithResponseCache 相同，预算为 budget 字节；budget 不大于 0
-// 时使用默认预算。预算只决定缓存多少归一化结果，超出后按需重新计算，不影响匹配结论。
+// WithResponseCacheBudget 让同一次扫描共享只读响应的归一化结果与预筛选位图。输入字节在该
+// context 生命周期内必须保持只读。输入、归一化结果和位图共用 budget 字节的估算预算（不大于 0
+// 时为 DefaultResponseCacheBudget），全部随扫描 context 释放，不构成进程 RSS 硬限制。预算只决定
+// 缓存多少归一化结果，超出后按需重新计算，不影响匹配结论。
 func WithResponseCacheBudget(ctx context.Context, budget int64) context.Context {
 	if budget <= 0 {
 		budget = DefaultResponseCacheBudget

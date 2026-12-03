@@ -448,17 +448,18 @@ func (c *HTTPClient) jarmExchange(ctx context.Context, policy Policy, host, addr
 	start := time.Now()
 	info := RequestInfoFrom(ctx)
 	ex := Exchange{Kind: RequestTLS, RuleID: info.RuleID, SubRule: info.SubRule, URL: "tls://" + address}
+	hello := jarmClientHello(host, probe, cryptoRandom{})
 	conn, err := dialTarget(ctx, policy, nil, "tcp", address, options.Proxy, options.Timeout, false, "", true)
 	if err != nil {
-		rec.Data(ex, nil, start, err)
+		rec.Data(ex, hello, nil, start, err)
 		return nil, err
 	}
 	defer conn.Close()
 	stop := context.AfterFunc(ctx, func() { _ = conn.Close() })
 	defer stop()
 	_ = conn.SetDeadline(time.Now().Add(options.Timeout))
-	if _, err := conn.Write(jarmClientHello(host, probe, cryptoRandom{})); err != nil {
-		rec.Data(ex, nil, start, err)
+	if _, err := conn.Write(hello); err != nil {
+		rec.Data(ex, hello, nil, start, err)
 		return nil, err
 	}
 	buf := make([]byte, jarmReadSize)
@@ -475,10 +476,10 @@ func (c *HTTPClient) jarmExchange(ctx context.Context, policy Policy, host, addr
 			if read > 0 {
 				break
 			}
-			rec.Data(ex, nil, start, err)
+			rec.Data(ex, hello, nil, start, err)
 			return nil, err
 		}
 	}
-	rec.Data(ex, buf[:read], start, nil)
+	rec.Data(ex, hello, buf[:read], start, nil)
 	return buf[:read], nil
 }

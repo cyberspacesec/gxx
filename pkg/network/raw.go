@@ -18,126 +18,58 @@ import (
 	"strings"
 )
 
+// Request 是解析后的原始 HTTP 报文。UnsafeHeaders 是报文中的请求头行（按顺序，原样保留），
+// UnsafeRawBytes 是报文原文（目标地址带路径时，请求行中的路径拼上该路径）。
 type Request struct {
-	FullURL        string
 	Method         string
 	Path           string
 	Data           string
-	Headers        map[string]string
 	UnsafeHeaders  client.Headers
 	UnsafeRawBytes []byte
 }
 
-// Parse parses the raw request as supplied by the user
-func Parse(request, baseURL string, unsafe bool) (*Request, error) {
-	rawRequest := &Request{
-		Headers: make(map[string]string),
-	}
-
+// Parse 解析规则中的原始 HTTP 报文：请求行、请求头（接受任意畸形的行）与请求体。
+func Parse(request, baseURL string) (*Request, error) {
 	parsedURL, err := url.Parse(baseURL)
 	if err != nil {
 		return nil, fmt.Errorf("could not parse request URL: %w", err)
 	}
-
-	if unsafe {
-		rawRequest.UnsafeRawBytes = []byte(request)
-	}
+	rawRequest := &Request{UnsafeRawBytes: []byte(request)}
 	reader := bufio.NewReader(strings.NewReader(request))
 	s, err := reader.ReadString('\n')
 	if err != nil {
 		return nil, fmt.Errorf("could not read request: %w", err)
 	}
-
 	parts := strings.Split(s, " ")
 	if len(parts) < 3 {
 		return nil, fmt.Errorf("malformed request supplied")
 	}
-	// Check if we have also a path from the passed base URL and if yes,
-	// append that to the unsafe request as well.
+	// 目标地址带路径时，报文原文中的路径拼上该路径。
 	if parsedURL.Path != "" && strings.HasPrefix(parts[1], "/") && parts[1] != parsedURL.Path {
 		rawRequest.UnsafeRawBytes = fixUnsafeRequestPath(parsedURL, parts[1], rawRequest.UnsafeRawBytes)
 	}
-	// Set the request Method
 	rawRequest.Method = parts[0]
+	rawRequest.Path = parts[1]
 
 	var multiPartRequest bool
-	// Accepts all malformed headers
-	var key, value string
 	for {
 		line, readErr := reader.ReadString('\n')
 		line = strings.TrimSpace(line)
-
 		if line == "" {
 			break
 		}
 		if readErr != nil && readErr != io.EOF {
 			return nil, readErr
 		}
-
-		p := strings.SplitN(line, ":", 2)
-		key, value = p[0], ""
-		if len(p) > 1 {
-			value = p[1]
-		}
-		if strings.Contains(key, "Content-Type") && strings.Contains(value, "multipart/") {
+		if key, value, _ := strings.Cut(line, ":"); strings.Contains(key, "Content-Type") && strings.Contains(value, "multipart/") {
 			multiPartRequest = true
 		}
-
-		// in case of unsafe requests multiple headers should be accepted
-		// therefore use the full line as key
-		_, found := rawRequest.Headers[key]
-		if unsafe {
-			rawRequest.UnsafeHeaders = append(rawRequest.UnsafeHeaders, client.Header{Key: line})
-		}
-
-		if unsafe && found {
-			rawRequest.Headers[line] = ""
-		} else {
-			rawRequest.Headers[key] = strings.TrimSpace(value)
-		}
+		rawRequest.UnsafeHeaders = append(rawRequest.UnsafeHeaders, client.Header{Key: line})
 		if readErr == io.EOF {
 			break
 		}
 	}
 
-	// Handle case with the full http url in path. In that case,
-	// ignore any host header that we encounter and use the path as request URL
-	if !unsafe && strings.HasPrefix(parts[1], "http") {
-		parsed, parseErr := url.Parse(parts[1])
-		if parseErr != nil {
-			return nil, fmt.Errorf("could not parse request URL: %w", parseErr)
-		}
-
-		rawRequest.Path = parsed.Path
-		if _, ok := rawRequest.Headers["Host"]; !ok {
-			rawRequest.Headers["Host"] = parsed.Host
-		}
-	} else if len(parts) > 1 {
-		rawRequest.Path = parts[1]
-	}
-
-	hostURL := parsedURL.Host
-	if strings.HasSuffix(parsedURL.Path, "/") && strings.HasPrefix(rawRequest.Path, "/") {
-		parsedURL.Path = strings.TrimSuffix(parsedURL.Path, "/")
-	}
-
-	if !unsafe {
-		if parsedURL.Path != rawRequest.Path {
-			rawRequest.Path = fmt.Sprintf("%s%s", parsedURL.Path, rawRequest.Path)
-		}
-		if strings.HasSuffix(rawRequest.Path, "//") {
-			rawRequest.Path = strings.TrimSuffix(rawRequest.Path, "/")
-		}
-		rawRequest.FullURL = fmt.Sprintf("%s://%s%s", parsedURL.Scheme, strings.TrimSpace(hostURL), rawRequest.Path)
-
-		// If raw request doesn't have a Host header and isn't marked unsafe,
-		// this will generate the Host header from the parsed baseURL
-		if rawRequest.Headers["Host"] == "" {
-			rawRequest.Headers["Host"] = hostURL
-		}
-	}
-
-	// Set the request body
 	b, err := io.ReadAll(reader)
 	if err != nil {
 		return nil, fmt.Errorf("could not read request body: %w", err)

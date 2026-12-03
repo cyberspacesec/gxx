@@ -15,7 +15,7 @@ import (
 func TestRegexRuneCachePreservesMatchingSemantics(t *testing.T) {
 	patterns := []string{`marker`, `(?<=前缀)marker`, `(?i)MARKER`, `(?<m>marker)`, `(mark)\1`, `^.*marker`, `[\u4e00-\u9fff]+`, `\uFFFD`, `missing`}
 	bodies := []string{"marker", "前缀marker后缀", "MARKER", "markmark", "\xffmarker\xfe", "line\nmarker", strings.Repeat("x", 1024) + "前缀marker后缀"}
-	ctx := WithResponseCache(context.Background())
+	ctx := WithResponseCacheBudget(context.Background(), 0)
 	for _, body := range bodies {
 		data := []byte(body)
 		for _, pattern := range patterns {
@@ -38,7 +38,7 @@ func TestRegexRuneCachePreservesMatchingSemantics(t *testing.T) {
 }
 
 func TestRegexRuneCacheSharesBudgetAndConcurrentBuffer(t *testing.T) {
-	ctx := WithResponseCache(context.Background())
+	ctx := WithResponseCacheBudget(context.Background(), 0)
 	data := []byte(strings.Repeat("前缀marker", 10000))
 	want := regexResponseRunes(ctx, data)
 	var group sync.WaitGroup
@@ -80,7 +80,7 @@ func TestRegexCaptureRuneCachePreservesGroups(t *testing.T) {
 			}
 		}
 		lib := NewCustomLib()
-		lib.SetContext(WithResponseCache(context.Background()))
+		lib.SetContext(WithResponseCacheBudget(context.Background(), 0))
 		value, err := lib.Evaluate(strconv.Quote(pattern)+".bsubmatch(response.body)", map[string]any{"response": &proto.Response{Body: []byte(body)}})
 		if err != nil {
 			t.Fatal(err)

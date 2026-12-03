@@ -103,7 +103,6 @@ type FingerInfo struct {
 	ID                 string         `json:"id"`
 	Name               string         `json:"name"`
 	Author             string         `json:"author,omitempty"`
-	Severity           string         `json:"severity,omitempty"`
 	Description        string         `json:"description,omitempty"`
 	Tags               []string       `json:"tags,omitempty"`
 	Vendor             string         `json:"vendor,omitempty"`

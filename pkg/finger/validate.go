@@ -268,16 +268,13 @@ var fingerSchema = func() *keySchema {
 	rule := &keySchema{keys: yamlKeys(Rule{})}
 	rule.keys["request"] = request
 	info := &keySchema{keys: yamlKeys(Info{})}
-	info.keys["classification"] = &keySchema{keys: yamlKeys(Classification{})}
 	info.keys["product"] = &keySchema{keys: yamlKeys(Product{})}
 	info.keys["services"] = &keySchema{items: &keySchema{keys: yamlKeys(Service{})}}
 	// 附加元数据由调用方自定义，引擎只透传，内部的键不检查。
 	info.keys["metadata"] = &keySchema{freeform: true}
-	payloads := &keySchema{keys: yamlKeys(Payloads{})}
 	root := &keySchema{keys: yamlKeys(Finger{})}
 	root.keys["rules"] = &keySchema{each: rule}
 	root.keys["info"] = info
-	root.keys["payloads"] = payloads
 	return root
 }()
 

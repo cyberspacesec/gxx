@@ -19,7 +19,6 @@ import (
 	"golang.org/x/text/encoding/simplifiedchinese"
 	"math/rand/v2"
 	"net"
-	"net/url"
 	"regexp"
 	"strings"
 	"unicode/utf8"
@@ -336,30 +335,6 @@ func UrlTypeToString(u *proto.UrlType) string {
 		buf.WriteString(u.Fragment)
 	}
 	return buf.String()
-}
-
-func Url2UrlType(u *url.URL) *proto.UrlType {
-	return &proto.UrlType{
-		Scheme:   u.Scheme,
-		Domain:   u.Hostname(),
-		Host:     u.Host,
-		Port:     u.Port(),
-		Path:     u.EscapedPath(),
-		Query:    u.RawQuery,
-		Fragment: u.Fragment,
-	}
-}
-
-func ParseUrl(u *url.URL) *proto.UrlType {
-	nu := &proto.UrlType{}
-	nu.Scheme = u.Scheme
-	nu.Domain = u.Hostname()
-	nu.Host = u.Host
-	nu.Port = u.Port()
-	nu.Path = u.EscapedPath()
-	nu.Query = u.RawQuery
-	nu.Fragment = u.Fragment
-	return nu
 }
 
 // GetRandomIP 获取随机ip地址

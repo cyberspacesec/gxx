@@ -68,12 +68,10 @@ func TestInfoParsesProductServicesAndMetadata(t *testing.T) {
 	if fg.Info.Metadata["nested"].(map[string]any)["list"].([]any)[1].(map[string]any)["b"] != "c" {
 		t.Fatal("附加元数据的副本与原值共享")
 	}
-	services := CloneServices(fg.Info.Services)
-	services[0].Ports[0] = 1
 	copied := product.Clone()
 	copied.Tags[0] = "changed"
-	if fg.Info.Services[0].Ports[0] != 22 || product.Tags[0] != "oa" {
-		t.Fatal("服务或产品声明的副本与原值共享")
+	if product.Tags[0] != "oa" {
+		t.Fatal("产品声明的副本与原值共享")
 	}
 
 	plain, err := Parse([]byte("id: plain\ninfo:\n  name: plain\nrules:\n  r0:\n    expression: 'true'\nexpression: r0()\n"), "plain.yaml")

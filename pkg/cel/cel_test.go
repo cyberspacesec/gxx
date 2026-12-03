@@ -98,7 +98,7 @@ func TestConcurrentReadOnlyVariables(t *testing.T) {
 	}
 }
 func TestResponseCaseCacheMatchesUnicodeSemantics(t *testing.T) {
-	ctx := c.WithResponseCache(context.Background())
+	ctx := c.WithResponseCacheBudget(context.Background(), 0)
 	body := []byte(strings.Repeat("字A", 30) + "İKΣς")
 	for _, needle := range []string{"字a", "ik", "σς", "nothing"} {
 		lib := c.NewCustomLib()

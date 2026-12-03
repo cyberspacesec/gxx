@@ -94,3 +94,20 @@ func TestValidateServicesRequiredForNetworkRules(t *testing.T) {
 		t.Fatalf("声明服务后不应报告: %+v", found)
 	}
 }
+
+// 规则格式已不再包含的键（漏洞模板字段、根级 transport、从未生效的 payloads）作为未知键报告：
+// 非严格模式为 warning，引擎照常加载规则；严格模式为 error。
+func TestValidateReportsRemovedLegacyKeys(t *testing.T) {
+	legacy := "id: legacy-keys\ntransport: tcp\ninfo:\n  name: legacy\n  severity: high\n  affected: '<= 1.0'\n  solutions: upgrade\n  classification:\n    cve-id: CVE-2020-0001\npayloads:\n  continue: true\n  payloads:\n    set1:\n      path: /admin\nrules:\n  r0:\n    request:\n      method: GET\n      path: /\n    expression: response.status == 200\nexpression: r0()\n"
+	if _, err := Parse([]byte(legacy), ""); err != nil {
+		t.Fatalf("含旧字段的规则应能加载: %v", err)
+	}
+	for strict, severity := range map[bool]string{false: SeverityWarning, true: SeverityError} {
+		diagnostics := Validate([]byte(legacy), ValidateOptions{Strict: strict})
+		for _, field := range []string{"transport", "info.severity", "info.affected", "info.solutions", "info.classification", "payloads"} {
+			if found := findDiagnostic(diagnostics, CodeUnknownKey, field); found == nil || found.Severity != severity || found.Line == 0 {
+				t.Fatalf("strict=%v %s 应作为未知键报告: %+v", strict, field, diagnostics)
+			}
+		}
+	}
+}

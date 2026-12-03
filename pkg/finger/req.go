@@ -49,31 +49,35 @@ func formatBody(body, contentType string, variableMap map[string]any) string {
 	return body
 }
 
-// buildProtoRequest 构造proto.Request结构体
+// buildProtoRequest 由规则请求与得到的响应构造 CEL 的 request 对象。
 func buildProtoRequest(resp *http.Response, req RuleRequest) *proto.Request {
-	protoReq := &proto.Request{
-		Method:      req.Method,
-		Url:         network.Url2ProtoUrl(resp.Request.URL),
-		ContentType: resp.Request.Header.Get("Content-Type"),
-		Body:        []byte(req.Body),
-	}
-	headers := make(map[string]string)
-	rawReqHeaderBuilder := strings.Builder{}
-	for k := range resp.Request.Header {
-		headers[k] = resp.Request.Header.Get(k)
-		rawReqHeaderBuilder.WriteString(k)
-		rawReqHeaderBuilder.WriteString(": ")
-		rawReqHeaderBuilder.WriteString(resp.Request.Header.Get(k))
-		rawReqHeaderBuilder.WriteString("\n")
-	}
-	if resp.Request.URL.Path == "" {
-		resp.Request.URL.Path = "/"
-	}
-	protoReq.Headers = headers
-	protoReq.Raw = []byte(fmt.Sprintf("%s %s %s\nHost: %s\n%s\n\n%s", req.Method, resp.Request.URL.Path, resp.Proto, resp.Request.URL.Host, strings.Trim(rawReqHeaderBuilder.String(), "\n"), req.Body))
-	protoReq.RawHeader = []byte(strings.Trim(rawReqHeaderBuilder.String(), "\n"))
+	return newProtoRequest(req.Method, resp.Request.URL, resp.Request.Header, []byte(req.Body), resp.Proto)
+}
 
-	return protoReq
+// newProtoRequest 构造 CEL 的 request 对象：headers 的键为小写、同名的多个值以 ", " 连接；
+// raw_header 按名称排序逐行写出请求头（多值头各占一行），raw 是请求行、Host、raw_header、空行与正文。
+func newProtoRequest(method string, u *url.URL, header http.Header, body []byte, protocol string) *proto.Request {
+	if protocol == "" {
+		protocol = "HTTP/1.1"
+	}
+	headers := make(map[string]string, len(header))
+	for key, values := range header {
+		if len(values) > 0 {
+			headers[strings.ToLower(key)] = strings.Join(values, ", ")
+		}
+	}
+	var rawHeader strings.Builder
+	writeHeaderLines(&rawHeader, header, nil)
+	head := strings.TrimSuffix(rawHeader.String(), "\n")
+	return &proto.Request{
+		Method:      method,
+		Url:         urlVariable(u),
+		Headers:     headers,
+		ContentType: header.Get("Content-Type"),
+		Body:        body,
+		Raw:         []byte(fmt.Sprintf("%s %s %s\nHost: %s\n%s\n\n%s", method, u.RequestURI(), protocol, u.Host, head, body)),
+		RawHeader:   []byte(head),
+	}
 }
 
 func buildProtoResponseBody(ctx context.Context, resp *http.Response, body []byte, latency int64, client *network.HTTPClient, options network.OptionsRequest) *proto.Response {
@@ -81,31 +85,58 @@ func buildProtoResponseBody(ctx context.Context, resp *http.Response, body []byt
 }
 
 func buildProtoResponsePage(ctx context.Context, resp *http.Response, body []byte, latency int64, client *network.HTTPClient, options network.OptionsRequest, pageURL string, icon bool) *proto.Response {
+	out := newProtoResponse(resp, network.ResponseHeaderOrder(resp), body, latency)
+	// 入口页使用最终重定向地址解析资源；规则响应仅在根路径提取。
+	if icon && resp.Request != nil && resp.Request.URL != nil && resp.Request.Method == http.MethodGet {
+		path := resp.Request.URL.Path
+		// 30x 响应不是浏览器会渲染的页面，不为它下载图标。
+		if (pageURL != "" || path == "" || path == "/") && (resp.StatusCode < 300 || resp.StatusCode >= 400) && IsHTMLResponse(resp, body) {
+			if pageURL == "" {
+				pageURL = resp.Request.URL.String()
+			}
+			out.IconHash = GetPageIconHash(ctx, client, pageURL, body, options)
+		}
+	}
+	setTransportInfo(ctx, resp, out)
+	return out
+}
+
+// setTransportInfo 填写响应所在连接的 TLS 信息与目标的 JARM 指纹。
+func setTransportInfo(ctx context.Context, resp *http.Response, out *proto.Response) {
+	out.Jarm = network.JARMFrom(ctx)
+	if info, ok := network.ResponseTLS(resp); ok {
+		out.TlsVersion, out.CipherSuite, out.Ja3S = info.Version, info.CipherSuite, info.JA3S
+	}
+}
+
+// NewResponseVariable 按扫描的方式由 HTTP 响应构造 CEL 的 response 对象：正文按声明的字符集转为 UTF-8，
+// order 是响应头名称按服务器发送的顺序（为空时按名称排序）。不下载图标，不填写 TLS 与 JARM 信息。
+func NewResponseVariable(resp *http.Response, order []string, body []byte, latency int64) *proto.Response {
+	return newProtoResponse(resp, order, decodeHTMLBody(body, responseContentType(resp)), latency)
+}
+
+// NewRequestVariable 按扫描的方式构造 CEL 的 request 对象，见 newProtoRequest。
+func NewRequestVariable(method string, u *url.URL, header http.Header, body []byte) *proto.Request {
+	return newProtoRequest(method, u, header, body, "")
+}
+
+// newProtoResponse 构造 CEL 的 response 对象（不含图标、TLS 与 JARM）：headers 的键为小写、同名的多个值
+// 以 ", " 连接；raw_header 是状态行与按 order 顺序写出的响应头（多值头各占一行），raw 是 raw_header、
+// 空行与正文。
+func newProtoResponse(resp *http.Response, order []string, body []byte, latency int64) *proto.Response {
 	headers := make(map[string]string, len(resp.Header))
-	rawHeaderBuilder := strings.Builder{}
-	rawHeaderBuilder.WriteString(resp.Proto)
-	rawHeaderBuilder.WriteString(" ")
-	rawHeaderBuilder.WriteString(resp.Status)
-	rawHeaderBuilder.WriteString("\n")
 	for k, vals := range resp.Header {
 		if len(vals) > 0 {
 			headers[strings.ToLower(k)] = strings.Join(vals, ", ")
 		}
 	}
+	rawHeaderBuilder := strings.Builder{}
+	rawHeaderBuilder.WriteString(resp.Proto)
+	rawHeaderBuilder.WriteString(" ")
+	rawHeaderBuilder.WriteString(resp.Status)
+	rawHeaderBuilder.WriteString("\n")
 	// 原始响应头按服务器发送的顺序逐行写入，多值头（如 Set-Cookie）各占一行。
-	writeHeaderLines(&rawHeaderBuilder, resp.Header, network.ResponseHeaderOrder(resp))
-	// 入口页使用最终重定向地址解析资源；规则响应仅在根路径提取。
-	var iconHashStr = ""
-	if icon && resp.Request != nil && resp.Request.URL != nil && resp.Request.Method == http.MethodGet {
-		path := resp.Request.URL.Path
-		// 30x 响应不是浏览器会渲染的页面，不为它下载图标。
-		if (pageURL != "" || path == "" || path == "/") && (resp.StatusCode < 300 || resp.StatusCode >= 400) && isHTMLResponse(resp, body) {
-			if pageURL == "" {
-				pageURL = resp.Request.URL.String()
-			}
-			iconHashStr = GetPageIconHash(ctx, client, pageURL, body, options)
-		}
-	}
+	writeHeaderLines(&rawHeaderBuilder, resp.Header, order)
 	rawHeader := strings.Trim(rawHeaderBuilder.String(), "\n")
 	// 直接写入最终字节数组，避免格式化缓冲、整段字符串及 []byte 的多次正文复制。
 	raw := make([]byte, len(rawHeader)+2+len(body))
@@ -114,18 +145,24 @@ func buildProtoResponsePage(ctx context.Context, resp *http.Response, body []byt
 	copy(raw[n+2:], body)
 	out := &proto.Response{
 		Status:      int32(resp.StatusCode),
-		Url:         network.Url2ProtoUrl(resp.Request.URL),
 		Headers:     headers,
 		ContentType: resp.Header.Get("Content-Type"),
 		Body:        body,
 		Raw:         raw,
 		RawHeader:   []byte(rawHeader),
 		Latency:     latency,
-		IconHash:    iconHashStr,
-		Jarm:        network.JARMFrom(ctx),
 	}
-	if info, ok := network.ResponseTLS(resp); ok {
-		out.TlsVersion, out.CipherSuite, out.Ja3S = info.Version, info.CipherSuite, info.JA3S
+	if resp.Request != nil && resp.Request.URL != nil {
+		out.Url = urlVariable(resp.Request.URL)
+	}
+	return out
+}
+
+// urlVariable 构造 CEL 的 url 对象；没有路径的地址（如 http://example.com）路径记为 "/"。
+func urlVariable(u *url.URL) *proto.UrlType {
+	out := network.Url2ProtoUrl(u)
+	if out.Path == "" {
+		out.Path = "/"
 	}
 	return out
 }
@@ -172,7 +209,8 @@ func writeHeaderLines(b *strings.Builder, header http.Header, order []string) {
 	}
 }
 
-func isHTMLResponse(resp *http.Response, body []byte) bool {
+// IsHTMLResponse 报告响应是否为 HTML 页面：按 Content-Type 判断，未声明或为 octet-stream 时按正文嗅探。
+func IsHTMLResponse(resp *http.Response, body []byte) bool {
 	ct := strings.ToLower(resp.Header.Get("Content-Type"))
 	if strings.Contains(ct, "text/html") || strings.Contains(ct, "application/xhtml+xml") {
 		return true

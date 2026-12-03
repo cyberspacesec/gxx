@@ -96,9 +96,14 @@ func SendRequest(parentCtx context.Context, client *network.HTTPClient, target s
 					exchange.URL = reqType + "://" + endpoint.Address()
 				}
 			}
+			data := SetVariableMap(rule.Request.Data, variableMap)
+			if strings.EqualFold(rule.Request.DataType, "hex") {
+				data = common.FromHex(data)
+			}
+			payload := []byte(data)
 			record := func(response []byte, err error) {
 				if rec != nil {
-					rec.Data(exchange, response, start, err)
+					rec.Data(exchange, payload, response, start, err)
 				}
 			}
 			nc, err := network.NewClientContext(reqCtx, host, network.TcpOrUdpConfig{
@@ -116,11 +121,7 @@ func SendRequest(parentCtx context.Context, client *network.HTTPClient, target s
 				return nil, err
 			}
 			defer nc.Close()
-			data := SetVariableMap(rule.Request.Data, variableMap)
-			if strings.EqualFold(rule.Request.DataType, "hex") {
-				data = common.FromHex(data)
-			}
-			if err := nc.Send([]byte(data)); err != nil {
+			if err := nc.Send(payload); err != nil {
 				record(nil, err)
 				return nil, err
 			}
@@ -129,7 +130,7 @@ func SendRequest(parentCtx context.Context, client *network.HTTPClient, target s
 			if err != nil {
 				return nil, err
 			}
-			if err = network.RawParse(nc, []byte(data), res, variableMap); err != nil {
+			if err = network.RawParse(nc, payload, res, variableMap); err != nil {
 				return nil, err
 			}
 			return variableMap, nil
@@ -141,7 +142,7 @@ func SendRequest(parentCtx context.Context, client *network.HTTPClient, target s
 	} else {
 		if len(rule.Request.Raw) > 0 {
 			logger.FromContext(reqCtx).Debug("执行 raw 格式请求")
-			err := network.SendRawRequest(reqCtx, client, rule.Request.Raw, target, variableMap, options)
+			err := sendRawRequest(reqCtx, client, rule.Request.Raw, target, variableMap, options)
 			if err != nil {
 				return variableMap, err
 			}

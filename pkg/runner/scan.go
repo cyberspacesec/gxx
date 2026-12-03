@@ -460,9 +460,6 @@ func (r *Runner) evaluateFingerprintOn(ctx context.Context, fg *finger.Finger, t
 	if len(fg.Set) > 0 {
 		finger.IsFuzzSet(fg.Set, varMap, customLib)
 	}
-	if len(fg.Payloads.Payloads) > 0 {
-		finger.IsFuzzSet(fg.Payloads.Payloads, varMap, customLib)
-	}
 
 	// 预注册所有规则结果函数到 customLib，后续按规则键更新底层 bool 值即可，
 	// 整个 fingerprint 评估周期内 base.Extend 只发生一次。

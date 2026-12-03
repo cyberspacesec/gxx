@@ -1,31 +1,39 @@
-id: CVE-2001-1473-tcp
+# TCP 指纹示例：读取 SSH 协议横幅识别 OpenSSH，并从横幅提取版本号。
+id: openssh-banner
 
 info:
-  name: Deprecated SSHv1 Protocol Detection
-  author: iamthefrogy
-  severity: high
-  description: SSHv1 is deprecated and has known cryptographic issues.
+  name: OpenSSH
+  author: zhizhuo
+  description: 连接 22 端口读取 SSH 协议横幅，横幅含 OpenSSH 时识别为 OpenSSH 并提取版本。
   reference:
-    - https://www.kb.cert.org/vuls/id/684820
-    - https://nvd.nist.gov/vuln/detail/CVE-2001-1473
-  solutions: Upgrade to SSH 2.4 or later.
-  tags: cve,cve2001,network,ssh,openssh
+    - https://www.openssh.com/
+  tags: network,ssh
   created: 2022/01/21
+  product:
+    id: openbsd.openssh
+    name: OpenSSH
+    vendor: OpenBSD
+    category: application
+    identity: product
+    assurance: inferred
+    tags: [ssh]
+  services: # TCP/UDP 规则必须声明识别的服务
+    - protocol: ssh
+      transport: tcp
+      ports: [22]
 
 set:
-  hostname: request.url.host
-  domain: request.url.domain
+  domain: request.url.domain # 不带端口的主机名或 IP
+
 rules:
   r0:
     request:
       type: tcp
-      host: "{{hostname}}"
-      data: "test\n"
-    expression: response.raw.bcontains(b'SSH-')
-  r1:
-    request:
-      type: tcp
-      host: "[{{domain}}]:80"
+      host: "[{{domain}}]:22" # 方括号使 IPv6 目标同样可用
       data: "\n"
-    expression: response.raw.bcontains(b'HTTP')
-expression: r0() || r1() 
+      read-size: 256
+    expression: response.raw.bcontains(b"SSH-") && response.raw.ibcontains(b"openssh")
+    output:
+      product_version: '"OpenSSH_(?<version>[0-9][0-9A-Za-z.]*)".bsubmatch(response.raw)["version"]'
+
+expression: r0()

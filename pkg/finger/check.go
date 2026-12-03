@@ -17,8 +17,8 @@ type ExpressionError struct {
 }
 
 // CheckExpressions 编译指纹的每条规则表达式和总表达式，返回编译不通过的各项。
-// 只编译、不发请求也不求值。set、payloads 与 output 定义的变量在运行时才有
-// 确定的类型，这里按任意类型声明，因此只报告语法错误、未定义的函数与变量。
+// 只编译、不发请求也不求值。set 与 output 定义的变量在运行时才有确定的类型，
+// 这里按任意类型声明，因此只报告语法错误、未定义的函数与变量。
 func CheckExpressions(fg *Finger) []ExpressionError {
 	lib := celPkg.NewCustomLib()
 	keys := make([]string, 0, len(fg.Rules))
@@ -32,9 +32,6 @@ func CheckExpressions(fg *Finger) []ExpressionError {
 	}
 	lib.PreRegisterRuleFunctions(keys)
 	for _, arg := range fg.Set {
-		declareDynamic(lib, yamlScalar(arg.Key))
-	}
-	for _, arg := range fg.Payloads.Payloads {
 		declareDynamic(lib, yamlScalar(arg.Key))
 	}
 

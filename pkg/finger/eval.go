@@ -17,6 +17,7 @@ import (
 	"go.yaml.in/yaml/v2"
 
 	celPkg "github.com/cyberspacesec/gxx/pkg/cel"
+	"github.com/cyberspacesec/gxx/pkg/network"
 	"github.com/cyberspacesec/gxx/types"
 	"github.com/cyberspacesec/gxx/utils/common"
 	"github.com/cyberspacesec/gxx/utils/proto"
@@ -122,7 +123,7 @@ func newReverse(config types.ReverseConfig) *proto.Reverse {
 		return &proto.Reverse{Url: &proto.UrlType{}}
 	}
 	return &proto.Reverse{
-		Url:                common.ParseUrl(u),
+		Url:                network.Url2ProtoUrl(u),
 		Domain:             u.Hostname(),
 		Ip:                 u.Host,
 		IsDomainNameServer: false,
@@ -136,7 +137,7 @@ func newJNDI(config types.ReverseConfig) *proto.Reverse {
 	if err != nil {
 		return &proto.Reverse{Url: &proto.UrlType{}}
 	}
-	parseUrl := common.ParseUrl(u)
+	parseUrl := network.Url2ProtoUrl(u)
 	return &proto.Reverse{
 		Url:                parseUrl,
 		Domain:             u.Hostname(),
