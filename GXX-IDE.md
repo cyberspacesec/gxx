@@ -198,7 +198,7 @@ make swagger             # 生成 Swagger 文档
 cd cmd/gxx-ide && go run . -headless -port 9527   # 仅启动后端 API
 ```
 
-前端检查：`npm test`（node:test）、`npm run type-check`、`npm run lint`、`npm run build`；后端：`go vet ./...`、`go test -race ./...`（在 `cmd/gxx-ide` 下）。
+前端检查：`npm test`（node:test）、`npm run type-check`、`npm run lint`、`npm run build`；后端：`go vet ./...`、`go test -race ./...`（在 `cmd/gxx-ide` 下）。Go 端以 `go:embed` 嵌入 `frontend/dist`，全新检出时须先执行 `npm run build`。
 
 > **macOS 链接报 `tapi error: malformed file` / `unknown architecture arm64e.x1-macos`**：`xcode-select` 指向的 Xcode
 > 链接器旧于命令行工具中的 macOS SDK。更新 Xcode，或让 cgo 统一使用命令行工具：

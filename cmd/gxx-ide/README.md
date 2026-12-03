@@ -31,8 +31,9 @@ go run . -headless -port 9527
 ## 测试
 
 ```bash
+# 先构建前端：Go 端以 go:embed 嵌入 frontend/dist，全新检出时该目录不存在
+cd cmd/gxx-ide/frontend && npm ci && npm test && npm run type-check && npm run lint && npm run build
 cd cmd/gxx-ide && go vet ./... && go test -race ./...
-cd cmd/gxx-ide/frontend && npm test && npm run type-check && npm run lint && npm run build
 ```
 
 ## API 会话认证
