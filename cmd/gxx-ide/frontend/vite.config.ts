@@ -24,7 +24,13 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         codeSplitting: {
-          groups: [{ name: 'monaco', test: /node_modules[\\/]monaco-editor[\\/]/ }],
+          groups: [
+            // 分组会连带收入被捕获模块的依赖。Vite 的预加载函数与 oxc 的语法辅助函数（如 defineProperty）
+            // 业务代码和 Monaco 都在用，若归入 monaco 块，入口与各页面会为它们提前加载整个 Monaco；
+            // 先把它们单独成块（优先级更高）。
+            { name: 'runtime-helpers', test: /vite[\\/]preload-helper|@oxc-project[\\/+]runtime/, priority: 2 },
+            { name: 'monaco', test: /node_modules[\\/]monaco-editor[\\/]/, priority: 1 },
+          ],
         },
       },
     },

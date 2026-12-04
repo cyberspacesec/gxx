@@ -250,7 +250,7 @@ gxx-ide -port 0                  # 系统随机端口
 
 `src/utils/monaco.ts` 一次性完成初始化：CEL Monarch 语言；HTTP 经 `@shikijs/monaco` 使用 TextMate grammar（失败时回退 Monarch）；
 CEL 函数补全与引擎实际提供的函数一致（接收者写法在 `.` 后补全，全局写法带参数占位），并提供 `request.*` / `response.*` 字段、
-`r0()`~`r9()` 与 info 片段。`CodeEditor.vue` 统一承载所有 Monaco 场景，经 `defineAsyncComponent` 懒加载，Monaco 单独成块。
+`r0()`~`r9()` 与 info 片段。`CodeEditor.vue` 统一承载所有 Monaco 场景，经 `defineAsyncComponent` 懒加载，Monaco 单独成块；Vite 预加载函数与 oxc 语法辅助函数另成 `runtime-helpers` 块，启动与切换页面时不加载 Monaco，第一次显示编辑器时才加载。
 
 ### 9.4 请求取消
 
