@@ -134,6 +134,8 @@ gxx/
 │   ├── builtin.go                    # 嵌入库加载，检查同一产品的声明一致
 │   └── <分类>/<规则标识>.yaml         # 2,348 条规则，按 info.product.category 分为 14 个目录
 │
+├── scripts/perf/                     # 发版前的性能与功能对比（compare.sh、本地模拟站点、结果比较、IDE 接口核对）
+│
 └── example/                          # 6 个 SDK 调用示例
     ├── basic_scan/                   # 基础单目标
     ├── api_scan_baidu/               # API 集成
@@ -641,6 +643,7 @@ goreleaser release --snapshot --clean
 | `go test ./test/...` | 默认回归（本地 `httptest`，不依赖外网） |
 | `go test -tags=integration ./test/...` | 外网集成（`engine_integration_test.go`，需网络可达） |
 | `go test -tags=bench ./test/...` | 性能压测（`ants_test.go`，耗时长） |
+| `scripts/perf/compare.sh` | 发版前与上一个版本对比：Go 基准、本地站点扫描（耗时、内存、连接数、识别结果一致性）、端口压力，`--ide` 另外核对 IDE 后端接口，见 [scripts/perf/README.md](scripts/perf/README.md) |
 
 ---
 

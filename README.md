@@ -196,6 +196,7 @@ gxx/
 ├── fingerYaml/                # 内置指纹规则库：<分类>/<规则标识>.yaml（embed.go / loader.go）
 ├── docs/                      # 规则格式、网络策略、构建发布等专题文档
 ├── test/                      # 端到端测试
+├── scripts/perf/              # 发版前与上一个版本的性能与功能对比（compare.sh）
 └── example/                   # 示例代码
     ├── basic_scan/           # 基本扫描
     ├── api_scan_baidu/       # API 调用示例
