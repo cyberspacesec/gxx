@@ -8,7 +8,8 @@ import (
 	"github.com/cyberspacesec/gxx/cmd/gxx-ide/internal/model"
 )
 
-// isolateUserDirs 把工作目录与用户主目录换成临时目录，返回二者。
+// isolateUserDirs 把工作目录与用户主目录换成临时目录，返回二者。Windows 的文稿目录按已知文件夹
+// 查询，不随环境变量变化，测试中改为 <主目录>/Documents。
 func isolateUserDirs(t *testing.T) (cwd, home string) {
 	t.Helper()
 	cwd, home = t.TempDir(), t.TempDir()
@@ -16,6 +17,10 @@ func isolateUserDirs(t *testing.T) (cwd, home string) {
 	t.Setenv("HOME", home)
 	t.Setenv("USERPROFILE", home)
 	t.Setenv("XDG_CONFIG_HOME", "")
+	t.Setenv("APPDATA", filepath.Join(home, "AppData", "Roaming"))
+	saved := userDocumentsDir
+	userDocumentsDir = homeDocumentsDir
+	t.Cleanup(func() { userDocumentsDir = saved })
 	return cwd, home
 }
 

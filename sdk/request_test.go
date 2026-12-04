@@ -29,6 +29,8 @@ func requestServer(t *testing.T, tls bool) *httptest.Server {
 		case "/large":
 			_, _ = w.Write([]byte(strings.Repeat("x", 100)))
 		default:
+			// Windows 的单调时钟精度约 15.6 ms，本机请求可能测得 0 耗时；页面稍慢于一个时钟周期。
+			time.Sleep(20 * time.Millisecond)
 			w.Header().Set("Server", "nginx/1.25.3")
 			w.Header().Set("Content-Type", "text/html")
 			_, _ = w.Write([]byte(`<html><head><title>欢迎页</title></head><body>hi</body></html>`))

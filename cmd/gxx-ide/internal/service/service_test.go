@@ -10,6 +10,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strings"
 	"sync/atomic"
@@ -47,6 +48,9 @@ func TestLibraryRestrictsPathsAndPreservesFailedSaves(t *testing.T) {
 	}
 	link := filepath.Join(dir, "escape")
 	if e := os.Symlink(outside, link); e != nil {
+		if runtime.GOOS == "windows" {
+			t.Skipf("Windows 上创建符号链接需要管理员权限或开发者模式: %v", e)
+		}
 		t.Fatal(e)
 	}
 	escaped := filepath.Join(link, "b.yaml")

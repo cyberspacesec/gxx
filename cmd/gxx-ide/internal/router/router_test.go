@@ -3,6 +3,8 @@ package router_test
 import (
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -16,10 +18,16 @@ func newRouter() http.Handler {
 }
 
 func TestAPIAccess(t *testing.T) {
-	// 默认指纹目录建在用户文稿目录下，测试改用临时主目录，不写入真实的用户目录。
-	home := t.TempDir()
-	t.Setenv("HOME", home)
-	t.Setenv("USERPROFILE", home)
+	// 默认指纹目录取工作目录下含规则的 fingerYaml/，测试不读写用户目录。
+	dir := t.TempDir()
+	rules := filepath.Join(dir, "fingerYaml")
+	if err := os.MkdirAll(rules, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(rules, "demo.yaml"), []byte("id: demo\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	t.Chdir(dir)
 	r := newRouter()
 	const validate = "/api/v1/yaml/validate"
 	const defaultDir = "/api/v1/library/default"

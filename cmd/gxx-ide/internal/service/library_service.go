@@ -103,9 +103,12 @@ func findRuleDir() string {
 	return ""
 }
 
+// userDocumentsDir 返回用户文稿目录（见 documents_*.go）；测试替换为临时目录。
+var userDocumentsDir = documentsDir
+
 // userLibraryDirs 返回用户目录下可作默认指纹库的位置：文稿目录优先，其次用户配置目录。
 func userLibraryDirs() []string {
-	dirs := []string{filepath.Join(documentsDir(), "GXX", libraryDirName)}
+	dirs := []string{filepath.Join(userDocumentsDir(), "GXX", libraryDirName)}
 	if config, err := os.UserConfigDir(); err == nil {
 		dirs = append(dirs, filepath.Join(config, "GXX", libraryDirName))
 	}

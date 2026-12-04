@@ -10,6 +10,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -373,8 +374,12 @@ func TestRegressionWriterResultOwnership(t *testing.T) {
 }
 
 func TestRegressionSocketBackpressure(t *testing.T) {
-	// 短路径确保 macOS 的 Unix Socket 路径长度限制不干扰验证。
-	d, err := os.MkdirTemp("/tmp", "gxxsock-")
+	// 短路径确保 macOS 的 Unix Socket 路径长度限制不干扰验证；Windows 没有 /tmp，用系统临时目录。
+	base := "/tmp"
+	if runtime.GOOS == "windows" {
+		base = ""
+	}
+	d, err := os.MkdirTemp(base, "gxxsock-")
 	if err != nil {
 		t.Fatal(err)
 	}
