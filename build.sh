@@ -20,9 +20,9 @@ show_help() {
     echo "  -h, --help     显示帮助信息"
     echo "  -v, --version  显示版本信息"
     echo "  -c, --clean    清理构建目录"
-    echo "  -a, --all      构建所有平台 CLI（默认嵌入指纹库）+ 跨平台打包 GXX IDE → ${BUILD_DIR}/"
+    echo "  -a, --all      构建所有平台 CLI（默认只使用内置指纹库）+ 跨平台打包 GXX IDE → ${BUILD_DIR}/"
     echo "  -d, --debug    启用调试模式"
-    echo "  -e, --embed    嵌入指纹库"
+    echo "  -e, --embed    只使用内置指纹库（-tags embed，不读取磁盘 fingerYaml/）"
     echo "  -g, --gui      构建 GXX IDE（当前平台，需 wails CLI）"
     echo "  -G, --gui-all  跨平台打包 GXX IDE → ${BUILD_DIR}/${IDE_APP_NAME}_*.zip"
     echo "  --gui-clean    清理 GXX IDE 构建产物（保留 ${BUILD_DIR}/gxx_*.zip）"
@@ -34,7 +34,7 @@ show_help() {
     echo "  ./ide-dev.sh clean     清理 IDE 构建产物"
     echo ""
     echo "环境变量:"
-    echo "  GXX_NO_EMBED=1        --all 时不嵌入指纹库（需随包提供 fingerYaml/）"
+    echo "  GXX_NO_EMBED=1         --all 时改为优先读取磁盘 fingerYaml/（找不到时仍使用内置规则）"
     echo "  GXX_SKIP_IDE=1         强制跳过 IDE 打包"
     echo "  GXX_SKIP_UPX=1         发布原始可执行文件，跳过 UPX 压缩"
     echo "  GXX_SKIP_IDE_MAC=1     --all 时仅跳过 GXX IDE macOS 目标"
@@ -408,7 +408,7 @@ fi
 if [ "$ALL" == "true" ]; then
     if [[ "$EMBED" != "true" && "${GXX_NO_EMBED:-}" != "1" ]]; then
         EMBED=true
-        echo "--all 默认启用嵌入指纹库（设置 GXX_NO_EMBED=1 可关闭）"
+        echo "--all 默认只使用内置指纹库（设置 GXX_NO_EMBED=1 改为优先读取磁盘目录）"
     fi
     build_all "$DEBUG" "$EMBED"
 else

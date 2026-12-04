@@ -600,19 +600,18 @@ engine, _ := sdk.NewEngine(ctx, sdk.WithFingerOptions(sdk.FingerOptions{PocFile:
 ## 十、编译与发布
 
 ```bash
-# 本地构建（loader.go，不传 build tag，依赖 ./fingerYaml 目录）
+# 本地构建（loader.go，不传 build tag）：优先读取磁盘 fingerYaml/，找不到时使用编入程序的规则
 make build
 
-# 嵌入指纹库构建（embed.go，-tags embed，单文件部署）
+# 只使用内置指纹库（embed.go，-tags embed，不读取磁盘目录，单文件部署）
 make build-embed
 
 # 跨平台构建（依赖 build.sh，输出 build/*.zip）
-make release           # 6 个平台 × 不嵌入
-make release-embed     # 6 个平台 × 嵌入
-
-# goreleaser 模式（CI 推荐，输出含校验和的归档）
-goreleaser release --snapshot --clean
+make release           # 6 个平台 CLI（只使用内置指纹库）+ GXX IDE
+make release-embed     # 同 make release
 ```
+
+规则文件始终编入程序（`fingerYaml/builtin.go` 不带构建标签），两种构建的区别只在于运行时是否优先读取磁盘目录。正式发布由推送 `v*` 标签触发 GitHub Actions，流程见 [docs/构建与发布.md](docs/构建与发布.md)。
 
 支持的平台：darwin/{amd64,arm64}、linux/{amd64,arm64}、windows/{amd64,arm64}。
 
@@ -631,7 +630,7 @@ goreleaser release --snapshot --clean
 7. YAML 规则解析使用调用内状态；并发加载、直接解码 `Rule` 和重复规则名称均有回归用例
 8. **Cookie 会话按扫描隔离**：每次扫描使用独立的会话，同一 Engine 对同一目标的多次扫描互不影响；图标哈希缓存按 Cookie 摘要隔离
 9. **技术栈只用跳转链最后一页**：中间跳的响应头不参与 Wappalyzer 识别，但参与指纹规则匹配（见 [资产与跳转](docs/资产与跳转.md)）
-10. **磁盘指纹库查找**：默认（非 embed）构建从工作目录逐级向上、以及二进制同级目录查找 `fingerYaml/`，但只接受"看起来像内置库"的目录（含产品分类子目录中的至少两个，如 `application`、`web-server`），避免无关同名目录被静默采用。自定义规则请用 `PocFile`/`PocYaml` 显式指定
+10. **磁盘指纹库查找**：默认（非 embed）构建从工作目录逐级向上、以及二进制同级目录查找 `fingerYaml/`，但只接受"看起来像内置库"的目录（含产品分类子目录中的至少两个，如 `application`、`web-server`），避免无关同名目录被静默采用；找不到时使用编入程序的规则。自定义规则请用 `PocFile`/`PocYaml` 显式指定
 11. **字符集解码**：`decodeHTMLBody` 按显式声明解码，无声明时 UTF-8 保留、否则 GB18030 兜底。页面谎报字符集（如标 utf-8 实为 GBK）时以标注为准，由 GB18030 兜底覆盖常见中文误标
 
 ---

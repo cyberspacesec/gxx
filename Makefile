@@ -1,35 +1,35 @@
 .PHONY: build build-embed clean run test build-gui dev-gui gui-deps gui-clean swagger package-gui ensure-wails ensure-swag
 
-# 默认目标：全量发布包（CLI 全平台默认嵌入指纹库 + GXX IDE 跨平台 zip → build/）
+# 默认目标：全量发布包（CLI 全平台只使用内置指纹库 + GXX IDE 跨平台 zip → build/）
 all: release
 
-# 构建项目（不嵌入指纹库）
+# 构建当前平台的 gxx：规则始终编入程序，运行时优先读取磁盘上的 fingerYaml/（改规则不必重新编译）
 build:
-	@echo "构建项目（不嵌入指纹库）..."
+	@echo "构建项目（优先使用磁盘指纹库）..."
 	@BUILD_DATE=$$(date +"%Y-%m-%d") && \
 	GXX_VERSION="1.8.1" && \
 	GXX_AUTHOR="zhizhuo" && \
 	go build -ldflags "-X 'github.com/cyberspacesec/gxx/cmd/cli.defaultVersion=$$GXX_VERSION' -X 'github.com/cyberspacesec/gxx/cmd/cli.defaultAuthor=$$GXX_AUTHOR' -X 'github.com/cyberspacesec/gxx/cmd/cli.defaultBuildDate=$$BUILD_DATE'" -o gxx ./cmd/main.go
-	@echo "构建完成：使用磁盘 fingerYaml/ 目录（需与二进制同目录或工作目录下）"
+	@echo "构建完成：优先读取工作目录（逐级向上）或二进制同级的 fingerYaml/，找不到时使用编入程序的规则"
 
-# 构建项目（嵌入指纹库）
+# 构建当前平台的 gxx：只使用编入程序的规则（-tags embed，不读取磁盘目录）
 build-embed:
-	@echo "构建项目（嵌入指纹库）..."
+	@echo "构建项目（只使用内置指纹库）..."
 	@BUILD_DATE=$$(date +"%Y-%m-%d") && \
 	GXX_VERSION="1.8.1" && \
 	GXX_AUTHOR="zhizhuo" && \
 	go build -tags embed -ldflags "-X 'github.com/cyberspacesec/gxx/cmd/cli.defaultVersion=$$GXX_VERSION' -X 'github.com/cyberspacesec/gxx/cmd/cli.defaultAuthor=$$GXX_AUTHOR' -X 'github.com/cyberspacesec/gxx/cmd/cli.defaultBuildDate=$$BUILD_DATE'" -o gxx ./cmd/main.go
-	@echo "构建完成：指纹库已嵌入二进制（单文件部署）"
+	@echo "构建完成：只使用编入程序的规则（单文件部署）"
 
-# 使用build.sh脚本构建发布包（默认嵌入指纹库）
+# 使用 build.sh 构建发布包：CLI 全平台只使用内置指纹库 + GXX IDE
 release:
-	@echo "构建发布包（默认嵌入指纹库）..."
+	@echo "构建发布包（只使用内置指纹库）..."
 	@chmod +x build.sh
 	@./build.sh --all
 
-# 使用build.sh脚本构建发布包（嵌入指纹库）
+# 与 release 相同（--all 默认已只使用内置指纹库），保留以兼容旧命令
 release-embed:
-	@echo "构建发布包（嵌入指纹库）..."
+	@echo "构建发布包（只使用内置指纹库）..."
 	@chmod +x build.sh
 	@./build.sh --embed --all
 
@@ -125,9 +125,9 @@ help:
 	@echo "可用的命令:"
 	@echo "  make all           - 同 make release（CLI 全平台 + GXX IDE → build/）"
 	@echo "  make build         - 构建当前平台本地二进制（不打包）"
-	@echo "  make build-embed   - 构建项目（嵌入指纹库）"
-	@echo "  make release       - 构建发布包（CLI 全平台默认嵌入指纹库 + GXX IDE 跨平台 zip → build/）"
-	@echo "  make release-embed - 构建发布包（嵌入指纹库 + GXX IDE）"
+	@echo "  make build-embed   - 构建当前平台本地二进制（只使用内置指纹库）"
+	@echo "  make release       - 构建发布包（CLI 全平台只使用内置指纹库 + GXX IDE 跨平台 zip → build/）"
+	@echo "  make release-embed - 同 make release"
 	@echo "  make clean         - 清理构建产物"
 	@echo "  make run           - 运行项目"
 	@echo "  make test          - 运行测试"
