@@ -150,7 +150,8 @@ jobs:
           if [[ "$RUNNER_OS" == macOS ]]; then
             args+=(-compiler "$PWD/scripts/wails-go")
             # Go 1.27 编译的程序需要 macOS 13，与 build/darwin/Info.plist 一致；Wails 默认按 10.13 链接。
-            export CGO_CFLAGS="-mmacosx-version-min=13.0" CGO_LDFLAGS="-mmacosx-version-min=13.0"
+            # 在 Go 默认的 cgo 参数（-O2 -g）之后追加，不丢掉优化参数。
+            export CGO_CFLAGS="$(go env CGO_CFLAGS) -mmacosx-version-min=13.0" CGO_LDFLAGS="$(go env CGO_LDFLAGS) -mmacosx-version-min=13.0"
           else
             binary+=.exe
           fi

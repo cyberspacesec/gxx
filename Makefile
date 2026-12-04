@@ -71,6 +71,10 @@ ensure-wails:
 
 # 确保 swag CLI 可用，且版本与 cmd/gxx-ide/go.mod 中的 swaggo/swag 一致
 ensure-swag:
+	@if [ -z "$(SWAG_VERSION)" ]; then \
+		echo "无法读取 cmd/gxx-ide/go.mod 中 github.com/swaggo/swag 的版本，请先在 cmd/gxx-ide 执行 go mod download" >&2; \
+		exit 1; \
+	fi
 	@if [ ! -x "$(SWAG)" ] || ! "$(SWAG)" --version 2>/dev/null | grep -q "$(SWAG_VERSION)"; then \
 		echo "==> 安装 swag CLI $(SWAG_VERSION) 到 $(GOPATH_BIN)..."; \
 		$(GUI_ENV) go install github.com/swaggo/swag/cmd/swag@$(SWAG_VERSION); \

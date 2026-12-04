@@ -372,7 +372,12 @@ func buildEnv(goos, goarch string) []string {
 	}
 	if goos == "darwin" {
 		for _, key := range []string{"CGO_CFLAGS", "CGO_LDFLAGS"} {
-			if value := envValue(env, key); !strings.Contains(value, "-mmacosx-version-min") {
+			value, set := envLookup(env, key)
+			if !set {
+				// 未设置时 Go 使用默认的 "-O2 -g"；在其后追加，不丢掉默认的优化参数。
+				value = goEnv(key)
+			}
+			if !strings.Contains(value, "-mmacosx-version-min") {
 				upserts[key] = strings.TrimSpace(value + " -mmacosx-version-min=" + macOSMinimum)
 			}
 		}
@@ -380,15 +385,30 @@ func buildEnv(goos, goarch string) []string {
 	return overrideEnv(env, upserts)
 }
 
-// envValue 返回环境变量 key 的值，没有时为空。
-func envValue(env []string, key string) string {
+// goEnv 返回 go env 中 key 的值，读取失败时为空。
+func goEnv(key string) string {
+	out, err := exec.Command("go", "env", key).Output()
+	if err != nil {
+		return ""
+	}
+	return strings.TrimSpace(string(out))
+}
+
+// envLookup 返回环境变量 key 的值以及是否设置。
+func envLookup(env []string, key string) (string, bool) {
 	prefix := key + "="
 	for _, e := range env {
 		if strings.HasPrefix(e, prefix) {
-			return e[len(prefix):]
+			return e[len(prefix):], true
 		}
 	}
-	return ""
+	return "", false
+}
+
+// envValue 返回环境变量 key 的值，没有时为空。
+func envValue(env []string, key string) string {
+	value, _ := envLookup(env, key)
+	return value
 }
 
 func runtimeOSArch() (string, string) {
