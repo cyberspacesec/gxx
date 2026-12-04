@@ -9,7 +9,6 @@ package finger
 
 import (
 	"context"
-	"fmt"
 
 	"github.com/cyberspacesec/gxx/pkg/network"
 	"github.com/cyberspacesec/gxx/utils/common"
@@ -54,17 +53,25 @@ func buildProtoRequest(resp *http.Response, req RuleRequest) *proto.Request {
 	return newProtoRequest(req.Method, resp.Request.URL, resp.Request.Header, []byte(req.Body), resp.Proto)
 }
 
-// requestRaw 写出请求报文：请求行、Host、请求头（没有时省略）、空行与正文。
+// requestRaw 写出请求报文：请求行、Host、请求头（没有时省略）、空行与正文。按最终长度一次分配。
 func requestRaw(method string, u *url.URL, protocol, head string, body []byte) []byte {
-	var b strings.Builder
-	fmt.Fprintf(&b, "%s %s %s\nHost: %s\n", method, u.RequestURI(), protocol, u.Host)
+	uri := u.RequestURI()
+	size := len(method) + len(uri) + len(protocol) + len(u.Host) + len(head) + len(body) + len("  \nHost: \n\n\n")
+	b := make([]byte, 0, size)
+	b = append(b, method...)
+	b = append(b, ' ')
+	b = append(b, uri...)
+	b = append(b, ' ')
+	b = append(b, protocol...)
+	b = append(b, "\nHost: "...)
+	b = append(b, u.Host...)
+	b = append(b, '\n')
 	if head != "" {
-		b.WriteString(head)
-		b.WriteString("\n")
+		b = append(b, head...)
+		b = append(b, '\n')
 	}
-	b.WriteString("\n")
-	b.Write(body)
-	return []byte(b.String())
+	b = append(b, '\n')
+	return append(b, body...)
 }
 
 // newProtoRequest 构造 CEL 的 request 对象：headers 的键为小写、同名的多个值以 ", " 连接；
@@ -76,10 +83,11 @@ func newProtoRequest(method string, u *url.URL, header http.Header, body []byte,
 	headers := make(map[string]string, len(header))
 	for key, values := range header {
 		if len(values) > 0 {
-			headers[strings.ToLower(key)] = strings.Join(values, ", ")
+			headers[lowerHeaderKey(key)] = strings.Join(values, ", ")
 		}
 	}
 	var rawHeader strings.Builder
+	rawHeader.Grow(headerLinesSize(header))
 	writeHeaderLines(&rawHeader, header, nil)
 	head := strings.TrimSuffix(rawHeader.String(), "\n")
 	return &proto.Request{
@@ -140,10 +148,11 @@ func newProtoResponse(resp *http.Response, order []string, body []byte, latency 
 	headers := make(map[string]string, len(resp.Header))
 	for k, vals := range resp.Header {
 		if len(vals) > 0 {
-			headers[strings.ToLower(k)] = strings.Join(vals, ", ")
+			headers[lowerHeaderKey(k)] = strings.Join(vals, ", ")
 		}
 	}
 	rawHeaderBuilder := strings.Builder{}
+	rawHeaderBuilder.Grow(len(resp.Proto) + len(resp.Status) + 2 + headerLinesSize(resp.Header))
 	rawHeaderBuilder.WriteString(resp.Proto)
 	rawHeaderBuilder.WriteString(" ")
 	rawHeaderBuilder.WriteString(resp.Status)
@@ -178,6 +187,46 @@ func urlVariable(u *url.URL) *proto.UrlType {
 		out.Path = "/"
 	}
 	return out
+}
+
+// headerLinesSize 返回 writeHeaderLines 写出的字节数，用于预先分配缓冲区。
+func headerLinesSize(header http.Header) int {
+	size := 0
+	for key, values := range header {
+		for _, value := range values {
+			size += len(key) + len(value) + len(": \n")
+		}
+	}
+	return size
+}
+
+// commonHeaderKeys 是常见请求头与响应头的规范写法到小写写法的映射。构造 CEL 变量时每个响应都要把
+// 请求头与响应头的名称转为小写，常见名称直接取表中的字符串，不再为每次请求分配新字符串。
+var commonHeaderKeys = func() map[string]string {
+	names := []string{
+		"Accept", "Accept-Encoding", "Accept-Language", "Accept-Ranges", "Access-Control-Allow-Credentials",
+		"Access-Control-Allow-Headers", "Access-Control-Allow-Methods", "Access-Control-Allow-Origin", "Age",
+		"Alt-Svc", "Authorization", "Cache-Control", "Connection", "Content-Disposition", "Content-Encoding",
+		"Content-Language", "Content-Length", "Content-Security-Policy", "Content-Type", "Cookie", "Date", "Etag",
+		"Expires", "Host", "Keep-Alive", "Last-Modified", "Link", "Location", "Origin", "P3p", "Pragma", "Referer",
+		"Referrer-Policy", "Retry-After", "Server", "Set-Cookie", "Strict-Transport-Security", "Transfer-Encoding",
+		"Upgrade-Insecure-Requests", "User-Agent", "Vary", "Via", "Www-Authenticate", "X-Aspnet-Version",
+		"X-Content-Type-Options", "X-Forwarded-For", "X-Frame-Options", "X-Powered-By", "X-Request-Id",
+		"X-Requested-With", "X-Xss-Protection",
+	}
+	keys := make(map[string]string, len(names))
+	for _, name := range names {
+		keys[http.CanonicalHeaderKey(name)] = strings.ToLower(name)
+	}
+	return keys
+}()
+
+// lowerHeaderKey 返回请求头或响应头名称的小写写法，与 strings.ToLower 相同。
+func lowerHeaderKey(key string) string {
+	if lower, ok := commonHeaderKeys[key]; ok {
+		return lower
+	}
+	return strings.ToLower(key)
 }
 
 // writeHeaderLines 按 order 给出的名称顺序写入响应头；order 中没有的值按名称排序写在最后。
