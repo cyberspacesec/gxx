@@ -149,7 +149,7 @@ func rawTarget(raw, target string, useTLS bool) (string, error) {
 		}
 	}
 	if host == "" {
-		return "", errors.New("Raw 报文缺少 Host 头，且目标为空")
+		return "", errors.New("报文缺少 Host 头且目标为空，无法确定 Raw 请求发往哪里")
 	}
 	if !strings.HasPrefix(host, "[") && strings.Count(host, ":") > 1 {
 		host = "[" + host + "]"

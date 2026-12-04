@@ -130,7 +130,7 @@ export function buildFinalExpression(rules: RuleFormItem[], logic: FinalLogic): 
   return rules.map((r) => `${r.key.trim() || 'r0'}()`).join(joiner)
 }
 
-export function detectFinalLogic(expression: string, ruleKeys: string[]): FinalLogic {
+function detectFinalLogic(expression: string, ruleKeys: string[]): FinalLogic {
   const trimmed = expression.trim()
   if (!trimmed || ruleKeys.length === 0) return 'and'
   const andExpr = buildFinalExpression(ruleKeys.map((k) => ({ key: k } as RuleFormItem)), 'and')
@@ -140,7 +140,7 @@ export function detectFinalLogic(expression: string, ruleKeys: string[]): FinalL
   return 'custom'
 }
 
-export function defaultProduct(): ProductFormModel {
+function defaultProduct(): ProductFormModel {
   return {
     declared: false,
     id: '',
@@ -202,7 +202,7 @@ function bytesLiteral(s: string): string {
   return `b"${escapeStr(s)}"`
 }
 
-export function compileMatchers(matchers: MatcherFormItem[], logic: 'and' | 'or'): string {
+function compileMatchers(matchers: MatcherFormItem[], logic: 'and' | 'or'): string {
   const parts = matchers.map((m) => compileMatcher(m)).filter((p) => p && p !== 'true')
   if (parts.length === 0) return 'true'
   if (parts.length === 1) return parts[0]
@@ -210,7 +210,7 @@ export function compileMatchers(matchers: MatcherFormItem[], logic: 'and' | 'or'
   return `(${parts.join(join)})`
 }
 
-export function compileMatcher(m: MatcherFormItem): string {
+function compileMatcher(m: MatcherFormItem): string {
   const val = m.value.trim()
   if (!val && m.type !== 'status_eq') return 'true'
 

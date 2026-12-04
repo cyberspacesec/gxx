@@ -43,7 +43,7 @@ function contentTypeFromHeader(header: string): string {
  * 充分条件：首行匹配 `METHOD <SP> URI <SP> HTTP/x.y`（请求）
  * 或 `HTTP/x.y <SP> STATUS …`（响应）；用于决定是否用 `http` 语言整体高亮。
  */
-export function isHttpRawPacket(raw: string): boolean {
+function isHttpRawPacket(raw: string): boolean {
   if (!raw) return false
   const firstLine = normalizeNewlines(raw).split('\n', 1)[0] ?? ''
   if (/^HTTP\/[0-9.]+\s+\d{3}\b/.test(firstLine)) return true
@@ -71,7 +71,7 @@ export function pickHttpRawLanguage(raw: string): HttpEditorLanguage {
  *
  * 返回 `'plaintext'` 时调用方应当用 plaintext 语言。
  */
-export function detectHttpBodyLanguage(raw: string): HttpEditorLanguage {
+function detectHttpBodyLanguage(raw: string): HttpEditorLanguage {
   const { header, body } = splitHttpPacket(raw)
   const sample = body.trimStart()
   if (!sample) return 'plaintext'

@@ -619,8 +619,6 @@ function previewExpression(rule: RuleFormItem): string {
 .field-hint { font-size: 11px; color: var(--color-text-muted); margin-top: 2px; }
 .mono-input { font-family: var(--font-mono); font-size: 12px; }
 .check-field { flex-direction: row; align-items: center; gap: 6px; font-size: 12px; color: var(--color-text-secondary); }
-.compact-check { margin: 0; font-size: 11px; }
-.hint { font-size: 11px; color: var(--color-text-muted); margin: 0 0 8px; }
 .textarea { resize: vertical; min-height: 48px; }
 .textarea.mono, .preview-expr code { font-family: var(--font-mono); font-size: 11px; }
 .inline-row { display: flex; gap: 6px; margin-bottom: 6px; align-items: center; }
@@ -629,7 +627,7 @@ function previewExpression(rule: RuleFormItem): string {
 .field.compact { margin-bottom: 0; flex: 1; min-width: 0; }
 .field.compact.grow { flex: 2; }
 .section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-.matcher-block, .sub-block {
+.matcher-block {
   border: 1px solid var(--color-border-light);
   border-radius: var(--radius-sm);
   padding: 10px;

@@ -2,7 +2,6 @@
 package utils
 
 import (
-	"crypto/sha256"
 	"embed"
 	"fmt"
 	"io/fs"
@@ -10,11 +9,6 @@ import (
 	finger2 "github.com/cyberspacesec/gxx/pkg/finger"
 	"github.com/cyberspacesec/gxx/utils/common"
 )
-
-func matchesBuiltin(path, digest string) bool {
-	content, err := embeddedFingerFS.ReadFile(path)
-	return err == nil && fmt.Sprintf("%x", sha256.Sum256(content)) == digest
-}
 
 // 内置规则按产品分类存放：<分类>/<规则标识>.yaml。
 //

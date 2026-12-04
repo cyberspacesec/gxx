@@ -9,9 +9,7 @@ package main
 
 import (
 	"encoding/json"
-	"fmt"
 	"io"
-	"log"
 	"net/http"
 	"os"
 	"strings"
@@ -81,40 +79,40 @@ func TestGetWappalyserInfo(t *testing.T) {
 	url := "https://www.baidu.com/"
 	resp, err := http.DefaultClient.Get(url)
 	if err != nil {
-		log.Fatal(err)
+		t.Fatal(err)
 	}
 	data, _ := io.ReadAll(resp.Body)
 	_ = resp.Body.Close()
 	wapp, err := wappalyzers.NewWappalyzer()
 	if err != nil {
-		log.Fatal(fmt.Sprintf("wappalyzer初始化错误，错误信息：%s", err.Error()))
+		t.Fatalf("wappalyzer初始化错误，错误信息：%v", err)
 	}
 	res, err := wapp.GetWappalyzer(resp.Header, data)
 	if err != nil {
-		log.Fatal(fmt.Sprintf("获取站点使用技术信息出错，错误信息：%s", err.Error()))
+		t.Fatalf("获取站点使用技术信息出错，错误信息：%v", err)
 	}
-	fmt.Println(res)
-	fmt.Println(strings.Repeat("=", 50))
+	t.Log(res)
+	t.Log(strings.Repeat("=", 50))
 
 	jsonData, err := json.MarshalIndent(res, "", " ")
 	if err != nil {
 		t.Fatal(err)
 	}
-	fmt.Println(string(jsonData))
-	fmt.Println(strings.Repeat("=", 50))
+	t.Log(string(jsonData))
+	t.Log(strings.Repeat("=", 50))
 
-	fmt.Println(fmt.Sprintf("测试站点：%s", url))
-	fmt.Println(fmt.Sprintf("开发语言：%s", res.ProgrammingLanguages))
-	fmt.Println(fmt.Sprintf("WEB服务器：%s", res.WebServers))
-	fmt.Println(fmt.Sprintf("代理服务器：%s", res.ReverseProxies))
-	fmt.Println(fmt.Sprintf("JavaScript框架：%s", res.JavaScriptFrameworks))
-	fmt.Println(fmt.Sprintf("JavaScript库：%s", res.JavaScriptLibraries))
-	fmt.Println(fmt.Sprintf("WEB框架：%s", res.WebFrameworks))
-	fmt.Println(fmt.Sprintf("静态站点生成器：%s", res.StaticSiteGenerator))
-	fmt.Println(fmt.Sprintf("站点缓存：%s", res.Caching))
-	fmt.Println(fmt.Sprintf("站点安全：%s", res.Security))
-	fmt.Println(fmt.Sprintf("主机面板：%s", res.HostingPanels))
-	fmt.Println(fmt.Sprintf("其他杂项：%s", res.Other))
+	t.Logf("测试站点：%s", url)
+	t.Logf("开发语言：%s", res.ProgrammingLanguages)
+	t.Logf("WEB服务器：%s", res.WebServers)
+	t.Logf("代理服务器：%s", res.ReverseProxies)
+	t.Logf("JavaScript框架：%s", res.JavaScriptFrameworks)
+	t.Logf("JavaScript库：%s", res.JavaScriptLibraries)
+	t.Logf("WEB框架：%s", res.WebFrameworks)
+	t.Logf("静态站点生成器：%s", res.StaticSiteGenerator)
+	t.Logf("站点缓存：%s", res.Caching)
+	t.Logf("站点安全：%s", res.Security)
+	t.Logf("主机面板：%s", res.HostingPanels)
+	t.Logf("其他杂项：%s", res.Other)
 
 }
 func TestWappalyzerGet(t *testing.T) {
@@ -124,43 +122,39 @@ func TestWappalyzerGet(t *testing.T) {
 	url := "https://www.baidu.com/"
 	resp, err := http.DefaultClient.Get(url)
 	if err != nil {
-		log.Fatal(err)
+		t.Fatal(err)
 	}
-	data, _ := io.ReadAll(resp.Body) // Ignoring error for example
+	data, _ := io.ReadAll(resp.Body)
 	wappalyzerClient, err := wappalyzer.New()
 	if err != nil {
-		log.Fatal(err)
+		t.Fatal(err)
 	}
-	//fingerprints := wappalyzerClient.Fingerprint(resp.Header, data)
-	//fmt.Println(fingerprints)
-	//printFingerprintsAsJSON(fingerprints)
-
 	fingerprintsWithCats := wappalyzerClient.FingerprintWithInfo(resp.Header, data)
 	jsonDataS, err := json.MarshalIndent(fingerprintsWithCats, "", " ")
 	if err != nil {
 		t.Fatal(err)
 	}
-	fmt.Println(string(jsonDataS))
-	fmt.Println(strings.Repeat("=", 50))
+	t.Log(string(jsonDataS))
+	t.Log(strings.Repeat("=", 50))
 	a := FormatData(fingerprintsWithCats)
 
 	jsonData, err := json.MarshalIndent(a, "", " ")
 	if err != nil {
 		t.Fatal(err)
 	}
-	fmt.Println(string(jsonData))
-	fmt.Println(strings.Repeat("=", 50))
+	t.Log(string(jsonData))
+	t.Log(strings.Repeat("=", 50))
 
-	fmt.Println(fmt.Sprintf("测试站点：%s", url))
-	fmt.Println(fmt.Sprintf("开发语言：%s", a.ProgrammingLanguages))
-	fmt.Println(fmt.Sprintf("WEB服务器：%s", a.WebServers))
-	fmt.Println(fmt.Sprintf("代理服务器：%s", a.ReverseProxies))
-	fmt.Println(fmt.Sprintf("JavaScript框架：%s", a.JavaScriptFrameworks))
-	fmt.Println(fmt.Sprintf("JavaScript库：%s", a.JavaScriptLibraries))
-	fmt.Println(fmt.Sprintf("WEB框架：%s", a.WebFrameworks))
-	fmt.Println(fmt.Sprintf("静态站点生成器：%s", a.StaticSiteGenerator))
-	fmt.Println(fmt.Sprintf("站点缓存：%s", a.Caching))
-	fmt.Println(fmt.Sprintf("站点安全：%s", a.Security))
-	fmt.Println(fmt.Sprintf("主机面板：%s", a.HostingPanels))
-	fmt.Println(fmt.Sprintf("其他杂项：%s", a.Other))
+	t.Logf("测试站点：%s", url)
+	t.Logf("开发语言：%s", a.ProgrammingLanguages)
+	t.Logf("WEB服务器：%s", a.WebServers)
+	t.Logf("代理服务器：%s", a.ReverseProxies)
+	t.Logf("JavaScript框架：%s", a.JavaScriptFrameworks)
+	t.Logf("JavaScript库：%s", a.JavaScriptLibraries)
+	t.Logf("WEB框架：%s", a.WebFrameworks)
+	t.Logf("静态站点生成器：%s", a.StaticSiteGenerator)
+	t.Logf("站点缓存：%s", a.Caching)
+	t.Logf("站点安全：%s", a.Security)
+	t.Logf("主机面板：%s", a.HostingPanels)
+	t.Logf("其他杂项：%s", a.Other)
 }

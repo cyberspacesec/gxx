@@ -22,7 +22,7 @@ export const GROUP_BY_OPTIONS: { value: GroupBy; label: string }[] = [
   { value: 'folder', label: '目录' },
 ]
 
-export const STATUS_LABELS: Record<FileStatus, string> = {
+const STATUS_LABELS: Record<FileStatus, string> = {
   error: '无法加载或求值',
   warning: '不符合标准格式',
   ok: '符合标准格式',
@@ -91,7 +91,7 @@ export function groupKeys(file: RuleFile, by: GroupBy): string[] {
 }
 
 /** 分组的显示名称。 */
-export function groupLabel(key: string, by: GroupBy, files: RuleFile[]): string {
+function groupLabel(key: string, by: GroupBy, files: RuleFile[]): string {
   if (key === BROKEN_GROUP) return '无法加载的文件'
   if (key === UNSET_GROUP) return UNSET_LABELS[by] ?? '未填写'
 

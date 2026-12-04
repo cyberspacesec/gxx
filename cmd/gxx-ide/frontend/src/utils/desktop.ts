@@ -8,7 +8,7 @@
 import type { DesktopApp } from '@/types/wails'
 
 /** 返回 Go 端绑定；浏览器开发模式下为 undefined。 */
-export function desktopApp(): DesktopApp | undefined {
+function desktopApp(): DesktopApp | undefined {
   return window.go?.main?.App
 }
 

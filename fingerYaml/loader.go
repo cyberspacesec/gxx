@@ -4,6 +4,8 @@
 package utils
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -13,6 +15,16 @@ import (
 )
 
 const defaultFingerDir = "fingerYaml"
+
+// matchesBuiltin 报告磁盘上的规则文件是否与内置库中同一路径的文件内容相同。
+func matchesBuiltin(path, digest string) bool {
+	content, err := embeddedFingerFS.ReadFile(path)
+	if err != nil {
+		return false
+	}
+	sum := sha256.Sum256(content)
+	return hex.EncodeToString(sum[:]) == digest
+}
 
 // bundledFingerSubdirs 是随仓库分发的指纹库的顶层子目录，即产品分类。
 // 用于判定某个 fingerYaml/ 是否为真正的内置规则库，而非恰好同名的无关目录。

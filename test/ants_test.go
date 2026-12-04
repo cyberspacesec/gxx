@@ -48,8 +48,8 @@ func RuleWork(workerCount int) {
 			continue
 		}
 
-		fmt.Println(fmt.Sprintf("RulePool Runner goroutines：%d", RulePool.Running()))
-		fmt.Println(fmt.Sprintf("RulePool Free goroutines：%d", RulePool.Free()))
+		fmt.Printf("RulePool Runner goroutines：%d\n", RulePool.Running())
+		fmt.Printf("RulePool Free goroutines：%d\n", RulePool.Free())
 	}
 }
 
@@ -82,8 +82,8 @@ func UrlWork() {
 			continue
 		}
 
-		fmt.Println(fmt.Sprintf("UrlPool Runner goroutines：%d", UrlPool.Running()))
-		fmt.Println(fmt.Sprintf("UrlPool Free goroutines：%d", UrlPool.Free()))
+		fmt.Printf("UrlPool Runner goroutines：%d\n", UrlPool.Running())
+		fmt.Printf("UrlPool Free goroutines：%d\n", UrlPool.Free())
 	}
 }
 

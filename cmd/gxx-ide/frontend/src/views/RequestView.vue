@@ -314,10 +314,6 @@ onBeforeUnmount(() => {
 .method-trigger:hover {
   border-color: var(--color-primary);
 }
-.method-arrow {
-  font-size: 10px;
-  color: var(--color-text-muted);
-}
 .method-menu {
   position: absolute;
   top: calc(100% + 4px);
@@ -505,7 +501,6 @@ onBeforeUnmount(() => {
 .raw-toolbar {
   margin-bottom: 10px;
 }
-.row { display: flex; gap: 8px; align-items: center; }
 .mode-tabs {
   display: flex;
   gap: 0;
@@ -579,15 +574,6 @@ onBeforeUnmount(() => {
   cursor: pointer;
   font-size: 13px;
   font-weight: 500;
-}
-.btn-primary {
-  background: var(--color-primary);
-  color: #fff;
-  border-color: var(--color-primary);
-}
-.btn-primary:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
 }
 .btn-ghost {
   background: var(--color-surface);

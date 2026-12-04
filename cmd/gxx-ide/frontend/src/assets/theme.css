@@ -2,7 +2,6 @@
   --color-bg: #f8fafc;
   --color-surface: #ffffff;
   --color-surface-muted: #f1f5f9;
-  --color-surface-hover: #e2e8f0;
   --color-border: #cbd5e1;
   --color-border-light: #e2e8f0;
   --color-text: #0f172a;
@@ -44,7 +43,6 @@
   --color-bg: #0f172a;
   --color-surface: #1e293b;
   --color-surface-muted: #334155;
-  --color-surface-hover: #475569;
   --color-border: #475569;
   --color-border-light: #334155;
   --color-text: #f1f5f9;
@@ -193,23 +191,6 @@ textarea {
   background: var(--color-surface-muted);
 }
 
-.form-section-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-md);
-  padding: 12px 14px;
-  margin-bottom: 12px;
-  box-shadow: var(--shadow-sm);
-}
-
-.form-section-card h3 {
-  margin: 0 0 10px;
-  padding-left: 8px;
-  border-left: 3px solid var(--color-primary);
-  font-size: 13px;
-  font-weight: 600;
-}
-
 .tip-box {
   padding: 8px 10px;
   margin-bottom: 10px;
@@ -289,8 +270,4 @@ textarea {
 .panel-header-yaml {
   background: linear-gradient(180deg, var(--color-panel-yaml) 0%, var(--color-surface) 100%);
   border-bottom-color: var(--color-panel-yaml-border);
-}
-.panel-header-result {
-  background: linear-gradient(180deg, var(--color-panel-result) 0%, var(--color-surface) 100%);
-  border-bottom-color: var(--color-panel-result-border);
 }

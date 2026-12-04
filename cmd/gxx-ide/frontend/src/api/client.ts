@@ -83,7 +83,7 @@ function createClient(): AxiosInstance {
   return instance
 }
 
-export const apiClient = createClient()
+const apiClient = createClient()
 
 function withSignal(options?: RequestOptions): AxiosRequestConfig | undefined {
   return options?.signal ? { signal: options.signal } : undefined
@@ -122,4 +122,3 @@ export async function deleteJSON<TOut>(
   return resp.data.data as TOut
 }
 
-export { APIClientError, API_BASE }
