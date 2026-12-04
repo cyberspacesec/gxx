@@ -41,7 +41,7 @@ var (
 	// ErrRulePolicy 规则违反 WithRulePolicy 设置的规则策略；具体内容用 errors.As 取 *RulePolicyError。
 	ErrRulePolicy = errors.New("sdk: rule violates policy")
 
-	// ErrInvalidRequest SendRequest 的输入无效：URL 不是 http / https 地址，或选项取值非法。
+	// ErrInvalidRequest SendRequest 的输入无效：URL 不是 http / https 地址、Raw 报文无法解析，或选项取值非法。
 	ErrInvalidRequest = errors.New("sdk: invalid request")
 
 	// ErrInvalidExpressionInput EvaluateExpression 的输入无效：表达式为空、地址无法解析，或变量的

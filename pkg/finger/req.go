@@ -54,6 +54,19 @@ func buildProtoRequest(resp *http.Response, req RuleRequest) *proto.Request {
 	return newProtoRequest(req.Method, resp.Request.URL, resp.Request.Header, []byte(req.Body), resp.Proto)
 }
 
+// requestRaw 写出请求报文：请求行、Host、请求头（没有时省略）、空行与正文。
+func requestRaw(method string, u *url.URL, protocol, head string, body []byte) []byte {
+	var b strings.Builder
+	fmt.Fprintf(&b, "%s %s %s\nHost: %s\n", method, u.RequestURI(), protocol, u.Host)
+	if head != "" {
+		b.WriteString(head)
+		b.WriteString("\n")
+	}
+	b.WriteString("\n")
+	b.Write(body)
+	return []byte(b.String())
+}
+
 // newProtoRequest 构造 CEL 的 request 对象：headers 的键为小写、同名的多个值以 ", " 连接；
 // raw_header 按名称排序逐行写出请求头（多值头各占一行），raw 是请求行、Host、raw_header、空行与正文。
 func newProtoRequest(method string, u *url.URL, header http.Header, body []byte, protocol string) *proto.Request {
@@ -75,7 +88,7 @@ func newProtoRequest(method string, u *url.URL, header http.Header, body []byte,
 		Headers:     headers,
 		ContentType: header.Get("Content-Type"),
 		Body:        body,
-		Raw:         []byte(fmt.Sprintf("%s %s %s\nHost: %s\n%s\n\n%s", method, u.RequestURI(), protocol, u.Host, head, body)),
+		Raw:         requestRaw(method, u, protocol, head, body),
 		RawHeader:   []byte(head),
 	}
 }

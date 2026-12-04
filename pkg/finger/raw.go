@@ -47,6 +47,17 @@ func sendRawRequest(ctx context.Context, client *network.HTTPClient, request, ba
 	return nil
 }
 
+// headerPart 返回报文中第一个空行之前的部分；报文可以用 CRLF 或 LF 换行，没有空行时返回整个报文。
+func headerPart(raw []byte) []byte {
+	end := len(raw)
+	for _, separator := range [][]byte{[]byte("\r\n\r\n"), []byte("\n\n")} {
+		if index := bytes.Index(raw, separator); index >= 0 && index < end {
+			end = index
+		}
+	}
+	return raw[:end]
+}
+
 // rawRequestVariable 构造原始报文的 CEL request 对象：headers 取自报文（键为小写、同名的多个值以 ", "
 // 连接），raw 是报文原文，raw_header 是报文中空行之前的部分。
 func rawRequestVariable(parsed *network.Request, target *url.URL) *proto.Request {
@@ -63,7 +74,7 @@ func rawRequestVariable(parsed *network.Request, target *url.URL) *proto.Request
 		}
 		headers[name] = value
 	}
-	rawHeader, _, _ := bytes.Cut(parsed.UnsafeRawBytes, []byte("\n\n"))
+	rawHeader := headerPart(parsed.UnsafeRawBytes)
 	return &proto.Request{
 		Method:      parsed.Method,
 		Url:         urlVariable(target),

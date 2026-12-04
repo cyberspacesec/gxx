@@ -95,6 +95,22 @@ func TestSendRequestRawMode(t *testing.T) {
 	}
 }
 
+// Raw 报文前的空行与缩进、没有换行的单行报文都能发送；无法解析的报文返回 ErrInvalidRequest。
+func TestSendRequestRawNormalization(t *testing.T) {
+	server := requestServer(t, false)
+	for _, raw := range []string{"\n\n  GET /echo HTTP/1.1\nX-A: 1\n\n", "GET /echo HTTP/1.1"} {
+		out, err := sdk.SendRequest(context.Background(), sdk.HTTPRequest{URL: server.URL, Raw: raw}, sdk.RequestOptions{})
+		if err != nil || !strings.HasPrefix(string(out.Body), "GET ") {
+			t.Fatalf("%q: %v %+v", raw, err, out)
+		}
+	}
+	for _, raw := range []string{"   ", "not-a-request\n"} {
+		if _, err := sdk.SendRequest(context.Background(), sdk.HTTPRequest{URL: server.URL, Raw: raw}, sdk.RequestOptions{}); !errors.Is(err, sdk.ErrInvalidRequest) {
+			t.Fatalf("%q: %v", raw, err)
+		}
+	}
+}
+
 // HTTPS 返回证书与 TLS 信息；正文按 BodyLimit 截断。
 func TestSendRequestTLSAndBodyLimit(t *testing.T) {
 	server := requestServer(t, true)

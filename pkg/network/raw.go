@@ -14,12 +14,11 @@ import (
 	"github.com/projectdiscovery/rawhttp/client"
 	"io"
 	"net/url"
-	"path"
 	"strings"
 )
 
-// Request 是解析后的原始 HTTP 报文。UnsafeHeaders 是报文中的请求头行（按顺序，原样保留），
-// UnsafeRawBytes 是报文原文（目标地址带路径时，请求行中的路径拼上该路径）。
+// Request 是解析后的原始 HTTP 报文。Path 是要发送的路径（扫描目标带路径时接在其后），UnsafeHeaders
+// 是报文中的请求头行（按顺序，原样保留），UnsafeRawBytes 是报文原文（请求行中的路径与 Path 相同）。
 type Request struct {
 	Method         string
 	Path           string
@@ -44,12 +43,12 @@ func Parse(request, baseURL string) (*Request, error) {
 	if len(parts) < 3 {
 		return nil, fmt.Errorf("malformed request supplied")
 	}
-	// 目标地址带路径时，报文原文中的路径拼上该路径。
-	if parsedURL.Path != "" && strings.HasPrefix(parts[1], "/") && parts[1] != parsedURL.Path {
-		rawRequest.UnsafeRawBytes = fixUnsafeRequestPath(parsedURL, parts[1], rawRequest.UnsafeRawBytes)
-	}
+	// 扫描目标带路径时，发送的路径与报文原文都接在目标路径之后。
 	rawRequest.Method = parts[0]
-	rawRequest.Path = parts[1]
+	rawRequest.Path = joinRequestPath(parsedURL.Path, parts[1])
+	if rawRequest.Path != parts[1] {
+		rawRequest.UnsafeRawBytes = bytes.Replace(rawRequest.UnsafeRawBytes, []byte(parts[1]), []byte(rawRequest.Path), 1)
+	}
 
 	var multiPartRequest bool
 	for {
@@ -81,8 +80,12 @@ func Parse(request, baseURL string) (*Request, error) {
 	return rawRequest, nil
 }
 
-func fixUnsafeRequestPath(baseURL *url.URL, requestPath string, request []byte) []byte {
-	fixedPath := path.Join(baseURL.Path, requestPath)
-	fixed := bytes.Replace(request, []byte(requestPath), []byte(fixedPath), 1)
-	return fixed
+// joinRequestPath 与 HTTP 规则拼接路径的方式一致（common.ParseTarget）：扫描目标带路径时，报文中以 /
+// 开头的路径接在目标路径之后。
+func joinRequestPath(basePath, requestPath string) string {
+	base := strings.TrimRight(basePath, "/")
+	if base == "" || !strings.HasPrefix(requestPath, "/") {
+		return requestPath
+	}
+	return base + requestPath
 }

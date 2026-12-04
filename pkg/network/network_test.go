@@ -11,6 +11,7 @@ import (
 	"net/http/httptest"
 	"net/textproto"
 	"slices"
+	"strings"
 	"testing"
 	"time"
 )
@@ -449,5 +450,33 @@ func TestRawRequestKeepsHeaderOrder(t *testing.T) {
 	want := []string{"GET /path HTTP/1.1", "X-B: 2", "x-a: override", "X-Dup: 1", "X-Dup: 2", "X-Over: c", "X-New: n", "Host: " + listener.Addr().String(), "Content-Length: 0"}
 	if got := <-received; !slices.Equal(got, want) {
 		t.Fatalf("发送的请求头\n%q\n应为\n%q", got, want)
+	}
+}
+
+// 扫描目标带路径时，Raw 报文中以 / 开头的路径接在目标路径之后发送（与 HTTP 规则一致），报文原文同步。
+func TestRawRequestJoinsTargetPath(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { _, _ = io.WriteString(w, r.URL.RequestURI()) }))
+	defer server.Close()
+	client := NewHTTPClient()
+	defer client.Close()
+	for _, tc := range []struct{ base, raw, want string }{
+		{server.URL + "/app", "GET /login?x=1 HTTP/1.1\nHost: x\n\n", "/app/login?x=1"},
+		{server.URL + "/app/", "GET /admin/ HTTP/1.1\nHost: x\n\n", "/app/admin/"},
+		{server.URL + "/", "GET /login HTTP/1.1\nHost: x\n\n", "/login"},
+		{server.URL, "GET / HTTP/1.1\nHost: x\n\n", "/"},
+	} {
+		parsed, err := Parse(tc.raw, tc.base)
+		if err != nil || parsed.Path != tc.want || !strings.HasPrefix(string(parsed.UnsafeRawBytes), "GET "+tc.want+" HTTP/1.1") {
+			t.Fatalf("%s %q: path=%q raw=%q err=%v", tc.base, tc.raw, parsed.Path, parsed.UnsafeRawBytes, err)
+		}
+		resp, err := client.SendRawRequest(context.Background(), tc.raw, tc.base, OptionsRequest{Timeout: 3 * time.Second})
+		if err != nil {
+			t.Fatal(err)
+		}
+		body, _ := io.ReadAll(resp.Body)
+		resp.Body.Close()
+		if string(body) != tc.want || resp.Request.URL.RequestURI() != tc.want {
+			t.Fatalf("%s %q: 服务端收到 %q，记录的地址 %s", tc.base, tc.raw, body, resp.Request.URL)
+		}
 	}
 }

@@ -2,6 +2,7 @@ package sdk
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"net/http"
 	"net/url"
@@ -60,6 +61,25 @@ type HTTPResponse struct {
 
 const defaultRequestTimeout = 10 * time.Second
 
+// normalizeRaw 去掉报文前的空行与缩进，补上单行报文缺少的换行，并检查报文能否解析；
+// 无法解析时返回 ErrInvalidRequest。Raw 为空时返回空串。
+func normalizeRaw(raw, target string) (string, error) {
+	if raw == "" {
+		return "", nil
+	}
+	raw = strings.TrimLeft(raw, " \t\r\n")
+	if raw == "" {
+		return "", fmt.Errorf("%w: raw request is empty", ErrInvalidRequest)
+	}
+	if !strings.Contains(raw, "\n") {
+		raw += "\r\n"
+	}
+	if _, err := network.Parse(raw, target); err != nil {
+		return "", fmt.Errorf("%w: raw request: %w", ErrInvalidRequest, err)
+	}
+	return raw, nil
+}
+
 // SendRequest 发送一次 HTTP 请求并提取标题、Server、证书、TLS 与图标哈希，不需要 Engine 与规则。
 // URL 须为 http 或 https 地址；输入无效时返回 ErrInvalidRequest，被 NetworkPolicy 拒绝时可用
 // errors.As 取 *DeniedError。
@@ -76,6 +96,10 @@ func SendRequest(ctx context.Context, req HTTPRequest, opts RequestOptions) (*HT
 	}
 	if opts.BodyLimit < 0 {
 		return nil, fmt.Errorf("%w: body limit must not be negative", ErrInvalidRequest)
+	}
+	raw, err := normalizeRaw(req.Raw, target)
+	if err != nil {
+		return nil, err
 	}
 	client := network.NewHTTPClient()
 	defer client.Close()
@@ -101,9 +125,8 @@ func SendRequest(ctx context.Context, req HTTPRequest, opts RequestOptions) (*HT
 
 	start := time.Now()
 	var resp *http.Response
-	var err error
-	if req.Raw != "" {
-		resp, err = client.SendRawRequest(ctx, req.Raw, target, options)
+	if raw != "" {
+		resp, err = client.SendRawRequest(ctx, raw, target, options)
 	} else {
 		method := strings.ToUpper(strings.TrimSpace(req.Method))
 		if method == "" {
@@ -112,6 +135,11 @@ func SendRequest(ctx context.Context, req HTTPRequest, opts RequestOptions) (*HT
 		resp, err = client.SendRequestHttp(ctx, method, target, req.Body, options)
 	}
 	if err != nil {
+		// net/http 的错误已带方法与地址，不再重复。
+		var urlErr *url.Error
+		if errors.As(err, &urlErr) {
+			return nil, err
+		}
 		return nil, fmt.Errorf("send request %q: %w", target, err)
 	}
 	body, truncated, err := network.ReadResponseBodyLimit(resp, options.ReadLimit())
