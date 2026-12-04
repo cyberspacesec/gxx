@@ -284,11 +284,13 @@ async function openInEditor() {
 // ---- 新建 ----
 const createOpen = ref(false)
 const newFileName = ref('')
-const canCreate = computed(() => /^[\w./-]+$/.test(newFileName.value.trim()) && !newFileName.value.includes('..'))
+/** 新建文件的相对路径，统一用 / 分隔（Windows 上也可以输入 \）。 */
+const newRelativePath = computed(() => newFileName.value.trim().replace(/\\/g, '/').replace(/^\/+/, ''))
+const canCreate = computed(() => /^[\w./-]+$/.test(newRelativePath.value) && !newRelativePath.value.includes('..'))
 
 async function createRule() {
   if (!canCreate.value) return
-  const name = newFileName.value.trim().replace(/^\/+/, '')
+  const name = newRelativePath.value
   const relative = /\.ya?ml$/i.test(name) ? name : `${name}.yaml`
   const path = `${rootDir.value.replace(/[/\\]+$/, '')}/${relative}`
   const id = relative.replace(/^.*\//, '').replace(/\.ya?ml$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'new-rule'

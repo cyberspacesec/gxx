@@ -1,4 +1,6 @@
 :root {
+  /* 滚动条与表单控件跟随主题；Windows 的 WebView2 不声明时在暗色下仍显示亮色滚动条。 */
+  color-scheme: light;
   --color-bg: #f8fafc;
   --color-surface: #ffffff;
   --color-surface-muted: #f1f5f9;
@@ -40,6 +42,7 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --color-bg: #0f172a;
   --color-surface: #1e293b;
   --color-surface-muted: #334155;
