@@ -45,6 +45,8 @@ const (
 	wmClose          = 0x0010
 	// chineseDir 是放置程序的中文路径，含空格与括号。
 	chineseDir = `GXX 中文路径 测试\子目录 (1)`
+	// reportedDir 是用户反馈无法启动的目录结构：多级中文目录与含点号的日期目录。
+	reportedDir = `搬\整理工作\2026.11.23\人工审核\gxx-ide_win_x64_1.8.2`
 )
 
 func main() {
@@ -86,11 +88,28 @@ func main() {
 		return smoke(func() (process, error) { return start(copied, filepath.Dir(copied)) }, adminLog, "WebView2-admin", *version, *timeout)
 	}())
 
+	fmt.Println("== 管理员身份，D 盘多级中文目录（用户反馈的路径）")
+	report("管理员身份，D 盘多级中文目录", func() error {
+		base := `D:\`
+		if _, err := os.Stat(base); err != nil {
+			base = os.Getenv("PUBLIC")
+		}
+		copied, cleanup, err := copyUnder(base, path, reportedDir)
+		if err != nil {
+			return err
+		}
+		defer cleanup()
+		return smoke(func() (process, error) { return start(copied, filepath.Dir(copied)) }, adminLog, "WebView2-admin", *version, *timeout)
+	}())
+
 	fmt.Println("== 普通用户账户")
 	report("普通用户账户", smokeAsStandardUser(path, "gxxsmoke", "gxx-smoke", *version, *timeout))
 
 	fmt.Println("== 中文用户名的普通用户账户，中文路径")
 	report("中文用户名的普通用户账户，中文路径", smokeAsStandardUser(path, "测试用户", chineseDir, *version, *timeout))
+
+	fmt.Println("== 中文用户名的普通用户账户，多级中文目录")
+	report("中文用户名的普通用户账户，多级中文目录", smokeAsStandardUser(path, "王测试", reportedDir, *version, *timeout))
 
 	if failed {
 		os.Exit(1)
@@ -130,8 +149,13 @@ func smokeAsStandardUser(exe, user, dir, wantVersion string, timeout time.Durati
 
 // copyToPublic 把程序复制到所有用户可读的 %PUBLIC%\<dir>\gxx-ide.exe，返回路径与清理函数。
 func copyToPublic(exe, dir string) (string, func(), error) {
-	root := filepath.Join(os.Getenv("PUBLIC"), strings.SplitN(dir, `\`, 2)[0])
-	target := filepath.Join(os.Getenv("PUBLIC"), dir)
+	return copyUnder(os.Getenv("PUBLIC"), exe, dir)
+}
+
+// copyUnder 把程序复制到 <base>\<dir>\gxx-ide.exe，返回路径与清理函数（删除 dir 的第一级目录）。
+func copyUnder(base, exe, dir string) (string, func(), error) {
+	root := filepath.Join(base, strings.SplitN(dir, `\`, 2)[0])
+	target := filepath.Join(base, dir)
 	if err := os.MkdirAll(target, 0o755); err != nil {
 		return "", nil, err
 	}
@@ -164,6 +188,19 @@ func modTime(path string) time.Time {
 type process struct {
 	handle windows.Handle
 	pid    uint32
+	output string // 标准输出与标准错误的文件；以其他账户启动时为空
+}
+
+// capturedOutput 返回进程的标准输出与标准错误。
+func (p process) capturedOutput() string {
+	if p.output == "" {
+		return ""
+	}
+	data, err := os.ReadFile(p.output)
+	if err != nil || len(data) == 0 {
+		return ""
+	}
+	return "--- 标准输出与标准错误\n" + string(data)
 }
 
 // exited 返回进程是否已退出及其退出码。
@@ -187,13 +224,27 @@ func start(exe, dir string) (process, error) {
 	if err != nil {
 		return process{}, err
 	}
-	si := windows.StartupInfo{Cb: uint32(unsafe.Sizeof(windows.StartupInfo{}))}
+	// 标准输出与标准错误写入临时文件：main() 之前的崩溃只会出现在标准错误上。
+	output, err := os.CreateTemp("", "gxx-smoke-output-*.txt")
+	if err != nil {
+		return process{}, err
+	}
+	outputPath := output.Name()
+	_ = output.Close()
+	name, _ := windows.UTF16PtrFromString(outputPath)
+	sa := windows.SecurityAttributes{Length: uint32(unsafe.Sizeof(windows.SecurityAttributes{})), InheritHandle: 1}
+	handle, err := windows.CreateFile(name, windows.GENERIC_WRITE, windows.FILE_SHARE_READ|windows.FILE_SHARE_WRITE, &sa, windows.CREATE_ALWAYS, windows.FILE_ATTRIBUTE_NORMAL, 0)
+	if err != nil {
+		return process{}, fmt.Errorf("创建输出文件: %w", err)
+	}
+	defer windows.CloseHandle(handle)
+	si := windows.StartupInfo{Cb: uint32(unsafe.Sizeof(windows.StartupInfo{})), Flags: windows.STARTF_USESTDHANDLES, StdOutput: handle, StdErr: handle}
 	var pi windows.ProcessInformation
-	if err := windows.CreateProcess(app, cmdLine, nil, nil, false, windows.CREATE_UNICODE_ENVIRONMENT, nil, cwd, &si, &pi); err != nil {
+	if err := windows.CreateProcess(app, cmdLine, nil, nil, true, windows.CREATE_UNICODE_ENVIRONMENT, nil, cwd, &si, &pi); err != nil {
 		return process{}, fmt.Errorf("启动: %w", err)
 	}
 	_ = windows.CloseHandle(pi.Thread)
-	return process{handle: pi.Process, pid: pi.ProcessId}, nil
+	return process{handle: pi.Process, pid: pi.ProcessId, output: outputPath}, nil
 }
 
 // startAsUser 以指定本地账户登录并启动程序，环境变量取自该账户的用户配置。
@@ -247,7 +298,7 @@ func smoke(launch func() (process, error), logPath func() string, wantDataDir, w
 		time.Sleep(500 * time.Millisecond)
 		text := readLog(logPath())
 		if done, code := p.exited(); done {
-			return fmt.Errorf("界面加载前进程退出，退出码 %d\n%s", code, text)
+			return fmt.Errorf("界面加载前进程退出，退出码 %d（0x%08X）\n%s%s", code, code, text, p.capturedOutput())
 		}
 		if strings.Contains(text, "启动失败") {
 			p.kill()
@@ -258,7 +309,7 @@ func smoke(launch func() (process, error), logPath func() string, wantDataDir, w
 		}
 		if time.Now().After(deadline) {
 			p.kill()
-			return fmt.Errorf("%s 内界面没有加载\n%s", timeout, text)
+			return fmt.Errorf("%s 内界面没有加载\n%s%s", timeout, text, p.capturedOutput())
 		}
 	}
 
