@@ -36,6 +36,8 @@ import (
 var (
 	procCreateProcessWithLogonW = windows.NewLazySystemDLL("advapi32.dll").NewProc("CreateProcessWithLogonW")
 	procPostMessage             = windows.NewLazySystemDLL("user32.dll").NewProc("PostMessageW")
+	procGetWindowText           = windows.NewLazySystemDLL("user32.dll").NewProc("GetWindowTextW")
+	procGetWindowRect           = windows.NewLazySystemDLL("user32.dll").NewProc("GetWindowRect")
 	portPattern                 = regexp.MustCompile(`HTTP server 启动: http://127\.0\.0\.1:(\d+)`)
 	dataDirPattern              = regexp.MustCompile(`WebView2 数据目录: (.+)`)
 )
@@ -318,6 +320,22 @@ func smoke(launch func() (process, error), logPath func() string, wantDataDir, w
 		p.kill()
 		return fmt.Errorf("%w\n%s", err, text)
 	}
+	// Wails 先在 goroutine 中回调 OnDomReady（写“界面已加载”），再在界面线程显示窗口；等窗口可见。
+	visibleAfter := time.Now()
+	for !hasVisibleWindow(p.pid) {
+		if time.Since(visibleAfter) > 30*time.Second {
+			state := describeWindows(p.pid)
+			p.kill()
+			return fmt.Errorf("界面加载后 30 秒内程序窗口一直不可见（%s）\n%s%s", state, readLog(logPath()), p.capturedOutput())
+		}
+		if done, code := p.exited(); done {
+			return fmt.Errorf("窗口显示前进程退出，退出码 %d\n%s%s", code, readLog(logPath()), p.capturedOutput())
+		}
+		time.Sleep(200 * time.Millisecond)
+	}
+	if wait := time.Since(visibleAfter); wait > time.Second {
+		fmt.Printf("   界面加载后 %.1f 秒窗口才可见\n", wait.Seconds())
+	}
 	if n := closeWindows(p.pid); n == 0 {
 		p.kill()
 		return fmt.Errorf("没有找到可见的程序窗口\n%s", text)
@@ -408,17 +426,42 @@ func copyFile(src, dst string) error {
 	return out.Close()
 }
 
-// closeWindows 向进程的全部可见顶层窗口发送 WM_CLOSE，返回窗口数。
-func closeWindows(pid uint32) int {
+// topWindows 返回进程的顶层窗口；visibleOnly 为 true 时只返回可见窗口。
+func topWindows(pid uint32, visibleOnly bool) []windows.HWND {
 	var found []windows.HWND
 	callback := syscall.NewCallback(func(hwnd windows.HWND, _ uintptr) uintptr {
 		var owner uint32
-		if _, err := windows.GetWindowThreadProcessId(hwnd, &owner); err == nil && owner == pid && windows.IsWindowVisible(hwnd) {
+		if _, err := windows.GetWindowThreadProcessId(hwnd, &owner); err == nil && owner == pid && (!visibleOnly || windows.IsWindowVisible(hwnd)) {
 			found = append(found, hwnd)
 		}
 		return 1
 	})
 	_ = windows.EnumWindows(callback, nil)
+	return found
+}
+
+func hasVisibleWindow(pid uint32) bool { return len(topWindows(pid, true)) > 0 }
+
+// describeWindows 描述进程的全部顶层窗口：标题、是否可见与位置大小，用于诊断窗口没有显示。
+func describeWindows(pid uint32) string {
+	all := topWindows(pid, false)
+	if len(all) == 0 {
+		return "进程没有顶层窗口"
+	}
+	parts := make([]string, 0, len(all))
+	for _, hwnd := range all {
+		title := make([]uint16, 256)
+		n, _, _ := procGetWindowText.Call(uintptr(hwnd), uintptr(unsafe.Pointer(&title[0])), uintptr(len(title)))
+		var rect windows.Rect
+		_, _, _ = procGetWindowRect.Call(uintptr(hwnd), uintptr(unsafe.Pointer(&rect)))
+		parts = append(parts, fmt.Sprintf("%q 可见=%v 位置=(%d,%d)-(%d,%d)", windows.UTF16ToString(title[:n]), windows.IsWindowVisible(hwnd), rect.Left, rect.Top, rect.Right, rect.Bottom))
+	}
+	return strings.Join(parts, "；")
+}
+
+// closeWindows 向进程的全部可见顶层窗口发送 WM_CLOSE，返回窗口数。
+func closeWindows(pid uint32) int {
+	found := topWindows(pid, true)
 	for _, hwnd := range found {
 		_, _, _ = procPostMessage.Call(uintptr(hwnd), wmClose, 0, 0)
 	}
