@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"os"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -226,5 +227,49 @@ func TestDialContextAndCheckProxyUsePolicy(t *testing.T) {
 	}
 	if proxyDials.Load() != 2 || !strings.Contains(proxy, "127.0.0.1") {
 		t.Fatalf("代理健康探测应经过策略的 Dial: %d", proxyDials.Load())
+	}
+}
+
+// 引擎自己拨号的 TCP 连接关闭时直接复位，对端读到连接重置而不是 EOF，本机不留 TIME_WAIT；
+// 策略自定义 Dial 返回的连接保持正常关闭。
+func TestSystemDialerResetsOnClose(t *testing.T) {
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer ln.Close()
+	closeAndRead := func(dial dialFunc) error {
+		t.Helper()
+		accepted := make(chan net.Conn, 1)
+		go func() {
+			conn, err := ln.Accept()
+			if err != nil {
+				close(accepted)
+				return
+			}
+			accepted <- conn
+		}()
+		client, err := policyDialer(dial, time.Second, 0)(context.Background(), "tcp", ln.Addr().String())
+		if err != nil {
+			t.Fatal(err)
+		}
+		server := <-accepted
+		if server == nil {
+			t.Fatal("accept failed")
+		}
+		defer server.Close()
+		_ = client.Close()
+		_ = server.SetReadDeadline(time.Now().Add(2 * time.Second))
+		_, err = server.Read(make([]byte, 1))
+		return err
+	}
+	if err := closeAndRead(nil); err == nil || errors.Is(err, io.EOF) || errors.Is(err, os.ErrDeadlineExceeded) {
+		t.Fatalf("引擎拨号的连接关闭时应复位，对端读到: %v", err)
+	}
+	custom := func(ctx context.Context, network, address string) (net.Conn, error) {
+		return (&net.Dialer{}).DialContext(ctx, network, address)
+	}
+	if err := closeAndRead(custom); !errors.Is(err, io.EOF) {
+		t.Fatalf("策略自定义 Dial 的连接应正常关闭，对端读到: %v", err)
 	}
 }

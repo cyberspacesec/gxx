@@ -284,11 +284,11 @@ func addressTarget(kind RequestKind, network, address string, info RequestInfo) 
 // dialFunc 是建立连接的函数。
 type dialFunc func(ctx context.Context, network, address string) (net.Conn, error)
 
-// policyDialer 返回带超时的拨号函数：策略提供 Dial 时使用它，否则使用 net.Dialer。
+// policyDialer 返回带超时的拨号函数：策略提供 Dial 时使用它，否则使用 systemDialer。
 // keepAlive 为 0 时使用 net.Dialer 的默认保活。
 func policyDialer(dial dialFunc, timeout, keepAlive time.Duration) dialFunc {
 	if dial == nil {
-		return (&net.Dialer{Timeout: timeout, KeepAlive: keepAlive}).DialContext
+		return systemDialer(timeout, keepAlive)
 	}
 	return func(ctx context.Context, network, address string) (net.Conn, error) {
 		if timeout > 0 {
@@ -299,6 +299,21 @@ func policyDialer(dial dialFunc, timeout, keepAlive time.Duration) dialFunc {
 		conn, err := dial(ctx, network, address)
 		if err == nil && conn == nil {
 			return nil, errors.New("网络策略的 Dial 返回了空连接")
+		}
+		return conn, err
+	}
+}
+
+// systemDialer 返回引擎自己拨号所用的 net.Dialer。TCP 连接关闭时直接复位（SO_LINGER=0），
+// 不在本机留下 TIME_WAIT：扫描在短时间内建立大量短连接，正常关闭的连接会占用本机临时端口
+// 30–120 秒（随系统而定），端口用完后新连接报 "can't assign requested address"。复位只影响
+// 关闭这一步，已经收到的响应不受影响。策略自定义的 Dial 返回的连接不做修改。
+func systemDialer(timeout, keepAlive time.Duration) dialFunc {
+	dialer := &net.Dialer{Timeout: timeout, KeepAlive: keepAlive}
+	return func(ctx context.Context, network, address string) (net.Conn, error) {
+		conn, err := dialer.DialContext(ctx, network, address)
+		if tcp, ok := conn.(*net.TCPConn); ok {
+			_ = tcp.SetLinger(0)
 		}
 		return conn, err
 	}
