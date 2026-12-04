@@ -94,7 +94,9 @@ func smokeAsStandardUser(exe, wantVersion string, timeout time.Duration) error {
 		return err
 	}
 	_ = exec.Command("net", "user", smokeUser, "/delete").Run()
-	if out, err := exec.Command("net", "user", smokeUser, password, "/add").CombinedOutput(); err != nil {
+	add := exec.Command("net", "user", smokeUser, password, "/add")
+	add.Stdin = strings.NewReader("Y\n") // 回答 net user 可能出现的确认提示
+	if out, err := add.CombinedOutput(); err != nil {
 		return fmt.Errorf("创建普通用户账户: %v %s", err, out)
 	}
 	defer exec.Command("net", "user", smokeUser, "/delete").Run()
@@ -303,13 +305,13 @@ func readLog(path string) string {
 	return string(data)
 }
 
-// randomPassword 生成满足 Windows 复杂度要求的随机密码。
+// randomPassword 生成满足 Windows 复杂度要求的 13 位随机密码；超过 14 位时 net user 会要求确认。
 func randomPassword() (string, error) {
-	b := make([]byte, 12)
+	b := make([]byte, 4)
 	if _, err := rand.Read(b); err != nil {
 		return "", err
 	}
-	return "Gx-" + hex.EncodeToString(b) + "!7Q", nil
+	return "Gx!" + hex.EncodeToString(b) + "7Q", nil
 }
 
 func copyFile(src, dst string) error {
