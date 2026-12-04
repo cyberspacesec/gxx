@@ -47,4 +47,4 @@ cd cmd/gxx-ide && go vet ./... && go test -race ./...
 - 接口仅监听本机地址；请求 Host 与浏览器 Origin 只接受本机回环地址与 Wails 内置页面（macOS / Linux 为 `wails://wails`，Windows 为 `http://wails.localhost`），其他网站与 DNS rebinding 请求返回 403。
 - 指纹文件须位于已登记的目录内：默认指纹库、列出或打开（`/api/v1/library/open`）的目录、系统对话框中选择的文件与目录。目录登记只保存在进程内存中，前端启动时恢复上次使用的目录。
 - 仅允许 `.yaml` / `.yml` 普通文件，单文件上限 4 MiB；通过 `os.Root` 访问，符号链接不能逃出目录。
-- 默认指纹库依次查找当前工作目录与程序所在目录（含上三级，覆盖 macOS `.app` 包外的同级目录）下的 `fingerYaml/`；都不存在时在当前工作目录创建；工作目录为 `/`（如从访达启动）或不可写时使用 `~/Documents/GXX/fingerYaml`，不写入应用包内部。
+- 默认指纹库依次查找当前工作目录与程序所在目录（含上三级，覆盖在仓库内运行与 macOS `.app` 包外的同级目录）下含有规则的 `fingerYaml/`；都没有时使用用户文稿目录下的 `GXX/fingerYaml`（Windows 按“文档”已知文件夹，随 OneDrive 重定向），文稿目录不可写时使用用户配置目录下的 `GXX/fingerYaml`。不在工作目录或程序目录下创建目录：从访达启动的 `.app` 工作目录为 `/`，Windows 以管理员身份运行时工作目录为 `C:\Windows\System32`。只有界面请求默认目录时才创建它，读写文件不会创建目录。

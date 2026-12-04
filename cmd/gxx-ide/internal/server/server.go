@@ -39,8 +39,9 @@ type Server struct {
 //
 //   - port == 0 时使用系统随机端口；
 //   - debug=true 时启用 Gin debug 输出，否则 release 模式；
+//   - version 为 /healthz 返回的运行版本；
 //   - h 为全部 API handler，其中的指纹库服务与桌面窗口共用。
-func New(port int, debug bool, h *handler.Handlers) (*Server, error) {
+func New(port int, debug bool, version string, h *handler.Handlers) (*Server, error) {
 	listener, err := net.Listen("tcp", fmt.Sprintf("127.0.0.1:%d", port))
 	if err != nil {
 		return nil, fmt.Errorf("监听端口 %d 失败: %w", port, err)
@@ -51,7 +52,7 @@ func New(port int, debug bool, h *handler.Handlers) (*Server, error) {
 	if token == "" {
 		token = rand.Text()
 	}
-	engine := router.Setup(h, debug, token)
+	engine := router.Setup(h, debug, token, version)
 
 	srv := &http.Server{
 		Handler:      engine,

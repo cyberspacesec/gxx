@@ -77,6 +77,9 @@ cmd/gxx-ide/                            # 独立 Go module（go.mod 与主项目
 ├── go.mod                              # replace github.com/cyberspacesec/gxx => ../..
 ├── main.go                             # 入口：启动 Gin server；桌面模式运行 Wails 窗口
 ├── app.go                              # Wails 绑定（App）：令牌、系统文件/目录/保存/确认对话框、打开 API 文档
+├── startup.go                          # 桌面模式的运行日志与启动失败提示（见 9.6）
+├── startup_windows.go                  # Windows：WebView2 数据目录、错误弹窗、以管理员身份重新启动、中文 WebView2 提示
+├── startup_other.go                    # 其他平台的空实现
 ├── wails.json                          # Wails 项目配置
 ├── build/                              # Wails 构建目录：跟踪 appicon.png（应用图标）、darwin/Info.plist（最低 macOS 13）与 windows/icon.ico，其余由 Wails 生成；build/bin/ 为编译输出
 ├── docs/                               # swag init 生成的 OpenAPI 文档（docs.go 入库，json/yaml 不入库）
@@ -90,7 +93,8 @@ cmd/gxx-ide/                            # 独立 Go module（go.mod 与主项目
 │   └── service/
 │       ├── yaml_service.go             # 校验（sdk.ValidateRule）
 │       ├── finger_service.go           # 运行（sdk.Engine.DebugRule + ScanObserver）
-│       ├── library_service.go          # 指纹目录：分类元数据（sdk.InspectRule）、读写、目录登记
+│       ├── library_service.go          # 指纹目录：分类元数据（sdk.InspectRule）、读写、目录登记、默认目录
+│       ├── documents_*.go              # 用户文稿目录（Windows 按已知文件夹查询）
 │       ├── cel_service.go              # CEL 调试（sdk.EvaluateExpression）
 │       └── request_service.go          # 请求测试（sdk.SendRequest）
 ├── scripts/
@@ -144,7 +148,7 @@ cmd/gxx-ide/                            # 独立 Go module（go.mod 与主项目
 
 | 方法 | 路径 | 说明 |
 |------|------|------|
-| GET  | `/healthz` | 健康检查 |
+| GET  | `/healthz` | 健康检查，`version` 为当前运行的版本（标题下方显示） |
 | GET  | `/swagger/*any` | Swagger UI |
 | POST | `/api/v1/request/send` | `sdk.SendRequest` 发送请求：状态、响应头、正文、实际发出的请求报文、证书、标题、Server 与图标哈希 |
 | POST | `/api/v1/yaml/validate` | `sdk.ValidateRule` 严格校验：`errors`（无法加载或求值）与 `warnings`（不符合标准格式），均带 `code`、`field`、行列号；`valid` 只看错误，`standard` 表示两者都没有 |
@@ -260,6 +264,28 @@ CEL 函数补全与引擎实际提供的函数一致（接收者写法在 `.` �
 
 `useSharedStore` 保存跨视图共享的目标 / TLS / 代理 / 超时，以及最近使用的指纹目录（localStorage 持久化）；
 `TargetConfigBar` 为纯 v-model 受控组件。
+
+### 9.6 运行日志与启动失败
+
+桌面窗口没有控制台：Windows 发布版是 GUI 程序，从访达启动的 macOS 应用也看不到标准输出。桌面模式把标准 log、
+不可用的标准输出与崩溃信息写入日志文件，上一次运行的日志保留为 `gxx-ide.prev.log`：
+
+| 系统 | 日志文件 |
+|------|----------|
+| Windows | `%LOCALAPPDATA%\GXX\logs\gxx-ide.log` |
+| macOS | `~/Library/Caches/GXX/logs/gxx-ide.log` |
+| Linux | `~/.cache/GXX/logs/gxx-ide.log` |
+
+日志开头记录版本、程序与工作目录，Windows 上还记录是否以管理员身份运行、WebView2 运行时版本与数据目录。
+`-headless` 模式照旧输出到终端。
+
+Windows 上 WebView2 的数据目录为 `%LOCALAPPDATA%\GXX\WebView2`，以管理员身份运行时为 `WebView2-admin`
+（WebView2 的同一个数据目录不能同时被提权和未提权的进程使用）；不可写时依次改用 `%APPDATA%\GXX` 与临时目录。
+1.8.1 及更早版本使用 Wails 默认的 `%APPDATA%\gxx-ide.exe`。
+
+WebView2 初始化失败时，go-webview2 只在标准输出与标准 log 打印错误，随后退出或停在没有窗口的状态。`startup.go`
+识别它的这两类日志，与无法监听端口、无法创建窗口、主 goroutine panic 一起弹窗说明原因、错误码含义与日志路径；
+启动阶段且未以管理员身份运行时，可选择通过 UAC 以管理员身份重新启动。
 
 ---
 

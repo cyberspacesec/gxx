@@ -12,10 +12,14 @@ import (
 )
 
 func newRouter() http.Handler {
-	return router.Setup(handler.NewHandlers(service.NewLibraryService()), false, "test-token")
+	return router.Setup(handler.NewHandlers(service.NewLibraryService()), false, "test-token", "9.9.9-test")
 }
 
 func TestAPIAccess(t *testing.T) {
+	// 默认指纹目录建在用户文稿目录下，测试改用临时主目录，不写入真实的用户目录。
+	home := t.TempDir()
+	t.Setenv("HOME", home)
+	t.Setenv("USERPROFILE", home)
 	r := newRouter()
 	const validate = "/api/v1/yaml/validate"
 	const defaultDir = "/api/v1/library/default"
@@ -78,5 +82,14 @@ func TestPreflightFromWailsOrigin(t *testing.T) {
 		if got := w.Header().Get("Access-Control-Allow-Origin"); got != origin {
 			t.Fatalf("%s preflight allow-origin = %q", origin, got)
 		}
+	}
+}
+
+func TestHealthzReportsVersion(t *testing.T) {
+	req := httptest.NewRequest(http.MethodGet, "http://wails.localhost/healthz", nil)
+	w := httptest.NewRecorder()
+	newRouter().ServeHTTP(w, req)
+	if w.Code != http.StatusOK || !strings.Contains(w.Body.String(), `"version":"9.9.9-test"`) {
+		t.Fatalf("healthz = %d %s", w.Code, w.Body.String())
 	}
 }

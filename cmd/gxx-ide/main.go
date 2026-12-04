@@ -34,6 +34,7 @@ import (
 	"log"
 	"os"
 	"os/signal"
+	"runtime"
 	"sync"
 	"syscall"
 	"time"
@@ -41,6 +42,8 @@ import (
 	"github.com/wailsapp/wails/v2"
 	"github.com/wailsapp/wails/v2/pkg/options"
 	"github.com/wailsapp/wails/v2/pkg/options/assetserver"
+
+	"github.com/cyberspacesec/gxx/sdk"
 
 	docs "github.com/cyberspacesec/gxx/cmd/gxx-ide/docs"
 	"github.com/cyberspacesec/gxx/cmd/gxx-ide/internal/handler"
@@ -51,6 +54,10 @@ import (
 //go:embed all:frontend/dist
 var assets embed.FS
 
+// version 是界面与 /healthz 显示的运行版本，与主项目共用 sdk.Version；
+// 测试构建可用 -ldflags "-X main.version=..." 标注。
+var version = sdk.Version
+
 func main() {
 	port := flag.Int("port", 9527, "HTTP server 端口；默认 9527，可通过 GXX_IDE_PORT 环境变量覆盖")
 	if v := os.Getenv("GXX_IDE_PORT"); v != "" {
@@ -60,16 +67,29 @@ func main() {
 	headless := flag.Bool("headless", false, "仅启动后端 HTTP server（不打开 Wails 窗口），适合纯 API 调用 / docker 场景")
 	flag.Parse()
 
+	if !*headless {
+		// 桌面窗口没有控制台：日志写入文件，启动失败时说明原因（见 startup.go）。
+		startDesktopLog()
+		exe, _ := os.Executable()
+		cwd, _ := os.Getwd()
+		log.Printf("[gxx-ide] GXX IDE %s（%s/%s）程序: %s，工作目录: %s，日志: %s", version, runtime.GOOS, runtime.GOARCH, exe, cwd, desktopLogPath)
+		prepareWebView()
+		defer recoverPanic()
+	}
+
 	library := service.NewLibraryService()
 	handlers := handler.NewHandlers(library)
-	srv, err := server.New(*port, *debug, handlers)
+	srv, err := server.New(*port, *debug, version, handlers)
 	if err != nil && !*headless {
 		// 桌面窗口不经过本机端口访问 API，端口被占用（如已有实例在运行）时改用随机端口。
 		log.Printf("[gxx-ide] %v，改用随机端口", err)
-		srv, err = server.New(0, *debug, handlers)
+		srv, err = server.New(0, *debug, version, handlers)
 	}
 	if err != nil {
-		log.Fatalf("启动 HTTP server 失败: %v", err)
+		if *headless {
+			log.Fatalf("启动 HTTP server 失败: %v", err)
+		}
+		failStartup(fmt.Sprintf("无法在本机监听端口：%v", err))
 	}
 
 	// 把动态分配到的端口写入 docs.SwaggerInfo，让 Swagger UI 中 try-it-out 指向正确地址
@@ -136,17 +156,22 @@ func main() {
 			Handler: srv.Handler(),
 		},
 		BackgroundColour: &options.RGBA{R: 27, G: 38, B: 54, A: 1},
+		Windows:          windowsOptions(),
 		OnStartup: func(ctx context.Context) {
 			app.startup(ctx)
 			log.Printf("[gxx-ide] Wails GUI 已启动，后端 API: http://127.0.0.1:%d", srv.Port())
+		},
+		OnDomReady: func(context.Context) {
+			uiReady.Store(true)
+			log.Printf("[gxx-ide] 界面已加载")
 		},
 		OnShutdown: func(_ context.Context) {
 			_ = srv.Shutdown(5 * time.Second)
 		},
 	})
 	if runErr != nil {
-		log.Printf("[gxx-ide] Wails 退出: %v", runErr)
 		_ = srv.Shutdown(5 * time.Second)
+		failStartup(fmt.Sprintf("无法创建桌面窗口：%v", runErr))
 	}
 	wg.Wait()
 }

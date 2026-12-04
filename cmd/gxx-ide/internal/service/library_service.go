@@ -45,34 +45,54 @@ func NewLibraryService() *LibraryService { return &LibraryService{roots: make(ma
 
 // DefaultDir 返回默认指纹库目录，不存在时创建。
 //
-// 依次查找当前工作目录与可执行文件所在目录（含上三级，覆盖 macOS .app 包外的同级目录）
-// 下的 fingerYaml/，优先选择含有规则的目录。都不存在时在当前工作目录创建；当前工作目录
-// 不可写（如从访达启动的 .app，工作目录为 /）时创建在用户文稿目录的 GXX/fingerYaml，
-// 不写入应用包内部，以免破坏签名。
+// 依次查找当前工作目录与可执行文件所在目录（含上三级，覆盖在仓库内运行与 macOS .app
+// 包外的同级目录）下含有规则的 fingerYaml/。都没有时使用用户文稿目录下的 GXX/fingerYaml，
+// 文稿目录不可写时（如 Windows 的受控文件夹访问）使用用户配置目录下的 GXX/fingerYaml。
+// 不在工作目录或程序目录下创建：从访达启动的 .app 工作目录是 /，Windows 上以管理员身份
+// 运行时工作目录是 C:\Windows\System32，程序目录也常常不可写。
 func (s *LibraryService) DefaultDir() string {
-	dir := findDefaultDir()
+	dir := defaultLibraryDir(true)
 	_ = s.allowRoot(dir)
 	return dir
 }
 
-func findDefaultDir() string {
+// defaultLibraryDir 按 DefaultDir 的顺序查找默认指纹库目录；create 为 false 时只返回已存在的
+// 目录，找不到时返回空串。
+func defaultLibraryDir(create bool) string {
+	if dir := findRuleDir(); dir != "" {
+		return dir
+	}
+	candidates := userLibraryDirs()
+	for _, dir := range candidates {
+		if isDir(dir) {
+			return dir
+		}
+	}
+	if !create {
+		return ""
+	}
+	for _, dir := range candidates {
+		if os.MkdirAll(dir, 0o755) == nil {
+			return dir
+		}
+	}
+	return candidates[0]
+}
+
+// findRuleDir 返回当前工作目录或可执行文件所在目录附近第一个含有规则的 fingerYaml/。
+func findRuleDir() string {
 	cwd, _ := os.Getwd()
 	exeDir := ""
 	if exePath, err := os.Executable(); err == nil {
 		exeDir = filepath.Dir(exePath)
 	}
-	var candidates []string
 	for _, base := range []string{cwd, exeDir} {
 		if base == "" {
 			continue
 		}
 		for _, up := range []string{".", "..", "../..", "../../.."} {
-			candidates = append(candidates, filepath.Join(base, up, libraryDirName))
-		}
-	}
-	for _, requireRules := range []bool{true, false} {
-		for _, candidate := range candidates {
-			if info, err := os.Stat(candidate); err == nil && info.IsDir() && (!requireRules || containsYAML(candidate)) {
+			candidate := filepath.Join(base, up, libraryDirName)
+			if isDir(candidate) && containsYAML(candidate) {
 				if abs, err := filepath.Abs(candidate); err == nil {
 					return abs
 				}
@@ -80,23 +100,33 @@ func findDefaultDir() string {
 			}
 		}
 	}
-	if cwd != "" && cwd != string(filepath.Separator) {
-		dir := filepath.Join(cwd, libraryDirName)
-		if os.MkdirAll(dir, 0o755) == nil {
-			return dir
-		}
+	return ""
+}
+
+// userLibraryDirs 返回用户目录下可作默认指纹库的位置：文稿目录优先，其次用户配置目录。
+func userLibraryDirs() []string {
+	dirs := []string{filepath.Join(documentsDir(), "GXX", libraryDirName)}
+	if config, err := os.UserConfigDir(); err == nil {
+		dirs = append(dirs, filepath.Join(config, "GXX", libraryDirName))
 	}
+	return dirs
+}
+
+// homeDocumentsDir 返回 ~/Documents，不存在时返回用户主目录。
+func homeDocumentsDir() string {
 	home, err := os.UserHomeDir()
 	if err != nil {
-		home = os.TempDir()
+		return os.TempDir()
 	}
-	base := filepath.Join(home, "Documents")
-	if info, err := os.Stat(base); err != nil || !info.IsDir() {
-		base = home
+	if docs := filepath.Join(home, "Documents"); isDir(docs) {
+		return docs
 	}
-	dir := filepath.Join(base, "GXX", libraryDirName)
-	_ = os.MkdirAll(dir, 0o755)
-	return dir
+	return home
+}
+
+func isDir(path string) bool {
+	info, err := os.Stat(path)
+	return err == nil && info.IsDir()
 }
 
 func containsYAML(dir string) bool {
@@ -183,7 +213,10 @@ func (s *LibraryService) openPath(path string) (*os.Root, string, string, error)
 	empty := len(s.roots) == 0
 	s.mu.RUnlock()
 	if empty {
-		s.DefaultDir()
+		// 还没有选择过目录时允许访问已存在的默认目录；读写文件不创建目录。
+		if dir := defaultLibraryDir(false); dir != "" {
+			_ = s.allowRoot(dir)
+		}
 	}
 	s.mu.RLock()
 	defer s.mu.RUnlock()

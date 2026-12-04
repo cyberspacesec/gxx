@@ -14,10 +14,10 @@ import (
 // Setup 创建一个完整配置好的 *gin.Engine。
 //
 //   - 全局中间件：logger / recovery / cors
-//   - /healthz：健康检查
+//   - /healthz：健康检查，返回当前运行的版本 version
 //   - /swagger/*：Swagger UI
 //   - /api/v1/*：业务路由，须携带 token（Authorization: Bearer <token>）
-func Setup(h *handler.Handlers, debug bool, token string) *gin.Engine {
+func Setup(h *handler.Handlers, debug bool, token, version string) *gin.Engine {
 	if !debug {
 		gin.SetMode(gin.ReleaseMode)
 	}
@@ -29,7 +29,7 @@ func Setup(h *handler.Handlers, debug bool, token string) *gin.Engine {
 	r.NoMethod(notAllowed)
 
 	r.GET("/healthz", func(c *gin.Context) {
-		response.OK(c, gin.H{"status": "ok"})
+		response.OK(c, gin.H{"status": "ok", "version": version})
 	})
 	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 
