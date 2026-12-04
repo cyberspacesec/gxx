@@ -160,7 +160,7 @@ jobs:
             binary+=.exe
           fi
           wails "${args[@]}" -o "$binary"
-      # 以管理员身份和普通用户权限各启动一次，界面加载、版本与 WebView2 数据目录都正确才打包。
+      # 以管理员身份和临时创建的普通用户账户各启动一次，界面加载、版本与 WebView2 数据目录都正确才打包。
       - name: 冒烟测试 Windows 应用
         if: runner.os == 'Windows'
         working-directory: cmd/gxx-ide

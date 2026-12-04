@@ -99,6 +99,7 @@ cmd/gxx-ide/                            # 独立 Go module（go.mod 与主项目
 │       └── request_service.go          # 请求测试（sdk.SendRequest）
 ├── scripts/
 │   ├── packager/main.go                # 跨平台打包程序，产物写入仓库根 build/
+│   ├── winsmoke/                       # Windows 冒烟测试：以管理员和临时普通用户账户启动并核对界面加载
 │   └── wails-go                        # wails -compiler 包装（macOS 链接 UniformTypeIdentifiers）
 └── frontend/                           # Vue 3 + Vite + TS（create-vue 目录约定）
     ├── index.html / vite.config.ts / eslint.config.js / tsconfig*.json / env.d.ts

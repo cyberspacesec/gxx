@@ -2,24 +2,28 @@
 
 // winsmoke 在 Windows 上启动构建好的 GXX IDE，确认窗口和界面能正常加载。
 //
-// 依次以当前身份和普通用户权限各启动一次。普通用户权限的令牌由当前令牌去掉全部特权、把
-// Administrators 组设为仅用于拒绝并降到中完整性级别得到，与 UAC 下普通方式打开程序时相同。
-// 每次启动都要求：日志出现“界面已加载”、没有启动失败记录、WebView2 数据目录与权限对应、
-// /healthz 返回期望的版本，并且关闭窗口后进程正常退出。发布流水线在打包 Windows 版前运行：
+// 先以当前身份启动一次，再以临时创建的普通（非管理员）本地账户启动一次：后者通过
+// CreateProcessWithLogonW 登录该账户并加载其用户配置，与普通用户双击打开程序相同。每次启动都要求：
+// 日志出现“界面已加载”、没有启动失败记录、WebView2 数据目录与权限对应、/healthz 返回期望的版本，
+// 并且关闭窗口后进程正常退出。需要管理员权限（创建账户）。发布流水线在打包 Windows 版前运行：
 //
 //	go run ./scripts/winsmoke -exe build/bin/gxx-ide.exe -version 1.8.2
 package main
 
 import (
+	"crypto/rand"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
+	"io"
 	"net/http"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"sort"
 	"strings"
 	"syscall"
 	"time"
@@ -29,15 +33,16 @@ import (
 )
 
 var (
-	procCreateRestrictedToken = windows.NewLazySystemDLL("advapi32.dll").NewProc("CreateRestrictedToken")
-	procPostMessage           = windows.NewLazySystemDLL("user32.dll").NewProc("PostMessageW")
-	portPattern               = regexp.MustCompile(`HTTP server 启动: http://127\.0\.0\.1:(\d+)`)
-	dataDirPattern            = regexp.MustCompile(`WebView2 数据目录: (.+)`)
+	procCreateProcessWithLogonW = windows.NewLazySystemDLL("advapi32.dll").NewProc("CreateProcessWithLogonW")
+	procPostMessage             = windows.NewLazySystemDLL("user32.dll").NewProc("PostMessageW")
+	portPattern                 = regexp.MustCompile(`HTTP server 启动: http://127\.0\.0\.1:(\d+)`)
+	dataDirPattern              = regexp.MustCompile(`WebView2 数据目录: (.+)`)
 )
 
 const (
-	disableMaxPrivilege = 0x1
-	wmClose             = 0x0010
+	logonWithProfile = 0x1
+	wmClose          = 0x0010
+	smokeUser        = "gxxsmoke"
 )
 
 func main() {
@@ -50,28 +55,28 @@ func main() {
 	if err != nil {
 		fatal(err)
 	}
-	elevated := windows.GetCurrentProcessToken().IsElevated()
-	runs := []struct {
-		name     string
-		standard bool
-		dataDir  string
-	}{
-		{"当前身份（未提权）", false, "WebView2"},
-		{"普通用户权限", true, "WebView2"},
+	if !windows.GetCurrentProcessToken().IsElevated() {
+		fatal(errors.New("需要以管理员身份运行：要创建临时的普通用户账户"))
 	}
-	if elevated {
-		runs[0].name, runs[0].dataDir = "管理员身份", "WebView2-admin"
-	}
+
 	failed := false
-	for _, run := range runs {
-		fmt.Printf("== %s\n", run.name)
-		if err := smoke(path, run.standard, run.dataDir, *version, *timeout); err != nil {
-			fmt.Printf("FAIL %s: %v\n", run.name, err)
+	report := func(name string, err error) {
+		if err != nil {
+			fmt.Printf("FAIL %s: %v\n", name, err)
 			failed = true
-			continue
+			return
 		}
-		fmt.Printf("ok   %s\n", run.name)
+		fmt.Printf("ok   %s\n", name)
 	}
+
+	fmt.Println("== 管理员身份")
+	adminLog := filepath.Join(os.Getenv("LOCALAPPDATA"), "GXX", "logs", "gxx-ide.log")
+	report("管理员身份", smoke(func() (process, error) { return start(path, filepath.Dir(path)) },
+		func() string { return adminLog }, "WebView2-admin", *version, *timeout))
+
+	fmt.Println("== 普通用户账户")
+	report("普通用户账户", smokeAsStandardUser(path, *version, *timeout))
+
 	if failed {
 		os.Exit(1)
 	}
@@ -82,72 +87,175 @@ func fatal(err error) {
 	os.Exit(1)
 }
 
+// smokeAsStandardUser 创建临时的普通本地账户，把程序复制到所有用户可读的目录后以该账户启动。
+func smokeAsStandardUser(exe, wantVersion string, timeout time.Duration) error {
+	password, err := randomPassword()
+	if err != nil {
+		return err
+	}
+	_ = exec.Command("net", "user", smokeUser, "/delete").Run()
+	if out, err := exec.Command("net", "user", smokeUser, password, "/add").CombinedOutput(); err != nil {
+		return fmt.Errorf("创建普通用户账户: %v %s", err, out)
+	}
+	defer exec.Command("net", "user", smokeUser, "/delete").Run()
+	// CreateProcessWithLogonW 依赖“辅助登录”服务。
+	_ = exec.Command("sc", "config", "seclogon", "start=", "demand").Run()
+	_ = exec.Command("sc", "start", "seclogon").Run()
+
+	dir, err := os.MkdirTemp(os.Getenv("PUBLIC"), "gxx-smoke-")
+	if err != nil {
+		return err
+	}
+	defer os.RemoveAll(dir)
+	copied := filepath.Join(dir, "gxx-ide.exe")
+	if err := copyFile(exe, copied); err != nil {
+		return err
+	}
+	return smoke(func() (process, error) { return startAsUser(smokeUser, password, copied, dir) },
+		userLogPath, "WebView2", wantVersion, timeout)
+}
+
+// userLogPath 返回临时账户的日志文件；账户的用户配置目录在首次登录时创建。
+func userLogPath() string {
+	matches, _ := filepath.Glob(filepath.Join(os.Getenv("SystemDrive")+`\`, "Users", smokeUser+"*", "AppData", "Local", "GXX", "logs", "gxx-ide.log"))
+	sort.Slice(matches, func(i, j int) bool { return modTime(matches[i]).After(modTime(matches[j])) })
+	if len(matches) == 0 {
+		return ""
+	}
+	return matches[0]
+}
+
+func modTime(path string) time.Time {
+	if info, err := os.Stat(path); err == nil {
+		return info.ModTime()
+	}
+	return time.Time{}
+}
+
+// process 是启动的程序进程。
+type process struct {
+	handle windows.Handle
+	pid    uint32
+}
+
+// exited 返回进程是否已退出及其退出码。
+func (p process) exited() (bool, uint32) {
+	if event, _ := windows.WaitForSingleObject(p.handle, 0); event != windows.WAIT_OBJECT_0 {
+		return false, 0
+	}
+	var code uint32
+	_ = windows.GetExitCodeProcess(p.handle, &code)
+	return true, code
+}
+
+func (p process) kill() {
+	_ = windows.TerminateProcess(p.handle, 1)
+	_, _ = windows.WaitForSingleObject(p.handle, 10000)
+}
+
+// start 以当前身份启动程序。
+func start(exe, dir string) (process, error) {
+	app, cmdLine, cwd, err := processArgs(exe, dir)
+	if err != nil {
+		return process{}, err
+	}
+	si := windows.StartupInfo{Cb: uint32(unsafe.Sizeof(windows.StartupInfo{}))}
+	var pi windows.ProcessInformation
+	if err := windows.CreateProcess(app, cmdLine, nil, nil, false, windows.CREATE_UNICODE_ENVIRONMENT, nil, cwd, &si, &pi); err != nil {
+		return process{}, fmt.Errorf("启动: %w", err)
+	}
+	_ = windows.CloseHandle(pi.Thread)
+	return process{handle: pi.Process, pid: pi.ProcessId}, nil
+}
+
+// startAsUser 以指定本地账户登录并启动程序，环境变量取自该账户的用户配置。
+func startAsUser(user, password, exe, dir string) (process, error) {
+	app, cmdLine, cwd, err := processArgs(exe, dir)
+	if err != nil {
+		return process{}, err
+	}
+	name, _ := windows.UTF16PtrFromString(user)
+	domain, _ := windows.UTF16PtrFromString(".")
+	secret, _ := windows.UTF16PtrFromString(password)
+	si := windows.StartupInfo{Cb: uint32(unsafe.Sizeof(windows.StartupInfo{}))}
+	var pi windows.ProcessInformation
+	r, _, callErr := procCreateProcessWithLogonW.Call(uintptr(unsafe.Pointer(name)), uintptr(unsafe.Pointer(domain)), uintptr(unsafe.Pointer(secret)),
+		logonWithProfile, uintptr(unsafe.Pointer(app)), uintptr(unsafe.Pointer(cmdLine)), windows.CREATE_UNICODE_ENVIRONMENT, 0,
+		uintptr(unsafe.Pointer(cwd)), uintptr(unsafe.Pointer(&si)), uintptr(unsafe.Pointer(&pi)))
+	if r == 0 {
+		return process{}, fmt.Errorf("以普通用户账户启动: %w", callErr)
+	}
+	_ = windows.CloseHandle(pi.Thread)
+	return process{handle: pi.Process, pid: pi.ProcessId}, nil
+}
+
+// processArgs 返回启动参数：随机端口，工作目录为程序所在目录。
+func processArgs(exe, dir string) (app, cmdLine, cwd *uint16, err error) {
+	if app, err = windows.UTF16PtrFromString(exe); err != nil {
+		return
+	}
+	if cmdLine, err = windows.UTF16PtrFromString(windows.ComposeCommandLine([]string{exe, "-port", "0"})); err != nil {
+		return
+	}
+	cwd, err = windows.UTF16PtrFromString(dir)
+	return
+}
+
 // smoke 启动一次程序并完成全部核对。
-func smoke(exe string, standard bool, wantDataDir, wantVersion string, timeout time.Duration) error {
-	logPath := filepath.Join(os.Getenv("LOCALAPPDATA"), "GXX", "logs", "gxx-ide.log")
-	if err := os.Remove(logPath); err != nil && !errors.Is(err, os.ErrNotExist) {
-		return fmt.Errorf("删除旧日志: %w", err)
-	}
-	cmd := exec.Command(exe, "-port", "0")
-	cmd.Dir = filepath.Dir(exe)
-	if standard {
-		token, err := standardUserToken()
-		if err != nil {
-			return fmt.Errorf("创建普通用户令牌: %w", err)
+func smoke(launch func() (process, error), logPath func() string, wantDataDir, wantVersion string, timeout time.Duration) error {
+	if path := logPath(); path != "" {
+		if err := os.Remove(path); err != nil && !errors.Is(err, os.ErrNotExist) {
+			return fmt.Errorf("删除旧日志: %w", err)
 		}
-		defer token.Close()
-		cmd.SysProcAttr = &syscall.SysProcAttr{Token: syscall.Token(token)}
 	}
-	if err := cmd.Start(); err != nil {
-		return fmt.Errorf("启动: %w", err)
+	p, err := launch()
+	if err != nil {
+		return err
 	}
-	exited := make(chan error, 1)
-	go func() { exited <- cmd.Wait() }()
-	kill := func() {
-		_ = cmd.Process.Kill()
-		<-exited
-	}
+	defer windows.CloseHandle(p.handle)
 
 	deadline := time.Now().Add(timeout)
 	for {
-		select {
-		case err := <-exited:
-			return fmt.Errorf("界面加载前进程退出（%v）\n%s", err, readLog(logPath))
-		case <-time.After(500 * time.Millisecond):
+		time.Sleep(500 * time.Millisecond)
+		text := readLog(logPath())
+		if done, code := p.exited(); done {
+			return fmt.Errorf("界面加载前进程退出，退出码 %d\n%s", code, text)
 		}
-		text := readLog(logPath)
 		if strings.Contains(text, "启动失败") {
-			kill()
+			p.kill()
 			return fmt.Errorf("程序报告启动失败\n%s", text)
 		}
 		if strings.Contains(text, "界面已加载") {
 			break
 		}
 		if time.Now().After(deadline) {
-			kill()
+			p.kill()
 			return fmt.Errorf("%s 内界面没有加载\n%s", timeout, text)
 		}
 	}
 
-	text := readLog(logPath)
+	text := readLog(logPath())
 	if err := check(text, wantDataDir, wantVersion); err != nil {
-		kill()
+		p.kill()
 		return fmt.Errorf("%w\n%s", err, text)
 	}
-	if n := closeWindows(uint32(cmd.Process.Pid)); n == 0 {
-		kill()
+	if n := closeWindows(p.pid); n == 0 {
+		p.kill()
 		return fmt.Errorf("没有找到可见的程序窗口\n%s", text)
 	}
-	select {
-	case err := <-exited:
-		if err != nil {
-			return fmt.Errorf("关闭窗口后进程异常退出（%v）\n%s", err, readLog(logPath))
+	for wait := time.Now().Add(30 * time.Second); ; time.Sleep(200 * time.Millisecond) {
+		if done, code := p.exited(); done {
+			if code != 0 {
+				return fmt.Errorf("关闭窗口后进程退出码为 %d\n%s", code, readLog(logPath()))
+			}
+			break
 		}
-	case <-time.After(30 * time.Second):
-		kill()
-		return fmt.Errorf("关闭窗口 30 秒后进程仍未退出\n%s", readLog(logPath))
+		if time.Now().After(wait) {
+			p.kill()
+			return fmt.Errorf("关闭窗口 30 秒后进程仍未退出\n%s", readLog(logPath()))
+		}
 	}
-	fmt.Print(readLog(logPath))
+	fmt.Print(readLog(logPath()))
 	return nil
 }
 
@@ -185,6 +293,9 @@ func check(text, wantDataDir, wantVersion string) error {
 }
 
 func readLog(path string) string {
+	if path == "" {
+		return "（还没有日志文件）\n"
+	}
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return fmt.Sprintf("（无法读取日志 %s: %v）\n", path, err)
@@ -192,52 +303,45 @@ func readLog(path string) string {
 	return string(data)
 }
 
-// standardUserToken 由当前令牌得到普通用户权限的主令牌：去掉全部特权（只保留 SeChangeNotify），
-// Administrators 组仅用于拒绝，完整性级别为中。
-func standardUserToken() (windows.Token, error) {
-	var current windows.Token
-	access := uint32(windows.TOKEN_DUPLICATE | windows.TOKEN_QUERY | windows.TOKEN_ASSIGN_PRIMARY | windows.TOKEN_ADJUST_DEFAULT)
-	if err := windows.OpenProcessToken(windows.CurrentProcess(), access, &current); err != nil {
-		return 0, err
+// randomPassword 生成满足 Windows 复杂度要求的随机密码。
+func randomPassword() (string, error) {
+	b := make([]byte, 12)
+	if _, err := rand.Read(b); err != nil {
+		return "", err
 	}
-	defer current.Close()
-	admins, err := windows.CreateWellKnownSid(windows.WinBuiltinAdministratorsSid)
+	return "Gx-" + hex.EncodeToString(b) + "!7Q", nil
+}
+
+func copyFile(src, dst string) error {
+	in, err := os.Open(src)
 	if err != nil {
-		return 0, err
+		return err
 	}
-	disable := windows.SIDAndAttributes{Sid: admins}
-	var restricted windows.Token
-	r, _, callErr := procCreateRestrictedToken.Call(uintptr(current), disableMaxPrivilege,
-		1, uintptr(unsafe.Pointer(&disable)), 0, 0, 0, 0, uintptr(unsafe.Pointer(&restricted)))
-	if r == 0 {
-		return 0, fmt.Errorf("CreateRestrictedToken: %w", callErr)
-	}
-	medium, err := windows.CreateWellKnownSid(windows.WinMediumLabelSid)
+	defer in.Close()
+	out, err := os.Create(dst)
 	if err != nil {
-		restricted.Close()
-		return 0, err
+		return err
 	}
-	label := windows.Tokenmandatorylabel{Label: windows.SIDAndAttributes{Sid: medium, Attributes: windows.SE_GROUP_INTEGRITY}}
-	if err := windows.SetTokenInformation(restricted, windows.TokenIntegrityLevel, (*byte)(unsafe.Pointer(&label)), label.Size()); err != nil {
-		restricted.Close()
-		return 0, fmt.Errorf("设置完整性级别: %w", err)
+	if _, err := io.Copy(out, in); err != nil {
+		out.Close()
+		return err
 	}
-	return restricted, nil
+	return out.Close()
 }
 
 // closeWindows 向进程的全部可见顶层窗口发送 WM_CLOSE，返回窗口数。
 func closeWindows(pid uint32) int {
-	var windowsFound []windows.HWND
+	var found []windows.HWND
 	callback := syscall.NewCallback(func(hwnd windows.HWND, _ uintptr) uintptr {
 		var owner uint32
 		if _, err := windows.GetWindowThreadProcessId(hwnd, &owner); err == nil && owner == pid && windows.IsWindowVisible(hwnd) {
-			windowsFound = append(windowsFound, hwnd)
+			found = append(found, hwnd)
 		}
 		return 1
 	})
 	_ = windows.EnumWindows(callback, nil)
-	for _, hwnd := range windowsFound {
+	for _, hwnd := range found {
 		_, _, _ = procPostMessage.Call(uintptr(hwnd), wmClose, 0, 0)
 	}
-	return len(windowsFound)
+	return len(found)
 }
