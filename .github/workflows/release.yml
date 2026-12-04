@@ -109,6 +109,10 @@ jobs:
       run:
         shell: bash
     steps:
+      # Git for Windows 默认把文本文件检出为 CRLF；Windows 版与 macOS 版使用相同字节的源码构建。
+      - name: 保持仓库原有换行
+        if: runner.os == 'Windows'
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -156,6 +160,11 @@ jobs:
             binary+=.exe
           fi
           wails "${args[@]}" -o "$binary"
+      # 以管理员身份和普通用户权限各启动一次，界面加载、版本与 WebView2 数据目录都正确才打包。
+      - name: 冒烟测试 Windows 应用
+        if: runner.os == 'Windows'
+        working-directory: cmd/gxx-ide
+        run: go run ./scripts/winsmoke -exe build/bin/gxx-ide.exe -version "$RELEASE_VERSION"
       - name: 打包 macOS 应用
         if: runner.os == 'macOS'
         working-directory: cmd/gxx-ide/build/bin
