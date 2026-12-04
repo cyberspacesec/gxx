@@ -58,8 +58,14 @@ const files = computed(() => catalog.value?.files ?? [])
 const stats = computed(() => catalogStats(files.value))
 const visibleFiles = computed(() => filterFiles(files.value, query.value, statusFilter.value))
 const groups = computed(() => groupFiles(visibleFiles.value, groupBy.value))
-/** 分组较多时默认折叠，搜索时全部展开。 */
-const defaultCollapsed = computed(() => !query.value.trim() && groups.value.length > 12)
+/**
+ * 分组较多时默认折叠；搜索结果不超过 AUTO_EXPAND_LIMIT 条时全部展开。结果更多时（如只输入一个字母）
+ * 展开既看不过来，也要一次渲染上千行，保持折叠并显示每组数量，继续输入缩小范围后再展开。
+ */
+const AUTO_EXPAND_LIMIT = 300
+const defaultCollapsed = computed(
+  () => (!query.value.trim() || visibleFiles.value.length > AUTO_EXPAND_LIMIT) && groups.value.length > 12,
+)
 
 function isCollapsed(key: string): boolean {
   return collapsed[key] ?? defaultCollapsed.value
