@@ -34,12 +34,15 @@ var (
 	webviewDataDir string
 	// uiReady 在前端页面加载完成后为 true，此后的错误不再是“启动失败”。
 	uiReady atomic.Bool
+	// noDialog 为 true 时启动失败不弹窗，只写日志与标准错误（-no-dialog，供自动化测试使用）。
+	noDialog bool
 )
 
 // startDesktopLog 打开日志文件 <用户缓存目录>/GXX/logs/gxx-ide.log（Windows 为
 // %LOCALAPPDATA%\GXX\logs，macOS 为 ~/Library/Caches/GXX/logs），上一次运行的日志保留为
-// gxx-ide.prev.log。
+// gxx-ide.prev.log。日志文件打不开时（用户目录不可写）仍写标准错误，并照常识别启动失败、弹窗说明。
 func startDesktopLog() {
+	defer func() { log.SetOutput(&webviewFailureWatch{out: logOut}) }()
 	base, err := os.UserCacheDir()
 	if err != nil {
 		base = os.TempDir()
@@ -69,7 +72,6 @@ func startDesktopLog() {
 	if !usable(os.Stdout) {
 		os.Stdout = f
 	}
-	log.SetOutput(&webviewFailureWatch{out: logOut})
 }
 
 // usable 判断标准流是否可写：Windows GUI 程序的标准流句柄为空，Stat 会失败。
@@ -110,6 +112,7 @@ var webviewHints = map[uint64]string{
 	0x80070005: "没有权限访问 WebView2 数据目录。",
 	0x8007139F: "WebView2 数据目录正被另一个权限级别不同的进程使用，例如以管理员身份运行的 GXX IDE 仍未退出。",
 	0x80070002: "找不到 WebView2 运行时，请安装 Microsoft Edge WebView2 运行时。",
+	0x800700AA: "WebView2 数据目录被占用或无法访问，常见于程序不能写入用户目录时。",
 }
 
 // webviewFailureDetail 由触发的日志行与标准输出上最后一条 go-webview2 错误组成说明：
@@ -167,13 +170,18 @@ func lastLogLine(marker string) string {
 
 // failStartup 记录错误并退出；Windows 上先弹窗说明原因，启动阶段且未以管理员身份运行时，
 // 可选择以管理员身份重新启动。
-func failStartup(msg string) {
+func failStartup(msg string) { fail(msg, true) }
+
+// failStartupNoElevation 与 failStartup 相同，但不提供以管理员身份重新启动：用于提权解决不了的错误。
+func failStartupNoElevation(msg string) { fail(msg, false) }
+
+func fail(msg string, offerElevation bool) {
 	if uiReady.Load() {
 		writeLogLine("运行出错: " + msg)
 	} else {
 		writeLogLine("启动失败: " + msg)
 	}
-	if showStartupError(msg) {
+	if !noDialog && showStartupError(msg, offerElevation) {
 		relaunchElevated()
 	}
 	os.Exit(1)

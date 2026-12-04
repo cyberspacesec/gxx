@@ -110,6 +110,9 @@ func main() {
 	fmt.Println("== 中文用户名的普通用户账户，中文路径")
 	report("中文用户名的普通用户账户，中文路径", smokeAsStandardUser(path, "测试用户", chineseDir, *version, *timeout))
 
+	fmt.Println("== 普通用户账户，带低完整性标记的目录")
+	report("普通用户账户，带低完整性标记的目录", smokeLowIntegrity(path, *timeout))
+
 	fmt.Println("== 中文用户名的普通用户账户，多级中文目录")
 	report("中文用户名的普通用户账户，多级中文目录", smokeAsStandardUser(path, "王测试", reportedDir, *version, *timeout))
 
@@ -220,24 +223,15 @@ func (p process) kill() {
 	_, _ = windows.WaitForSingleObject(p.handle, 10000)
 }
 
-// start 以当前身份启动程序。
-func start(exe, dir string) (process, error) {
-	app, cmdLine, cwd, err := processArgs(exe, dir)
+// start 以当前身份启动程序，标准输出与标准错误写入临时文件。
+func start(exe, dir string, args ...string) (process, error) {
+	app, cmdLine, cwd, err := processArgs(exe, dir, args)
 	if err != nil {
 		return process{}, err
 	}
-	// 标准输出与标准错误写入临时文件：main() 之前的崩溃只会出现在标准错误上。
-	output, err := os.CreateTemp("", "gxx-smoke-output-*.txt")
+	outputPath, handle, err := captureFile()
 	if err != nil {
 		return process{}, err
-	}
-	outputPath := output.Name()
-	_ = output.Close()
-	name, _ := windows.UTF16PtrFromString(outputPath)
-	sa := windows.SecurityAttributes{Length: uint32(unsafe.Sizeof(windows.SecurityAttributes{})), InheritHandle: 1}
-	handle, err := windows.CreateFile(name, windows.GENERIC_WRITE, windows.FILE_SHARE_READ|windows.FILE_SHARE_WRITE, &sa, windows.CREATE_ALWAYS, windows.FILE_ATTRIBUTE_NORMAL, 0)
-	if err != nil {
-		return process{}, fmt.Errorf("创建输出文件: %w", err)
 	}
 	defer windows.CloseHandle(handle)
 	si := windows.StartupInfo{Cb: uint32(unsafe.Sizeof(windows.StartupInfo{})), Flags: windows.STARTF_USESTDHANDLES, StdOutput: handle, StdErr: handle}
@@ -249,16 +243,22 @@ func start(exe, dir string) (process, error) {
 	return process{handle: pi.Process, pid: pi.ProcessId, output: outputPath}, nil
 }
 
-// startAsUser 以指定本地账户登录并启动程序，环境变量取自该账户的用户配置。
-func startAsUser(user, password, exe, dir string) (process, error) {
-	app, cmdLine, cwd, err := processArgs(exe, dir)
+// startAsUser 以指定本地账户登录并启动程序，环境变量取自该账户的用户配置；辅助登录服务把
+// STARTUPINFO 中的标准句柄复制给新进程，标准输出与标准错误同样写入临时文件。
+func startAsUser(user, password, exe, dir string, args ...string) (process, error) {
+	app, cmdLine, cwd, err := processArgs(exe, dir, args)
 	if err != nil {
 		return process{}, err
 	}
+	outputPath, handle, err := captureFile()
+	if err != nil {
+		return process{}, err
+	}
+	defer windows.CloseHandle(handle)
 	name, _ := windows.UTF16PtrFromString(user)
 	domain, _ := windows.UTF16PtrFromString(".")
 	secret, _ := windows.UTF16PtrFromString(password)
-	si := windows.StartupInfo{Cb: uint32(unsafe.Sizeof(windows.StartupInfo{}))}
+	si := windows.StartupInfo{Cb: uint32(unsafe.Sizeof(windows.StartupInfo{})), Flags: windows.STARTF_USESTDHANDLES, StdOutput: handle, StdErr: handle}
 	var pi windows.ProcessInformation
 	r, _, callErr := procCreateProcessWithLogonW.Call(uintptr(unsafe.Pointer(name)), uintptr(unsafe.Pointer(domain)), uintptr(unsafe.Pointer(secret)),
 		logonWithProfile, uintptr(unsafe.Pointer(app)), uintptr(unsafe.Pointer(cmdLine)), windows.CREATE_UNICODE_ENVIRONMENT, 0,
@@ -267,19 +267,84 @@ func startAsUser(user, password, exe, dir string) (process, error) {
 		return process{}, fmt.Errorf("以普通用户账户启动: %w", callErr)
 	}
 	_ = windows.CloseHandle(pi.Thread)
-	return process{handle: pi.Process, pid: pi.ProcessId}, nil
+	return process{handle: pi.Process, pid: pi.ProcessId, output: outputPath}, nil
 }
 
-// processArgs 返回启动参数：随机端口，工作目录为程序所在目录。
-func processArgs(exe, dir string) (app, cmdLine, cwd *uint16, err error) {
+// captureFile 创建可继承句柄的临时文件，接收被启动程序的标准输出与标准错误：main() 之前的
+// 崩溃、写不了日志文件时的错误都只出现在标准错误上。
+func captureFile() (string, windows.Handle, error) {
+	f, err := os.CreateTemp("", "gxx-smoke-output-*.txt")
+	if err != nil {
+		return "", 0, err
+	}
+	path := f.Name()
+	_ = f.Close()
+	name, _ := windows.UTF16PtrFromString(path)
+	sa := windows.SecurityAttributes{Length: uint32(unsafe.Sizeof(windows.SecurityAttributes{})), InheritHandle: 1}
+	handle, err := windows.CreateFile(name, windows.GENERIC_WRITE, windows.FILE_SHARE_READ|windows.FILE_SHARE_WRITE, &sa, windows.CREATE_ALWAYS, windows.FILE_ATTRIBUTE_NORMAL, 0)
+	if err != nil {
+		return "", 0, fmt.Errorf("创建输出文件: %w", err)
+	}
+	return path, handle, nil
+}
+
+// processArgs 返回启动参数：随机端口加上 extra，工作目录为程序所在目录。
+func processArgs(exe, dir string, extra []string) (app, cmdLine, cwd *uint16, err error) {
 	if app, err = windows.UTF16PtrFromString(exe); err != nil {
 		return
 	}
-	if cmdLine, err = windows.UTF16PtrFromString(windows.ComposeCommandLine([]string{exe, "-port", "0"})); err != nil {
+	argv := append([]string{exe, "-port", "0"}, extra...)
+	if cmdLine, err = windows.UTF16PtrFromString(windows.ComposeCommandLine(argv)); err != nil {
 		return
 	}
 	cwd, err = windows.UTF16PtrFromString(dir)
 	return
+}
+
+// smokeLowIntegrity 把程序放进带低完整性标记的目录，以临时普通账户启动（-no-dialog）：程序应识别出
+// 低完整性级别，说明原因后以退出码 1 结束，而不是没有任何反应。
+func smokeLowIntegrity(exe string, timeout time.Duration) error {
+	const user = "gxxlow"
+	password, err := randomPassword()
+	if err != nil {
+		return err
+	}
+	_ = exec.Command("net", "user", user, "/delete").Run()
+	add := exec.Command("net", "user", user, password, "/add")
+	add.Stdin = strings.NewReader("Y\n")
+	if out, err := add.CombinedOutput(); err != nil {
+		return fmt.Errorf("创建普通用户账户: %v %s", err, out)
+	}
+	defer exec.Command("net", "user", user, "/delete").Run()
+
+	copied, cleanup, err := copyToPublic(exe, `GXX 低完整性 测试\子目录`)
+	if err != nil {
+		return err
+	}
+	defer cleanup()
+	root := filepath.Dir(filepath.Dir(copied))
+	if out, err := exec.Command("icacls", root, "/setintegritylevel", "(OI)(CI)L", "/T").CombinedOutput(); err != nil {
+		return fmt.Errorf("设置低完整性标记: %v %s", err, out)
+	}
+	p, err := startAsUser(user, password, copied, filepath.Dir(copied), "-no-dialog")
+	if err != nil {
+		return err
+	}
+	defer windows.CloseHandle(p.handle)
+	for deadline := time.Now().Add(timeout); ; time.Sleep(500 * time.Millisecond) {
+		if done, code := p.exited(); done {
+			out := p.capturedOutput()
+			if code != 1 || !strings.Contains(out, "完整性级别: 低") || !strings.Contains(out, "低完整性") {
+				return fmt.Errorf("应识别低完整性级别并以退出码 1 结束，实际退出码 %d\n%s", code, out)
+			}
+			fmt.Print(out)
+			return nil
+		}
+		if time.Now().After(deadline) {
+			p.kill()
+			return fmt.Errorf("%s 内没有退出\n%s%s", timeout, readLog(userLogPath(user)), p.capturedOutput())
+		}
+	}
 }
 
 // smoke 启动一次程序并完成全部核对。

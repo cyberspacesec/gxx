@@ -65,6 +65,7 @@ func main() {
 	}
 	debug := flag.Bool("debug", false, "启用 Gin debug 模式")
 	headless := flag.Bool("headless", false, "仅启动后端 HTTP server（不打开 Wails 窗口），适合纯 API 调用 / docker 场景")
+	flag.BoolVar(&noDialog, "no-dialog", false, "启动失败时不弹窗，只写日志与标准错误（自动化测试使用）")
 	flag.Parse()
 
 	if !*headless {
