@@ -1,4 +1,5 @@
 export * from './client'
+export * from './app'
 export * from './request'
 export * from './yaml'
 export * from './finger'

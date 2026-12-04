@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { health } from '@/api'
 import ToastHost from '@/components/ToastHost.vue'
 import { isDark, toggleTheme } from '@/composables/useTheme'
 import { openAPIDocs } from '@/utils/desktop'
@@ -17,12 +18,25 @@ const tabs = computed(() =>
       title: (r.meta as Record<string, string>)?.title || r.path,
     })),
 )
+
+/** 后端程序的版本，即当前运行的 GXX IDE 版本；读取失败时不显示。 */
+const appVersion = ref('')
+onMounted(async () => {
+  try {
+    appVersion.value = (await health()).version ?? ''
+  } catch {
+    appVersion.value = ''
+  }
+})
 </script>
 
 <template>
   <div class="app-shell">
     <header class="app-header panel">
-      <div class="brand">GXX 指纹规则编辑器</div>
+      <div class="brand">
+        <span class="brand-name">GXX 指纹规则编辑器</span>
+        <span v-if="appVersion" class="brand-version" :title="`当前运行版本 ${appVersion}`">v{{ appVersion }}</span>
+      </div>
       <nav class="nav-tabs">
         <button
           v-for="tab in tabs"
@@ -76,11 +90,23 @@ const tabs = computed(() =>
   box-shadow: var(--shadow-sm);
 }
 .brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  white-space: nowrap;
+}
+.brand-name {
   font-size: 15px;
   font-weight: 700;
+  line-height: 1.2;
   color: var(--color-text);
-  white-space: nowrap;
   letter-spacing: -0.01em;
+}
+.brand-version {
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
 }
 .nav-tabs {
   display: flex;

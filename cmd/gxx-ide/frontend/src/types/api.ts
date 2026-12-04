@@ -281,6 +281,12 @@ export interface PathOutput {
   path: string
 }
 
+/** GET /healthz：后端状态与当前运行的版本（与主项目共版本）。 */
+export interface HealthOutput {
+  status: string
+  version?: string
+}
+
 export interface LoadYAMLOutput {
   path: string
   content: string
