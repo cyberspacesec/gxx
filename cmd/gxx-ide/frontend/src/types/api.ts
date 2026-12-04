@@ -273,6 +273,8 @@ export interface OpenLibraryInput {
 export interface SaveYAMLInput {
   path: string
   content: string
+  /** 只创建新文件：同名文件已存在时返回 409，不覆盖。 */
+  createOnly?: boolean
 }
 
 export interface PathOutput {

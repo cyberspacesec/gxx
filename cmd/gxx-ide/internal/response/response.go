@@ -5,6 +5,7 @@
 package response
 
 import (
+	"errors"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
@@ -51,10 +52,11 @@ func ServerError(c *gin.Context, message string) {
 	})
 }
 
-// FromError 根据 error 自动选择 400 / 500。
+// FromError 根据 error 自动选择状态码。
 //
 //   - nil error 不会调用任何 abort；
 //   - 当 err 实现 BadRequestError 接口时返回 400；
+//   - NewConflict 创建的错误返回 409；
 //   - 其他 error 一律 500。
 func FromError(c *gin.Context, err error) {
 	if err == nil {
@@ -64,8 +66,24 @@ func FromError(c *gin.Context, err error) {
 		BadRequest(c, err.Error())
 		return
 	}
+	var conflict *conflictErr
+	if errors.As(err, &conflict) {
+		c.AbortWithStatusJSON(http.StatusConflict, APIResponse{Code: http.StatusConflict, Message: conflict.msg})
+		return
+	}
 	ServerError(c, err.Error())
 }
+
+// NewConflict 创建一个返回 409 的错误，用于目标已存在等与当前状态冲突的请求。
+func NewConflict(msg string) error {
+	return &conflictErr{msg: msg}
+}
+
+type conflictErr struct {
+	msg string
+}
+
+func (e *conflictErr) Error() string { return e.msg }
 
 // BadRequestError 是约定的 400 类型错误接口。
 // service 层可让某个 error 实现 BadRequest() 表明该错误应回 400 而非 500。

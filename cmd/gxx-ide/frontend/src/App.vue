@@ -41,7 +41,12 @@ const tabs = computed(() =>
       <button type="button" class="swagger-link" @click="openAPIDocs">API 文档</button>
     </header>
     <main class="app-main">
-      <router-view />
+      <!-- 三个视图在切换时保留状态（未保存的规则、请求表单、选中的文件），不因切换而丢失。 -->
+      <router-view v-slot="{ Component }">
+        <keep-alive>
+          <component :is="Component" />
+        </keep-alive>
+      </router-view>
     </main>
     <ToastHost />
   </div>

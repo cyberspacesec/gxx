@@ -34,6 +34,11 @@ class APIClientError extends Error {
   }
 }
 
+/** 是否为 409：要创建的文件已存在等与当前状态冲突的请求。 */
+export function isConflictError(err: unknown): boolean {
+  return err instanceof APIClientError && err.code === 409
+}
+
 /** 是否为取消错误（用于调用方 `if (err.canceled) return`）。 */
 export function isCanceledError(err: unknown): boolean {
   if (err instanceof APIClientError) return err.canceled

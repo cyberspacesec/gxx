@@ -21,9 +21,12 @@ export function loadYAML(path: string, options?: RequestOptions) {
   return getJSON<LoadYAMLOutput>('/api/v1/library/load', { path }, options)
 }
 
-/** 保存指纹文件；引擎无法加载的内容不会写入。 */
-export function saveYAML(path: string, content: string, options?: RequestOptions) {
-  return postJSON<SaveYAMLInput, PathOutput>('/api/v1/library/save', { path, content }, options)
+/**
+ * 保存指纹文件；引擎无法加载的内容不会写入。createOnly 为 true 时只创建新文件，同名文件已存在时
+ * 返回 409（见 isConflictError），不覆盖。
+ */
+export function saveYAML(path: string, content: string, createOnly = false, options?: RequestOptions) {
+  return postJSON<SaveYAMLInput, PathOutput>('/api/v1/library/save', { path, content, createOnly }, options)
 }
 
 /** 删除指纹文件。 */

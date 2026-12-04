@@ -6,8 +6,8 @@
  * - **URL 参数**：method 下拉 + URL + headers（每行 key:value）+ body。
  * - **Raw HTTP**：直接编辑完整 HTTP raw 报文，使用 Monaco `http` 语言高亮。
  *
- * 目标 / SSL / 代理 / 超时 / 跟随重定向 通过 {@link useSharedStore} 与 FingerView 共享，
- * 由 `<TargetConfigBar>` 统一渲染，避免在不同视图重复填写。
+ * 目标 / SSL / 代理 / 超时 / 跟随重定向 保存在 {@link useSharedStore}，与指纹编辑的运行目标共用，
+ * 切换视图后不必重复填写。
  *
  * 并发保护：每次发送前 `abort` 旧请求的 `AbortController`，避免快速连点后
  * 旧响应覆盖新响应造成 UI 与实际请求不一致。
@@ -54,7 +54,7 @@ const CodeEditor = defineAsyncComponent(() => import('@/components/CodeEditor.vu
 
 const shared = useSharedStore()
 
-/** 请求体相关字段（与目标/网络配置解耦；目标配置由 TargetConfigBar 直接对接 store）。 */
+/** 请求体相关字段（目标与网络配置在 store 中）。 */
 interface RequestForm {
   mode: RequestMode
   method: string
@@ -77,7 +77,7 @@ const loading = ref(false)
 const response = ref<SendRequestOutput | null>(null)
 const errorMessage = ref('')
 
-/** 目标 / TLS / 代理 / 超时直接绑定到 Pinia store；TargetConfigBar 通过 v-model 读写。 */
+/** 目标 / TLS / 代理 / 超时读写 Pinia store。 */
 const targetConfig = computed<RunTargetConfig>({
   get: () => ({
     target: shared.target,
@@ -134,14 +134,10 @@ async function onSend() {
     const result = await sendRequest(payload, { signal: controller.signal })
     if (abortController !== controller) return
     response.value = result
-    shared.updateFromResponse({
-      target: payload.target,
-      lastRequestRaw: result?.requestRaw || '',
-      lastResponseRaw: result?.rawHeader || '',
-      lastResponseTitle: result?.title || '',
-    })
   } catch (err) {
     if (isCanceledError(err) || abortController !== controller) return
+    // 失败时不保留上一次的响应，避免把旧结果当成本次请求的结果。
+    response.value = null
     errorMessage.value = (err as Error).message
   } finally {
     if (abortController === controller) loading.value = false
@@ -204,9 +200,9 @@ onBeforeUnmount(() => {
 
       <div class="options-row">
         <div class="options-left">
-          <label class="opt-check"><input v-model="shared.useTls" type="checkbox" /><span>SSL</span></label>
-          <label class="opt-check"><input v-model="shared.verifyTls" type="checkbox" /><span>验证证书</span></label>
-          <label class="opt-check"><input v-model="shared.followRedirects" type="checkbox" /><span>重定向</span></label>
+          <label class="opt-check" title="地址没有写协议或使用 Raw 报文时按 HTTPS 发送"><input v-model="shared.useTls" type="checkbox" /><span>SSL</span></label>
+          <label class="opt-check" title="校验服务器证书，自签名证书会请求失败"><input v-model="shared.verifyTls" type="checkbox" /><span>验证证书</span></label>
+          <label class="opt-check" title="跟随 3xx 跳转，显示最后一跳的响应"><input v-model="shared.followRedirects" type="checkbox" /><span>重定向</span></label>
           <label class="opt-inline">
             <span>超时</span>
             <input v-model.number="shared.timeoutSeconds" type="number" min="1" class="opt-num" />
@@ -268,7 +264,8 @@ onBeforeUnmount(() => {
 
     <div class="response-area">
       <ResponsePanel v-if="response" :response="response" />
-      <div v-else class="empty">点击右上角的「发送请求」获取响应数据。</div>
+      <div v-else-if="!loading" class="empty">填写地址后点击「发送」或按回车，查看响应。</div>
+      <div v-else class="empty">正在发送…</div>
     </div>
   </div>
 </template>

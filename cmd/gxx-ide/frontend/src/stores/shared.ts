@@ -10,9 +10,6 @@ export interface RunTargetConfig {
 }
 
 interface SharedState extends RunTargetConfig {
-  lastRequestRaw: string
-  lastResponseRaw: string
-  lastResponseTitle: string
   /** 指纹管理最近打开的目录，为空时使用默认指纹库。 */
   libraryRoot: string
 }
@@ -32,15 +29,9 @@ const defaultTargetConfig = (): RunTargetConfig => ({
 export const useSharedStore = defineStore('shared', {
   state: (): SharedState => ({
     ...defaultTargetConfig(),
-    lastRequestRaw: '',
-    lastResponseRaw: '',
-    lastResponseTitle: '',
     libraryRoot: localStorage.getItem(LIBRARY_ROOT_KEY) ?? '',
   }),
   actions: {
-    updateFromResponse(payload: Partial<Pick<SharedState, 'lastRequestRaw' | 'lastResponseRaw' | 'lastResponseTitle' | 'target'>>) {
-      Object.assign(this, payload)
-    },
     updateTargetConfig(payload: Partial<RunTargetConfig>) {
       Object.assign(this, payload)
     },

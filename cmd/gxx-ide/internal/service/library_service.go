@@ -3,6 +3,7 @@ package service
 import (
 	"context"
 	"crypto/rand"
+	"errors"
 	"fmt"
 	"io"
 	"io/fs"
@@ -256,6 +257,9 @@ func (s *LibraryService) Save(in *model.SaveYAMLInput) error {
 	}
 	mode := os.FileMode(0o644)
 	if info, err := root.Lstat(rel); err == nil {
+		if in.CreateOnly {
+			return response.NewConflict("同名文件已存在：" + filepath.Base(rel))
+		}
 		if !info.Mode().IsRegular() {
 			return response.NewBadRequest("只能写入普通 YAML 文件")
 		}
@@ -264,6 +268,9 @@ func (s *LibraryService) Save(in *model.SaveYAMLInput) error {
 	dir := filepath.Dir(rel)
 	if err := root.MkdirAll(dir, 0o755); err != nil {
 		return err
+	}
+	if in.CreateOnly {
+		return createFile(root, rel, in.Content)
 	}
 	temp := filepath.Join(dir, tempPrefix+rand.Text())
 	f, err := root.OpenFile(temp, os.O_WRONLY|os.O_CREATE|os.O_EXCL, mode)
@@ -280,6 +287,26 @@ func (s *LibraryService) Save(in *model.SaveYAMLInput) error {
 		return closeErr
 	}
 	return root.Rename(temp, rel)
+}
+
+// createFile 以独占方式创建新文件并写入内容：文件已存在时（大小写不敏感的文件系统上包括大小写
+// 不同的同名文件）返回 409，不会覆盖。写入失败时删除未写完的文件。
+func createFile(root *os.Root, rel, content string) error {
+	f, err := root.OpenFile(rel, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644)
+	if errors.Is(err, fs.ErrExist) {
+		return response.NewConflict("同名文件已存在：" + filepath.Base(rel))
+	}
+	if err != nil {
+		return err
+	}
+	_, writeErr := io.WriteString(f, content)
+	if closeErr := f.Close(); writeErr == nil {
+		writeErr = closeErr
+	}
+	if writeErr != nil {
+		_ = root.Remove(rel)
+	}
+	return writeErr
 }
 
 // Delete 删除已选择目录内的 YAML 文件。

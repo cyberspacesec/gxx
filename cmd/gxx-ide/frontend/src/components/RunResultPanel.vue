@@ -70,6 +70,12 @@ const celRunning = ref(false)
 /** 可以作为 CEL 调试变量来源的响应。 */
 const celSources = computed(() => (props.result?.exchanges ?? []).filter((ex) => ex.responseRaw))
 
+/** 选中的响应正文超过记录上限：变量中只有前 64 KiB，结论可能与扫描不同。 */
+const celSourceTruncated = computed(() => {
+  const ex = celForm.source === '' ? undefined : exchangeBySequence.value.get(celForm.source)
+  return Boolean(ex?.bodyTruncated && ex.bodyBytes > 0)
+})
+
 function fillFromExchange(sequence: number | '') {
   const ex = sequence === '' ? undefined : exchangeBySequence.value.get(sequence)
   if (!ex) return
@@ -204,6 +210,7 @@ async function runCEL() {
         <option value="">手动填写</option>
         <option v-for="ex in celSources" :key="ex.sequence" :value="ex.sequence">#{{ ex.sequence }} {{ exchangeSummary(ex) }}</option>
       </select>
+      <div v-if="celSourceTruncated" class="tip-box">该响应正文超过 64 KiB，变量中只有前 64 KiB，结论可能与扫描不同。</div>
       <label title="response / request 给出地址、状态码、响应头与正文，小写的 headers、raw_header、raw 由引擎生成；其他键是 set 变量">变量 JSON</label>
       <textarea v-model="celForm.variablesJSON" class="field-input textarea" rows="8" spellcheck="false"></textarea>
       <button type="button" class="btn btn-primary" :disabled="celRunning" @click="runCEL">{{ celRunning ? '求值中…' : '求值' }}</button>

@@ -8,9 +8,9 @@
  * - 右侧显示选中规则的元数据与诊断，源码编辑器实时校验并以波浪线标出问题；
  * - 桌面窗口可用系统对话框选择目录，确认框走 Go 端（macOS WebView 不显示 window.confirm）。
  */
-import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, onActivated, onBeforeUnmount, onDeactivated, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { defaultLibraryDir, deleteYAML, isCanceledError, listLibrary, loadYAML, saveYAML, validateYAML } from '@/api'
+import { defaultLibraryDir, deleteYAML, isCanceledError, isConflictError, listLibrary, loadYAML, saveYAML, validateYAML } from '@/api'
 import type { Diagnostic, LibraryCatalog, RuleFile, ValidateYAMLOutput } from '@/types/api'
 import DiagnosticList from '@/components/DiagnosticList.vue'
 import { useToast } from '@/composables/useToast'
@@ -285,11 +285,10 @@ async function createRule() {
   const name = newFileName.value.trim().replace(/^\/+/, '')
   const relative = /\.ya?ml$/i.test(name) ? name : `${name}.yaml`
   const path = `${rootDir.value.replace(/[/\\]+$/, '')}/${relative}`
-  if (files.value.some((f) => f.path === path)) {
-    toast.show(`${relative} 已存在`, 'err')
-    return
-  }
   const id = relative.replace(/^.*\//, '').replace(/\.ya?ml$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'new-rule'
+  // 放在产品分类目录下（如 web-server/）时按该目录填写产品分类，否则为 application。
+  const folder = relative.includes('/') ? relative.slice(0, relative.indexOf('/')) : ''
+  const category = PRODUCT_CATEGORIES.some((option) => option.value === folder) ? folder : 'application'
   const template = `id: ${id}
 
 info:
@@ -300,7 +299,7 @@ info:
   product:
     id: vendor.product
     name: 产品名称
-    category: application
+    category: ${category}
     identity: product
     assurance: inferred
 
@@ -315,18 +314,28 @@ expression: r0()
 `
   if (!(await confirmDiscard())) return
   try {
-    await saveYAML(path, template)
+    // 只创建新文件：同名文件（含大小写不同的同名文件）已存在时服务端返回 409，不覆盖。
+    await saveYAML(path, template, true)
     newFileName.value = ''
     createOpen.value = false
     await refresh()
-    const created = files.value.find((f) => f.path === path)
+    const created = files.value.find((f) => f.relPath === relative)
     if (created) await selectFile(created)
   } catch (err) {
-    toast.show(`新建失败：${(err as Error).message}`, 'err')
+    toast.show(isConflictError(err) ? `${relative} 已存在，请换一个文件名` : `新建失败：${(err as Error).message}`, 'err')
   }
 }
 
 // ---- 展示 ----
+/** 源码校验结果的摘要：错误与格式提示分别计数。 */
+function validationSummary(v: { valid: boolean; standard: boolean; errors: unknown[]; warnings: unknown[] }): string {
+  if (v.standard) return '符合标准格式'
+  const parts: string[] = []
+  if (v.errors.length) parts.push(`${v.errors.length} 个错误`)
+  if (v.warnings.length) parts.push(`${v.warnings.length} 条格式提示`)
+  return parts.join(' · ')
+}
+
 function optionLabel(options: { value: string; label: string }[], value?: string): string {
   return options.find((o) => o.value === value)?.label ?? value ?? ''
 }
@@ -354,11 +363,12 @@ function onKeydown(e: KeyboardEvent) {
   }
 }
 
+let initialized = false
+
 onMounted(async () => {
-  window.addEventListener('keydown', onKeydown)
   const target = typeof route.query.path === 'string' ? route.query.path : ''
   rootDir.value = shared.libraryRoot
-  if (target && rootDir.value && !target.startsWith(rootDir.value.replace(/[/\\]+$/, '') + '/')) {
+  if (target && rootDir.value && !isInside(target, rootDir.value)) {
     rootDir.value = target.replace(/[/\\][^/\\]*$/, '')
   }
   if (!rootDir.value) {
@@ -370,12 +380,41 @@ onMounted(async () => {
     }
   }
   await refresh(false)
+  initialized = true
+  await selectRouteTarget(target)
+})
+
+/** path 是否位于 root 目录内；Windows 路径的分隔符可以是 \\ 或 /。 */
+function isInside(path: string, root: string): boolean {
+  const normalize = (value: string) => value.replace(/\\/g, '/').replace(/\/+$/, '')
+  return normalize(path).startsWith(normalize(root) + '/')
+}
+
+/** 选中地址栏 ?path= 指向的文件（从指纹编辑跳转过来）。 */
+async function selectRouteTarget(target: string) {
   const file = target ? files.value.find((f) => f.path === target) : undefined
-  if (file) {
+  if (file && file.path !== selectedPath.value) {
     query.value = file.rule?.id ?? ''
     await selectFile(file)
   }
+}
+
+// 视图被缓存：再次显示时重新读取目录（规则可能已在指纹编辑中修改），并选中跳转指定的文件。
+// 快捷键只在当前显示时生效（onActivated 在首次挂载时也会调用）。
+onActivated(async () => {
+  window.addEventListener('keydown', onKeydown)
+  if (!initialized) return
+  const target = typeof route.query.path === 'string' ? route.query.path : ''
+  if (target && !isInside(target, rootDir.value)) {
+    if (!(await confirmDiscard())) return
+    rootDir.value = target.replace(/[/\\][^/\\]*$/, '')
+    await refresh(false)
+  } else {
+    await refresh()
+  }
+  await selectRouteTarget(target)
 })
+onDeactivated(() => window.removeEventListener('keydown', onKeydown))
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown)
@@ -397,7 +436,7 @@ onBeforeUnmount(() => {
         <button type="button" class="btn btn-primary" @click="createOpen = !createOpen">新建规则</button>
       </form>
       <form v-if="createOpen" class="create-row" @submit.prevent="createRule">
-        <input v-model="newFileName" class="field-input" placeholder="相对路径，如 application/acme-portal.yaml" spellcheck="false" />
+        <input v-model="newFileName" class="field-input" placeholder="相对路径，如 application/acme-portal.yaml" spellcheck="false" autofocus @keydown.esc="createOpen = false" />
         <button type="submit" class="btn btn-primary" :disabled="!canCreate">创建</button>
         <button type="button" class="btn" @click="createOpen = false">取消</button>
       </form>
@@ -559,7 +598,7 @@ onBeforeUnmount(() => {
               <strong>源码</strong>
               <span v-if="dirty" class="dirty">● 未保存</span>
               <span v-if="liveValidation" class="source-state" :class="liveValidation.valid ? (liveValidation.standard ? 'ok' : 'warn') : 'err'">
-                {{ liveValidation.valid ? (liveValidation.standard ? '符合标准格式' : `${liveValidation.warnings.length} 条格式提示`) : `${liveValidation.errors.length} 个错误` }}
+                {{ validationSummary(liveValidation) }}
               </span>
               <span class="spacer" />
               <button type="button" class="btn btn-small" @click="pasteSource">从剪贴板粘贴</button>

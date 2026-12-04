@@ -1250,6 +1250,10 @@ const docTemplate = `{
                 "content": {
                     "type": "string"
                 },
+                "createOnly": {
+                    "description": "CreateOnly 为 true 时只创建新文件：同名文件已存在（含大小写不同的同名文件）时返回 409，不覆盖。",
+                    "type": "boolean"
+                },
                 "path": {
                     "type": "string"
                 }

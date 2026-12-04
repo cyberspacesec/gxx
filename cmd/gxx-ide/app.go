@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"os"
 	"path/filepath"
 	"strings"
 
@@ -68,6 +69,13 @@ func (a *App) SaveRuleFile(defaultDir, defaultName string) (string, error) {
 	}
 	if ext := strings.ToLower(filepath.Ext(path)); ext != ".yaml" && ext != ".yml" {
 		path += ".yaml"
+		// 对话框只确认了用户输入的名称是否覆盖；补上扩展名后的文件已存在时再确认一次。
+		if _, statErr := os.Stat(path); statErr == nil {
+			ok, err := a.Confirm("替换已有文件？", filepath.Base(path)+" 已存在，保存会替换它的内容。")
+			if err != nil || !ok {
+				return "", err
+			}
+		}
 	}
 	if err := a.library.AllowFile(path); err != nil {
 		return "", err

@@ -16,6 +16,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/gin-gonic/gin"
+
 	"github.com/cyberspacesec/gxx/cmd/gxx-ide/internal/model"
 	"github.com/cyberspacesec/gxx/cmd/gxx-ide/internal/response"
 )
@@ -581,5 +583,43 @@ func TestWriteHeadersKeepsOrderAndCase(t *testing.T) {
 	want := "x-b: 2\r\nx-a: 1\r\nSet-Cookie: a=1\r\nSet-Cookie: b=2\r\nZed: z\r\n"
 	if b.String() != want {
 		t.Fatalf("%q", b.String())
+	}
+}
+
+// 只创建新文件：同名文件已存在时返回冲突且不覆盖（大小写不敏感的文件系统上包括大小写不同的同名文件）；
+// 新文件可以连同目录一起创建。
+func TestSaveCreateOnlyDoesNotOverwrite(t *testing.T) {
+	dir := t.TempDir()
+	s := NewLibraryService()
+	if _, err := s.OpenRoot(dir); err != nil {
+		t.Fatal(err)
+	}
+	existing := filepath.Join(dir, "web", "nginx.yaml")
+	if err := s.Save(&model.SaveYAMLInput{Path: existing, Content: "id: nginx", CreateOnly: true}); err != nil {
+		t.Fatal(err)
+	}
+	conflict := func(path string) {
+		t.Helper()
+		err := s.Save(&model.SaveYAMLInput{Path: path, Content: "id: replaced", CreateOnly: true})
+		recorder := httptest.NewRecorder()
+		ctx, _ := gin.CreateTestContext(recorder)
+		response.FromError(ctx, err)
+		if recorder.Code != http.StatusConflict {
+			t.Fatalf("%s: 应返回 409，实际 %d %v", path, recorder.Code, err)
+		}
+	}
+	conflict(existing)
+	if _, err := os.Stat(filepath.Join(dir, "WEB", "NGINX.yaml")); err == nil {
+		conflict(filepath.Join(dir, "web", "NGINX.yaml")) // 大小写不敏感的文件系统
+	}
+	if data, _ := os.ReadFile(existing); string(data) != "id: nginx" {
+		t.Fatalf("已有文件被覆盖: %q", data)
+	}
+	// 不带 CreateOnly 的保存仍然覆盖（编辑已打开的文件）。
+	if err := s.Save(&model.SaveYAMLInput{Path: existing, Content: "id: nginx2"}); err != nil {
+		t.Fatal(err)
+	}
+	if data, _ := os.ReadFile(existing); string(data) != "id: nginx2" {
+		t.Fatalf("覆盖保存失败: %q", data)
 	}
 }

@@ -12,6 +12,7 @@
  * 选择 Monaco 而非纯 `<pre>` 是因为大 body 需要虚拟滚动、查找、自动换行控制。
  */
 import { computed, defineAsyncComponent, ref } from 'vue'
+import { bodyBytes, bytesToBase64, hexDump, utf8Text } from '@/utils/bytes'
 import { copyText } from '@/utils/desktop'
 import type { CertName, SendRequestOutput } from '@/types/api'
 import {
@@ -37,25 +38,6 @@ const bodyModes: { key: BodyViewMode; label: string }[] = [
   { key: 'hex', label: 'Hex' },
   { key: 'base64', label: 'Base64' },
 ]
-
-function toHexView(text: string): string {
-  const lines: string[] = []
-  for (let offset = 0; offset < text.length; offset += 16) {
-    const chunk = text.slice(offset, offset + 16)
-    const hex = Array.from(chunk)
-      .map((ch) => ch.charCodeAt(0).toString(16).padStart(2, '0'))
-      .join(' ')
-    const ascii = Array.from(chunk)
-      .map((ch) => {
-        const code = ch.charCodeAt(0)
-        return code >= 0x20 && code <= 0x7e ? ch : '.'
-      })
-      .join('')
-    const addr = offset.toString(16).padStart(8, '0')
-    lines.push(`${addr}  ${hex.padEnd(47)}  |${ascii}|`)
-  }
-  return lines.join('\n')
-}
 
 const tabs: { key: Tab; label: string }[] = [
   { key: 'raw', label: 'Raw 响应' },
@@ -87,16 +69,13 @@ const contentType = computed(() => {
   return ct?.split(';')[0]?.trim() ?? ''
 })
 
+/** 正文的原始字节；Base64 无效时为 null。 */
+const rawBody = computed(() => bodyBytes(props.response.body ?? '', Boolean(props.response.bodyIsBase64)))
+
+/** UTF-8 视图的文本：二进制正文按 UTF-8 解码，无效字节显示为替换字符。 */
 function decodedBody(): string {
-  if (!props.response.body) return ''
-  if (props.response.bodyIsBase64) {
-    try {
-      return atob(props.response.body)
-    } catch {
-      return '[二进制响应，无法解码为文本]'
-    }
-  }
-  return props.response.body
+  if (!props.response.bodyIsBase64) return props.response.body ?? ''
+  return rawBody.value ? utf8Text(rawBody.value) : '[二进制响应无法解码]'
 }
 
 function formatBody(text: string): string {
@@ -113,15 +92,14 @@ function formatBody(text: string): string {
 }
 
 const bodyText = computed(() => {
-  const raw = decodedBody()
   switch (bodyViewMode.value) {
     case 'hex':
-      return toHexView(raw)
+      return rawBody.value ? hexDump(rawBody.value) : '[二进制响应无法解码]'
     case 'base64':
       if (props.response.bodyIsBase64) return props.response.body
-      try { return btoa(unescape(encodeURIComponent(raw))) } catch { return btoa(raw) }
+      return rawBody.value ? bytesToBase64(rawBody.value) : ''
     default:
-      return formatBody(raw)
+      return formatBody(decodedBody())
   }
 })
 

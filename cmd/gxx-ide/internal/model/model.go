@@ -325,6 +325,8 @@ type OpenLibraryInput struct {
 type SaveYAMLInput struct {
 	Path    string `json:"path"`
 	Content string `json:"content"`
+	// CreateOnly 为 true 时只创建新文件：同名文件已存在（含大小写不同的同名文件）时返回 409，不覆盖。
+	CreateOnly bool `json:"createOnly,omitempty"`
 }
 
 // PathOutput 是只返回文件或目录路径的响应。

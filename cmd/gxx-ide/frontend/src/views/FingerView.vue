@@ -10,9 +10,9 @@
  * 文件：桌面窗口用系统对话框打开、保存与另存为；浏览器开发模式用文件选择框读取本地文件。
  * 路由参数 `?path=` 指定要打开的文件（从指纹管理跳转过来）。
  */
-import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { isCanceledError, runFingerprint, validateYAML } from '@/api'
+import { isCanceledError, isConflictError, runFingerprint, validateYAML } from '@/api'
 import { defaultLibraryDir, listLibrary, loadYAML, openLibraryRoot, saveYAML } from '@/api/library'
 import { buildSavePath, defaultFingerForm, formToYaml, importRule, ruleFileName, type FingerFormModel } from '@/utils/fingerForm'
 import { useHorizontalSplit } from '@/composables/useHorizontalSplit'
@@ -68,13 +68,14 @@ const yamlEditor = ref<{ revealLine(line: number, column?: number): void } | nul
 const fileInput = ref<HTMLInputElement | null>(null)
 
 const workspaceRef = ref<HTMLElement | null>(null)
-const RESULT_PANEL_WIDTH = 340
+// 结果面板基准 340px，窗口较窄时可缩到 280px；表单宽度按 结果面板最小宽度 + 间距(10) + 分隔条(8) 预留。
+const RESULT_PANEL_MIN_WIDTH = 280
 const { leftWidth, dragging, onResizeStart } = useHorizontalSplit(workspaceRef, {
   storageKey: 'gxx-ide-finger-form-width',
   defaultWidth: 520,
-  minWidth: 400,
-  reservedRight: RESULT_PANEL_WIDTH + 12,
-  minFlexWidth: 300,
+  minWidth: 340,
+  reservedRight: RESULT_PANEL_MIN_WIDTH + 18,
+  minFlexWidth: 260,
 })
 
 watch(form, () => (generatedYaml.value = formToYaml(form.value)), { deep: true })
@@ -140,13 +141,26 @@ onMounted(async () => {
   if (path) await openPath(path)
 })
 
-// 已在本视图时，从指纹管理再次跳转打开其他文件。
+// 已在本视图时，从指纹管理再次跳转打开其他文件。视图被缓存，其他路由的 ?path= 不处理。
 watch(
   () => route.query.path,
   (path) => {
+    if (route.name !== 'finger') return
     if (typeof path === 'string' && path && path !== currentPath.value) void openPath(path)
   },
 )
+
+// 地址栏的 ?path= 始终对应当前文件：新建后清除，另存为后更新。这样刷新页面不会打开别的文件，
+// 从指纹管理再次打开同一文件时也能触发上面的跳转。
+watch(currentPath, (path) => {
+  if (route.name !== 'finger') return
+  const current = typeof route.query.path === 'string' ? route.query.path : ''
+  if (current === path) return
+  const query = { ...route.query }
+  if (path) query.path = path
+  else delete query.path
+  void router.replace({ query })
+})
 
 /** 有未保存的修改时请用户确认放弃。 */
 async function confirmDiscard(): Promise<boolean> {
@@ -242,13 +256,21 @@ async function onCopy() {
   }
 }
 
-async function saveTo(path: string) {
+/**
+ * 保存到 path。createOnly 用于保存到用户没有确认过的位置（新规则的默认位置、浏览器中输入的路径）：
+ * 同名文件已存在时先确认再覆盖。
+ */
+async function saveTo(path: string, createOnly = false) {
   try {
-    const saved = await saveYAML(path, generatedYaml.value)
+    const saved = await saveYAML(path, generatedYaml.value, createOnly)
     currentPath.value = saved.path
     savedYaml.value = generatedYaml.value
     toast.show(`已保存到 ${saved.path}`)
   } catch (err) {
+    if (createOnly && isConflictError(err)) {
+      if (await confirmAction('替换已有文件？', `${path} 已存在，保存会替换它的内容。`)) await saveTo(path)
+      return
+    }
     toast.show(`保存失败：${(err as Error).message}`, 'err')
   }
 }
@@ -272,13 +294,13 @@ async function onSaveAs() {
     return
   }
   const path = window.prompt('保存到（须位于已打开的指纹目录内）', currentPath.value || defaultSavePath())
-  if (path?.trim()) await saveTo(path.trim())
+  if (path?.trim()) await saveTo(path.trim(), path.trim() !== currentPath.value)
 }
 
 async function onSave() {
   if (currentPath.value) await saveTo(currentPath.value)
   else if (isDesktop()) await onSaveAs()
-  else await saveTo(defaultSavePath())
+  else await saveTo(defaultSavePath(), true)
 }
 
 // ---- 从指纹库打开 ----
@@ -330,13 +352,19 @@ async function onRun() {
 }
 
 function onKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape' && libraryDialog.value) {
+    libraryDialog.value = false
+    return
+  }
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') {
     e.preventDefault()
     void (e.shiftKey ? onSaveAs() : onSave())
   }
 }
 
-onMounted(() => window.addEventListener('keydown', onKeydown))
+// 视图被缓存：快捷键只在当前显示时生效（onActivated 在首次挂载时也会调用）。
+onActivated(() => window.addEventListener('keydown', onKeydown))
+onDeactivated(() => window.removeEventListener('keydown', onKeydown))
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown)
@@ -407,7 +435,7 @@ const fileLabel = computed(() => currentPath.value || '未保存的新规则')
         </div>
       </section>
 
-      <aside class="result-panel panel" :style="{ width: `${RESULT_PANEL_WIDTH}px` }">
+      <aside class="result-panel panel">
         <div v-if="runError" class="run-error">{{ runError }}</div>
         <RunResultPanel :result="runResult" />
       </aside>
@@ -559,14 +587,16 @@ const fileLabel = computed(() => currentPath.value || '未保存的新规则')
 }
 .form-panel {
   flex-shrink: 0;
-  min-width: 400px;
+  min-width: 340px;
 }
 .yaml-panel {
   flex: 1;
-  min-width: 300px;
+  min-width: 260px;
 }
+/* 最小窗口（1024px）下三栏放得下：结果面板从 340px 缩到 280px，YAML 不小于 260px。 */
 .result-panel {
-  flex-shrink: 0;
+  flex: 0 1 340px;
+  min-width: 280px;
   margin-left: 10px;
 }
 .form-panel,
