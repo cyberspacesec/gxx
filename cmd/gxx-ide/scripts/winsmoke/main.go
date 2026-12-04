@@ -8,7 +8,7 @@
 // 日志出现“界面已加载”、没有启动失败记录、WebView2 数据目录与权限对应、/healthz 返回期望的版本，
 // 并且关闭窗口后进程正常退出。需要管理员权限（创建账户）。发布流水线在打包 Windows 版前运行：
 //
-//	go run ./scripts/winsmoke -exe build/bin/gxx-ide.exe -version 1.8.2
+//	go run ./scripts/winsmoke -exe build/bin/gxx-ide.exe -version 1.8.3
 package main
 
 import (
