@@ -107,6 +107,20 @@ jobs:
         run: |
           go vet ./...
           go test -count=1 -timeout 20m ./...
+      # 程序放在含中文、空格和括号的路径下，扫描本地中文页面并把结果写入中文文件名。
+      - name: 中文路径下运行 CLI
+        run: |
+          dir="$RUNNER_TEMP/GXX 中文路径 (测试)"
+          mkdir -p "$dir/站点"
+          go build -o "$dir/gxx.exe" ./cmd/main.go
+          printf '<html><head><meta charset="utf-8"><title>中文站点</title></head><body>ok</body></html>' > "$dir/站点/index.html"
+          python -m http.server 18765 --bind 127.0.0.1 --directory "$dir/站点" > /dev/null 2>&1 &
+          server=$!
+          sleep 3
+          cd "$dir"
+          ./gxx.exe -u http://127.0.0.1:18765 -o "结果.json" -json -no-file-log -timeout 10
+          kill "$server" || true
+          grep -q '"title":"中文站点"' "结果.json"
       - name: IDE 后端静态检查与测试
         working-directory: cmd/gxx-ide
         run: |

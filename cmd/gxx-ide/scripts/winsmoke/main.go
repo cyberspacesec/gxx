@@ -2,8 +2,9 @@
 
 // winsmoke 在 Windows 上启动构建好的 GXX IDE，确认窗口和界面能正常加载。
 //
-// 先以当前身份启动一次，再以临时创建的普通（非管理员）本地账户启动一次：后者通过
-// CreateProcessWithLogonW 登录该账户并加载其用户配置，与普通用户双击打开程序相同。每次启动都要求：
+// 以当前身份和临时创建的普通（非管理员）本地账户各启动两次：一次放在英文路径，一次放在含中文、
+// 空格和括号的路径，普通账户第二次使用中文用户名（用户配置与 WebView2 数据目录也在中文路径下）。
+// 普通账户通过 CreateProcessWithLogonW 登录并加载其用户配置，与普通用户双击打开程序相同。每次启动都要求：
 // 日志出现“界面已加载”、没有启动失败记录、WebView2 数据目录与权限对应、/healthz 返回期望的版本，
 // 并且关闭窗口后进程正常退出。需要管理员权限（创建账户）。发布流水线在打包 Windows 版前运行：
 //
@@ -42,7 +43,8 @@ var (
 const (
 	logonWithProfile = 0x1
 	wmClose          = 0x0010
-	smokeUser        = "gxxsmoke"
+	// chineseDir 是放置程序的中文路径，含空格与括号。
+	chineseDir = `GXX 中文路径 测试\子目录 (1)`
 )
 
 func main() {
@@ -69,13 +71,26 @@ func main() {
 		fmt.Printf("ok   %s\n", name)
 	}
 
+	adminLog := func() string { return filepath.Join(os.Getenv("LOCALAPPDATA"), "GXX", "logs", "gxx-ide.log") }
 	fmt.Println("== 管理员身份")
-	adminLog := filepath.Join(os.Getenv("LOCALAPPDATA"), "GXX", "logs", "gxx-ide.log")
 	report("管理员身份", smoke(func() (process, error) { return start(path, filepath.Dir(path)) },
-		func() string { return adminLog }, "WebView2-admin", *version, *timeout))
+		adminLog, "WebView2-admin", *version, *timeout))
+
+	fmt.Println("== 管理员身份，中文路径")
+	report("管理员身份，中文路径", func() error {
+		copied, cleanup, err := copyToPublic(path, chineseDir)
+		if err != nil {
+			return err
+		}
+		defer cleanup()
+		return smoke(func() (process, error) { return start(copied, filepath.Dir(copied)) }, adminLog, "WebView2-admin", *version, *timeout)
+	}())
 
 	fmt.Println("== 普通用户账户")
-	report("普通用户账户", smokeAsStandardUser(path, *version, *timeout))
+	report("普通用户账户", smokeAsStandardUser(path, "gxxsmoke", "gxx-smoke", *version, *timeout))
+
+	fmt.Println("== 中文用户名的普通用户账户，中文路径")
+	report("中文用户名的普通用户账户，中文路径", smokeAsStandardUser(path, "测试用户", chineseDir, *version, *timeout))
 
 	if failed {
 		os.Exit(1)
@@ -87,39 +102,50 @@ func fatal(err error) {
 	os.Exit(1)
 }
 
-// smokeAsStandardUser 创建临时的普通本地账户，把程序复制到所有用户可读的目录后以该账户启动。
-func smokeAsStandardUser(exe, wantVersion string, timeout time.Duration) error {
+// smokeAsStandardUser 创建临时的普通本地账户 user，把程序复制到所有用户可读的 dir 后以该账户启动。
+func smokeAsStandardUser(exe, user, dir, wantVersion string, timeout time.Duration) error {
 	password, err := randomPassword()
 	if err != nil {
 		return err
 	}
-	_ = exec.Command("net", "user", smokeUser, "/delete").Run()
-	add := exec.Command("net", "user", smokeUser, password, "/add")
+	_ = exec.Command("net", "user", user, "/delete").Run()
+	add := exec.Command("net", "user", user, password, "/add")
 	add.Stdin = strings.NewReader("Y\n") // 回答 net user 可能出现的确认提示
 	if out, err := add.CombinedOutput(); err != nil {
 		return fmt.Errorf("创建普通用户账户: %v %s", err, out)
 	}
-	defer exec.Command("net", "user", smokeUser, "/delete").Run()
+	defer exec.Command("net", "user", user, "/delete").Run()
 	// CreateProcessWithLogonW 依赖“辅助登录”服务。
 	_ = exec.Command("sc", "config", "seclogon", "start=", "demand").Run()
 	_ = exec.Command("sc", "start", "seclogon").Run()
 
-	dir, err := os.MkdirTemp(os.Getenv("PUBLIC"), "gxx-smoke-")
+	copied, cleanup, err := copyToPublic(exe, dir)
 	if err != nil {
 		return err
 	}
-	defer os.RemoveAll(dir)
-	copied := filepath.Join(dir, "gxx-ide.exe")
-	if err := copyFile(exe, copied); err != nil {
-		return err
+	defer cleanup()
+	return smoke(func() (process, error) { return startAsUser(user, password, copied, filepath.Dir(copied)) },
+		func() string { return userLogPath(user) }, "WebView2", wantVersion, timeout)
+}
+
+// copyToPublic 把程序复制到所有用户可读的 %PUBLIC%\<dir>\gxx-ide.exe，返回路径与清理函数。
+func copyToPublic(exe, dir string) (string, func(), error) {
+	root := filepath.Join(os.Getenv("PUBLIC"), strings.SplitN(dir, `\`, 2)[0])
+	target := filepath.Join(os.Getenv("PUBLIC"), dir)
+	if err := os.MkdirAll(target, 0o755); err != nil {
+		return "", nil, err
 	}
-	return smoke(func() (process, error) { return startAsUser(smokeUser, password, copied, dir) },
-		userLogPath, "WebView2", wantVersion, timeout)
+	copied := filepath.Join(target, "gxx-ide.exe")
+	if err := copyFile(exe, copied); err != nil {
+		os.RemoveAll(root)
+		return "", nil, err
+	}
+	return copied, func() { os.RemoveAll(root) }, nil
 }
 
 // userLogPath 返回临时账户的日志文件；账户的用户配置目录在首次登录时创建。
-func userLogPath() string {
-	matches, _ := filepath.Glob(filepath.Join(os.Getenv("SystemDrive")+`\`, "Users", smokeUser+"*", "AppData", "Local", "GXX", "logs", "gxx-ide.log"))
+func userLogPath(user string) string {
+	matches, _ := filepath.Glob(filepath.Join(os.Getenv("SystemDrive")+`\`, "Users", user+"*", "AppData", "Local", "GXX", "logs", "gxx-ide.log"))
 	sort.Slice(matches, func(i, j int) bool { return modTime(matches[i]).After(modTime(matches[j])) })
 	if len(matches) == 0 {
 		return ""
