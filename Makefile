@@ -7,7 +7,7 @@ all: release
 build:
 	@echo "构建项目（优先使用磁盘指纹库）..."
 	@BUILD_DATE=$$(date +"%Y-%m-%d") && \
-	GXX_VERSION="1.8.1" && \
+	GXX_VERSION="1.8.2" && \
 	GXX_AUTHOR="zhizhuo" && \
 	go build -ldflags "-X 'github.com/cyberspacesec/gxx/cmd/cli.defaultVersion=$$GXX_VERSION' -X 'github.com/cyberspacesec/gxx/cmd/cli.defaultAuthor=$$GXX_AUTHOR' -X 'github.com/cyberspacesec/gxx/cmd/cli.defaultBuildDate=$$BUILD_DATE'" -o gxx ./cmd/main.go
 	@echo "构建完成：优先读取工作目录（逐级向上）或二进制同级的 fingerYaml/，找不到时使用编入程序的规则"
@@ -16,7 +16,7 @@ build:
 build-embed:
 	@echo "构建项目（只使用内置指纹库）..."
 	@BUILD_DATE=$$(date +"%Y-%m-%d") && \
-	GXX_VERSION="1.8.1" && \
+	GXX_VERSION="1.8.2" && \
 	GXX_AUTHOR="zhizhuo" && \
 	go build -tags embed -ldflags "-X 'github.com/cyberspacesec/gxx/cmd/cli.defaultVersion=$$GXX_VERSION' -X 'github.com/cyberspacesec/gxx/cmd/cli.defaultAuthor=$$GXX_AUTHOR' -X 'github.com/cyberspacesec/gxx/cmd/cli.defaultBuildDate=$$BUILD_DATE'" -o gxx ./cmd/main.go
 	@echo "构建完成：只使用编入程序的规则（单文件部署）"
@@ -110,7 +110,7 @@ package-gui: ensure-wails
 	@mkdir -p build
 	@cd cmd/gxx-ide && PATH="$(GOPATH_BIN):$$PATH" go run ./scripts/packager \
 		--output=../../build \
-		--version=1.8.1 \
+		--version=1.8.2 \
 		--name=gxx-ide
 	@echo "打包完成：build/gxx-ide_*.zip（与 gxx CLI 同目录）"
 
