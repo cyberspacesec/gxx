@@ -1,9 +1,9 @@
 id: kerio-webstar
 info:
   name: kerio-webstar
-  author: archer
+  author: Moyu_Friday
   verified: false
-  description: 检测到kerio-webstar系统或组件的特征
+  description: 检测到WebSTAR（4D/StarNine，后期 Kerio）Web 服务器的特征
   created: 2025/04/24
   product:
     id: kerio.webstar
@@ -15,12 +15,13 @@ info:
     aliases:
       - kerio-webstar
       - 4D WebSTAR
+      - StarNine WebSTAR
 rules:
   r0:
     request:
       method: GET
       path: /
-    expression: 'response.raw_header.ibcontains(b"Server: kerio_webstar")'
+    expression: response.raw_header.ibcontains(b"kerio") && response.raw_header.ibcontains(b"webstar")
   r1:
     request:
       method: GET

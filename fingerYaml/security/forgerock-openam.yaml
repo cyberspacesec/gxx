@@ -1,9 +1,9 @@
 id: forgerock-openam
 info:
   name: openam
-  author: archer
+  author: Moyu_Friday
   verified: false
-  description: 检测到openam系统或组件的特征
+  description: 检测到OpenAM（ForgeRock 商业版 / Open Identity Platform 社区版同源）登录页或会话 Cookie
   created: 2025/04/24
   product:
     id: forgerock.openam
@@ -14,10 +14,28 @@ info:
     assurance: inferred
     tags:
       - sso
+    aliases:
+      - OpenAM
+      - Open Identity Platform OpenAM
 rules:
   r0:
     request:
       method: GET
       path: /
     expression: response.body.ibcontains(b"action=\"/openam/ui/login\"")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/openam/xui/")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.raw_header.ibcontains(b"iplanetdirectorypro")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.raw_header.ibcontains(b"amlbcookie")
+expression: r0() || r1() || r2() || r3()

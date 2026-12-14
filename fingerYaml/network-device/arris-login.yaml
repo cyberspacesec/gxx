@@ -1,14 +1,15 @@
-id: muhttpd
+id: arris-login
 info:
-  name: muhttpd
-  author: archer
+  name: arris-login
+  author: Moyu_Friday
   verified: true
-  description: 检测到muhttpd系统或组件的特征
+  description: 检测到 ARRIS 路由器 / 网关的 Web 登录页（内置 muhttpd）
   created: 2025/04/24
   product:
-    id: muhttpd.muhttpd
-    name: muhttpd
-    category: web-server
+    id: arris.router
+    name: ARRIS 路由器 / 网关
+    vendor: ARRIS
+    category: network-device
     identity: product
     assurance: inferred
 rules:

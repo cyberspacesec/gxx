@@ -1,9 +1,9 @@
 id: claymore-claymore-miner
 info:
-  name: minergate-claymore-miner
-  author: archer
+  name: claymore-miner
+  author: Moyu_Friday
   verified: false
-  description: 检测到minergate-claymore-miner系统或组件的特征
+  description: 检测到claymore-claymore-miner系统或组件的特征
   created: 2025/04/24
   product:
     id: claymore.claymore-miner

@@ -7,20 +7,20 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 4,
       "negative_samples": 8,
-      "reviewed_at": "2026-11-22",
+      "reviewed_at": "2026-12-14",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
   },
   {
     "rule_id": "apache-http-server",
-    "rule_sha256": "a846b7eb1af611f0da9d53d9d26bfaf0f68340859ff046851ac7f9f06d1e3acc",
+    "rule_sha256": "b814b90c6db4c856151dcde07e8e8ec3f2d2d0c9a99ff11b64927f49bd1844c8",
     "validation": {
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 1,
-      "reviewed_at": "2026-11-22",
+      "reviewed_at": "2026-12-14",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -33,7 +33,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 1,
-      "reviewed_at": "2026-11-22",
+      "reviewed_at": "2026-12-14",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -46,7 +46,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-11-22",
+      "reviewed_at": "2026-12-14",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -59,7 +59,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-11-22",
+      "reviewed_at": "2026-12-14",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -72,7 +72,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 2,
-      "reviewed_at": "2026-11-22",
+      "reviewed_at": "2026-12-14",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -85,7 +85,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 4,
       "negative_samples": 1,
-      "reviewed_at": "2026-11-22",
+      "reviewed_at": "2026-12-14",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null

@@ -1,9 +1,9 @@
 id: coreshop
 info:
   name: coreshop
-  author: archer
+  author: Moyu_Friday
   verified: true
-  description: 检测到coreshop系统或组件的特征
+  description: 检测到核心商城（CoreShop）后台/接口管理端特征
   created: 2025/04/24
   product:
     id: coreshop.coreshop

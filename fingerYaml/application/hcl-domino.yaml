@@ -1,9 +1,9 @@
 id: hcl-domino
 info:
-  name: ibm-lotus-domino
-  author: archer
+  name: hcl-domino
+  author: Moyu_Friday
   verified: false
-  description: 检测到ibm-lotus-domino系统或组件的特征
+  description: 检测到HCL Domino / Lotus Domino服务器的特征
   created: 2025/04/24
   product:
     id: hcl.domino
@@ -24,5 +24,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: 'response.raw_header.ibcontains(b"Server: lotus-domino/")'
-expression: r0()
+    expression: 'response.raw_header.ibcontains(b"server: lotus-domino") || response.raw_header.ibcontains(b"server: hcl-domino")'
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.raw_header.ibcontains(b"DomAuthSessId")
+expression: r0() || r1()

@@ -1,13 +1,13 @@
 id: apache-jakarta-project
 info:
   name: jakarta-project
-  author: archer
+  author: Moyu_Friday
   verified: false
-  description: 检测到jakarta-project系统或组件的特征
+  description: 检测到 Jakarta 时期的默认页（主要为 Tomcat 5.x 及更早版本的 ROOT 欢迎页）
   created: 2025/04/24
   product:
     id: apache.jakarta-project
-    name: Apache Jakarta Project 页面
+    name: Apache Tomcat 默认页（Jakarta 版）
     vendor: Apache Software Foundation
     category: other
     identity: signal
@@ -16,6 +16,7 @@ info:
       - default-page
     aliases:
       - jakarta-project
+      - Tomcat 默认页
 rules:
   r0:
     request:

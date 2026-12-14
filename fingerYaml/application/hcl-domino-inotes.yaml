@@ -1,9 +1,9 @@
 id: hcl-domino-inotes
 info:
   name: ibm-lotus-inotes
-  author: archer
+  author: Moyu_Friday
   verified: false
-  description: 检测到ibm-lotus-inotes系统或组件的特征
+  description: 检测到HCL Domino iNotes 系统登录界面或组件的特征
   created: 2025/04/24
   product:
     id: hcl.domino
@@ -24,5 +24,20 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"alt=\"lotus inotes login screen")
-expression: r0()
+    expression: response.status == 200 && response.body.ibcontains(b"hcl inotes")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"iwaredir.nsf")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"lotus inotes login screen")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"inotes") && (response.body.ibcontains(b"names.nsf?login") || response.body.ibcontains(b"_dominoform"))
+expression: r0() || r1() || r2() || r3()

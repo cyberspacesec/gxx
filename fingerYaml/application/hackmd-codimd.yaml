@@ -1,9 +1,9 @@
 id: hackmd-codimd
 info:
-  name: codiad
-  author: archer
+  name: codimd
+  author: Moyu_Friday
   verified: false
-  description: 检测到codiad系统或组件的特征
+  description: 检测到codimd系统或组件的特征
   created: 2025/04/24
   product:
     id: hackmd.codimd
@@ -21,5 +21,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"CodiMD") && response.body.ibcontains(b"hackmd")
+    expression: response.body.ibcontains(b"hackmdio/codimd")|| response.body.ibcontains(b"hedgedoc/hedgedoc")|| response.body.ibcontains(b"CodiMD - ")
 expression: r0()

@@ -1,9 +1,9 @@
 id: kaipuyun-ucap-search
 info:
   name: ucap-search-
-  author: archer
+  author: Moyu_Friday
   verified: false
-  description: 检测到ucap-search-系统或组件的特征
+  description: 检测到开普云 UCAP 站内搜索组件的特征
   created: 2025/04/24
   product:
     id: kaipuyun.ucap-search
@@ -12,15 +12,18 @@ info:
     category: application
     identity: product
     assurance: inferred
+    aliases:
+      - UCAP
+      - kaipuyun
 rules:
   r0:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"src=\"http://so.kaipuyun.cn?sitecode=")
+    expression: response.body.ibcontains(b"kaipuyun.cn/s?sitecode")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"method=\"post\" action=\"s\" onsubmit=\"return checksearchform();\">")
+    expression: response.body.ibcontains(b"so.kaipuyun.cn")
 expression: r0() || r1()

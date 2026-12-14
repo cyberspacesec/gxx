@@ -13,10 +13,23 @@ info:
     assurance: inferred
     tags:
       - mail
+      - antispam
+    aliases:
+      - YMail's 智能反垃圾邮件系统
 rules:
   r0:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/ymail/default/js/menu.js") && response.body.ibcontains(b"ymail's 智能反垃圾邮件系统")
-expression: r0()
+    expression: response.body.ibcontains(b"/ymail/default/js/menu.js") && response.body.ibcontains(b"智能反垃圾邮件系统")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"url=/ymail/cgi/index.cgi")
+  r2:
+    request:
+      method: GET
+      path: /ymail/cgi/index.cgi
+    expression: response.status == 200 && response.body.ibcontains(b"YMail") && response.body.ibcontains(b"/ymail/default/js/")
+expression: r0() || r1() || r2()

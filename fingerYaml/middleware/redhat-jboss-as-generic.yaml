@@ -1,9 +1,9 @@
 id: redhat-jboss-as-generic
 info:
   name: jboss
-  author: archer
+  author: Moyu_Friday
   verified: true
-  description: 检测到jboss系统或组件的特征
+  description: 检测到JBoss AS / WildFly（社区版）特征
   created: 2025/04/24
   product:
     id: redhat.jboss-as
@@ -26,12 +26,12 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"jboss.css")
+    expression: response.body.ibcontains(b"jboss.css") && !response.body.ibcontains(b"JBoss EAP")
   r2:
     request:
       method: GET
       path: /
-    expression: 'response.raw_header.ibcontains(b"x-powered-by: JBoss")'
+    expression: response.raw_header.ibcontains(b"jbossas")
   r3:
     request:
       method: GET

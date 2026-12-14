@@ -1,7 +1,7 @@
 id: yearning
 info:
   name: yearning
-  author: archer
+  author: Moyu_Friday
   verified: false
   description: 检测到yearning系统或组件的特征
   created: 2025/04/24
@@ -15,8 +15,16 @@ info:
       - db-admin
 rules:
   r0:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"id=subnet")
-expression: r0()
+    request: { method: GET, path: / }
+    expression: response.body.ibcontains(b"<title>Yearning</title>")
+  r1:
+    request: { method: GET, path: / }
+    expression: response.body.ibcontains(b"id=Subnet") && response.body.ibcontains(b"/static/js/manifest.")
+  r2:
+    request: { method: GET, path: / }
+    expression: response.body.ibcontains(b"id=Subnet") && response.body.ibcontains(b"chunk-vendors")
+  r3:
+    request: { method: GET, path: / }
+    expression: response.body.ibcontains(b"id=\"app\"") && response.body.ibcontains(b"/front/assets/index.")
+
+expression: r0() || r1() || r2() || r3()

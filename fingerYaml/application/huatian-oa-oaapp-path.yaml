@@ -1,9 +1,9 @@
 id: huatian-oa-oaapp-path
 info:
-  name: cnpower-oa
-  author: archer
+  name: 华天动力OA
+  author: Moyu_Friday
   verified: false
-  description: 检测到cnpower-oa系统或组件的特征
+  description: 检测到华天动力OA系统或组件的特征
   created: 2025/04/24
   product:
     id: huatian.oa

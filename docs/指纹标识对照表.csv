@@ -3,7 +3,7 @@ abyss-web-server,fingerYaml/fingerprints/abyss-web-server.yml,aprelium-abyss,fin
 adminset-panel,fingerYaml/fingerprints/adminset-panel.yml,adminset,fingerYaml/application/adminset.yaml,adminset.adminset,renamed
 aem-cms,fingerYaml/fingerprints/aem-cms.yml,adobe-aem,fingerYaml/cms/adobe-aem.yaml,adobe.aem,renamed
 aircube-login,fingerYaml/fingerprints/aircube-login.yml,ubiquiti-aircube,fingerYaml/device/ubiquiti-aircube.yaml,ubiquiti.aircube,renamed
-apache-detect,fingerYaml/fingerprints/apache-detect.yml,apache-http-server-raw-header-token,fingerYaml/web-server/apache-http-server-raw-header-token.yaml,apache.http-server,renamed
+apache-detect,fingerYaml/fingerprints/apache-detect.yml,apache-http-server,fingerYaml/web-server/apache-http-server.yaml,apache.http-server,merged
 apache-dubbo,fingerYaml/fingerprints/apache-dubbo.yml,apache-dubbo-basic-realm,fingerYaml/framework/apache-dubbo-basic-realm.yaml,apache.dubbo,renamed
 nginx-detect,fingerYaml/fingerprints/nginx-detect.yml,nginx,fingerYaml/web-server/nginx.yaml,nginx.nginx,renamed
 fingeryaml-14,fingerYaml/fingers/fingeryaml-14.yml,femr-smart-outpatient,fingerYaml/application/femr-smart-outpatient.yaml,femr.smart-outpatient,renamed
@@ -145,7 +145,7 @@ web-animati-pacs,fingerYaml/jiajiu/animati-pacs.yaml,animati-pacs,fingerYaml/app
 web-anmai-system,fingerYaml/jiajiu/anmai-system.yaml,anmai-vendor-mark,fingerYaml/other/anmai-vendor-mark.yaml,anmai.vendor-mark,renamed
 web-anneca-intouch-crm,fingerYaml/jiajiu/anneca-intouch-crm.yaml,anneca-intouch-crm,fingerYaml/application/anneca-intouch-crm.yaml,anneca.intouch-crm,renamed
 web-anta-asg,fingerYaml/jiajiu/anta-asg.yaml,anta-asg,fingerYaml/security/anta-asg.yaml,anta.asg,renamed
-web-anwang-wayosac,fingerYaml/jiajiu/anwang-wayosac.yaml,wayos-router-favicon,fingerYaml/network-device/wayos-router-favicon.yaml,wayos.router,renamed
+web-anwang-wayosac,fingerYaml/jiajiu/anwang-wayosac.yaml,wayos-router,fingerYaml/network-device/wayos-router.yaml,wayos.router,merged
 web-anymacro-邮件系统,fingerYaml/jiajiu/anymacro--you-jian-xi-tong.yaml,anymacro-mail,fingerYaml/application/anymacro-mail.yaml,anymacro.mail,renamed
 web-aolansoft-studentsystem,fingerYaml/jiajiu/aolansoft-studentsystem.yaml,aolansoft-student-system,fingerYaml/application/aolansoft-student-system.yaml,aolansoft.student-system,renamed
 web-apabi-digital-resource-platform,fingerYaml/jiajiu/apabi-digital-resource-platform.yaml,apabi-digital-resource-platform,fingerYaml/application/apabi-digital-resource-platform.yaml,apabi.digital-resource-platform,renamed
@@ -659,7 +659,7 @@ web-foosun,fingerYaml/jiajiu/foosun.yaml,foosun-foosun-cms,fingerYaml/cms/foosun
 web-forcepoint-websense-email-security-gateway,fingerYaml/jiajiu/forcepoint-websense-email-security-gateway.yaml,forcepoint-email-security-gateway,fingerYaml/security/forcepoint-email-security-gateway.yaml,forcepoint.email-security-gateway,renamed
 web-formmail,fingerYaml/jiajiu/formmail.yaml,mattsscriptarchive-formmail,fingerYaml/application/mattsscriptarchive-formmail.yaml,mattsscriptarchive.formmail,renamed
 web-forsun-科盾安全网关控制台,fingerYaml/jiajiu/forsun--ke-dun-an-quan-wang-guan-kong-zhi-tai.yaml,kedun-security-gateway,fingerYaml/security/kedun-security-gateway.yaml,kedun.security-gateway,renamed
-web-FortiClient防护软件,fingerYaml/jiajiu/forticlient-fang-hu-ruan-jian.yaml,fortinet-forticlient,fingerYaml/security/fortinet-forticlient.yaml,fortinet.forticlient,renamed
+web-FortiClient防护软件,fingerYaml/jiajiu/forticlient-fang-hu-ruan-jian.yaml,fortinet-fortigate-sslvpn,fingerYaml/security/fortinet-fortigate-sslvpn.yaml,fortinet.fortigate,merged
 web-fortinet-ensilo,fingerYaml/jiajiu/fortinet-ensilo.yaml,fortinet-fortiedr,fingerYaml/security/fortinet-fortiedr.yaml,fortinet.fortiedr,renamed
 web-fortinet-firewall,fingerYaml/jiajiu/fortinet-firewall.yaml,fortinet-fortigate,fingerYaml/security/fortinet-fortigate.yaml,fortinet.fortigate,renamed
 web-fortinet-fortigate,fingerYaml/jiajiu/fortinet-fortigate.yaml,fortinet-fortigate-sslvpn,fingerYaml/security/fortinet-fortigate-sslvpn.yaml,fortinet.fortigate,renamed
@@ -1251,7 +1251,7 @@ web-mshift,fingerYaml/jiajiu/mshift.yaml,mshift,fingerYaml/application/mshift.ya
 web-MSService服务,fingerYaml/jiajiu/msservice-fu-wu.yaml,msservice,fingerYaml/application/msservice.yaml,msservice.msservice,renamed
 web-msvod-mediamanager,fingerYaml/jiajiu/msvod-mediamanager.yaml,meisi-msvod,fingerYaml/cms/meisi-msvod.yaml,meisi.msvod,renamed
 web-mu-yun-webvpn,fingerYaml/jiajiu/mu-yun-webvpn.yaml,muyun-webvpn,fingerYaml/security/muyun-webvpn.yaml,muyun.webvpn,renamed
-web-muhttpd,fingerYaml/jiajiu/muhttpd.yaml,muhttpd,fingerYaml/web-server/muhttpd.yaml,muhttpd.muhttpd,renamed
+web-muhttpd,fingerYaml/jiajiu/muhttpd.yaml,arris-login,fingerYaml/network-device/arris-login.yaml,arris.router,renamed
 web-multiabnle-m18,fingerYaml/jiajiu/multiabnle-m18.yaml,multiable-m18,fingerYaml/application/multiable-m18.yaml,multiable.m18,renamed
 web-munin,fingerYaml/jiajiu/munin.yaml,munin,fingerYaml/application/munin.yaml,munin.munin,renamed
 web-mvmmall,fingerYaml/jiajiu/mvmmall.yaml,mvmmall,fingerYaml/cms/mvmmall.yaml,mvmmall.mvmmall,renamed
@@ -1524,7 +1524,7 @@ web-pmway-e5,fingerYaml/jiajiu/pmway-e5.yaml,pmway-e5,fingerYaml/application/pmw
 web-pmwiki,fingerYaml/jiajiu/pmwiki.yaml,pmwiki,fingerYaml/cms/pmwiki.yaml,pmwiki.pmwiki,renamed
 web-policyretriever,fingerYaml/jiajiu/policyretriever.yaml,policyretriever,fingerYaml/application/policyretriever.yaml,policyretriever.policyretriever,renamed
 web-pollutionsourcemonitoringdataexchangeplatform,fingerYaml/jiajiu/pollutionsourcemonitoringdataexchangeplatform.yaml,wuranyuan-jiance-shuju-jiaohuan-pingtai,fingerYaml/application/wuranyuan-jiance-shuju-jiaohuan-pingtai.yaml,wuranyuan-jiance.shuju-jiaohuan-pingtai,renamed
-web-polycom-ippbx,fingerYaml/jiajiu/polycom-ippbx.yaml,ippbx,fingerYaml/device/ippbx.yaml,ippbx.ippbx,renamed
+web-polycom-ippbx,fingerYaml/jiajiu/polycom-ippbx.yaml,ippbx,fingerYaml/device/ippbx.yaml,microsys.softswitch-ippbx,renamed
 web-polycom-rss-record,fingerYaml/jiajiu/polycom-rss-record.yaml,polycom-rss,fingerYaml/device/polycom-rss.yaml,polycom.rss,renamed
 web-pommo,fingerYaml/jiajiu/pommo.yaml,pommo,fingerYaml/application/pommo.yaml,pommo.pommo,renamed
 web-portainer,fingerYaml/jiajiu/portainer.yaml,portainer,fingerYaml/application/portainer.yaml,portainer.portainer,renamed
@@ -1826,7 +1826,7 @@ web-SpiderFlow爬虫平台,fingerYaml/jiajiu/spiderflow-pa-chong-ping-tai.yaml,s
 web-splunk,fingerYaml/jiajiu/splunk.yaml,splunk-splunk-enterprise,fingerYaml/application/splunk-splunk-enterprise.yaml,splunk.splunk-enterprise,renamed
 web-splunkd,fingerYaml/jiajiu/splunkd.yaml,splunk-splunk-enterprise-splunkd,fingerYaml/application/splunk-splunk-enterprise-splunkd.yaml,splunk.splunk-enterprise,renamed
 web-spring-boot-admin,fingerYaml/jiajiu/spring-boot-admin.yaml,codecentric-spring-boot-admin,fingerYaml/application/codecentric-spring-boot-admin.yaml,codecentric.spring-boot-admin,renamed
-web-spring-cloud-netflix,fingerYaml/jiajiu/spring-cloud-netflix.yaml,spring-cloud-netflix,fingerYaml/framework/spring-cloud-netflix.yaml,spring.cloud-netflix,renamed
+web-spring-cloud-netflix,fingerYaml/jiajiu/spring-cloud-netflix.yaml,spring-cloud-hystrix-dashboard,fingerYaml/framework/spring-cloud-hystrix-dashboard.yaml,spring.cloud-netflix-hystrix-dashboard,renamed
 web-spring-framework,fingerYaml/jiajiu/spring-framework.yaml,spring-framework,fingerYaml/framework/spring-framework.yaml,spring.framework,renamed
 web-springer,fingerYaml/jiajiu/springer.yaml,springernature-springer-static,fingerYaml/other/springernature-springer-static.yaml,springernature.springer-static,renamed
 web-sq580-system,fingerYaml/jiajiu/sq580-system.yaml,sq580-sq580-system,fingerYaml/application/sq580-sq580-system.yaml,sq580.sq580-system,renamed
@@ -2069,10 +2069,10 @@ web-vmware-horizon,fingerYaml/jiajiu/vmware-horizon.yaml,vmware-horizon,fingerYa
 web-vmware-server-2,fingerYaml/jiajiu/vmware-server-2.yaml,vmware-server,fingerYaml/application/vmware-server.yaml,vmware.server,renamed
 web-vmware-site-recovery-manager,fingerYaml/jiajiu/vmware-site-recovery-manager.yaml,vmware-site-recovery-manager,fingerYaml/application/vmware-site-recovery-manager.yaml,vmware.site-recovery-manager,renamed
 web-vmware-vcenter,fingerYaml/jiajiu/vmware-vcenter.yaml,vmware-vcenter-server,fingerYaml/application/vmware-vcenter-server.yaml,vmware.vcenter-server,renamed
-web-vmware-virtualcenter,fingerYaml/jiajiu/vmware-virtualcenter.yaml,vmware-vcenter-server-virtualcenter,fingerYaml/application/vmware-vcenter-server-virtualcenter.yaml,vmware.vcenter-server,renamed
+web-vmware-virtualcenter,fingerYaml/jiajiu/vmware-virtualcenter.yaml,vmware-vcenter-server,fingerYaml/application/vmware-vcenter-server.yaml,vmware.vcenter-server,merged
 web-vmware-vrealize-operations-manager,fingerYaml/jiajiu/vmware-vrealize-operations-manager.yaml,vmware-aria-operations-identity-manager,fingerYaml/application/vmware-aria-operations-identity-manager.yaml,vmware.aria-operations,renamed
 web-vmware-vrealize,fingerYaml/jiajiu/vmware-vrealize.yaml,vmware-aria-operations,fingerYaml/application/vmware-aria-operations.yaml,vmware.aria-operations,renamed
-web-vmware-vsphere,fingerYaml/jiajiu/vmware-vsphere.yaml,vmware-vsphere,fingerYaml/application/vmware-vsphere.yaml,vmware.vsphere,renamed
+web-vmware-vsphere,fingerYaml/jiajiu/vmware-vsphere.yaml,vmware-vcenter-server-login,fingerYaml/application/vmware-vcenter-server-login.yaml,vmware.vcenter-server,renamed
 web-vmwareview,fingerYaml/jiajiu/vmwareview.yaml,vmware-horizon-view-portal,fingerYaml/application/vmware-horizon-view-portal.yaml,vmware.horizon,renamed
 web-vnc-enterprise-,fingerYaml/jiajiu/vnc-enterprise-.yaml,realvnc-vnc-server,fingerYaml/application/realvnc-vnc-server.yaml,realvnc.vnc-server,renamed
 web-vnc,fingerYaml/jiajiu/vnc.yaml,generic-vnc-java-viewer,fingerYaml/application/generic-vnc-java-viewer.yaml,generic.vnc-java-viewer,renamed
@@ -2244,7 +2244,7 @@ web-yiqi-cms,fingerYaml/jiajiu/yiqi-cms.yaml,yiqicms,fingerYaml/cms/yiqicms.yaml
 web-yirui-iras,fingerYaml/jiajiu/yirui-iras.yaml,yirui-iras,fingerYaml/application/yirui-iras.yaml,yirui.iras,renamed
 web-yiyu-opms,fingerYaml/jiajiu/yiyu-opms.yaml,opms,fingerYaml/application/opms.yaml,opms.opms,renamed
 web-yizhitong-e7,fingerYaml/jiajiu/yizhitong-e7.yaml,yizhitong-e7,fingerYaml/application/yizhitong-e7.yaml,yizhitong.e7,renamed
-web-ymail-optical-content-reading,fingerYaml/jiajiu/ymail-optical-content-reading.yaml,ymail-anti-spam-menu-js,fingerYaml/security/ymail-anti-spam-menu-js.yaml,ymail.anti-spam,renamed
+web-ymail-optical-content-reading,fingerYaml/jiajiu/ymail-optical-content-reading.yaml,ymail-anti-spam,fingerYaml/security/ymail-anti-spam.yaml,ymail.anti-spam,merged
 web-用友NCCloud,fingerYaml/jiajiu/yong-you-nccloud.yaml,yonyou-nc-cloud,fingerYaml/application/yonyou-nc-cloud.yaml,yonyou.nc-cloud,renamed
 web-用友时空智友,fingerYaml/jiajiu/yong-you-shi-kong-zhi-you.yaml,yonyou-shikong-zhiyou,fingerYaml/application/yonyou-shikong-zhiyou.yaml,yonyou.shikong-zhiyou,renamed
 web-用友UAP,fingerYaml/jiajiu/yong-you-uap.yaml,yonyou-uap,fingerYaml/application/yonyou-uap.yaml,yonyou.uap,renamed
@@ -2348,3 +2348,4 @@ web-zyxel-zywall,fingerYaml/jiajiu/zyxel-zywall.yaml,zyxel-zywall,fingerYaml/sec
 web-zzcms,fingerYaml/jiajiu/zzcms.yaml,zzcms,fingerYaml/cms/zzcms.yaml,zzcms.zzcms,renamed
 web-zzsmit-public-bicycle-management-system,fingerYaml/jiajiu/zzsmit-public-bicycle-management-system.yaml,zzsmit-public-bicycle-management,fingerYaml/application/zzsmit-public-bicycle-management.yaml,zzsmit.public-bicycle-management,renamed
 web-zzzcms,fingerYaml/jiajiu/zzzcms.yaml,zzzcms,fingerYaml/cms/zzzcms.yaml,zzzcms.zzzcms,renamed
+,,panalog,fingerYaml/network-device/panalog.yaml,panabit.panalog,added

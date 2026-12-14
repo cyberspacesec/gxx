@@ -1,9 +1,9 @@
 id: zhongkewangwei-security-control-system
 info:
   name: 中科网威-安全控制系统
-  author: archer
+  author: Moyu_Friday
   verified: false
-  description: 检测到中科网威-安全控制系统系统或组件的特征
+  description: 检测到中科网威（anysec）安全控制系统的特征
   created: 2025/04/24
   product:
     id: zhongkewangwei.security-control-system
@@ -12,10 +12,17 @@ info:
     category: security
     identity: product
     assurance: inferred
+    aliases:
+      - anysec
 rules:
   r0:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"dkey_login\"?0?") && response.body.ibcontains(b"<div class=\"con_r_b_r\"> <input class=\"btn_bg")
-expression: r0()
+    expression: response.body.ibcontains(b"深圳市中科网威科技有限公司")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"con_r_b_r") && response.body.ibcontains(b"btn_bg")
+expression: r0() || r1()

@@ -3,7 +3,7 @@ info:
   name: jsyhit-system
   author: archer
   verified: false
-  description: 检测到jsyhit-system系统或组件的特征
+  description: 检测到仪化（仪征化纤）产品质量查询系统登录页
   created: 2025/04/24
   product:
     id: jsyhit.quality-query
@@ -13,10 +13,11 @@ info:
     assurance: inferred
     aliases:
       - jsyhit-system
+      - 仪征化纤
 rules:
   r0:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"仪化产品质量查询系统\"")
+    expression: response.body.ibcontains(b"仪化产品质量查询系统")
 expression: r0()

@@ -1,9 +1,9 @@
 id: manageengine-admanager-plus-title-attr
 info:
-  name: manageengine-adaudit
-  author: archer
+  name: manageengine-admanager-plus
+  author: Moyu_Friday
   verified: false
-  description: 检测到manageengine-adaudit系统或组件的特征
+  description: 检测到manageengine-admanager-plus系统或组件的特征
   created: 2025/04/24
   product:
     id: manageengine.admanager-plus

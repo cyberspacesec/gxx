@@ -23,10 +23,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"博库医学在线考试系统，技术支持：杭州博库科技有限公司")
+    expression: response.body.ibcontains(b"/resources/js/upscroll.js")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"src=\"/resources/js/upscroll.js\"")
+    expression: response.body.ibcontains(b"rerebbs")
 expression: r0() || r1() || r2()

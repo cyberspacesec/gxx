@@ -1,19 +1,23 @@
 id: xinnet-global-mail
 info:
-  name: 新网全球邮
-  author: archer
+  name: 新网企业邮箱（全球邮/省心邮）
+  author: Moyu_Friday
   verified: true
-  description: 检测到新网全球邮系统或组件的特征
+  description: 检测到新网企业邮箱平台（新网全球邮及省心邮）登录页
   created: 2025/04/24
   product:
     id: xinnet.global-mail
-    name: 新网全球邮
+    name: 新网企业邮箱（全球邮）
     vendor: 新网数码
     category: application
     identity: product
     assurance: inferred
     tags:
       - mail
+    aliases:
+      - 新网全球邮
+      - 全球邮
+      - 省心邮
 rules:
   r0:
     request:

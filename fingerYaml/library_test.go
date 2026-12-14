@@ -37,7 +37,7 @@ func builtinRules(t *testing.T) map[string]*finger2.Finger {
 // 每条规则声明产品，同一产品的声明一致，verified 产品都有参考链接。
 func TestBuiltinLibraryLayoutAndDeclarations(t *testing.T) {
 	rules := builtinRules(t)
-	if len(rules) != 2348 {
+	if len(rules) != 2344 {
 		t.Fatalf("内置规则数量变化: %d", len(rules))
 	}
 	// 磁盘上的每个规则文件都在嵌入库中：嵌入模式只收 <分类>/*.yaml，放错位置或用 .yml
@@ -116,8 +116,9 @@ func readCSV(t *testing.T, name string) [][]string {
 	return records
 }
 
-// 标识对照表覆盖全部 2,349 条旧规则：每条现有规则恰好由一条 renamed 记录对应，被合并的规则
-// 指向保留规则，旧标识与旧路径不重复；核对表与对照表逐行对应，产品信息与规则声明一致，每行写有归属依据。
+// 标识对照表覆盖全部 2,349 条旧规则：每条现有规则恰好由一条 renamed 或 added 记录对应，被合并的规则
+// 指向保留规则，旧标识与旧路径不重复；v1.7.0 之后新增的规则记为 added，旧标识与旧路径为空。
+// 核对表与对照表逐行对应，产品信息与规则声明一致，每行写有归属依据。
 func TestBuiltinLibraryIDMapCoversAllOldRules(t *testing.T) {
 	rules := builtinRules(t)
 	idMap := readCSV(t, "指纹标识对照表.csv")
@@ -125,19 +126,24 @@ func TestBuiltinLibraryIDMapCoversAllOldRules(t *testing.T) {
 		t.Fatalf("对照表表头不符: %v", idMap[0])
 	}
 	rows := idMap[1:]
-	if len(rows) != 2349 {
-		t.Fatalf("对照表应覆盖 v1.7.0 的 2,349 条规则，实际 %d 行", len(rows))
-	}
 	oldIDs, oldPaths, renamed := map[string]bool{}, map[string]bool{}, map[string]bool{}
 	sourceDirs := []string{"fingerYaml/jiajiu/", "fingerYaml/fofa/", "fingerYaml/fingers/", "fingerYaml/fingerprints/"}
+	legacy := 0
 	for _, row := range rows {
 		oldID, oldPath, newID, newPath, productID, action := row[0], row[1], row[2], row[3], row[4], row[5]
-		if oldID == "" || oldIDs[oldID] || oldPaths[oldPath] {
-			t.Fatalf("旧标识或旧路径为空或重复: %v", row)
-		}
-		oldIDs[oldID], oldPaths[oldPath] = true, true
-		if !slices.ContainsFunc(sourceDirs, func(dir string) bool { return strings.HasPrefix(oldPath, dir) }) {
-			t.Fatalf("旧路径不在原来源目录中: %v", row)
+		if action == "added" {
+			if oldID != "" || oldPath != "" {
+				t.Fatalf("新增规则不应有旧标识或旧路径: %v", row)
+			}
+		} else {
+			legacy++
+			if oldID == "" || oldIDs[oldID] || oldPaths[oldPath] {
+				t.Fatalf("旧标识或旧路径为空或重复: %v", row)
+			}
+			oldIDs[oldID], oldPaths[oldPath] = true, true
+			if !slices.ContainsFunc(sourceDirs, func(dir string) bool { return strings.HasPrefix(oldPath, dir) }) {
+				t.Fatalf("旧路径不在原来源目录中: %v", row)
+			}
 		}
 		rule, exists := rules[newID]
 		if !exists {
@@ -147,9 +153,9 @@ func TestBuiltinLibraryIDMapCoversAllOldRules(t *testing.T) {
 			t.Fatalf("对照表的新路径或产品与规则不一致: %v", row)
 		}
 		switch action {
-		case "renamed":
+		case "renamed", "added":
 			if renamed[newID] {
-				t.Fatalf("新标识 %s 对应多条 renamed 记录", newID)
+				t.Fatalf("新标识 %s 对应多条 renamed 或 added 记录", newID)
 			}
 			renamed[newID] = true
 		case "merged":
@@ -157,8 +163,11 @@ func TestBuiltinLibraryIDMapCoversAllOldRules(t *testing.T) {
 			t.Fatalf("未知的 action: %v", row)
 		}
 	}
+	if legacy != 2349 {
+		t.Fatalf("对照表应覆盖 v1.7.0 的 2,349 条规则，实际 %d 行", legacy)
+	}
 	if len(renamed) != len(rules) {
-		t.Fatalf("有 %d 条规则没有对应的旧规则", len(rules)-len(renamed))
+		t.Fatalf("有 %d 条规则没有对应的记录", len(rules)-len(renamed))
 	}
 
 	review := readCSV(t, "指纹核对表.csv")

@@ -1,9 +1,9 @@
 id: vmware-vcenter-server
 info:
   name: vmware-vcenter
-  author: archer
+  author: Moyu_Friday
   verified: false
-  description: 检测到vmware-vcenter系统或组件的特征
+  description: 检测到 VMware vCenter Server的特征
   created: 2025/04/24
   product:
     id: vmware.vcenter-server
@@ -16,20 +16,12 @@ info:
       - virtualization
     aliases:
       - VMware VirtualCenter
+      - VMware vSphere
+      - vSphere Client
 rules:
   r0:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/converter/vmware-converter-client.exe")
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"content=\"vmware vcenter")
-  r2:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"/vmw_nsx_logo-black-triangle-500w.png")
-expression: r0() || r1() || r2()
+    expression: response.body.ibcontains(b"content=\"vmware virtualcenter") && response.body.ibcontains(b"id_vc_welcome")
+expression: r0()

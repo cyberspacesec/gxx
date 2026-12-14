@@ -4,7 +4,7 @@ info:
   reference:
     - https://httpd.apache.org/
   name: apache-http
-  author: archer
+  author: Moyu_Friday
   verified: false
   description: 提供 HTTP 服务的开源 Web 服务器。
   created: 2025/04/24
@@ -32,7 +32,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: 'response.raw_header.ibcontains(b"server: Apache")'
+    expression: 'response.raw_header.ibcontains(b"server: apache") && !response.raw_header.ibcontains(b"coyote")'
     output:
       product_version: >-
         "(?im)^server:\\s*Apache/(?<version>[0-9]+(?:[.][0-9]+){1,3}(?:[-_][a-zA-Z0-9.]+)?)".bsubmatch(response.raw_header)["version"]

@@ -1,13 +1,13 @@
 id: sangfor-ac-login
 info:
-  name: 深信服上网行为管理系统
-  author: archer
+  name: 深信服全网行为管理系统
+  author: Moyu_Friday
   verified: false
-  description: 检测到深信服上网行为管理系统系统或组件的特征
+  description: 检测到深信服全网行为管理系统 AC 登录页或组件的特征
   created: 2025/04/24
   product:
     id: sangfor.ac
-    name: 深信服上网行为管理 AC
+    name: 深信服全网行为管理 AC
     vendor: 深信服
     category: security
     identity: product
@@ -16,6 +16,7 @@ info:
       - gateway
     aliases:
       - 深信服上网行为管理系统
+      - 深信服全网行为管理系统
     references:
       - https://www.sangfor.com.cn/
 rules:
@@ -23,5 +24,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b" = function(str, key)") && response.body.ibcontains(b"content=\"must-revalidate\"") && response.body.ibcontains(b"content=\"no-cache\"") && response.body.ibcontains(b"content=\"text/html; charset=utf-8\" />")
-expression: r0()
+    expression: '"location" in response.headers && response.headers["location"].contains("name_jpgraph_antispam")'
+  r1:
+    request:
+      method: GET
+      path: /login.html
+    expression: response.body.ibcontains(b"function(str, key)") && response.body.ibcontains(b"must-revalidate") && response.body.ibcontains(b"document.write")
+expression: r0() || r1()

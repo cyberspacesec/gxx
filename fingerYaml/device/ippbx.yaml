@@ -1,18 +1,23 @@
 id: ippbx
 info:
-  name: polycom-ippbx
-  author: archer
+  name: microsys-softswitch-web
+  author: Moyu_Friday
   verified: false
-  description: 检测到polycom-ippbx系统或组件的特征
+  description: 检测到杭州迈可行（microsys）软交换设备的 Web 管理界面（IPPBX WEB / ICTP WEB）
   created: 2025/04/24
   product:
-    id: ippbx.ippbx
-    name: IP PBX
+    id: microsys.softswitch-ippbx
+    name: 迈可行软交换 Web 管理（IPPBX / ICTP）
+    vendor: 杭州迈可行通信
     category: device
     identity: product
     assurance: inferred
     tags:
       - voip
+    aliases:
+      - IPPBX WEB
+      - ICTP WEB
+      - microsys
 rules:
   r0:
     request:
@@ -23,5 +28,10 @@ rules:
     request:
       method: GET
       path: /
+    expression: response.body.ibcontains(b"src=\"cgi-bin/ictomc.cgi?module=showlogin\"")
+  r2:
+    request:
+      method: GET
+      path: /
     expression: response.body.ibcontains(b"src=\"cgi-bin/httptohttps.cgi\"")
-expression: r0() || r1()
+expression: r0() || r1() || r2()

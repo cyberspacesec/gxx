@@ -1,9 +1,9 @@
 id: drweb-drweb-server
 info:
   name: drwebantivirus
-  author: archer
+  author: Moyu_Friday
   verified: false
-  description: 检测到drwebantivirus系统或组件的特征
+  description: 检测到Dr.Web 安全管理中心（Dr.Web Security Control Center，企业版/AV-Desk 同一控制台）
   created: 2025/04/24
   product:
     id: drweb.drweb-server
@@ -13,7 +13,8 @@ info:
     identity: product
     assurance: inferred
     aliases:
-      - Dr.Web AV-Desk
+      - Dr.Web Server
+      - Dr.Web Enterprise Security Suite
       - drwebantivirus
 rules:
   r0:
@@ -25,5 +26,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/avdesk/includes/system/templates/images/logo_en.png")
+    expression: response.body.ibcontains(b"esuite/header/logo.gif")
 expression: r0() || r1()

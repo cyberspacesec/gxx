@@ -1,9 +1,9 @@
 id: nstc-treasury-management
 info:
   name: nstc-software
-  author: archer
+  author: Moyu_Friday
   verified: false
-  description: 检测到nstc-software系统或组件的特征
+  description: 检测到九恒星（NSTC）资金/司库管理系统的特征
   created: 2025/04/24
   product:
     id: nstc.treasury-management
@@ -15,10 +15,23 @@ info:
       - finance
     aliases:
       - NSTC
+      - 九恒星智能司库系统
+      - 九恒星智能资金平台
+      - N20智能资金平台
 rules:
   r0:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"skysz.fw.index.validatecodenew = \"/loginaction/validatecodenew.html")
-expression: r0()
+    expression: response.body.ibcontains(b"/portal/server-assets/windowLoading.js")
+  r1:
+    request:
+      method: GET
+      path: /portal/main.do
+    expression: response.body.ibcontains(b"themes/theme2/js/security.js")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"skysz.fw.index.validatecodenew")
+expression: r0() || r1() || r2()

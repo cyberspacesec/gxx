@@ -1,22 +1,35 @@
 id: pgadmin
 info:
-  name: pgadmin
-  author: archer
+  name: pgAdmin 4
+  author: Moyu_Friday
   verified: false
-  description: 检测到pgadmin系统或组件的特征
+  description: 检测到 pgAdmin 4（PostgreSQL 管理平台）Web 控制台
   created: 2025/04/24
   product:
     id: pgadmin.pgadmin
-    name: pgAdmin
+    name: pgAdmin 4
     category: application
     identity: product
     assurance: inferred
     tags:
       - db-admin
+    references:
+      - https://www.pgadmin.org/
+      - https://github.com/pgadmin-org/pgadmin4
 rules:
   r0:
     request:
       method: GET
+      path: /login
+    expression: response.body.ibcontains(b"pg-sp-container") && response.body.ibcontains(b"pgAdmin")
+  r1:
+    request:
+      method: GET
+      path: /static/favicon.ico
+    expression: response.status == 200 && faviconHash(response.body) == 1502815117
+  r2:
+    request:
+      method: GET
       path: /
-    expression: response.body.ibcontains(b"pgadmin 客户端安装包")
-expression: r0()
+    expression: (response.body.ibcontains(b"pg-sp-container") && response.body.ibcontains(b"pgAdmin")) || response.body.ibcontains(b"pg-sp-icon")
+expression: r0() || r1() || r2()

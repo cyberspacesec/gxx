@@ -1,20 +1,29 @@
 id: sq580-sq580-system
 info:
   name: sq580-system
-  author: archer
+  author: Moyu_Friday
   verified: false
-  description: 检测到sq580-system系统或组件的特征
+  description: 检测到社区580（sq580.com）基层医疗/互联网医院平台特征
   created: 2025/04/24
   product:
     id: sq580.sq580-system
-    name: sq580-system
+    name: 社区580 基层医疗综合服务平台
     category: application
     identity: product
     assurance: inferred
+    aliases:
+      - sq580
+      - 社区580
+      - 互联网医院管理平台
 rules:
   r0:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"3cspan id='cnzz_stat_icon_1274142628")
-expression: r0()
+    expression: response.body.ibcontains(b"cnzz_stat_icon_1274142628")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"社区580")
+expression: r0() || r1()

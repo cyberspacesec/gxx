@@ -1,9 +1,9 @@
 id: sangfor-ipsec-vpn
 info:
   name: sangfor-ipsec-vpn
-  author: archer
+  author: Moyu_Friday
   verified: false
-  description: 检测到sangfor-ipsec-vpn系统或组件的特征
+  description: 检测到深信服 IPSec VPN 登录页（Sangfor-IPSec）
   created: 2025/04/24
   product:
     id: sangfor.ipsec-vpn
@@ -22,4 +22,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"sangfor-ipsec")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /cgi-bin/login.cgi?requestname=2&cmd=0
+    expression: response.body.ibcontains(b"sangfor-ipsec")
+expression: r0() || r1()

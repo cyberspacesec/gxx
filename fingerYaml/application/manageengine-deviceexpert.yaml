@@ -19,20 +19,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/deviceexpert.js")
+    expression: response.body.ibcontains(b"deviceexpert.js")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"password manager pro does not allow")
-  r2:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"selectpasswordpolicy")
-  r3:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"changepasswordpolicy")
-expression: r0() || r1() || r2() || r3()
+    expression: response.body.ibcontains(b"ManageEngine DeviceExpert")
+expression: r0() || r1()

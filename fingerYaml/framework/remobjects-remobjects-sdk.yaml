@@ -1,9 +1,9 @@
 id: remobjects-remobjects-sdk
 info:
-  name: remobjects-dxsock
-  author: archer
+  name: remobjects-sdk
+  author: Moyu_Friday
   verified: false
-  description: 检测到remobjects-dxsock系统或组件的特征
+  description: 检测到remobjects-sdk系统或组件的特征
   created: 2025/04/24
   product:
     id: remobjects.remobjects-sdk

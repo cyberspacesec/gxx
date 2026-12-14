@@ -21,10 +21,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"powered by <b><a href=\"http://www.woltlab.de")
+    expression: response.body.ibcontains(b"burning board lite")
   r1:
     request:
       method: GET
-      path: /
-    expression: response.body.ibcontains(b"powered by <b>burning board")
+      path: /index.php
+    expression: response.body.ibcontains(b"burning board lite")
 expression: r0() || r1()

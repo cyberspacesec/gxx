@@ -1,9 +1,9 @@
 id: cisco-asa-webvpn
 info:
   name: Cisco SSL VPN
-  author: archer
+  author: Moyu_Friday
   verified: false
-  description: 检测到Cisco SSL VPN系统或组件的特征
+  description: 检测到Cisco ASA / FTD WebVPN（AnyConnect）登录页或客户端下载页
   created: 2025/04/24
   product:
     id: cisco.asa-webvpn
@@ -17,6 +17,7 @@ info:
     aliases:
       - Cisco SSL VPN
       - AnyConnect
+      - Firepower Threat Defense WebVPN
 rules:
   r0:
     request:
@@ -28,9 +29,4 @@ rules:
       method: GET
       path: /
     expression: 'response.raw_header.ibcontains(b"Set-Cookie: webvpncontext=")'
-  r2:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"/+CSCOE+/logon.html")
-expression: r0() || r1() || r2()
+expression: r0() || r1()

@@ -1,9 +1,9 @@
 id: topsec-oem-reporter
 info:
   name: OEM设备-天融信
-  author: archer
+  author: Moyu_Friday
   verified: false
-  description: 检测到OEM设备-天融信系统或组件的特征
+  description: 检测到天融信（Topsec）OEM 的 Reporter 报表/日志设备登录页
   created: 2025/04/24
   product:
     id: topsec.oem-reporter
@@ -11,15 +11,20 @@ info:
     category: security
     identity: product
     assurance: inferred
+    aliases:
+      - Reporter
+      - OLYM Reporter
+      - GSI Reporter
+      - ICEFLOW Reporter
 rules:
   r0:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>Login @ Reporter</title>")
+    expression: response.body.ibcontains(b"<title>login @ reporter")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>Login @ Reporter</title>")
+    expression: response.body.ibcontains(b"/images/reporter.ico")
 expression: r0() || r1()

@@ -1,9 +1,9 @@
 id: easycorp-zentao
 info:
-  name: 禅道CMS
-  author: archer
+  name: 禅道项目管理系统
+  author: Moyu_Friday
   verified: true
-  description: 检测到禅道CMS系统或组件的特征
+  description: 检测到禅道项目管理系统或组件的特征
   created: 2025/04/24
   product:
     id: easycorp.zentao

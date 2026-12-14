@@ -1,9 +1,9 @@
 id: ntop-ntopng
 info:
   name: ntopng
-  author: archer
+  author: Moyu_Friday
   verified: false
-  description: 检测到ntopng系统或组件的特征
+  description: 检测到ntopng 流量监控系统系统或组件的特征
   created: 2025/04/24
   product:
     id: ntop.ntopng
@@ -31,5 +31,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"/css/ntopng.css")
-expression: r0() || r1() || r2()
+    expression: response.body.ibcontains(b"/css/ntopng.css") || response.body.ibcontains(b"/dist/ntopng.css") || response.body.ibcontains(b"ntopng.min.css")
+  r3:
+    request:
+      method: GET
+      path: /lua/login.lua
+    expression: response.status == 200 && response.body.ibcontains(b"ntopng")
+expression: r0() || r1() || r2() || r3()

@@ -1,0 +1,41 @@
+id: spring-cloud-hystrix-dashboard
+info:
+  name: Hystrix Dashboard
+  author: Moyu_Friday
+  verified: false
+  description: 检测到Hystrix Dashboard系统或组件的特征
+  created: 2025/04/24
+  product:
+    id: spring.cloud-netflix-hystrix-dashboard
+    name: Spring Cloud Netflix Hystrix Dashboard
+    category: framework
+    identity: product
+    assurance: inferred
+    tags:
+      - dev-framework
+    aliases:
+      - Hystrix Dashboard
+    references:
+      - https://github.com/spring-cloud/spring-cloud-netflix
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"Hystrix Dashboard")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/hystrix/images/hystrix-logo.png")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/hystrix/monitor?stream=")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"x-application-context: hystrix-dashboard")'
+expression: r0() || r1() || r2() || r3()

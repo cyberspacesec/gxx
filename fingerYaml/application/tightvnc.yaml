@@ -1,7 +1,7 @@
 id: tightvnc
 info:
   name: tightvnc
-  author: archer
+  author: Moyu_Friday
   verified: false
   description: 检测到tightvnc系统或组件的特征
   created: 2025/04/24
@@ -21,15 +21,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<a href=\"http://www.tightvnc.com/\">www.tightvnc.com")
+    expression: response.body.ibcontains(b"tightvncviewer.vncviewer") && response.body.ibcontains(b"<applet")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"js/thinvnc.sdk.js")
+    expression: response.body.ibcontains(b"tightvnc.com/") && response.body.ibcontains(b"tightvnc site")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"js/thinvnc.app.js")
+    expression: response.body.ibcontains(b"default html page for tightvnc java viewer applet")
 expression: r0() || r1() || r2()

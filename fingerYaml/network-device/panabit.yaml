@@ -18,18 +18,13 @@ info:
       - Panabit
 rules:
   r0:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"forum.panabit.com") && response.body.ibcontains(b"pa_iptcode")
+    request: { method: GET, path: / }
+    expression: response.body.ibcontains(b"pa_iptcode")
   r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"Maintain") && response.body.ibcontains(b"Panalog")
-  r2:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"id=\"codeno\"") && response.body.ibcontains(b"日志系统")
-expression: r0() || r1() || r2()
+    request: { method: GET, path: / }
+    expression: >-
+      response.body.ibcontains(b"panabit")
+      && (response.body.ibcontains(b"bbs.panabit.com")
+          || response.body.ibcontains(b"forum.panabit.com")
+          || response.body.ibcontains(b"智能应用网关"))
+expression: r0() || r1()

@@ -1,9 +1,9 @@
 id: hjsoft-hcm
 info:
-  name: 宏景CMS
-  author: archer
+  name: 宏景HCM/eHR 人力资源信息管理系统
+  author: Moyu_Friday
   verified: false
-  description: 检测到宏景CMS系统或组件的特征
+  description: 检测到宏景世纪软件 HCM/eHR 人力资源信息管理系统的特征
   created: 2025/04/24
   product:
     id: hjsoft.hcm
@@ -15,8 +15,10 @@ info:
     tags:
       - hr
     aliases:
-      - 宏景CMS
       - 宏景eHR
+      - 宏景HCM
+      - HJSOFT-HCM
+      - 宏景人力资源信息管理系统
 rules:
   r0:
     request:
@@ -32,5 +34,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"src=\"/general/sys/hjaxmanage.js\"")
+    expression: response.body.ibcontains(b"/general/sys/hjaxmanage.js")
 expression: r0() || r1() || r2()

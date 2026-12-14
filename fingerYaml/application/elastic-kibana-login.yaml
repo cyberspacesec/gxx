@@ -25,15 +25,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: 'response.body.ibcontains(b"<title>elastic</title>") && response.raw_header.ibcontains(b"kbn-license-sig:")'
+    expression: 'response.raw_header.ibcontains(b"kbn-license-sig:")'
   r1:
     request:
       method: GET
       path: /
-    expression: response.icon_hash == "1148968788"
+    expression: 'response.body.ibcontains(b"kbn-injected-metadata")'
   r2:
     request:
       method: GET
       path: /
-    expression: response.icon_hash == "1611729805"
+    expression: 'response.body.ibcontains(b"<title>elastic</title>") && response.body.ibcontains(b"kbn")'
 expression: r0() || r1() || r2()

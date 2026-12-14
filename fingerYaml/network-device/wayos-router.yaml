@@ -1,9 +1,9 @@
 id: wayos-router
 info:
-  name: wayos维盟ac集中管理系统
-  author: archer
+  name: wayos-router
+  author: Moyu_Friday
   verified: false
-  description: 检测到wayos维盟ac集中管理系统系统或组件的特征
+  description: 检测到维盟（WayOS）智能路由管理系统的特征
   created: 2025/04/24
   product:
     id: wayos.router
@@ -19,10 +19,21 @@ info:
       - WayOS AC
       - 维盟AC集中管理系统
       - WayOS
+      - 安网 WayOS
 rules:
   r0:
     request:
       method: GET
       path: /
     expression: response.body.ibcontains(b"<title>维盟（WayOS）智能路由管理系统  www.wayos.cn</title>")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.raw_header.ibcontains(b"httpd_gw")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.icon_hash == "343858396"
+expression: r0() || r1() || r2()

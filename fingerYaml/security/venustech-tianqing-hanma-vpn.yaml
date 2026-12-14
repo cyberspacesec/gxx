@@ -16,18 +16,19 @@ info:
       - vpn
 rules:
   r0:
-    request:
-      method: GET
-      path: /
-    expression: response.icon_hash == "-15980305"
+    request: { method: GET, path: / }
+    expression: response.body.ibcontains(b"天清汉马VPN安全网关")
   r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"src=\"/vpn/user/common/") && response.body.ibcontains(b"/js/leadsec.js")
+    request: { method: GET, path: / }
+    expression: >-
+      response.body.ibcontains(b"index.php?R=login")
+      && response.body.ibcontains(b"Public/default/")
   r2:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"/vpn/common/js/leadsec.js") && response.body.ibcontains(b"/vpn/user/common/custom/auth_home.css")
-expression: r0() || r1() || r2()
+    request: { method: GET, path: / }
+    expression: >-
+      response.body.ibcontains(b"leadsec")
+      && (response.body.ibcontains(b"auth_home") || response.body.ibcontains(b"/vpn/"))
+  r3:
+    request: { method: GET, path: /vpn/user/common/auth_home.html }
+    expression: response.body.ibcontains(b"leadsec")
+expression: r0() || r1() || r2() || r3()

@@ -4,7 +4,7 @@ info:
   reference:
     - https://axis.apache.org/
   name: apache-axis
-  author: archer
+  author: Moyu_Friday
   verified: false
   description: 基于 Java 的 SOAP Web 服务框架。
   created: 2025/04/24
@@ -27,5 +27,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"http://ws.apache.org/axis2")
-expression: r0()
+    expression: response.body.ibcontains(b"<title>apache-axis</title>")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"moved to an internationalized")
+  r2:
+    request:
+      method: GET
+      path: /happyaxis.jsp
+    expression: response.body.ibcontains(b"happyaxis") && response.body.ibcontains(b"apache axis")
+expression: r0() || r1() || r2()

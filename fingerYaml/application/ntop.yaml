@@ -27,9 +27,4 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"ntopmenuid")
-  r2:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"/css/ntopng.css")
-expression: r0() || r1() || r2()
+expression: r0() || r1()

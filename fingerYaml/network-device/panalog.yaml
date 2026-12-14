@@ -1,0 +1,30 @@
+id: panalog
+info:
+  name: Panalog 日志分析系统
+  author: Moyu_Friday
+  verified: false
+  description: 检测到Panalog 日志分析系统或组件的特征
+  created: 2026/12/02
+  product:
+    id: panabit.panalog
+    name: Panalog 日志分析系统
+    vendor: 派网软件
+    category: network-device
+    identity: product
+    assurance: inferred
+    tags:
+      - gateway
+    aliases:
+      - Panabit-panalog
+rules:
+  r0:
+    request: { method: GET, path: / }
+    expression: >-
+      response.body.ibcontains(b"codeno")
+      && response.body.ibcontains(b"日志系统")
+  r1:
+    request: { method: GET, path: / }
+    expression: >-
+      response.body.ibcontains(b"Panalog")
+      && response.body.ibcontains(b"Maintain")
+expression: r0() || r1()

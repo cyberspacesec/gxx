@@ -16,15 +16,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/frameworks/images/ico.ico")
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"images/login/btnmobile.gif")
-  r2:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"copyright 2015 shenri habiliment co.,ltd. all rights reserved")
-expression: r0() || r1() || r2()
+expression: r0()

@@ -1,9 +1,9 @@
 id: ruoyi
 info:
-  name: 若依CMS
-  author: archer
+  name: 若依管理系统前端
+  author: Moyu_Friday
   verified: true
-  description: 检测到若依CMS系统或组件的特征
+  description: 检测到若依管理系统或组件的特征
   created: 2025/04/24
   product:
     id: ruoyi.ruoyi
