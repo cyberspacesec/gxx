@@ -13,6 +13,11 @@ export const KIND_LABELS: Record<string, string> = {
   tls: 'TLS 探测',
 }
 
+/** 表达式是否用到 response.icon_hash：这类子规则在结果中列出本次运行的图标请求。 */
+export function usesIconHash(expression: string): boolean {
+  return /\bicon_hash\b/.test(expression)
+}
+
 export const STAGE_LABELS: Record<FailureStage, string> = {
   request: '请求失败',
   expression: '表达式运行出错',
@@ -46,11 +51,17 @@ export function exchangeSummary(ex: Exchange): string {
   let target = ex.url
   try {
     const url = new URL(ex.url)
-    target = ex.kind === 'tcp' || ex.kind === 'udp' || ex.kind === 'tls' ? url.host : `${url.pathname}${url.search}`
+    if (ex.kind === 'tcp' || ex.kind === 'udp' || ex.kind === 'tls') {
+      target = url.host
+    } else if (ex.kind !== 'icon') {
+      // 图标常在其他主机上（如 CDN），显示完整地址；其他请求只显示路径。
+      target = `${url.pathname}${url.search}`
+    }
   } catch {
     // 非标准 URL 原样显示。
   }
-  const parts = [`${ex.method || KIND_LABELS[ex.kind] || ex.kind} ${target}`]
+  const method = ex.kind === 'icon' ? `${KIND_LABELS.icon} ${ex.method || 'GET'}` : ex.method || KIND_LABELS[ex.kind] || ex.kind
+  const parts = [`${method} ${target}`]
   if (ex.statusCode) parts.push(String(ex.statusCode))
   if (ex.error) parts.push('失败')
   parts.push(ex.cached ? '复用响应' : `${ex.latencyMs}ms`)

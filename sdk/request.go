@@ -39,7 +39,8 @@ type RequestOptions struct {
 }
 
 // HTTPResponse 是 SendRequest 的结果。Title、Server、Certs、TLS 与 IconHash 的提取方式与扫描相同；
-// IconHash 只为 HTML 页面计算，与 CEL 中的 response.icon_hash 相同，没有可用的图标时为空（CEL 中为 "0"）。
+// IconHash 只为 HTML 页面计算，与 CEL 中的 response.icon_hash 相同，没有可用的图标时为空（CEL 中为 "0"）；
+// IconURL 是计算 IconHash 的图标地址，可能在其他主机上；data URL 只保留媒体类型部分。
 // Exchanges 是本次的全部交换（请求本身、跳转、图标与标题脚本），按完成顺序编号，第一条是发出的请求。
 type HTTPResponse struct {
 	URL           string        `json:"url"` // 最终地址，跟随跳转时为最后一跳
@@ -55,6 +56,7 @@ type HTTPResponse struct {
 	Certs         []CertInfo    `json:"certs,omitempty"`
 	TLS           *TLSInfo      `json:"tls,omitempty"`
 	IconHash      string        `json:"icon_hash,omitempty"`
+	IconURL       string        `json:"icon_url,omitempty"`
 	Latency       time.Duration `json:"latency"` // 从发出请求到读完正文
 	Exchanges     []Exchange    `json:"-"`
 }
@@ -112,6 +114,8 @@ func SendRequest(ctx context.Context, req HTTPRequest, opts RequestOptions) (*HT
 		InsecureSkipVerify: opts.InsecureSkipVerify,
 		CustomHeaders:      req.Header,
 		BodyLimit:          opts.BodyLimit,
+		// 只记录图标地址与摘要，不保留图标字节；证据来自计算哈希的同一次请求。
+		IconEvidence: true,
 	}
 
 	var mu sync.Mutex
@@ -168,8 +172,12 @@ func SendRequest(ctx context.Context, req HTTPRequest, opts RequestOptions) (*HT
 	}
 	out.Title = finger.GetTitleFromBody(ctx, out.URL, resp, body, client, options)
 	if finger.IsHTMLResponse(resp, body) {
-		if hash := finger.GetPageIconHash(ctx, client, out.URL, body, options); hash != "0" {
+		iconCtx, iconEvidence := finger.WithIconEvidenceSlot(ctx)
+		if hash := finger.GetPageIconHash(iconCtx, client, out.URL, body, options); hash != "0" {
 			out.IconHash = hash
+			if evidence := iconEvidence(); evidence != nil {
+				out.IconURL = evidence.URL
+			}
 		}
 	}
 	if err := ctx.Err(); err != nil {

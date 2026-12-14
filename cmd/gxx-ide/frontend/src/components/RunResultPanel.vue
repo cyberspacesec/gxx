@@ -10,7 +10,7 @@ import PacketDetailDialog from '@/components/PacketDetailDialog.vue'
 import { evaluateCEL } from '@/api'
 import type { EvaluateCELInput, EvaluateCELOutput, Exchange, RunFingerprintOutput, SubRuleRun } from '@/types/api'
 import { VAR_TEMPLATES } from '@/utils/fingerHints'
-import { KIND_LABELS, STAGE_LABELS, celInput, evidenceText, exchangeSummary, exchangeVariables } from '@/utils/exchange'
+import { KIND_LABELS, STAGE_LABELS, celInput, evidenceText, exchangeSummary, exchangeVariables, usesIconHash } from '@/utils/exchange'
 
 const props = defineProps<{ result: RunFingerprintOutput | null }>()
 
@@ -18,6 +18,9 @@ type Tab = 'rules' | 'exchanges' | 'cel'
 const tab = ref<Tab>('rules')
 
 const exchangeBySequence = computed(() => new Map((props.result?.exchanges ?? []).map((ex) => [ex.sequence, ex])))
+
+/** 本次运行的图标请求：response.icon_hash 来自它们（同一图标在一次运行中只请求一次）。 */
+const iconExchanges = computed(() => (props.result?.exchanges ?? []).filter((ex) => ex.kind === 'icon'))
 
 function subRuleExchanges(sub: SubRuleRun): Exchange[] {
   return sub.exchanges.map((seq) => exchangeBySequence.value.get(seq)).filter((ex): ex is Exchange => Boolean(ex))
@@ -173,6 +176,16 @@ async function runCEL() {
             <button type="button" class="btn btn-small" :disabled="!ex.requestRaw" :title="ex.requestRaw ? '' : '没有发送数据'" @click="openExchange(ex, 'request')">请求</button>
             <button type="button" class="btn btn-small" :disabled="!ex.responseRaw && !ex.error" @click="openExchange(ex, 'response')">响应</button>
           </div>
+          <template v-if="usesIconHash(sub.expression)">
+            <div v-for="ex in iconExchanges" :key="`icon-${ex.sequence}`" class="packet-actions">
+              <span class="ex-summary" :title="ex.url">#{{ ex.sequence }} {{ exchangeSummary(ex) }}</span>
+              <button type="button" class="btn btn-small" :disabled="!ex.requestRaw" @click="openExchange(ex, 'request')">请求</button>
+              <button type="button" class="btn btn-small" :disabled="!ex.responseRaw && !ex.error" @click="openExchange(ex, 'response')">响应</button>
+            </div>
+            <div v-if="!iconExchanges.length" class="icon-note">
+              本次运行没有请求图标：页面不是 HTML 或没有可用的图标，response.icon_hash 为 "0"。
+            </div>
+          </template>
         </article>
       </template>
     </section>
@@ -432,6 +445,11 @@ code,
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.icon-note {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--color-text-muted);
 }
 .exchange-list {
   list-style: none;

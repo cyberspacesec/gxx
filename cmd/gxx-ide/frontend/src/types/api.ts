@@ -55,6 +55,8 @@ export interface SendRequestOutput {
   bodyBytes: number
   latency: number
   iconHash: string
+  /** 计算 iconHash 的图标地址，可能在其他主机上。 */
+  iconUrl?: string
   title: string
   server: string
   certs: CertSummary[] | null

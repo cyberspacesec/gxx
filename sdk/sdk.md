@@ -585,6 +585,7 @@ type HTTPResponse struct {
     Certs         []CertInfo
     TLS           *TLSInfo
     IconHash      string      // HTML 页面图标的 mmh3，与 response.icon_hash 相同；没有可用的图标时为空（CEL 中为 "0"）
+    IconURL       string      // 计算 IconHash 的图标地址，可能在其他主机上；data URL 只保留媒体类型部分
     Latency       time.Duration
     Exchanges     []Exchange  // 本次的全部交换：第一条是发出的请求，其后是跳转、标题脚本与图标
 }

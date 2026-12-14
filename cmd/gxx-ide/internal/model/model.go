@@ -73,6 +73,7 @@ type SendRequestOutput struct {
 	BodyBytes    int               `json:"bodyBytes"`
 	Latency      int64             `json:"latency"`
 	IconHash     string            `json:"iconHash"`
+	IconURL      string            `json:"iconUrl,omitempty"` // 计算 IconHash 的图标地址，可能在其他主机上
 	Title        string            `json:"title"`
 	Server       string            `json:"server"`
 	Certs        []CertSummary     `json:"certs"`

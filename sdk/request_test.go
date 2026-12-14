@@ -56,6 +56,9 @@ func TestSendRequestURLMode(t *testing.T) {
 	if out.StatusCode != 200 || out.Status != "200 OK" || !strings.HasSuffix(out.URL, "/page") || out.Title != "欢迎页" || out.Server == nil || out.Server.OriginalServer != "nginx/1.25.3" || out.IconHash == "" {
 		t.Fatalf("%+v", out)
 	}
+	if out.IconURL != server.URL+"/favicon.ico" {
+		t.Fatalf("IconURL = %q, want %q", out.IconURL, server.URL+"/favicon.ico")
+	}
 	if !strings.Contains(string(out.Body), "<title>欢迎页</title>") || out.BodyTruncated || len(out.HeaderOrder) == 0 || out.Latency <= 0 {
 		t.Fatalf("正文与响应头: %+v", out)
 	}

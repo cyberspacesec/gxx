@@ -90,6 +90,7 @@ func convertHTTPResponse(out *sdk.HTTPResponse) *model.SendRequestOutput {
 		BodyBytes:    len(out.Body),
 		Latency:      out.Latency.Milliseconds(),
 		IconHash:     out.IconHash,
+		IconURL:      out.IconURL,
 		Title:        out.Title,
 		Certs:        make([]model.CertSummary, 0, len(out.Certs)),
 		FinalURL:     out.URL,

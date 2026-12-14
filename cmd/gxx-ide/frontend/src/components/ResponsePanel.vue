@@ -207,6 +207,7 @@ async function copyCurrent() {
         <span v-if="response.title" class="chip title">标题：{{ response.title }}</span>
         <span v-if="response.server" class="chip">Server：{{ response.server }}</span>
         <span v-if="response.iconHash" class="chip">favicon：{{ response.iconHash }}</span>
+        <span v-if="response.iconUrl" class="chip title" :title="response.iconUrl">图标：{{ response.iconUrl }}</span>
         <span v-if="response.finalUrl" class="chip title">URL：{{ response.finalUrl }}</span>
       </div>
     </header>

@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { loadModule } from './helpers/load-ts.mjs'
 
 const { groupFiles, filterFiles, catalogStats, fileStatus, groupKeys, UNSET_GROUP, BROKEN_GROUP } = await loadModule('utils/ruleCatalog')
-const { celInput, evidenceText, exchangeVariables, exchangeSummary } = await loadModule('utils/exchange')
+const { celInput, evidenceText, exchangeVariables, exchangeSummary, usesIconHash } = await loadModule('utils/exchange')
 
 function rule(relPath, { id, name, vendor, productId, productName, category = 'application', tags = [], author = 'tester', transport = 'http' } = {}, diagnostics = {}) {
   return {
@@ -101,6 +101,11 @@ test('交换记录转为 CEL 调试变量', () => {
   const tcp = { sequence: 4, kind: 'tcp', url: 'tcp://127.0.0.1:22', latencyMs: 3, cached: true, requestRaw: '', responseRaw: 'SSH-2.0', bodyBytes: 7 }
   assert.deepEqual(exchangeVariables(tcp), { response: { raw: 'SSH-2.0' } })
   assert.equal(exchangeSummary(tcp), 'TCP 127.0.0.1:22 · 复用响应')
+  // 图标常在其他主机上，显示完整地址。
+  const icon = { sequence: 5, kind: 'icon', method: 'GET', url: 'https://cdn.example.com/webmail/favicon.ico', statusCode: 200, latencyMs: 8, requestRaw: 'GET', responseRaw: 'x', bodyBytes: 1 }
+  assert.equal(exchangeSummary(icon), '图标 GET https://cdn.example.com/webmail/favicon.ico · 200 · 8ms')
+  assert.equal(usesIconHash('response.icon_hash == "-1765442030"'), true)
+  assert.equal(usesIconHash('response.body.bcontains(b"icon_hashes")'), false)
   const binary = { ...tcp, responseRaw: '00000000  00 01 ff', responseBodyBase64: 'AAH/' }
   assert.deepEqual(exchangeVariables(binary), { response: { raw: 'AAH/', encoding: 'base64' } })
 })

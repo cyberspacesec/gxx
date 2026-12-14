@@ -627,3 +627,24 @@ func TestSaveCreateOnlyDoesNotOverwrite(t *testing.T) {
 		t.Fatalf("覆盖保存失败: %q", data)
 	}
 }
+
+// 页面声明在其他主机上的图标（华为云企业邮箱的写法）：返回图标哈希与计算它的图标地址。
+func TestRequestReportsIconURL(t *testing.T) {
+	icons := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "image/x-icon")
+		_, _ = w.Write([]byte{0, 0, 1, 0, 1, 0, 16, 16, 0, 0, 1, 0, 32, 0, 1, 2, 3, 4, 5, 6, 7, 8})
+	}))
+	defer icons.Close()
+	page := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/html")
+		fmt.Fprintf(w, `<html><head><title>mail</title><link rel="icon" href="%s/webmail/favicon.ico"/></head><body></body></html>`, icons.URL)
+	}))
+	defer page.Close()
+	out, err := NewRequestService().Send(context.Background(), &model.SendRequestInput{Mode: model.RequestModeURL, Target: page.URL, Method: "GET", TimeoutSeconds: 3})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if out.IconHash == "" || out.IconURL != icons.URL+"/webmail/favicon.ico" {
+		t.Fatalf("iconHash=%q iconUrl=%q", out.IconHash, out.IconURL)
+	}
+}
