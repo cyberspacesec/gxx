@@ -175,3 +175,41 @@ func TestEvidenceBoundsDoNotChangeMatch(t *testing.T) {
 		t.Fatalf("证据没有按预算限制: count=%d truncated=%v", len(evidence), truncated)
 	}
 }
+
+// 证据带有谓词所读字段的实际值，不成立时可以看到实际是多少；正文类字段与不存在的头没有值。
+func TestEvidenceReportsActualValues(t *testing.T) {
+	lib := gcel.NewCustomLib()
+	lib.SetEvidenceEnabled(true)
+	lib.SetContext(gcel.WithResponseCacheBudget(context.Background(), 0))
+	variables := map[string]any{"response": &proto.Response{
+		Body: []byte("hello"), Status: 404, IconHash: "123", TlsVersion: "TLS 1.3",
+		Headers: map[string]string{"server": "nginx"}, Url: &proto.UrlType{Path: "/login"},
+	}}
+	expression := `response.icon_hash == "-1765442030" || response.status == 200 || response.tls_version == "TLS 1.2" || ` +
+		`response.headers["server"] == "Apache" || response.url.path == "/" || response.body.bcontains(b"x")`
+	out, err := lib.Evaluate(expression, variables)
+	if err != nil || out.Value() != false {
+		t.Fatalf("value=%v error=%v", out, err)
+	}
+	evidence, _ := lib.Evidence(variables)
+	want := map[string]string{"response.icon_hash": "123", "response.status": "404", "response.tls_version": "TLS 1.3", "response.headers.server": "nginx", "response.url.path": "/login"}
+	seen := 0
+	for _, item := range evidence {
+		if item.Matched {
+			t.Fatalf("谓词都不成立: %+v", item)
+		}
+		expected, scalar := want[item.Field]
+		switch {
+		case scalar:
+			if item.Value == nil || *item.Value != expected {
+				t.Fatalf("%s 的实际值: %v，应为 %q", item.Field, item.Value, expected)
+			}
+			seen++
+		case item.Value != nil:
+			t.Fatalf("%s 不应有实际值: %q", item.Field, *item.Value)
+		}
+	}
+	if seen != len(want) || len(evidence) != 6 {
+		t.Fatalf("证据: %+v", evidence)
+	}
+}

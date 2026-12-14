@@ -10,6 +10,8 @@ import (
 	"net/http"
 	"sync"
 	"time"
+
+	"github.com/cyberspacesec/gxx/utils/proto"
 )
 
 // Exchange 是一次请求与响应的记录。Cached 为 true 表示规则复用了本次扫描中已取得的
@@ -26,6 +28,10 @@ import (
 // BodyBytes，或正文达到引擎的读取上限、没有读到结尾。
 //
 // Latency 是从发出请求到正文关闭（或出错）的耗时，Cached 记录为 0。
+//
+// ResponseFields 是规则求值时 response 中由引擎计算、报文里没有的字段（图标哈希、TLS 信息与
+// JARM），与规则看到的值相同。规则请求的记录与 Cached 记录都带有它；入口跳转链各页的原始记录
+// 在构造规则响应之前生成，为 nil，规则使用这些页面时另有 Cached 记录。
 //
 // 记录中的切片与映射只读，多个记录可能共用同一份数据；回调需要保留时自行复制。
 type Exchange struct {
@@ -51,6 +57,27 @@ type Exchange struct {
 	Latency              time.Duration
 	Cached               bool
 	Err                  error
+	ResponseFields       *ResponseFields
+}
+
+// ResponseFields 是 CEL 中 response 变量由引擎计算的字段，含义见规则格式说明：IconHash 是
+// response.icon_hash（HTML 页面没有可用的图标时为 "0"，不计算图标的响应为空），其余是
+// response.tls_version、response.cipher_suite、response.ja3s 与 response.jarm。
+type ResponseFields struct {
+	IconHash    string `json:"icon_hash"`
+	TLSVersion  string `json:"tls_version,omitempty"`
+	CipherSuite string `json:"cipher_suite,omitempty"`
+	JA3S        string `json:"ja3s,omitempty"`
+	JARM        string `json:"jarm,omitempty"`
+}
+
+// responseFields 取规则响应对象 value 中由引擎计算的字段；value 不是规则响应时为 nil。
+func responseFields(value any) *ResponseFields {
+	resp, ok := value.(*proto.Response)
+	if !ok || resp == nil {
+		return nil
+	}
+	return &ResponseFields{IconHash: resp.IconHash, TLSVersion: resp.TlsVersion, CipherSuite: resp.CipherSuite, JA3S: resp.Ja3S, JARM: resp.Jarm}
 }
 
 // ExchangeLimits 限制交换记录的大小与数量。零值字段取默认值；MaxBody、MaxHeader
@@ -258,6 +285,7 @@ func (r *Recorder) Bind(resp *http.Response, value any) {
 		r.bound = make(map[any]*observedBody)
 	}
 	r.bound[value] = body
+	body.value = value
 }
 
 // Cached 报告规则复用了响应对象 value。kind、规则与子规则取自 ctx 的请求标注。
@@ -280,6 +308,7 @@ func (r *Recorder) Cached(ctx context.Context, value any, fallback Exchange) {
 		ex.Kind = RequestHTTP
 	}
 	ex.Cached, ex.Redirect, ex.Latency, ex.Err = true, false, 0, nil
+	ex.ResponseFields = responseFields(value)
 	r.emit(ex)
 }
 
@@ -323,6 +352,7 @@ type observedBody struct {
 	eof      bool
 	once     sync.Once
 	final    *Exchange // 由 owner.mu 保护
+	value    any       // 由本响应构造的规则响应对象（Bind），由 owner.mu 保护
 }
 
 func (b *observedBody) Read(p []byte) (int, error) {
@@ -351,6 +381,7 @@ func (b *observedBody) Close() error {
 		ex.BodyTruncated = !b.eof || int64(len(b.kept)) < b.read
 		b.kept = nil
 		b.owner.mu.Lock()
+		ex.ResponseFields = responseFields(b.value)
 		b.final = &ex
 		b.owner.mu.Unlock()
 		b.owner.emit(ex)

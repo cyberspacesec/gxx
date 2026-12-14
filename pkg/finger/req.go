@@ -309,8 +309,7 @@ func responseContentType(resp *http.Response) string {
 }
 
 // BuildPageResponseOwned 构造入口跳转链上一页的响应，接管独占正文。
-// pageURL 是该页的实际地址，用于解析页面资源；icon 为 false 时不下载图标
-// （跳转链的中间页只参与规则匹配）。
+// pageURL 是该页的实际地址，用于解析页面资源；icon 为 false 时不下载图标。
 func BuildPageResponseOwned(ctx context.Context, resp *http.Response, body []byte, client *network.HTTPClient, options network.OptionsRequest, pageURL string, icon bool) *proto.Response {
 	body = decodeHTMLBody(body, responseContentType(resp))
 	return buildProtoResponsePage(ctx, resp, body, 0, client, options, pageURL, icon)

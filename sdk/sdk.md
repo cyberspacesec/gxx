@@ -94,7 +94,7 @@ func main() {
 | `ValidateRule(content []byte, opts ValidateOptions) []Diagnostic` | 不发请求校验一条规则，结论与 `NewEngine` 加载一致 |
 | `InspectRule(content []byte, opts ValidateOptions) RuleInspection` | 不创建 Engine，校验一条规则并返回与 `RuleCatalog` 相同的元数据 |
 | `EvaluateExpression(ctx, in ExpressionInput) (ExpressionResult, error)` | 不发请求，在给定的请求、响应与变量上求值一个 CEL 表达式，环境与扫描相同 |
-| `SendRequest(ctx, req HTTPRequest, opts RequestOptions) (*HTTPResponse, error)` | 不需要 Engine 与规则，按规则请求的方式发送一次 HTTP / Raw 请求，提取标题、Server、证书、TLS 与图标哈希 |
+| `SendRequest(ctx, req HTTPRequest, opts RequestOptions) (*HTTPResponse, error)` | 不需要 Engine 与规则，用扫描的同一套逻辑发送一次 HTTP / Raw 请求（GET 页面与扫描入口相同），提取标题、Server、证书、TLS 与图标哈希，结果与规则看到的相同 |
 | `(*Engine).PoolStats() PoolStats` | 规则池统计快照 |
 | `(*Engine).IsClosed() bool` | 引擎是否已 Close |
 | `(*Engine).Close() error` | 释放所有资源（线程安全，可重复调用） |
@@ -297,6 +297,8 @@ type Service struct {
 
 证据位置为原字段的字节区间 `[Start, End)`，不是字符索引；`-1` 表示不存在位置或无法准确定位。`Field` 标识 `response.body`、`response.raw_header`、`response.headers.server` 等字段；`SnippetStart` 表示片段起点。UTF-8 内容直接返回，二进制片段使用 `base64`，高亮时先按 `Encoding` 解码。否定条件可返回 `Matched=false` 的缺失证据，不伪造正文位置。动态表达式或不支持定位的计算仍返回表达式与实际布尔结果。
 
+`Value` 是谓词读取的字段在这次求值时的实际值，不论谓词是否成立，用来查看不成立的原因：`response.status`、`response.icon_hash`、`response.content_type`、`response.latency`、`response.tls_version`、`response.cipher_suite`、`response.ja3s`、`response.jarm`、`response.url.*`、单个响应头（`response.headers["server"]`），以及 `request.method`、`request.url.*` 与单个请求头。例如 `response.icon_hash == "-1765442030"` 不成立时，`Value` 是页面实际的图标哈希（`"0"` 表示没有取到可用的图标：页面没有图标，或图标请求失败、超时；空串表示这个响应不计算图标）。正文类字段（`body`、`raw`、`raw_header`）没有 `Value`；超过 256 字节时截断。
+
 证据使用固定预算：每次表达式最多追踪 128 个布尔节点，成功子规则最多 64 条，每条最多 16 个证据，每个片段最多 256 个原始字节。超出节点或证据数量时设置 `EvidenceTruncated`，超出子规则数量设置 `DetailsTruncated`；片段无法覆盖完整匹配范围时设置证据的 `Truncated`。证据表达式文本最多 512 字节，完整子规则表达式仍可读取。公开输出最多 64 个普通文本或整数项，保留产品版本，单项最多 512 字节；执行变量保留完整值，不通过结果持有完整响应正文。
 
 `WithMatchDetails(false)` 适合无需详情的场景。正文读取默认 512 KiB（`WithBodyLimit` 设置）；favicon 按完整内容流式计算哈希，不采用正文上限。大小写处理、图标哈希算法和实例资源隔离保持相同语义。响应归一化与正则字符缓冲共用每目标的估算缓存预算（默认 8 MiB，`WithResponseCacheBudget` 设置）。
@@ -449,10 +451,21 @@ type Exchange struct {
     Latency              time.Duration
     Cached               bool        // 规则复用了本次扫描已有的响应
     Err                  error
+    ResponseFields       *ResponseFields // 规则求值时 response 中由引擎计算的字段，见下
+}
+
+type ResponseFields struct {
+    IconHash    string `json:"icon_hash"`    // response.icon_hash
+    TLSVersion  string `json:"tls_version,omitempty"`
+    CipherSuite string `json:"cipher_suite,omitempty"`
+    JA3S        string `json:"ja3s,omitempty"`
+    JARM        string `json:"jarm,omitempty"`
 }
 
 type ExchangeLimits struct{ MaxBody, MaxHeader, MaxExchanges int } // 零值取 64 KiB / 64 KiB / 10000
 ```
+
+`ResponseFields` 是规则在这个响应上求值时 `response` 中报文里没有、由引擎计算的字段，与规则看到的值相同：规则请求的记录与 `Cached` 记录都带有它。入口跳转链各页的原始记录在构造规则响应之前生成，为 `nil`；规则使用这些页面时另有 `Cached` 记录。`IconHash` 在 HTML 页面没有可用的图标时为 `"0"`，不计算图标的响应（非 HTML、30x、非根路径的规则请求、raw 请求）为空。
 
 `RequestBody` 是发出的请求正文：HTTP 请求（含 307 / 308 跳转后重发的正文）、Raw 报文的请求体、TCP / UDP 规则写入连接的数据（`data-type: hex` 时为解码后的字节）、TLS 探测的 ClientHello。`MaxBody` 分别限制请求正文与响应正文；正文超过上限时 `RequestBodyTruncated` 为 `true`，`MaxBody` 为负数时不复制正文，有正文的记录标记截断。
 
@@ -570,10 +583,11 @@ type RequestOptions struct {
     InsecureSkipVerify bool
     BodyLimit          int64         // 响应正文的读取上限，默认 512 KiB
     NetworkPolicy      NetworkPolicy
+    IconEvidenceData   int           // HTTPResponse.Icon.Data 保留图标原始字节的上限，0 不保留（同 WithIconEvidence）
 }
 
 type HTTPResponse struct {
-    URL           string      // 最终地址
+    URL           string      // 最终页面的地址
     StatusCode    int
     Status, Proto string      // "200 OK"、"HTTP/1.1"
     Header        http.Header
@@ -584,14 +598,27 @@ type HTTPResponse struct {
     Server        *ServerInfo
     Certs         []CertInfo
     TLS           *TLSInfo
-    IconHash      string      // HTML 页面图标的 mmh3，与 response.icon_hash 相同；没有可用的图标时为空（CEL 中为 "0"）
+    IconHash      string      // 与规则在该页面上看到的 response.icon_hash 相同；没有图标时为空（CEL 中 HTML 页面为 "0"）
     IconURL       string      // 计算 IconHash 的图标地址，可能在其他主机上；data URL 只保留媒体类型部分
-    Latency       time.Duration
+    Icon          *IconEvidence // 计算 IconHash 的图标的证据：地址、类型、字节数、SHA256、MMH3，Data 按 IconEvidenceData 保留
+    TechStack     *TechStack  // GET 页面：与扫描结果相同的技术栈
+    ICP           string      // GET 页面：与扫描结果相同的备案号
+    RedirectTo    string      // GET 页面：识别出的、指向其他资产而没有跟随的跳转地址
+    Redirects     []Redirect  // GET 页面：跳转链，与扫描结果的同名字段相同
+    Latency       time.Duration // 从发出请求到读完正文；GET 页面为跳转链各页请求的耗时之和
     Exchanges     []Exchange  // 本次的全部交换：第一条是发出的请求，其后是跳转、标题脚本与图标
 }
 ```
 
-`SendRequest` 的请求方式与规则请求相同：URL 模式带与 HTTP 规则相同的默认请求头（随机选定的桌面浏览器 User-Agent 等，同一次调用的跳转与图标请求用同一个）；Raw 模式与 `raw:` 规则相同，请求头按报文中的顺序发送，`Host` 与 `Content-Length` 由客户端按 URL 与请求体生成。代理、超时、证书校验与 `NetworkPolicy` 按 `RequestOptions`，没有限速。Raw 报文前的空行与缩进会去掉，只有请求行的报文也可以发送。URL 为空时返回 `ErrEmptyTarget`，不是 http / https 地址或 Raw 报文无法解析时返回 `ErrInvalidRequest`；请求被网络策略拒绝时可用 `errors.As` 取 `*DeniedError`。
+`SendRequest` 与扫描使用同一套请求与提取逻辑，得到的页面、标题、Server、证书与图标哈希与规则看到的相同：
+
+| 请求 | 与扫描中的哪一处相同 | 跳转 | 图标 |
+|---|---|---|---|
+| GET 且没有请求体 | 扫描入口（URL 即扫描目标） | `FollowRedirects` 为 `true` 时逐跳跟随：30x 总是跟随，Refresh、meta 与脚本跳转只在同一资产内跟随，结果是跳转链最后一页，即 `path: /` 的 GET 规则首先匹配的页面；为 `false` 时只取第一个响应，即 `follow_redirects: false` 的根路径规则看到的页面 | 每个 HTML 页面（30x 除外） |
+| 其他方法或带请求体 | HTTP 规则请求 | `FollowRedirects` 为 `true` 时只跟随 30x | 只有根路径 GET 的 HTML 响应 |
+| `Raw` 不为空 | `raw:` 规则 | 同上 | 不计算 |
+
+GET 请求的 `Header` 相当于扫描的 `WithCustomHeaders`。请求带与规则请求相同的默认请求头（随机选定的桌面浏览器 User-Agent 等，同一次调用的跳转与图标请求用同一个），`Header` 覆盖同名的值；Raw 模式的请求头按报文中的顺序发送，`Host` 与 `Content-Length` 由客户端按 URL 与请求体生成。代理、超时、证书校验与 `NetworkPolicy` 按 `RequestOptions`，没有限速。Raw 报文前的空行与缩进会去掉，只有请求行的报文也可以发送。URL 为空时返回 `ErrEmptyTarget`，不是 http / https 地址或 Raw 报文无法解析时返回 `ErrInvalidRequest`；请求被网络策略拒绝时可用 `errors.As` 取 `*DeniedError`。
 
 ### TechStack
 

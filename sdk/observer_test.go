@@ -315,3 +315,53 @@ func TestScanSharesUserAgent(t *testing.T) {
 		}
 	}
 }
+
+// 规则使用的记录带有 response 中由引擎计算的字段，与规则看到的值相同；入口的原始记录在构造
+// 规则响应之前生成，没有这些字段，规则复用入口页时另有 Cached 记录。
+func TestExchangeResponseFields(t *testing.T) {
+	icons := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "image/x-icon")
+		_, _ = w.Write([]byte("icon bytes"))
+	}))
+	defer icons.Close()
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/api" {
+			_, _ = w.Write([]byte(`{"ok":true}`))
+			return
+		}
+		_, _ = w.Write([]byte(`<html><head><link rel="icon" href="` + icons.URL + `/favicon.ico"></head></html>`))
+	}))
+	defer server.Close()
+	page, err := sdk.SendRequest(context.Background(), sdk.HTTPRequest{URL: server.URL, FollowRedirects: true}, sdk.RequestOptions{})
+	if err != nil || page.IconHash == "" {
+		t.Fatalf("%v %+v", err, page)
+	}
+	rule := "id: fields\ninfo:\n  name: fields\nrules:\n" +
+		"  r0:\n    request:\n      method: GET\n      path: /\n    expression: response.icon_hash == \"" + page.IconHash + "\"\n" +
+		"  r1:\n    request:\n      method: GET\n      path: /api\n    expression: response.icon_hash == \"\"\n" +
+		"expression: r0() && r1()\n"
+	e := newRuleEngine(t, map[string]string{"fields": rule})
+	var log exchangeLog
+	debug, err := e.DebugRule(context.Background(), server.URL, "fields", sdk.ScanObserver(log.observe, sdk.ExchangeLimits{}))
+	if err != nil || debug.Match == nil {
+		t.Fatalf("规则应命中: %v %+v", err, debug)
+	}
+	want := map[string]string{"r0": page.IconHash, "r1": ""}
+	for _, ex := range log.list {
+		switch {
+		case ex.Kind == sdk.RequestIcon:
+		case ex.SubRule == "":
+			if ex.ResponseFields != nil {
+				t.Fatalf("入口的原始记录: %+v", ex.ResponseFields)
+			}
+		default:
+			if ex.ResponseFields == nil || ex.ResponseFields.IconHash != want[ex.SubRule] {
+				t.Fatalf("%s 的记录: %+v", ex.SubRule, ex.ResponseFields)
+			}
+			delete(want, ex.SubRule)
+		}
+	}
+	if len(want) != 0 {
+		t.Fatalf("缺少子规则的记录: %v", want)
+	}
+}

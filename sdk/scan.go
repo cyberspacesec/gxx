@@ -153,6 +153,10 @@ func ScanEvaluationReport(dst *EvaluationReport) ScanOption {
 // Exchange 是一次请求与响应的记录，字段说明见 network.Exchange。
 type Exchange = network.Exchange
 
+// ResponseFields 是交换记录中规则求值时 response 由引擎计算的字段（response.icon_hash、
+// response.tls_version、response.cipher_suite、response.ja3s 与 response.jarm），见 network.ResponseFields。
+type ResponseFields = network.ResponseFields
+
 // ExchangeLimits 限制交换记录的大小与数量；零值字段取默认值（请求正文与响应正文各 64 KiB、
 // 请求头与响应头各 64 KiB、每次扫描 10000 条），MaxBody、MaxHeader 为负数时不复制。
 type ExchangeLimits = network.ExchangeLimits

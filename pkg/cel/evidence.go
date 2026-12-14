@@ -5,6 +5,7 @@ import (
 	"encoding/base64"
 	"fmt"
 	"regexp"
+	"strconv"
 	"strings"
 	"unicode"
 	"unicode/utf8"
@@ -38,6 +39,10 @@ type Evidence struct {
 	Snippet      string `json:"snippet,omitempty"`
 	Encoding     string `json:"encoding,omitempty"`
 	Truncated    bool   `json:"truncated,omitempty"`
+	// Value 是谓词读取的字段在本次求值时的实际值，不论谓词是否成立：状态码、图标哈希、
+	// Content-Type、TLS 信息、延迟、地址各部分、方法与单个请求头 / 响应头。正文类字段
+	// （body、raw、raw_header）与响应中没有的头为 nil；超过 256 字节时截断。
+	Value *string `json:"value,omitempty"`
 }
 
 // 只追踪布尔值，不保存 ref.Val 或响应体。每次求值独占固定大小的追踪区。
@@ -368,6 +373,10 @@ func (c *CustomLib) Evidence(variables map[string]any) ([]Evidence, bool) {
 		evidence := Evidence{Expression: node.text, Matched: matched, Start: -1, End: -1, SnippetStart: -1}
 		field, operation, literal := node.field, node.operation, node.literal
 		evidence.Field = field
+		if value, ok := evidenceValue(variables, field); ok {
+			value = clipEvidenceText(value, maxEvidenceSnippet)
+			evidence.Value = &value
+		}
 		if data, ok := evidenceField(variables, field); ok {
 			start, end := -1, -1
 			if matched && literal != nil {
@@ -496,6 +505,73 @@ func evidenceField(variables map[string]any, field string) ([]byte, bool) {
 		}
 	}
 	return nil, false
+}
+
+// evidenceValue 返回标量字段的实际值；正文类字段、未知字段与不存在的头返回 false。
+func evidenceValue(variables map[string]any, field string) (string, bool) {
+	if response, ok := variables["response"].(*proto.Response); ok && response != nil {
+		switch field {
+		case "response.status":
+			return strconv.Itoa(int(response.Status)), true
+		case "response.icon_hash":
+			return response.IconHash, true
+		case "response.content_type":
+			return response.ContentType, true
+		case "response.latency":
+			return strconv.FormatInt(response.Latency, 10), true
+		case "response.tls_version":
+			return response.TlsVersion, true
+		case "response.cipher_suite":
+			return response.CipherSuite, true
+		case "response.ja3s":
+			return response.Ja3S, true
+		case "response.jarm":
+			return response.Jarm, true
+		}
+		if key, ok := strings.CutPrefix(field, "response.headers."); ok {
+			value, found := response.Headers[key]
+			return value, found
+		}
+		if part, ok := strings.CutPrefix(field, "response.url."); ok {
+			return urlPart(response.Url, part)
+		}
+	}
+	if request, ok := variables["request"].(*proto.Request); ok && request != nil {
+		if field == "request.method" {
+			return request.Method, true
+		}
+		if key, ok := strings.CutPrefix(field, "request.headers."); ok {
+			value, found := request.Headers[key]
+			return value, found
+		}
+		if part, ok := strings.CutPrefix(field, "request.url."); ok {
+			return urlPart(request.Url, part)
+		}
+	}
+	return "", false
+}
+
+func urlPart(u *proto.UrlType, part string) (string, bool) {
+	if u == nil {
+		return "", false
+	}
+	switch part {
+	case "scheme":
+		return u.Scheme, true
+	case "domain":
+		return u.Domain, true
+	case "host":
+		return u.Host, true
+	case "port":
+		return u.Port, true
+	case "path":
+		return u.Path, true
+	case "query":
+		return u.Query, true
+	case "fragment":
+		return u.Fragment, true
+	}
+	return "", false
 }
 
 func setEvidenceSnippet(evidence *Evidence, data []byte, start, end int) {

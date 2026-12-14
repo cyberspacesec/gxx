@@ -7,6 +7,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -46,10 +47,10 @@ func requestServer(t *testing.T, tls bool) *httptest.Server {
 	return server
 }
 
-// URL 模式：跟随跳转得到最终页面，提取标题、Server 与图标哈希；交换记录的第一条是发出的请求。
+// GET 页面与扫描入口相同：跟随跳转得到最终页面，提取标题、Server 与图标哈希；交换记录的第一条是发出的请求。
 func TestSendRequestURLMode(t *testing.T) {
 	server := requestServer(t, false)
-	out, err := sdk.SendRequest(context.Background(), sdk.HTTPRequest{URL: server.URL + "/start", Method: "post", Header: map[string]string{"X-Test": "1"}, Body: "q=1", FollowRedirects: true}, sdk.RequestOptions{Timeout: 3 * time.Second})
+	out, err := sdk.SendRequest(context.Background(), sdk.HTTPRequest{URL: server.URL + "/start", Header: map[string]string{"X-Test": "1"}, FollowRedirects: true}, sdk.RequestOptions{Timeout: 3 * time.Second})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -59,6 +60,9 @@ func TestSendRequestURLMode(t *testing.T) {
 	if out.IconURL != server.URL+"/favicon.ico" {
 		t.Fatalf("IconURL = %q, want %q", out.IconURL, server.URL+"/favicon.ico")
 	}
+	if len(out.Redirects) != 1 || out.Redirects[0].Type != "http" || out.Redirects[0].Status != http.StatusFound || !out.Redirects[0].Followed || out.Redirects[0].To != server.URL+"/page" {
+		t.Fatalf("跳转链: %+v", out.Redirects)
+	}
 	if !strings.Contains(string(out.Body), "<title>欢迎页</title>") || out.BodyTruncated || len(out.HeaderOrder) == 0 || out.Latency <= 0 {
 		t.Fatalf("正文与响应头: %+v", out)
 	}
@@ -66,7 +70,7 @@ func TestSendRequestURLMode(t *testing.T) {
 		t.Fatalf("交换记录: %+v", out.Exchanges)
 	}
 	first := out.Exchanges[0]
-	if first.Method != http.MethodPost || !strings.HasSuffix(first.URL, "/start") || string(first.RequestBody) != "q=1" || first.RequestHeader.Get("X-Test") != "1" || first.StatusCode != http.StatusFound {
+	if first.Method != http.MethodGet || !strings.HasSuffix(first.URL, "/start") || first.RequestHeader.Get("X-Test") != "1" || first.StatusCode != http.StatusFound {
 		t.Fatalf("第一条应是发出的请求: %+v", first)
 	}
 	if icon := out.Exchanges[len(out.Exchanges)-1]; icon.Kind != sdk.RequestIcon {
@@ -92,6 +96,11 @@ func TestSendRequestURLMode(t *testing.T) {
 			t.Fatalf("%s %s 的 User-Agent: %q", ex.Method, ex.URL, got)
 		}
 	}
+	// 不跟随跳转：只取第一个响应（30x 不计算图标）。
+	single, err := sdk.SendRequest(context.Background(), sdk.HTTPRequest{URL: server.URL + "/start"}, sdk.RequestOptions{Timeout: 3 * time.Second})
+	if err != nil || single.StatusCode != http.StatusFound || !strings.HasSuffix(single.URL, "/start") || single.IconHash != "" || len(single.Redirects) != 0 || len(single.Exchanges) != 1 {
+		t.Fatalf("不跟随跳转: %v %+v", err, single)
+	}
 	// 没有可用的图标时为空，而不是 CEL 中表示没有图标的 "0"。
 	noIcon := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" {
@@ -105,6 +114,97 @@ func TestSendRequestURLMode(t *testing.T) {
 	plain, err := sdk.SendRequest(context.Background(), sdk.HTTPRequest{URL: noIcon.URL}, sdk.RequestOptions{})
 	if err != nil || plain.IconHash != "" {
 		t.Fatalf("没有图标: %q %v", plain.IconHash, err)
+	}
+}
+
+// 其他方法或带请求体时与 HTTP 规则请求相同：只跟随 30x；图标只为根路径 GET 的 HTML 响应计算。
+func TestSendRequestRuleRequest(t *testing.T) {
+	server := requestServer(t, false)
+	out, err := sdk.SendRequest(context.Background(), sdk.HTTPRequest{URL: server.URL + "/start", Method: "post", Header: map[string]string{"X-Test": "1"}, Body: "q=1", FollowRedirects: true}, sdk.RequestOptions{Timeout: 3 * time.Second})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if out.StatusCode != 200 || !strings.HasSuffix(out.URL, "/page") || out.Title != "欢迎页" || out.IconHash != "" || len(out.Redirects) != 0 || out.Latency <= 0 {
+		t.Fatalf("%+v", out)
+	}
+	first := out.Exchanges[0]
+	if first.Method != http.MethodPost || !strings.HasSuffix(first.URL, "/start") || string(first.RequestBody) != "q=1" || first.RequestHeader.Get("X-Test") != "1" || first.StatusCode != http.StatusFound {
+		t.Fatalf("第一条应是发出的请求: %+v", first)
+	}
+	for _, ex := range out.Exchanges {
+		if ex.Kind == sdk.RequestIcon {
+			t.Fatalf("规则请求不是根路径 GET，不应请求图标: %+v", ex)
+		}
+	}
+}
+
+// 请求测试与扫描看到同一个页面：只对 IE 执行的脚本跳转不跟随；无条件的脚本跳转跟随，
+// 跳转前后两页各有自己的图标，规则在哪一页求值就是哪一页的 response.icon_hash。
+func TestSendRequestMatchesScan(t *testing.T) {
+	iconServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "image/x-icon")
+		_, _ = w.Write([]byte("icon:" + r.URL.Path))
+	}))
+	defer iconServer.Close()
+	site := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/html")
+		switch r.URL.Path {
+		case "/ie":
+			fmt.Fprintf(w, `<html><head><title>邮箱</title><link rel="icon" href="%s/mail.ico"></head><body><script>if (isIE || isIE11) { window.location.href = 'browser.html' }</script></body></html>`, iconServer.URL)
+		case "/browser.html":
+			w.Header().Set("Content-Type", "application/json")
+			_, _ = w.Write([]byte(`{"code":"404"}`))
+		case "/shell":
+			fmt.Fprintf(w, `<html><head><title>跳转中</title><link rel="icon" href="%s/shell.ico"></head><body><script>window.location.href = '/login'</script></body></html>`, iconServer.URL)
+		case "/login":
+			fmt.Fprintf(w, `<html><head><title>登录</title><link rel="icon" href="%s/login.ico"></head><body>login</body></html>`, iconServer.URL)
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer site.Close()
+	send := func(path string, follow bool) *sdk.HTTPResponse {
+		t.Helper()
+		out, err := sdk.SendRequest(context.Background(), sdk.HTTPRequest{URL: site.URL + path, FollowRedirects: follow}, sdk.RequestOptions{Timeout: 3 * time.Second})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return out
+	}
+	ie := send("/ie", true)
+	if !strings.HasSuffix(ie.URL, "/ie") || ie.Title != "邮箱" || ie.IconHash == "" || len(ie.Redirects) != 0 {
+		t.Fatalf("只对 IE 的跳转不应跟随: %+v", ie)
+	}
+	shell, login := send("/shell", false), send("/shell", true)
+	if !strings.HasSuffix(shell.URL, "/shell") || shell.Title != "跳转中" || shell.IconHash == "" {
+		t.Fatalf("不跟随时是跳转壳本身: %+v", shell)
+	}
+	if !strings.HasSuffix(login.URL, "/login") || login.Title != "登录" || login.IconHash == "" || login.IconHash == shell.IconHash ||
+		len(login.Redirects) != 1 || login.Redirects[0].Type != "javascript" || !login.Redirects[0].Followed {
+		t.Fatalf("跟随时是脚本跳转后的页面: %+v", login)
+	}
+
+	// 规则看到的 response.icon_hash 与请求测试显示的相同。
+	rule := func(id, follow, expr string) string {
+		return "id: " + id + "\ninfo:\n  name: " + id + "\n  author: test\nrules:\n  r0:\n    request:\n      method: GET\n      path: /\n" + follow + "    expression: " + expr + "\nexpression: r0()\n"
+	}
+	rules := map[string]string{
+		"ie":          rule("ie", "", `response.icon_hash == "`+ie.IconHash+`"`),
+		"login":       rule("login", "", `response.icon_hash == "`+login.IconHash+`" && response.body.bcontains(b"login")`),
+		"shell":       rule("shell", "", `response.icon_hash == "`+shell.IconHash+`" && response.body.bcontains(b"/login")`),
+		"shell-first": rule("shell-first", "      follow_redirects: false\n", `response.icon_hash == "`+shell.IconHash+`"`),
+	}
+	e := newRuleEngine(t, rules)
+	for target, want := range map[string][]string{"/ie": {"ie"}, "/shell": {"login", "shell", "shell-first"}} {
+		result, err := e.Scan(context.Background(), site.URL+target)
+		if err != nil {
+			t.Fatal(err)
+		}
+		got := resultIDs(result)
+		slices.Sort(got)
+		if !slices.Equal(got, want) {
+			t.Fatalf("%s: 命中 %v，应为 %v", target, got, want)
+		}
 	}
 }
 
@@ -171,5 +271,39 @@ func TestSendRequestErrors(t *testing.T) {
 	cancel()
 	if _, err := sdk.SendRequest(ctx, sdk.HTTPRequest{URL: server.URL}, sdk.RequestOptions{}); !errors.Is(err, context.Canceled) {
 		t.Fatalf("取消: %v", err)
+	}
+}
+
+// GET 页面带有与扫描结果相同的图标证据、技术栈与备案号；IconEvidenceData 控制保留的图标原始字节。
+func TestSendRequestPageDetails(t *testing.T) {
+	icon := []byte{0, 0, 1, 0, 1, 0, 16, 16, 0, 0, 1, 0, 32, 0, 'g', 'x', 'x'}
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/favicon.ico" {
+			w.Header().Set("Content-Type", "image/x-icon")
+			_, _ = w.Write(icon)
+			return
+		}
+		w.Header().Set("Server", "nginx/1.25.3")
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		_, _ = w.Write([]byte(`<html><head><title>备案页</title></head><body>京ICP备12345678号-1</body></html>`))
+	}))
+	defer server.Close()
+	out, err := sdk.SendRequest(context.Background(), sdk.HTTPRequest{URL: server.URL, FollowRedirects: true}, sdk.RequestOptions{Timeout: 3 * time.Second, IconEvidenceData: 1024})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if out.ICP != "京ICP备12345678号-1" || out.TechStack == nil || !slices.ContainsFunc(out.TechStack.WebServers, func(name string) bool { return strings.HasPrefix(name, "Nginx") }) {
+		t.Fatalf("备案号与技术栈: icp=%q tech=%+v", out.ICP, out.TechStack)
+	}
+	if out.Icon == nil || out.Icon.MMH3 != out.IconHash || out.Icon.URL != server.URL+"/favicon.ico" || out.Icon.Bytes != int64(len(icon)) || string(out.Icon.Data) != string(icon) || out.Icon.SHA256 == "" {
+		t.Fatalf("图标证据: %+v", out.Icon)
+	}
+	// 不保留原始字节时只有摘要。
+	plain, err := sdk.SendRequest(context.Background(), sdk.HTTPRequest{URL: server.URL}, sdk.RequestOptions{Timeout: 3 * time.Second})
+	if err != nil || plain.Icon == nil || plain.Icon.Data != nil || plain.Icon.MMH3 != out.IconHash {
+		t.Fatalf("%v %+v", err, plain.Icon)
+	}
+	if _, err := sdk.SendRequest(context.Background(), sdk.HTTPRequest{URL: server.URL}, sdk.RequestOptions{IconEvidenceData: -1}); !errors.Is(err, sdk.ErrInvalidRequest) {
+		t.Fatalf("负数上限: %v", err)
 	}
 }

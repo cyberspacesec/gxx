@@ -25,7 +25,7 @@ const maxNavigationHops = 5
 // 网络策略的 Redirect 可以阻止跟随任意一跳；
 // Refresh、meta refresh 与跳转壳里的脚本跳转是静态识别出来的，只在当前页所在的
 // 资产（协议、主机、端口）内跟随，指向其他资产时停止并记为 RedirectTo。
-// 标题、技术栈、备案与图标取自链上最后一页。
+// 标题、技术栈、备案取自链上最后一页；图标为链上每一个 HTML 页面分别计算。
 func (r *Runner) getBaseInfo(ctx context.Context, target string, timeout time.Duration) (*BaseInfoResponse, error) {
 	if timeout <= 0 {
 		timeout = 5 * time.Second
@@ -38,19 +38,28 @@ func (r *Runner) getBaseInfo(ctx context.Context, target string, timeout time.Du
 	if err != nil || base.pages == nil {
 		return base, err
 	}
+	if err := describeLastPage(ctx, navCtx, r.httpClient, base, resourceOptions); err != nil {
+		return nil, err
+	}
+	last := base.pages[len(base.pages)-1]
+	lastURL, _ := url.Parse(last.url)
+	base.Resources = r.fetchResources(ctx, last.url, optionsFor(base.origin, lastURL, resourceOptions))
+	return base, nil
+}
 
-	// 最后一页是识别结果所描述的页面。
+// describeLastPage 填写最后一页（识别结果所描述的页面）的地址、状态码、正文、标题、证书、Server、
+// 备案号与技术栈。扫描入口与 FetchEntry 共用，两者对同一页面提取的信息相同。
+func describeLastPage(ctx, navCtx context.Context, client *network.HTTPClient, base *BaseInfoResponse, options network.OptionsRequest) error {
 	last := base.pages[len(base.pages)-1]
 	final := pageResponse(last)
 	base.FinalURL = last.url
 	base.StatusCode = last.status
 	base.BodyBytes = last.body
-	base.Title = finger.GetTitleFromBody(navCtx, last.url, final, last.body, r.httpClient, optionsFor(base.origin, final.Request.URL, resourceOptions))
+	base.Title = finger.GetTitleFromBody(navCtx, last.url, final, last.body, client, optionsFor(base.origin, final.Request.URL, options))
 	if err := ctx.Err(); err != nil {
-		return nil, err
+		return err
 	}
 	base.Certs = finger.GetCertInfos(base.Response)
-	base.Resources = r.fetchResources(ctx, last.url, optionsFor(base.origin, final.Request.URL, resourceOptions))
 	base.Server = finger.GetServerInfoFromResponse(final)
 	base.ICP = finger.ExtractICPRecordFromBody(last.body)
 	if wapp, err := wappalyzer.NewWappalyzer(); err == nil {
@@ -58,13 +67,55 @@ func (r *Runner) getBaseInfo(ctx context.Context, target string, timeout time.Du
 			base.Wappalyzer = data
 		}
 	}
+	return nil
+}
+
+// FetchEntry 按扫描入口的方式请求 target，返回的页面与扫描时规则看到的相同：
+// follow 为 true 时逐跳跟随（30x 总是跟随，Refresh、meta 与脚本跳转只在同一资产内跟随），
+// 结果描述跳转链的最后一页，即 path 为 / 的 GET 规则首先匹配的页面；follow 为 false 时
+// 只取第一个响应，即 follow_redirects: false 的根路径规则看到的页面。
+// 标题、Server、证书、备案号、技术栈与图标的提取方式与扫描相同（不读取附属资源，不计算 JARM）；options.Timeout 是每一跳的超时，整条链
+// 另以两倍超时为总预算。
+func FetchEntry(ctx context.Context, client *network.HTTPClient, target string, options network.OptionsRequest, follow bool) (*BaseInfoResponse, error) {
+	timeout := options.Timeout
+	if timeout <= 0 {
+		timeout = 5 * time.Second
+		options.Timeout = timeout
+	}
+	// 与扫描入口的资源选项相同：标题脚本等页面资源跟随 30x；各跳由 walkEntry 单独请求。
+	options.FollowRedirects = true
+	navCtx, cancel := context.WithTimeout(ctx, 2*timeout)
+	defer cancel()
+	base, err := walkEntry(ctx, navCtx, client, logger.FromContext(ctx), target, options, entryOptions{single: !follow})
+	if err != nil {
+		return nil, err
+	}
+	if err := describeLastPage(ctx, navCtx, client, base, options); err != nil {
+		return nil, err
+	}
 	return base, nil
+}
+
+// IconHash 返回最后一页的 response.icon_hash：HTML 页面没有可用的图标时为 "0"，
+// 不是 HTML 页面或是 30x 响应时为空。
+func (b *BaseInfoResponse) IconHash() string {
+	if b == nil || len(b.pages) == 0 || b.pages[len(b.pages)-1].response == nil {
+		return ""
+	}
+	return b.pages[len(b.pages)-1].response.IconHash
+}
+
+// BodyTruncated 报告最后一页的正文是否超过读取上限被截断。
+func (b *BaseInfoResponse) BodyTruncated() bool {
+	return b != nil && len(b.pages) > 0 && b.pages[len(b.pages)-1].truncated
 }
 
 // entryOptions 是入口跳转链的附加采集。
 type entryOptions struct {
 	// jarm 为 true 时，最后一页是 HTTPS 页面则计算其所在主机端口的 JARM 指纹。
 	jarm bool
+	// single 为 true 时只取第一个响应，不跟随任何跳转。
+	single bool
 }
 
 // walkEntry 请求入口并逐跳跟随，返回链上各页及其规则可见的响应。
@@ -99,6 +150,9 @@ func walkEntry(ctx, navCtx context.Context, client *network.HTTPClient, log logg
 		pageURL := resp.Request.URL
 		base.pages = append(base.pages, &scanPage{url: current, status: int32(resp.StatusCode), header: resp.Header, body: data, request: finger.BuildProtoRequest(resp, http.MethodGet, "", "/"), source: resp, truncated: truncated})
 		base.Response = resp
+		if extra.single {
+			break
+		}
 
 		next, kind := nextHop(pageURL, resp, data)
 		if next == nil {
@@ -138,7 +192,8 @@ func walkEntry(ctx, navCtx context.Context, client *network.HTTPClient, log logg
 		return nil, err
 	}
 
-	// 中间页只参与规则匹配，图标只为最后一页提取。
+	// 链上每一页都参与根路径规则的匹配，图标为每一个 HTML 页面分别计算（30x 响应不计算），
+	// 规则在哪一页上求值，response.icon_hash 就是哪一页的图标。证据只为最后一页记录。
 	last := base.pages[len(base.pages)-1]
 	base.HeaderOrder = network.ResponseHeaderOrder(last.source)
 	if info, ok := network.ResponseTLS(last.source); ok {
@@ -164,7 +219,7 @@ func walkEntry(ctx, navCtx context.Context, client *network.HTTPClient, log logg
 		if page == last && options.IconEvidence {
 			pageCtx, iconEvidence = finger.WithIconEvidenceSlot(ctx)
 		}
-		page.response = finger.BuildPageResponseOwned(pageCtx, pageResponse(page), page.body, client, optionsFor(origin, pageURL, options), page.url, page == last)
+		page.response = finger.BuildPageResponseOwned(pageCtx, pageResponse(page), page.body, client, optionsFor(origin, pageURL, options), page.url, true)
 		if iconEvidence != nil {
 			base.Icon = iconEvidence()
 		}
