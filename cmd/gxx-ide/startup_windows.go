@@ -63,6 +63,9 @@ func prepareWebView() {
 	failStartupNoElevation(unwritableMessage(problems))
 }
 
+// failStartupNoElevation 与 failStartup 相同，但不提供以管理员身份重新启动：用于提权解决不了的错误。
+func failStartupNoElevation(msg string) { fail(msg, false) }
+
 // mediumIntegrityRID 是中完整性级别：普通方式打开程序时的级别。
 const mediumIntegrityRID = 0x2000
 

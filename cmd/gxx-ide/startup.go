@@ -172,9 +172,6 @@ func lastLogLine(marker string) string {
 // 可选择以管理员身份重新启动。
 func failStartup(msg string) { fail(msg, true) }
 
-// failStartupNoElevation 与 failStartup 相同，但不提供以管理员身份重新启动：用于提权解决不了的错误。
-func failStartupNoElevation(msg string) { fail(msg, false) }
-
 func fail(msg string, offerElevation bool) {
 	if uiReady.Load() {
 		writeLogLine("运行出错: " + msg)
