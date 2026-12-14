@@ -251,9 +251,13 @@ func resolveRedirect(page, base *url.URL, raw string) *url.URL {
 // location.assign() 调用；location 可以挂在 window、self、top、parent、document、
 // globalThis 上。目标必须是字符串字面量；字面量之后用 + 拼接时，只有字面量已含
 // 查询串（路径完整，拼接的是时间戳一类参数值）才采用。
+//
+// 位于条件分支里的跳转不采用（见 redirectContext）：单页应用的入口页常写
+// if (isIE) { location.href = 'browser.html' }，浏览器只在条件成立时才跳转。
 func scriptRedirects(source string) []string {
 	var targets []string
 	s := scriptScanner{src: source}
+	var flow redirectContext
 	var chain []string // 当前以 . 连接的标识符链
 	previous := scriptToken{}
 	for {
@@ -261,6 +265,7 @@ func scriptRedirects(source string) []string {
 		if tok.kind == scriptEOF {
 			return targets
 		}
+		flow.observe(tok)
 		if tok.kind != scriptIdent {
 			chain = chain[:0]
 			previous = tok
@@ -296,14 +301,14 @@ func scriptRedirects(source string) []string {
 		switch {
 		case !call && next.kind == scriptPunct && next.text == "=":
 			if peek := s.next(); peek.kind == scriptString {
-				if target, ok := literalTarget(&s, peek); ok {
+				if target, ok := literalTarget(&s, peek); ok && !flow.conditional() {
 					targets = append(targets, target)
 				}
 				continue
 			}
 		case call && next.kind == scriptPunct && next.text == "(":
 			if peek := s.next(); peek.kind == scriptString {
-				if target, ok := literalTarget(&s, peek); ok {
+				if target, ok := literalTarget(&s, peek); ok && !flow.conditional() {
 					targets = append(targets, target)
 				}
 				continue
@@ -311,6 +316,90 @@ func scriptRedirects(source string) []string {
 		}
 		s.reset(mark)
 	}
+}
+
+// redirectContext 跟踪跳转语句所在的控制流，判断它是否有条件：位于 if、else、switch、
+// 循环或 catch 的分支中（含不带花括号的分支语句），或与 &&、||、? 处于同一条语句。
+// 函数体（onload、setTimeout 的回调）不算条件分支。语句以分号、花括号或换行（自动
+// 插入分号）结束；只用于识别跳转，不追求完整的语法分析，拿不准时按有条件处理。
+type redirectContext struct {
+	frames      []bool // 每层花括号是否位于条件分支中
+	awaitHeader bool   // 刚读到 if、while 等关键字，下一个记号应是条件的左括号
+	header      int    // 条件括号的嵌套深度；0 表示不在条件中
+	pending     bool   // 条件或 else、do 刚结束，下一条语句或代码块是分支
+	statement   bool   // 当前语句有条件
+	parens      int    // 普通括号的嵌套深度，括号内的换行不结束语句
+}
+
+func (c *redirectContext) observe(tok scriptToken) {
+	if tok.newline && c.parens == 0 && c.header == 0 {
+		c.statement = false
+	}
+	if c.awaitHeader {
+		c.awaitHeader = false
+		if tok.kind == scriptPunct && tok.text == "(" {
+			c.header = 1
+			return
+		}
+	}
+	if c.header > 0 {
+		switch {
+		case tok.kind == scriptPunct && tok.text == "(":
+			c.header++
+		case tok.kind == scriptPunct && tok.text == ")":
+			if c.header--; c.header == 0 {
+				c.pending = true
+			}
+		}
+		return
+	}
+	if c.pending {
+		c.pending = false
+		if tok.kind == scriptPunct && tok.text == "{" {
+			c.frames = append(c.frames, true)
+			c.statement = false
+			return
+		}
+		c.statement = true
+	}
+	switch tok.kind {
+	case scriptIdent:
+		switch tok.text {
+		case "if", "while", "for", "switch", "catch", "with":
+			c.awaitHeader = true
+		case "else", "do":
+			c.pending = true
+		}
+	case scriptPunct:
+		switch tok.text {
+		case "{":
+			c.frames = append(c.frames, c.inBranch() || c.statement)
+			c.statement = false
+		case "}":
+			if n := len(c.frames); n > 0 {
+				c.frames = c.frames[:n-1]
+			}
+			c.statement = false
+		case ";":
+			c.statement = false
+		case "(":
+			c.parens++
+		case ")":
+			c.parens = max(c.parens-1, 0)
+		case "&", "|", "?":
+			c.statement = true
+		}
+	}
+}
+
+func (c *redirectContext) inBranch() bool {
+	n := len(c.frames)
+	return n > 0 && c.frames[n-1]
+}
+
+// conditional 判断当前位置的语句是否有条件执行。
+func (c *redirectContext) conditional() bool {
+	return c.statement || c.pending || c.inBranch()
 }
 
 // locationChain 判断标识符链是否指向页面地址；call 表示链以 replace / assign 结尾。
@@ -365,14 +454,16 @@ type scriptToken struct {
 	kind    int
 	text    string
 	dynamic bool // 模板字符串含 ${} 插值
+	newline bool // 记号前有换行（用于判断自动插入分号的语句边界）
 }
 
 // scriptScanner 是只为识别跳转语句服务的最小 JavaScript 词法扫描器：
 // 区分标识符、字符串、注释、正则字面量与标点，使字符串和注释里的"代码"不会被误认。
 type scriptScanner struct {
-	src  string
-	pos  int
-	last scriptToken
+	src     string
+	pos     int
+	last    scriptToken
+	newline bool // 本次扫描跳过的空白或注释中有换行
 }
 
 type scriptMark struct {
@@ -384,7 +475,9 @@ func (s *scriptScanner) mark() scriptMark      { return scriptMark{s.pos, s.last
 func (s *scriptScanner) reset(mark scriptMark) { s.pos, s.last = mark.pos, mark.last }
 
 func (s *scriptScanner) next() scriptToken {
+	s.newline = false
 	tok := s.scan()
+	tok.newline = s.newline
 	s.last = tok
 	return tok
 }
@@ -395,6 +488,9 @@ func (s *scriptScanner) scan() scriptToken {
 		rest := s.src[s.pos:]
 		switch {
 		case c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == '\f' || c == '\v':
+			if c == '\n' || c == '\r' {
+				s.newline = true
+			}
 			s.pos++
 		case strings.HasPrefix(rest, "//"), strings.HasPrefix(rest, "<!--"), strings.HasPrefix(rest, "-->"):
 			// HTML 注释标记在脚本中等同于单行注释。
@@ -406,10 +502,12 @@ func (s *scriptScanner) scan() scriptToken {
 		case strings.HasPrefix(rest, "/*"):
 			end := strings.Index(rest[2:], "*/")
 			if end < 0 {
-				s.pos = len(s.src)
-			} else {
-				s.pos += end + 4
+				end = len(rest) - 2
 			}
+			if strings.ContainsAny(rest[:2+end], "\r\n") {
+				s.newline = true
+			}
+			s.pos = min(s.pos+end+4, len(s.src))
 		case c == '"' || c == '\'' || c == '`':
 			return s.scanString(c)
 		case c == '/' && s.regexAllowed():

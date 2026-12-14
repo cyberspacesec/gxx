@@ -48,6 +48,12 @@ func TestClientRedirectFollowsUnambiguousShells(t *testing.T) {
 		{"查询路由（ThinkPHP）", `<script>window.location="index.php?s=/Home/Index"</script>`, "http://a.test/app/index.php?s=/Home/Index", RedirectJavaScript},
 		{"跨资产目标也返回，由调用方决定不跟随", `<script>location.href="https://sso.other.test/login"</script>`, "https://sso.other.test/login", RedirectJavaScript},
 		{"少量提示文字", `<p>正在跳转，请稍候...</p><script>location.href="/go"</script><a href="/go">点击这里</a>`, "http://a.test/go", RedirectJavaScript},
+		{"条件分支之后的无条件跳转", "<script>if (isIE) { location.href = '/ie' }\nlocation.href = '/main'</script>", "http://a.test/main", RedirectJavaScript},
+		{"上一行的 && 不影响下一行（省略分号）", "<script>var ok = a && b\nlocation.href = '/next'</script>", "http://a.test/next", RedirectJavaScript},
+		{"多行条件结束后的跳转", "<script>if (a &&\n  b) { init() }\nlocation.href = '/y'</script>", "http://a.test/y", RedirectJavaScript},
+		{"setTimeout 回调", `<script>setTimeout(function () { location.replace('/home') }, 0)</script>`, "http://a.test/home", RedirectJavaScript},
+		{"立即执行的函数", `<script>!(function () { window.location.href = '/portal/' })()</script>`, "http://a.test/portal/", RedirectJavaScript},
+		{"箭头函数回调", `<script>window.addEventListener('load', () => { location.href = '/ready' })</script>`, "http://a.test/ready", RedirectJavaScript},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -95,6 +101,16 @@ func TestClientRedirectRejectsAmbiguousOrUnsafe(t *testing.T) {
 		{"location.reload", `<script>location.reload()</script>`},
 		{"无法解析的地址", `<script>location.href="http://[bad"</script>`},
 		{"正则字面量里的引号", `<script>var re = /location.href="\/x"/; go(re);</script>`},
+		// 华为云企业邮箱的入口页：只有 IE 才跳到升级提示页，其他浏览器停在登录页。
+		{"只对 IE 跳转", "<div id=\"app\"></div><script>// 判断用户浏览器类型\n      const userAgent = window.navigator.userAgent\n      const isIE = userAgent.indexOf('compatible') > -1 && userAgent.indexOf('MSIE') > -1\n      const isIE11 = userAgent.indexOf('Trident') > -1 && userAgent.indexOf('rv:11.0') > -1\n      if (isIE || isIE11) {\n        window.location.href = 'browser.html'\n      }\n</script>"},
+		{"不带花括号的分支", `<script>if (isMobile) location.href = '/m/';</script>`},
+		{"else 分支", `<script>if (ok) { run() } else location.replace('/login')</script>`},
+		{"&& 短路", `<script>isIE && (location.href = '/ie.html')</script>`},
+		{"三元表达式", `<script>isOld ? location.href = '/old' : run()</script>`},
+		{"循环体", `<script>for (var i = 0; i < n; i++) { location.href = '/x' }</script>`},
+		{"catch 分支", `<script>try { init() } catch (e) { location.href = '/error' }</script>`},
+		{"switch 分支", `<script>switch (lang) { case 'en': location.href = '/en'; break }</script>`},
+		{"分支里的回调", `<script>if (old) { setTimeout(function () { location.href = '/upgrade' }, 0) }</script>`},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
