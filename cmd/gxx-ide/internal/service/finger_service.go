@@ -82,8 +82,10 @@ func (s *FingerService) Run(ctx context.Context, in *model.RunFingerprintInput) 
 
 	// 回调在发出请求的协程中串行执行，无需加锁。
 	var exchanges []model.Exchange
+	digests := make(map[int]string)
 	observer := sdk.ScanObserver(func(ex sdk.Exchange) {
 		exchanges = append(exchanges, convertExchange(ex))
+		digests[ex.Sequence] = ex.BodySHA256
 	}, sdk.ExchangeLimits{MaxExchanges: maxRunExchanges})
 
 	debug, err := engine.DebugRule(ctx, target, rule.Info.ID, observer)
@@ -132,12 +134,48 @@ func (s *FingerService) Run(ctx context.Context, in *model.RunFingerprintInput) 
 			// 记录数达到上限后观察者不再收到新记录，子规则自己的记录仍然保留。
 			if !slices.ContainsFunc(out.Exchanges, func(known model.Exchange) bool { return known.Sequence == ex.Sequence }) {
 				out.Exchanges = append(out.Exchanges, convertExchange(ex))
+				digests[ex.Sequence] = ex.BodySHA256
 			}
 		}
 		out.SubRules = append(out.SubRules, item)
 	}
 	slices.SortFunc(out.Exchanges, func(a, b model.Exchange) int { return a.Sequence - b.Sequence })
+	fillEntryResponseFields(out.Exchanges, digests)
 	return out, nil
+}
+
+// fillEntryResponseFields 为入口跳转链各页的原始记录补上规则看到的 response 字段：这些记录在构造
+// 规则响应之前生成，没有 ResponseFields；规则复用同一页面时的 Cached 记录有。按地址、状态码与正文
+// 摘要找到同一页面的记录，取值一致时补上，使 CEL 调试选中任一记录都与规则看到的相同。
+func fillEntryResponseFields(exchanges []model.Exchange, digests map[int]string) {
+	type page struct {
+		url    string
+		status int
+		digest string
+	}
+	known := make(map[page]*model.ResponseFields)
+	conflict := make(map[page]bool)
+	for _, ex := range exchanges {
+		if ex.ResponseFields == nil || digests[ex.Sequence] == "" {
+			continue
+		}
+		key := page{ex.URL, ex.StatusCode, digests[ex.Sequence]}
+		if prev, ok := known[key]; ok && *prev != *ex.ResponseFields {
+			conflict[key] = true
+		}
+		known[key] = ex.ResponseFields
+	}
+	for i := range exchanges {
+		ex := &exchanges[i]
+		if ex.ResponseFields != nil || ex.Kind != string(sdk.RequestHTTP) || digests[ex.Sequence] == "" {
+			continue
+		}
+		key := page{ex.URL, ex.StatusCode, digests[ex.Sequence]}
+		if fields, ok := known[key]; ok && !conflict[key] {
+			copied := *fields
+			ex.ResponseFields = &copied
+		}
+	}
 }
 
 func convertFailure(failure sdk.EvaluationFailure) model.Failure {
@@ -164,6 +202,9 @@ func convertExchange(ex sdk.Exchange) model.Exchange {
 	}
 	if len(ex.ResponseBody) > 0 && !isText(ex.ResponseBody) {
 		out.ResponseBodyBase64 = base64.StdEncoding.EncodeToString(ex.ResponseBody)
+	}
+	if fields := ex.ResponseFields; fields != nil {
+		out.ResponseFields = &model.ResponseFields{IconHash: fields.IconHash, TLSVersion: fields.TLSVersion, CipherSuite: fields.CipherSuite, JA3S: fields.JA3S, JARM: fields.JARM}
 	}
 	switch ex.Kind {
 	case sdk.RequestTCP, sdk.RequestUDP, sdk.RequestTLS:

@@ -62,7 +62,18 @@ type CertSummary struct {
 	CRLDistributionPoints []string `json:"crlDistributionPoints,omitempty"`
 }
 
-// SendRequestOutput 是 SendRequest 的响应。
+// Redirect 是跳转链上的一跳（sdk.Redirect）：Type 为 http（30x）、refresh（Refresh 头或 meta）或
+// javascript；Followed 为 false 表示页面里识别出的跳转指向其他资产，没有访问。
+type Redirect struct {
+	Type     string `json:"type" example:"http" enums:"http,refresh,javascript"`
+	Status   int32  `json:"status,omitempty"`
+	From     string `json:"from"`
+	To       string `json:"to"`
+	Followed bool   `json:"followed"`
+}
+
+// SendRequestOutput 是 SendRequest 的响应，描述最终的页面。GET 页面与扫描入口相同：Redirects 是
+// 跳转链，RedirectTo 是指向其他资产而没有跟随的跳转地址。
 type SendRequestOutput struct {
 	Status       int               `json:"status" example:"200"`
 	StatusText   string            `json:"statusText" example:"200 OK"`
@@ -78,7 +89,42 @@ type SendRequestOutput struct {
 	Server       string            `json:"server"`
 	Certs        []CertSummary     `json:"certs"`
 	FinalURL     string            `json:"finalUrl"`
+	Redirects    []Redirect        `json:"redirects,omitempty"`
+	RedirectTo   string            `json:"redirectTo,omitempty"`
 	RequestRaw   string            `json:"requestRaw"`
+	TLS          *TLSSummary       `json:"tls,omitempty"`
+	Icon         *IconDetail       `json:"icon,omitempty"`
+	TechStack    []TechCategory    `json:"techStack,omitempty"`
+	ICP          string            `json:"icp,omitempty"`
+	ServerType   string            `json:"serverType,omitempty"`    // 规范化后的 Server 值（sdk.ServerInfo.ServerType）
+	ServerVer    string            `json:"serverVersion,omitempty"` // 从 Server 中解析出的版本
+}
+
+// TLSSummary 是最终页面所在连接的 TLS 握手摘要（sdk.TLSInfo）；明文请求省略。
+type TLSSummary struct {
+	Version     string `json:"version"`
+	CipherSuite string `json:"cipherSuite"`
+	ALPN        string `json:"alpn,omitempty"`
+	JA3S        string `json:"ja3s,omitempty"`
+}
+
+// IconDetail 是计算 iconHash 的图标（sdk.IconEvidence）：MMH3 与 iconHash 相同；DataBase64 是图标原始字节，
+// 超过 1 MiB 时为空并置 TooLarge；CrossOrigin 表示图标与页面不属于同一资产。
+type IconDetail struct {
+	URL         string `json:"url"`
+	ContentType string `json:"contentType,omitempty"`
+	Bytes       int64  `json:"bytes"`
+	SHA256      string `json:"sha256"`
+	MMH3        string `json:"mmh3"`
+	DataBase64  string `json:"dataBase64,omitempty"`
+	TooLarge    bool   `json:"tooLarge,omitempty"`
+	CrossOrigin bool   `json:"crossOrigin,omitempty"`
+}
+
+// TechCategory 是技术栈的一类（sdk.TechStack 的一个字段），Key 为该字段的 JSON 名称。
+type TechCategory struct {
+	Key   string   `json:"key" example:"web_servers"`
+	Names []string `json:"names"`
 }
 
 // ---- YAML 校验 ---------------------------------------------------------
@@ -124,34 +170,48 @@ type RunFingerprintInput struct {
 // Exchange 是运行期间的一次请求与响应（sdk.Exchange），按完成顺序编号。RequestRaw 含请求正文，
 // TCP、UDP 与 TLS 探测为发送的数据；请求正文与响应正文超过 64 KiB 时截断（RequestBodyTruncated、
 // BodyTruncated），BodyBytes 是响应正文的完整长度。响应正文不是文本时 ResponseRaw 中是十六进制转储，
-// ResponseBodyBase64 是正文的 Base64 编码，供 CEL 调试使用。
+// ResponseBodyBase64 是正文的 Base64 编码，供 CEL 调试使用。ResponseFields 是规则求值时 response 中由引擎
+// 计算的字段（sdk.ResponseFields），与规则看到的值相同；响应没有用于规则求值时省略。
 type Exchange struct {
-	Sequence             int    `json:"sequence"`
-	Kind                 string `json:"kind" example:"http" enums:"http,raw,tcp,udp,icon,resource,tls"`
-	SubRule              string `json:"subRule,omitempty"`
-	Method               string `json:"method,omitempty"`
-	URL                  string `json:"url"`
-	Redirect             bool   `json:"redirect,omitempty"`
-	StatusCode           int    `json:"statusCode,omitempty"`
-	LatencyMs            int64  `json:"latencyMs"`
-	Cached               bool   `json:"cached,omitempty"`
-	Error                string `json:"error,omitempty"`
-	RequestRaw           string `json:"requestRaw"`
-	ResponseRaw          string `json:"responseRaw"`
-	BodyBytes            int64  `json:"bodyBytes"`
-	BodyTruncated        bool   `json:"bodyTruncated,omitempty"`
-	RequestBodyTruncated bool   `json:"requestBodyTruncated,omitempty"`
-	ResponseBodyBase64   string `json:"responseBodyBase64,omitempty"`
+	Sequence             int             `json:"sequence"`
+	Kind                 string          `json:"kind" example:"http" enums:"http,raw,tcp,udp,icon,resource,tls"`
+	SubRule              string          `json:"subRule,omitempty"`
+	Method               string          `json:"method,omitempty"`
+	URL                  string          `json:"url"`
+	Redirect             bool            `json:"redirect,omitempty"`
+	StatusCode           int             `json:"statusCode,omitempty"`
+	LatencyMs            int64           `json:"latencyMs"`
+	Cached               bool            `json:"cached,omitempty"`
+	Error                string          `json:"error,omitempty"`
+	RequestRaw           string          `json:"requestRaw"`
+	ResponseRaw          string          `json:"responseRaw"`
+	BodyBytes            int64           `json:"bodyBytes"`
+	BodyTruncated        bool            `json:"bodyTruncated,omitempty"`
+	RequestBodyTruncated bool            `json:"requestBodyTruncated,omitempty"`
+	ResponseBodyBase64   string          `json:"responseBodyBase64,omitempty"`
+	ResponseFields       *ResponseFields `json:"responseFields,omitempty"`
 }
 
-// Evidence 是表达式中一个谓词的匹配证据（sdk.MatchEvidence），Snippet 是命中位置附近的片段。
+// ResponseFields 是 CEL 中 response 变量由引擎计算的字段，键名与 CEL 相同：icon_hash 在 HTML 页面
+// 没有可用的图标时为 "0"，不计算图标的响应为空。
+type ResponseFields struct {
+	IconHash    string `json:"icon_hash"`
+	TLSVersion  string `json:"tls_version,omitempty"`
+	CipherSuite string `json:"cipher_suite,omitempty"`
+	JA3S        string `json:"ja3s,omitempty"`
+	JARM        string `json:"jarm,omitempty"`
+}
+
+// Evidence 是表达式中一个谓词的匹配证据（sdk.MatchEvidence），Snippet 是命中位置附近的片段；Value 是谓词所读
+// 字段的实际值（状态码、图标哈希、TLS 信息、单个请求头 / 响应头等），不论是否成立，正文类字段与不存在的头省略。
 type Evidence struct {
-	Expression string `json:"expression"`
-	Field      string `json:"field,omitempty"`
-	Matched    bool   `json:"matched"`
-	Snippet    string `json:"snippet,omitempty"`
-	Encoding   string `json:"encoding,omitempty"`
-	Truncated  bool   `json:"truncated,omitempty"`
+	Expression string  `json:"expression"`
+	Field      string  `json:"field,omitempty"`
+	Matched    bool    `json:"matched"`
+	Snippet    string  `json:"snippet,omitempty"`
+	Encoding   string  `json:"encoding,omitempty"`
+	Truncated  bool    `json:"truncated,omitempty"`
+	Value      *string `json:"value,omitempty"`
 }
 
 // Failure 是一处使结论不完整的原因（sdk.EvaluationFailure）。Stage 取值：request、expression、

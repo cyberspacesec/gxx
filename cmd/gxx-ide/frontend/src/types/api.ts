@@ -45,6 +45,16 @@ export interface CertSummary {
   crlDistributionPoints?: string[]
 }
 
+/** 跳转链上的一跳（sdk.Redirect）。followed 为 false：页面里识别出的跳转指向其他资产，没有访问。 */
+export interface Redirect {
+  type: 'http' | 'refresh' | 'javascript'
+  status?: number
+  from: string
+  to: string
+  followed: boolean
+}
+
+/** 请求测试的结果，描述最终的页面；GET 页面与扫描入口相同，redirects 是跳转链。 */
 export interface SendRequestOutput {
   status: number
   statusText: string
@@ -61,7 +71,49 @@ export interface SendRequestOutput {
   server: string
   certs: CertSummary[] | null
   finalUrl: string
+  redirects?: Redirect[]
+  /** 页面里识别出的、指向其他资产而没有跟随的跳转地址。 */
+  redirectTo?: string
   requestRaw: string
+  /** 最终页面所在连接的 TLS 握手摘要；明文请求省略。 */
+  tls?: TLSSummary
+  /** 计算 iconHash 的图标：类型、大小、摘要与原始字节（Base64）。 */
+  icon?: IconDetail
+  /** GET 页面的技术栈（与扫描结果相同），按类别列出。 */
+  techStack?: TechCategory[]
+  /** GET 页面的备案号。 */
+  icp?: string
+  /** 规范化后的 Server 值（sdk.ServerInfo.ServerType）。 */
+  serverType?: string
+  /** 从 Server 中解析出的版本。 */
+  serverVersion?: string
+}
+
+export interface TLSSummary {
+  version: string
+  cipherSuite: string
+  alpn?: string
+  ja3s?: string
+}
+
+export interface IconDetail {
+  url: string
+  contentType?: string
+  bytes: number
+  sha256: string
+  /** 与 iconHash（response.icon_hash）相同。 */
+  mmh3: string
+  /** 图标原始字节的 Base64；超过 1 MiB 时为空并置 tooLarge。 */
+  dataBase64?: string
+  tooLarge?: boolean
+  /** 图标与页面不属于同一资产。 */
+  crossOrigin?: boolean
+}
+
+export interface TechCategory {
+  /** sdk.TechStack 的字段名，如 web_servers。 */
+  key: string
+  names: string[]
 }
 
 export interface ValidateYAMLInput {
@@ -116,6 +168,17 @@ export interface Exchange {
   requestBodyTruncated?: boolean
   /** 响应正文不是文本时的 Base64 编码（responseRaw 中是十六进制转储）。 */
   responseBodyBase64?: string
+  /** 规则求值时 response 中由引擎计算的字段；响应没有用于规则求值时省略。 */
+  responseFields?: ResponseFields
+}
+
+/** CEL 中 response 变量由引擎计算的字段，键名与 CEL 相同。icon_hash：HTML 页面没有可用的图标时为 "0"，不计算图标的响应为空。 */
+export interface ResponseFields {
+  icon_hash: string
+  tls_version?: string
+  cipher_suite?: string
+  ja3s?: string
+  jarm?: string
 }
 
 export interface Evidence {
@@ -125,6 +188,8 @@ export interface Evidence {
   snippet?: string
   encoding?: string
   truncated?: boolean
+  /** 谓词所读字段的实际值（状态码、图标哈希、TLS 信息、单个请求头 / 响应头等），不论是否成立；正文类字段与不存在的头省略。 */
+  value?: string
 }
 
 export type FailureStage = 'request' | 'expression' | 'non_bool' | 'extract' | 'regex_timeout' | 'panic' | 'budget'

@@ -647,4 +647,86 @@ func TestRequestReportsIconURL(t *testing.T) {
 	if out.IconHash == "" || out.IconURL != icons.URL+"/webmail/favicon.ico" {
 		t.Fatalf("iconHash=%q iconUrl=%q", out.IconHash, out.IconURL)
 	}
+	// 图标详情：MMH3 与 iconHash 相同，原始字节以 Base64 给出，供预览与复制；图标在其他主机上。
+	want := base64.StdEncoding.EncodeToString([]byte{0, 0, 1, 0, 1, 0, 16, 16, 0, 0, 1, 0, 32, 0, 1, 2, 3, 4, 5, 6, 7, 8})
+	if icon := out.Icon; icon == nil || icon.MMH3 != out.IconHash || icon.DataBase64 != want || icon.Bytes != 22 || icon.ContentType != "image/x-icon" || !icon.CrossOrigin {
+		t.Fatalf("图标详情: %+v", out.Icon)
+	}
+}
+
+// 规则不成立时，证据给出字段的实际值：icon_hash 不匹配时可以看到页面实际的图标哈希。
+func TestRunEvidenceShowsActualValue(t *testing.T) {
+	page := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/favicon.ico" {
+			w.Header().Set("Content-Type", "image/x-icon")
+			_, _ = w.Write([]byte{0, 0, 1, 0, 1, 0, 16, 16, 0, 0, 1, 0, 32, 0, 9})
+			return
+		}
+		w.Header().Set("Content-Type", "text/html")
+		_, _ = w.Write([]byte(`<html><head><title>x</title></head></html>`))
+	}))
+	defer page.Close()
+	req, err := NewRequestService().Send(context.Background(), &model.SendRequestInput{Mode: model.RequestModeURL, Target: page.URL, Method: "GET", TimeoutSeconds: 3})
+	if err != nil || req.IconHash == "" {
+		t.Fatalf("%v %+v", err, req)
+	}
+	yaml := "id: actual\ninfo:\n  name: actual\n  author: t\nrules:\n  r0:\n    request:\n      method: GET\n      path: /\n    expression: response.icon_hash == \"-1765442030\" || response.status == 404\nexpression: r0()\n"
+	run, err := NewFingerService().Run(context.Background(), &model.RunFingerprintInput{YAML: yaml, Target: page.URL, TimeoutSeconds: 3})
+	if err != nil || run.Matched || len(run.SubRules) != 1 {
+		t.Fatalf("%v %+v", err, run)
+	}
+	actual := map[string]string{}
+	for _, evidence := range run.SubRules[0].Evidence {
+		if evidence.Value != nil {
+			actual[evidence.Field] = *evidence.Value
+		}
+	}
+	if actual["response.icon_hash"] != req.IconHash || actual["response.status"] != "200" {
+		t.Fatalf("实际值: %v，请求测试的图标哈希 %s", actual, req.IconHash)
+	}
+}
+
+// 请求测试与运行看到同一个页面：脚本跳转在同一资产内跟随，跳转链与最终页面的图标与运行一致；
+// 运行结果中入口页的原始记录也带有规则看到的 response 字段，CEL 调试选中它与选中子规则的记录结果相同。
+func TestRequestAndRunSeeSamePage(t *testing.T) {
+	icons := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "image/x-icon")
+		_, _ = w.Write([]byte("icon:" + r.URL.Path))
+	}))
+	defer icons.Close()
+	site := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/html")
+		if r.URL.Path == "/login" {
+			fmt.Fprintf(w, `<html><head><title>登录</title><link rel="icon" href="%s/login.ico"></head><body>login</body></html>`, icons.URL)
+			return
+		}
+		_, _ = w.Write([]byte(`<html><head><title>跳转中</title></head><body><script>window.location.href = '/login'</script></body></html>`))
+	}))
+	defer site.Close()
+	req, err := NewRequestService().Send(context.Background(), &model.SendRequestInput{Mode: model.RequestModeURL, Target: site.URL, Method: "GET", FollowRedirects: true, TimeoutSeconds: 3})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if req.FinalURL != site.URL+"/login" || req.Title != "登录" || req.IconHash == "" || len(req.Redirects) != 1 || req.Redirects[0].Type != "javascript" || !req.Redirects[0].Followed {
+		t.Fatalf("请求测试: %+v", req)
+	}
+	yaml := "id: same\ninfo:\n  name: same\n  author: t\nrules:\n  r0:\n    request:\n      method: GET\n      path: /\n    expression: response.icon_hash == \"" + req.IconHash + "\"\nexpression: r0()\n"
+	run, err := NewFingerService().Run(context.Background(), &model.RunFingerprintInput{YAML: yaml, Target: site.URL, TimeoutSeconds: 3})
+	if err != nil || !run.Matched {
+		t.Fatalf("运行应命中请求测试显示的图标: %v %+v", err, run)
+	}
+	var entry, cached *model.Exchange
+	for i := range run.Exchanges {
+		ex := &run.Exchanges[i]
+		if ex.URL == site.URL+"/login" && ex.Kind == "http" {
+			if ex.Cached {
+				cached = ex
+			} else {
+				entry = ex
+			}
+		}
+	}
+	if entry == nil || cached == nil || entry.ResponseFields == nil || cached.ResponseFields == nil || entry.ResponseFields.IconHash != req.IconHash || *entry.ResponseFields != *cached.ResponseFields {
+		t.Fatalf("记录的 response 字段: entry=%+v cached=%+v", entry, cached)
+	}
 }

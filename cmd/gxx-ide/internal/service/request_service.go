@@ -60,7 +60,7 @@ func (s *RequestService) Send(ctx context.Context, in *model.SendRequestInput) (
 	// 整体时限覆盖请求、跳转、标题脚本与图标。
 	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
-	out, err := sdk.SendRequest(ctx, req, sdk.RequestOptions{Proxy: in.Proxy, Timeout: timeout, InsecureSkipVerify: !in.VerifyTLS})
+	out, err := sdk.SendRequest(ctx, req, sdk.RequestOptions{Proxy: in.Proxy, Timeout: timeout, InsecureSkipVerify: !in.VerifyTLS, IconEvidenceData: maxIconData})
 	if err != nil {
 		if errors.Is(err, sdk.ErrInvalidRequest) {
 			return nil, response.NewBadRequest(err.Error())
@@ -94,9 +94,25 @@ func convertHTTPResponse(out *sdk.HTTPResponse) *model.SendRequestOutput {
 		Title:        out.Title,
 		Certs:        make([]model.CertSummary, 0, len(out.Certs)),
 		FinalURL:     out.URL,
+		RedirectTo:   out.RedirectTo,
+		ICP:          out.ICP,
+		TechStack:    techCategories(out.TechStack),
+	}
+	if out.TLS != nil {
+		result.TLS = &model.TLSSummary{Version: out.TLS.Version, CipherSuite: out.TLS.CipherSuite, ALPN: out.TLS.ALPN, JA3S: out.TLS.JA3S}
+	}
+	if icon := out.Icon; icon != nil {
+		result.Icon = &model.IconDetail{URL: icon.URL, ContentType: icon.ContentType, Bytes: icon.Bytes, SHA256: icon.SHA256, MMH3: icon.MMH3, TooLarge: icon.TooLarge, CrossOrigin: icon.CrossOrigin}
+		if len(icon.Data) > 0 {
+			result.Icon.DataBase64 = base64.StdEncoding.EncodeToString(icon.Data)
+		}
+	}
+	for _, hop := range out.Redirects {
+		result.Redirects = append(result.Redirects, model.Redirect{Type: hop.Type, Status: hop.Status, From: hop.From, To: hop.To, Followed: hop.Followed})
 	}
 	if out.Server != nil {
 		result.Server = strings.TrimSpace(out.Server.OriginalServer)
+		result.ServerType, result.ServerVer = out.Server.ServerType, out.Server.Version
 	}
 	if len(out.Exchanges) > 0 {
 		result.RequestRaw = httpRequestRaw(out.Exchanges[0])
@@ -105,6 +121,34 @@ func convertHTTPResponse(out *sdk.HTTPResponse) *model.SendRequestOutput {
 		result.Certs = append(result.Certs, convertCert(cert))
 	}
 	return result
+}
+
+// maxIconData 是请求测试保留图标原始字节的上限，用于预览与复制 Base64。
+const maxIconData = 1 << 20
+
+// techCategories 按 sdk.TechStack 的字段顺序列出非空的类别。
+func techCategories(stack *sdk.TechStack) []model.TechCategory {
+	if stack == nil {
+		return nil
+	}
+	var out []model.TechCategory
+	for _, category := range []struct {
+		key   string
+		names []string
+	}{
+		{"web_servers", stack.WebServers}, {"reverse_proxies", stack.ReverseProxies},
+		{"java_script_frameworks", stack.JavaScriptFrameworks}, {"java_script_libraries", stack.JavaScriptLibraries},
+		{"web_frameworks", stack.WebFrameworks}, {"static_site_generator", stack.StaticSiteGenerator},
+		{"programming_languages", stack.ProgrammingLanguages}, {"caching", stack.Caching}, {"security", stack.Security},
+		{"hosting_panels", stack.HostingPanels}, {"cms", stack.CMS}, {"databases", stack.Databases},
+		{"ecommerce", stack.Ecommerce}, {"cdn", stack.CDN}, {"analytics", stack.Analytics},
+		{"operating_systems", stack.OperatingSystems}, {"other", stack.Other},
+	} {
+		if len(category.names) > 0 {
+			out = append(out, model.TechCategory{Key: category.key, Names: category.names})
+		}
+	}
+	return out
 }
 
 func convertCert(cert sdk.CertInfo) model.CertSummary {

@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { loadModule } from './helpers/load-ts.mjs'
 
 const { groupFiles, filterFiles, catalogStats, fileStatus, groupKeys, UNSET_GROUP, BROKEN_GROUP } = await loadModule('utils/ruleCatalog')
-const { celInput, evidenceText, exchangeVariables, exchangeSummary, usesIconHash } = await loadModule('utils/exchange')
+const { celInput, evidenceText, exchangeVariables, exchangeSummary, usesIconHash, iconHashNote, redirectSummary, evidenceActual, techLabel, formatBytes } = await loadModule('utils/exchange')
 
 function rule(relPath, { id, name, vendor, productId, productName, category = 'application', tags = [], author = 'tester', transport = 'http' } = {}, diagnostics = {}) {
   return {
@@ -108,6 +108,24 @@ test('交换记录转为 CEL 调试变量', () => {
   assert.equal(usesIconHash('response.body.bcontains(b"icon_hashes")'), false)
   const binary = { ...tcp, responseRaw: '00000000  00 01 ff', responseBodyBase64: 'AAH/' }
   assert.deepEqual(exchangeVariables(binary), { response: { raw: 'AAH/', encoding: 'base64' } })
+  // 规则求值时引擎计算的字段（图标哈希、TLS 信息）带入 CEL 调试的变量，与规则看到的相同。
+  const page = { ...ex, responseFields: { icon_hash: '-1765442030', tls_version: 'TLS 1.3' } }
+  const fields = exchangeVariables(page).response
+  assert.equal(fields.icon_hash, '-1765442030')
+  assert.equal(fields.tls_version, 'TLS 1.3')
+  const fieldsInput = celInput('response.icon_hash == "-1765442030"', exchangeVariables(page))
+  assert.equal(fieldsInput.response.icon_hash, '-1765442030')
+  assert.equal(fieldsInput.response.tls_version, 'TLS 1.3')
+})
+
+test('图标哈希与跳转链的说明', () => {
+  assert.match(iconHashNote(''), /不计算图标/)
+  assert.match(iconHashNote('0'), /没有取到可用的图标/)
+  assert.equal(iconHashNote('123'), 'response.icon_hash 为 "123"。')
+  assert.match(iconHashNote(undefined), /没有记录/)
+  assert.equal(redirectSummary({ type: 'http', status: 302, from: 'http://a/', to: 'https://a/', followed: true }), 'HTTP 跳转 302：http://a/ → https://a/')
+  assert.equal(redirectSummary({ type: 'javascript', status: 200, from: 'https://a/', to: 'https://a/login', followed: true }), '脚本跳转：https://a/ → https://a/login')
+  assert.equal(redirectSummary({ type: 'refresh', from: 'https://a/', to: 'https://b/', followed: false }), 'Refresh 跳转：https://a/ → https://b/（指向其他资产，没有跟随）')
 })
 
 test('调试变量转为求值入参：响应头为多值形式并按每行一项给出顺序，其他键是 set 变量', () => {
@@ -135,3 +153,18 @@ test('二进制证据片段解码后显示，不可打印的字节写成 \\xNN',
   assert.equal(evidenceText({ expression: 'x', matched: true, snippet: 'text', encoding: 'utf-8' }), 'text')
   assert.equal(evidenceText({ expression: 'x', matched: false }), '')
 })
+
+test('证据显示字段的实际值：不成立时看到实际是多少，成立且有命中片段时不重复', () => {
+  assert.equal(evidenceActual({ expression: 'response.icon_hash == "-1765442030"', field: 'response.icon_hash', matched: false, value: '' }), '实际值：""（这个响应不计算图标）')
+  assert.equal(evidenceActual({ expression: 'response.icon_hash == "1"', field: 'response.icon_hash', matched: false, value: '0' }), '实际值："0"（没有取到可用的图标：页面没有图标，或图标请求失败、超时）')
+  assert.equal(evidenceActual({ expression: 'response.status == 200', field: 'response.status', matched: false, value: '404' }), '实际值："404"')
+  assert.equal(evidenceActual({ expression: 'response.headers["x-a"] == "1"', field: 'response.headers.x-a', matched: false }), '实际：没有 x-a 头')
+  assert.equal(evidenceActual({ expression: 'response.body.bcontains(b"x")', field: 'response.body', matched: false }), '')
+  assert.equal(evidenceActual({ expression: 'response.icon_hash == "1"', field: 'response.icon_hash', matched: true, snippet: '1', value: '1' }), '')
+  assert.equal(techLabel('web_servers'), 'Web 服务器')
+  assert.equal(techLabel('unknown_key'), 'unknown_key')
+  assert.equal(formatBytes(512), '512 字节')
+  assert.equal(formatBytes(1536), '1.5 KiB')
+  assert.equal(formatBytes(2 * 1024 * 1024), '2 MiB')
+})
+

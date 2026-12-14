@@ -859,6 +859,9 @@ const docTemplate = `{
                 },
                 "truncated": {
                     "type": "boolean"
+                },
+                "value": {
+                    "type": "string"
                 }
             }
         },
@@ -908,6 +911,9 @@ const docTemplate = `{
                 "responseBodyBase64": {
                     "type": "string"
                 },
+                "responseFields": {
+                    "$ref": "#/definitions/model.ResponseFields"
+                },
                 "responseRaw": {
                     "type": "string"
                 },
@@ -935,6 +941,35 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "subRule": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.IconDetail": {
+            "type": "object",
+            "properties": {
+                "bytes": {
+                    "type": "integer"
+                },
+                "contentType": {
+                    "type": "string"
+                },
+                "crossOrigin": {
+                    "type": "boolean"
+                },
+                "dataBase64": {
+                    "type": "string"
+                },
+                "mmh3": {
+                    "type": "string"
+                },
+                "sha256": {
+                    "type": "string"
+                },
+                "tooLarge": {
+                    "type": "boolean"
+                },
+                "url": {
                     "type": "string"
                 }
             }
@@ -1057,6 +1092,32 @@ const docTemplate = `{
                 }
             }
         },
+        "model.Redirect": {
+            "type": "object",
+            "properties": {
+                "followed": {
+                    "type": "boolean"
+                },
+                "from": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "integer"
+                },
+                "to": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string",
+                    "enum": [
+                        "http",
+                        "refresh",
+                        "javascript"
+                    ],
+                    "example": "http"
+                }
+            }
+        },
         "model.RequestMode": {
             "type": "string",
             "enum": [
@@ -1067,6 +1128,26 @@ const docTemplate = `{
                 "RequestModeURL",
                 "RequestModeRaw"
             ]
+        },
+        "model.ResponseFields": {
+            "type": "object",
+            "properties": {
+                "cipher_suite": {
+                    "type": "string"
+                },
+                "icon_hash": {
+                    "type": "string"
+                },
+                "ja3s": {
+                    "type": "string"
+                },
+                "jarm": {
+                    "type": "string"
+                },
+                "tls_version": {
+                    "type": "string"
+                }
+            }
         },
         "model.RuleFile": {
             "type": "object",
@@ -1342,7 +1423,17 @@ const docTemplate = `{
                         "type": "string"
                     }
                 },
+                "icon": {
+                    "$ref": "#/definitions/model.IconDetail"
+                },
                 "iconHash": {
+                    "type": "string"
+                },
+                "iconUrl": {
+                    "description": "计算 IconHash 的图标地址，可能在其他主机上",
+                    "type": "string"
+                },
+                "icp": {
                     "type": "string"
                 },
                 "latency": {
@@ -1351,10 +1442,27 @@ const docTemplate = `{
                 "rawHeader": {
                     "type": "string"
                 },
+                "redirectTo": {
+                    "type": "string"
+                },
+                "redirects": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.Redirect"
+                    }
+                },
                 "requestRaw": {
                     "type": "string"
                 },
                 "server": {
+                    "type": "string"
+                },
+                "serverType": {
+                    "description": "规范化后的 Server 值（sdk.ServerInfo.ServerType）",
+                    "type": "string"
+                },
+                "serverVersion": {
+                    "description": "从 Server 中解析出的版本",
                     "type": "string"
                 },
                 "status": {
@@ -1365,8 +1473,17 @@ const docTemplate = `{
                     "type": "string",
                     "example": "200 OK"
                 },
+                "techStack": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.TechCategory"
+                    }
+                },
                 "title": {
                     "type": "string"
+                },
+                "tls": {
+                    "$ref": "#/definitions/model.TLSSummary"
                 }
             }
         },
@@ -1419,6 +1536,38 @@ const docTemplate = `{
                 },
                 "result": {
                     "type": "boolean"
+                }
+            }
+        },
+        "model.TLSSummary": {
+            "type": "object",
+            "properties": {
+                "alpn": {
+                    "type": "string"
+                },
+                "cipherSuite": {
+                    "type": "string"
+                },
+                "ja3s": {
+                    "type": "string"
+                },
+                "version": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.TechCategory": {
+            "type": "object",
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "example": "web_servers"
+                },
+                "names": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
                 }
             }
         },

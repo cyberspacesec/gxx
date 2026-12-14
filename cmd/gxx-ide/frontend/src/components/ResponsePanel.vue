@@ -15,6 +15,7 @@ import { computed, defineAsyncComponent, ref } from 'vue'
 import { bodyBytes, bytesToBase64, hexDump, utf8Text } from '@/utils/bytes'
 import { copyText } from '@/utils/desktop'
 import type { CertName, SendRequestOutput } from '@/types/api'
+import { formatBytes, redirectSummary, techLabel } from '@/utils/exchange'
 import {
   httpBodyWordWrap,
   pickHttpRawLanguage,
@@ -25,7 +26,7 @@ const CodeEditor = defineAsyncComponent(() => import('@/components/CodeEditor.vu
 
 const props = defineProps<{ response: SendRequestOutput }>()
 
-type Tab = 'raw' | 'body' | 'headers' | 'request' | 'certs'
+type Tab = 'raw' | 'body' | 'headers' | 'request' | 'page' | 'certs'
 type BodyViewMode = 'utf8' | 'hex' | 'base64'
 
 const activeTab = ref<Tab>('raw')
@@ -44,8 +45,29 @@ const tabs: { key: Tab; label: string }[] = [
   { key: 'body', label: 'Body' },
   { key: 'headers', label: 'Raw Header' },
   { key: 'request', label: 'Request' },
+  { key: 'page', label: '页面信息' },
   { key: 'certs', label: 'Certs' },
 ]
+
+/** 图标预览：只为图片类型生成 data URL。 */
+const iconPreview = computed(() => {
+  const icon = props.response.icon
+  if (!icon?.dataBase64) return ''
+  const type = icon.contentType?.split(';')[0]?.trim() || 'image/x-icon'
+  return type.startsWith('image/') ? `data:${type};base64,${icon.dataBase64}` : ''
+})
+
+const pageCopyHint = ref('')
+
+async function copyValue(text: string) {
+  try {
+    await copyText(text)
+    pageCopyHint.value = '已复制'
+  } catch {
+    pageCopyHint.value = '复制失败'
+  }
+  window.setTimeout(() => { pageCopyHint.value = '' }, 1600)
+}
 
 const certs = computed(() => props.response.certs ?? [])
 
@@ -206,11 +228,16 @@ async function copyCurrent() {
         <span v-if="contentType" class="chip ctype">{{ contentType }}</span>
         <span v-if="response.title" class="chip title">标题：{{ response.title }}</span>
         <span v-if="response.server" class="chip">Server：{{ response.server }}</span>
+        <span v-if="response.tls" class="chip" :title="response.tls.cipherSuite">{{ response.tls.version }}</span>
+        <span v-if="response.icp" class="chip title">备案：{{ response.icp }}</span>
         <span v-if="response.iconHash" class="chip">favicon：{{ response.iconHash }}</span>
         <span v-if="response.iconUrl" class="chip title" :title="response.iconUrl">图标：{{ response.iconUrl }}</span>
         <span v-if="response.finalUrl" class="chip title">URL：{{ response.finalUrl }}</span>
       </div>
     </header>
+    <ol v-if="response.redirects?.length" class="redirects" title="与扫描入口相同：30x 总是跟随，Refresh 与脚本跳转只在同一资产内跟随">
+      <li v-for="(hop, i) in response.redirects" :key="i" :class="{ skipped: !hop.followed }">{{ redirectSummary(hop) }}</li>
+    </ol>
 
     <div class="toolbar">
       <nav class="resp-tabs">
@@ -273,6 +300,62 @@ async function copyCurrent() {
         <div v-else class="empty">（空）</div>
       </div>
 
+      <div v-else-if="activeTab === 'page'" class="cert-scroll">
+        <dl class="page-info">
+          <dt>最终地址</dt>
+          <dd class="mono">{{ response.finalUrl || '—' }}</dd>
+          <template v-if="response.redirects?.length">
+            <dt>跳转链</dt>
+            <dd>
+              <ol class="page-hops">
+                <li v-for="(hop, i) in response.redirects" :key="i" :class="{ skipped: !hop.followed }">{{ redirectSummary(hop) }}</li>
+              </ol>
+            </dd>
+          </template>
+          <dt>标题</dt>
+          <dd>{{ response.title || '—' }}</dd>
+          <dt>Server</dt>
+          <dd>
+            {{ response.server || '—' }}
+            <span v-if="response.serverType && response.serverType !== response.server" class="muted">（规范化为 {{ response.serverType }}）</span>
+            <span v-if="response.serverVersion" class="muted">（版本 {{ response.serverVersion }}）</span>
+          </dd>
+          <dt>备案号</dt>
+          <dd>{{ response.icp || '—' }}</dd>
+          <dt>技术栈</dt>
+          <dd>
+            <template v-if="response.techStack?.length">
+              <div v-for="category in response.techStack" :key="category.key" class="tech-row">
+                <span class="muted">{{ techLabel(category.key) }}：</span>{{ category.names.join('、') }}
+              </div>
+            </template>
+            <template v-else>—</template>
+          </dd>
+          <dt>TLS</dt>
+          <dd v-if="response.tls" class="mono">
+            <div>{{ response.tls.version }} · {{ response.tls.cipherSuite }}</div>
+            <div v-if="response.tls.alpn">ALPN：{{ response.tls.alpn }}</div>
+            <div v-if="response.tls.ja3s">JA3S：{{ response.tls.ja3s }}</div>
+          </dd>
+          <dd v-else>—（明文请求）</dd>
+          <dt>图标</dt>
+          <dd v-if="response.icon" class="icon-info">
+            <img v-if="iconPreview" :src="iconPreview" class="icon-preview" alt="图标" />
+            <div class="mono">{{ response.icon.url }}<span v-if="response.icon.crossOrigin" class="muted">（其他主机）</span></div>
+            <div>icon_hash（MMH3）：<span class="mono">{{ response.icon.mmh3 }}</span></div>
+            <div>类型：{{ response.icon.contentType || '—' }} · 大小：{{ formatBytes(response.icon.bytes) }}</div>
+            <div>SHA256：<span class="mono">{{ response.icon.sha256 }}</span></div>
+            <div v-if="response.icon.dataBase64" class="icon-base64">
+              <span class="muted">Base64：</span>
+              <code>{{ response.icon.dataBase64.length > 120 ? `${response.icon.dataBase64.slice(0, 120)}…` : response.icon.dataBase64 }}</code>
+              <button type="button" class="btn-copy" @click="copyValue(response.icon.dataBase64)">{{ pageCopyHint || '复制 Base64' }}</button>
+            </div>
+            <div v-else-if="response.icon.tooLarge" class="muted">图标超过 1 MiB，没有保留原始数据。</div>
+          </dd>
+          <dd v-else>—（{{ response.iconHash ? '没有记录' : '没有可用的图标，或这个响应不计算图标' }}）</dd>
+        </dl>
+      </div>
+
       <template v-else>
         <div class="cert-scroll">
         <div v-if="certs.length === 0" class="empty">无证书（目标未使用 TLS）</div>
@@ -299,6 +382,7 @@ async function copyCurrent() {
             <div v-if="c.ipAddresses?.length" class="cert-row"><b>IP</b><span>{{ c.ipAddresses.join(', ') }}</span></div>
             <div v-if="c.emailAddresses?.length" class="cert-row"><b>Email</b><span>{{ c.emailAddresses.join(', ') }}</span></div>
             <div v-if="c.ocspServer?.length" class="cert-row"><b>OCSP</b><span>{{ c.ocspServer.join(', ') }}</span></div>
+            <div v-if="c.crlDistributionPoints?.length" class="cert-row"><b>CRL</b><span>{{ c.crlDistributionPoints.join(', ') }}</span></div>
           </article>
         </div>
         </div>
@@ -387,6 +471,69 @@ async function copyCurrent() {
   background: var(--color-panel-form);
   font-family: var(--font-mono);
   font-size: 11px;
+}
+.page-info {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 14px 16px;
+  font-size: 13px;
+}
+.page-info dt {
+  color: var(--color-text-muted);
+}
+.page-info dd {
+  margin: 0;
+  min-width: 0;
+  word-break: break-all;
+}
+.page-info .mono,
+.page-info code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.page-info .muted {
+  color: var(--color-text-muted);
+}
+.page-hops {
+  margin: 0;
+  padding-left: 18px;
+}
+.page-hops li.skipped {
+  color: var(--color-text-muted);
+}
+.icon-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.icon-preview {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+.icon-base64 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.redirects {
+  margin: 0;
+  padding: 6px 14px 8px 32px;
+  border-bottom: 1px solid var(--color-border-light);
+  font-size: 12px;
+  font-family: var(--font-mono);
+  color: var(--color-text-secondary);
+  word-break: break-all;
+}
+.redirects li.skipped {
+  color: var(--color-text-muted);
 }
 .title {
   max-width: 280px;

@@ -10,7 +10,7 @@ import PacketDetailDialog from '@/components/PacketDetailDialog.vue'
 import { evaluateCEL } from '@/api'
 import type { EvaluateCELInput, EvaluateCELOutput, Exchange, RunFingerprintOutput, SubRuleRun } from '@/types/api'
 import { VAR_TEMPLATES } from '@/utils/fingerHints'
-import { KIND_LABELS, STAGE_LABELS, celInput, evidenceText, exchangeSummary, exchangeVariables, usesIconHash } from '@/utils/exchange'
+import { KIND_LABELS, STAGE_LABELS, celInput, evidenceActual, evidenceText, exchangeSummary, exchangeVariables, iconHashNote, usesIconHash } from '@/utils/exchange'
 
 const props = defineProps<{ result: RunFingerprintOutput | null }>()
 
@@ -24,6 +24,11 @@ const iconExchanges = computed(() => (props.result?.exchanges ?? []).filter((ex)
 
 function subRuleExchanges(sub: SubRuleRun): Exchange[] {
   return sub.exchanges.map((seq) => exchangeBySequence.value.get(seq)).filter((ex): ex is Exchange => Boolean(ex))
+}
+
+/** 子规则求值时的 response.icon_hash：取子规则最后一条带有 responseFields 的记录。 */
+function subRuleIconHash(sub: SubRuleRun): string | undefined {
+  return subRuleExchanges(sub).filter((ex) => ex.responseFields).at(-1)?.responseFields?.icon_hash
 }
 
 /** 正文大小说明：截断表示只记录了前 64 KiB，0 字节且截断表示请求方没有读取正文（如图标 404）。 */
@@ -77,6 +82,12 @@ const celSources = computed(() => (props.result?.exchanges ?? []).filter((ex) =>
 const celSourceTruncated = computed(() => {
   const ex = celForm.source === '' ? undefined : exchangeBySequence.value.get(celForm.source)
   return Boolean(ex?.bodyTruncated && ex.bodyBytes > 0)
+})
+
+/** 选中的 HTTP 响应没有被规则求值过：变量中没有 icon_hash、TLS 信息等由引擎计算的字段。 */
+const celSourceWithoutFields = computed(() => {
+  const ex = celForm.source === '' ? undefined : exchangeBySequence.value.get(celForm.source)
+  return Boolean(ex && !ex.responseFields && (ex.kind === 'http' || ex.kind === 'raw'))
 })
 
 function fillFromExchange(sequence: number | '') {
@@ -162,6 +173,7 @@ async function runCEL() {
               <div class="ev-body">
                 <code>{{ ev.expression }}</code>
                 <span v-if="ev.snippet" class="snippet" :title="ev.field">{{ evidenceText(ev) }}{{ ev.truncated ? '…' : '' }}</span>
+                <span v-if="evidenceActual(ev)" class="actual" :title="ev.field">{{ evidenceActual(ev) }}</span>
               </div>
             </li>
           </ul>
@@ -182,9 +194,7 @@ async function runCEL() {
               <button type="button" class="btn btn-small" :disabled="!ex.requestRaw" @click="openExchange(ex, 'request')">请求</button>
               <button type="button" class="btn btn-small" :disabled="!ex.responseRaw && !ex.error" @click="openExchange(ex, 'response')">响应</button>
             </div>
-            <div v-if="!iconExchanges.length" class="icon-note">
-              本次运行没有请求图标：页面不是 HTML 或没有可用的图标，response.icon_hash 为 "0"。
-            </div>
+            <div class="icon-note">{{ iconHashNote(subRuleIconHash(sub)) }}</div>
           </template>
         </article>
       </template>
@@ -224,7 +234,8 @@ async function runCEL() {
         <option v-for="ex in celSources" :key="ex.sequence" :value="ex.sequence">#{{ ex.sequence }} {{ exchangeSummary(ex) }}</option>
       </select>
       <div v-if="celSourceTruncated" class="tip-box">该响应正文超过 64 KiB，变量中只有前 64 KiB，结论可能与扫描不同。</div>
-      <label title="response / request 给出地址、状态码、响应头与正文，小写的 headers、raw_header、raw 由引擎生成；其他键是 set 变量">变量 JSON</label>
+      <div v-if="celSourceWithoutFields" class="tip-box">本次运行没有规则在这个响应上求值，变量中没有 icon_hash、tls_version 等由引擎计算的字段；需要时选择子规则使用的记录。</div>
+      <label title="response / request 给出地址、状态码、响应头与正文，以及规则求值时引擎计算的 icon_hash、tls_version 等字段；小写的 headers、raw_header、raw 由引擎生成；其他键是 set 变量">变量 JSON</label>
       <textarea v-model="celForm.variablesJSON" class="field-input textarea" rows="8" spellcheck="false"></textarea>
       <button type="button" class="btn btn-primary" :disabled="celRunning" @click="runCEL">{{ celRunning ? '求值中…' : '求值' }}</button>
       <pre v-if="celError" class="err-text cel-error">{{ celError }}</pre>
@@ -237,6 +248,7 @@ async function runCEL() {
             <div class="ev-body">
               <code>{{ ev.expression }}</code>
               <span v-if="ev.snippet" class="snippet" :title="ev.field">{{ evidenceText(ev) }}{{ ev.truncated ? '…' : '' }}</span>
+              <span v-if="evidenceActual(ev)" class="actual" :title="ev.field">{{ evidenceActual(ev) }}</span>
             </div>
           </li>
         </ul>
@@ -414,6 +426,12 @@ code,
   border: 1px dashed var(--color-border);
   border-radius: 4px;
   padding: 0 4px;
+  word-break: break-all;
+}
+.actual {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-muted);
   word-break: break-all;
 }
 .outputs {

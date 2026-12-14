@@ -29,8 +29,8 @@ GXX IDE 是 **GXX 指纹引擎的伴随工具**：
 | 打开 | **打开文件**（桌面版为系统文件对话框，浏览器开发模式为文件选择框）、**从指纹库打开**（按名称、产品、厂商、标签、路径搜索） |
 | 保存 | 保存 / 另存为（桌面版为系统保存对话框，`⌘/Ctrl+S`、`⌘/Ctrl+Shift+S`）；新规则默认保存为 `<指纹目录>/<产品分类>/<规则标识>.yaml`，该位置已有文件时先确认替换；有未保存修改时切换文件前确认，切换页面时保留未保存的规则 |
 | 校验 | `sdk.ValidateRule` 严格模式：**错误**（无法加载或求值）与**标准格式提示**（规则标识、名称、产品与服务声明、未知键）分开显示，点击跳到 YAML 对应行，表单字段下方同步提示 |
-| 运行 | `sdk.Engine.DebugRule`：入口跳转链、请求缓存与求值与扫描一致；展示命中结论、产品与版本、每条子规则的结论 / 匹配证据 / 输出 / 失败阶段，以及全部请求记录（入口、跳转、子规则、图标、附属资源；请求报文含请求正文，TCP / UDP 为发送的数据）。表达式用到 `response.icon_hash` 的子规则同时列出本次运行的图标请求与完整地址；没有请求图标时说明 `icon_hash` 为 `"0"` |
-| CEL 调试 | `sdk.EvaluateExpression`：在任一请求记录的响应上求值表达式，不重新发请求；变量 JSON 给出地址、状态码、响应头（按服务器顺序，多值为数组）与正文，小写的 `headers`、`raw_header`、`raw` 与扫描一样由引擎生成，其他键作为 `set` 变量；显示结果、类型与各谓词的匹配证据 |
+| 运行 | `sdk.Engine.DebugRule`：入口跳转链、请求缓存与求值与扫描一致；展示命中结论、产品与版本、每条子规则的结论 / 匹配证据（每个条件所读字段的实际值，如不成立时页面实际的 `icon_hash`、状态码、响应头） / 输出 / 失败阶段，以及全部请求记录（入口、跳转、子规则、图标、附属资源；请求报文含请求正文，TCP / UDP 为发送的数据）。表达式用到 `response.icon_hash` 的子规则同时列出本次运行的图标请求与完整地址，并给出这次求值看到的 `icon_hash`（为空表示该响应不计算图标，`"0"` 表示没有取到可用的图标：页面没有图标，或图标请求失败、超时） |
+| CEL 调试 | `sdk.EvaluateExpression`：在任一请求记录的响应上求值表达式，不重新发请求；变量 JSON 给出地址、状态码、响应头（按服务器顺序，多值为数组）与正文，以及规则求值时引擎计算的 `icon_hash`、`tls_version`、`cipher_suite`、`ja3s`、`jarm`（取自 `Exchange.ResponseFields`，与规则看到的相同），小写的 `headers`、`raw_header`、`raw` 与扫描一样由引擎生成，其他键作为 `set` 变量；显示结果、类型与各谓词的匹配证据 |
 | 旧写法迁移 | 导入时删除规则格式已不包含的字段（`severity`、`affected`、`solutions`、`classification`、根级 `transport`、`payloads`）并逐项提示，`ssl` / `tls` 请求类型按 `tcp` 载入并提示改用 `ssl://` 前缀 |
 
 可视化匹配器只在能**完整还原**原表达式时使用（仅空白与外层括号不同），否则保留原表达式并切换到高级 CEL 模式；匹配器未修改时写回原写法，**打开再保存不改变规则**。
@@ -51,7 +51,13 @@ GXX IDE 是 **GXX 指纹引擎的伴随工具**：
 
 ### 2.3 请求测试（`/request`）
 
-用 `sdk.SendRequest` 发送单个请求，方式与规则请求相同：URL 模式带与 HTTP 规则相同的默认请求头（含随机选定的桌面浏览器 User-Agent，跳转与图标请求用同一个）；请求头一栏默认留空，填写的覆盖同名的值；Raw 模式与 `raw:` 规则相同，报文发往其 Host 头所在的主机，请求头按报文顺序发送，Host 与 Content-Length 由客户端生成。查看状态、按服务器顺序的响应头、正文（UTF-8 / Hex / Base64）、实际发出的请求报文与证书，提取标题、Server 与 favicon 哈希（与 `response.icon_hash` 相同），并显示计算哈希的图标地址（图标常在其他主机上）。
+用 `sdk.SendRequest` 发送单个请求，与“运行指纹”使用同一套引擎逻辑，看到的页面与数据和规则相同：
+
+- **GET 且请求体为空**：与扫描入口相同，地址即扫描目标。勾选“重定向”时逐跳跟随：30x 总是跟随，Refresh、meta 与页面脚本跳转只在同一资产内跟随（条件分支里的跳转不跟随），显示跳转链与最后一页，即 `path: /` 的规则首先匹配的页面；不勾选时只取第一个响应，即 `follow_redirects: false` 的根路径规则看到的页面。
+- **其他方法或带请求体**：与 HTTP 规则请求相同，“重定向”只跟随 30x。
+- **Raw 模式**：与 `raw:` 规则相同，报文发往其 Host 头所在的主机，请求头按报文顺序发送，Host 与 Content-Length 由客户端生成。
+
+请求带与规则请求相同的默认请求头（含随机选定的桌面浏览器 User-Agent，跳转与图标请求用同一个）；请求头一栏默认留空，填写的覆盖同名的值。查看状态、按服务器顺序的响应头、正文（UTF-8 / Hex / Base64）、实际发出的请求报文与证书（含 OCSP、CRL），提取标题、Server 与 favicon 哈希，并显示计算哈希的图标地址（图标常在其他主机上）。“页面信息”页列出最终地址与跳转链、标题、Server（原始值与解析出的版本）、备案号、技术栈、TLS（版本、套件、ALPN、JA3S）与图标（预览、地址、类型、大小、MMH3、SHA256，原始字节的 Base64 可以复制，最多 1 MiB）；备案号与技术栈只对 GET 页面提取，与扫描结果相同。favicon 哈希与规则在同一页面上看到的 `response.icon_hash` 相同：GET 页面为每个 HTML 页面计算，其他方法只为根路径 GET 的 HTML 响应计算，Raw 请求不计算。
 
 ---
 
@@ -151,7 +157,7 @@ cmd/gxx-ide/                            # 独立 Go module（go.mod 与主项目
 |------|------|------|
 | GET  | `/healthz` | 健康检查，`version` 为当前运行的版本（标题下方显示） |
 | GET  | `/swagger/*any` | Swagger UI |
-| POST | `/api/v1/request/send` | `sdk.SendRequest` 发送请求：状态、响应头、正文、实际发出的请求报文、证书、标题、Server 与图标哈希 |
+| POST | `/api/v1/request/send` | `sdk.SendRequest` 发送请求：状态、响应头、正文、实际发出的请求报文、证书、标题、Server、图标哈希与跳转链 |
 | POST | `/api/v1/yaml/validate` | `sdk.ValidateRule` 严格校验：`errors`（无法加载或求值）与 `warnings`（不符合标准格式），均带 `code`、`field`、行列号；`valid` 只看错误，`standard` 表示两者都没有 |
 | POST | `/api/v1/finger/run` | `sdk.Engine.DebugRule` 运行一条规则：`matched`、`completed`、产品与版本、子规则结论 / 证据 / 输出 / 失败、全部请求记录 |
 | POST | `/api/v1/cel/evaluate` | `sdk.EvaluateExpression` 在给定的 `request`、`response` 与 `variables`（set 变量）上求值：返回结果文本、类型与匹配证据；`response.encoding` 为 `base64` 时正文是二进制内容 |
@@ -226,7 +232,7 @@ macOS 包要求 macOS 13 及以上：Go 1.27 编译的程序不能在更早的�
 | 指纹管理元数据 | 每个文件 `sdk.InspectRule`（严格模式，元数据与 `Engine.RuleCatalog` 相同），单个文件无法加载不影响其他文件 |
 | 保存前检查 | `sdk.ValidateRule`（非严格模式，error 与引擎拒绝加载一一对应） |
 | CEL 调试 | `sdk.EvaluateExpression`（CEL 环境、自定义函数与 request / response 的构造与扫描相同） |
-| 请求测试 | `sdk.SendRequest`（请求方式、标题、Server、证书与图标哈希的提取与扫描相同） |
+| 请求测试 | `sdk.SendRequest`（GET 页面与扫描入口相同；请求方式、跳转、标题、Server、证书与图标哈希的提取与扫描相同） |
 
 任何主项目发布流程都**不需要**修改：即使删除整个 `cmd/gxx-ide/` 目录，主二进制构建依旧正常。
 

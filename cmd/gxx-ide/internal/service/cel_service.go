@@ -158,5 +158,5 @@ func celText(value any) string {
 // convertEvidence 把 SDK 的匹配证据转为 API 模型。
 func convertEvidence(evidence sdk.MatchEvidence) model.Evidence {
 	return model.Evidence{Expression: evidence.Expression, Field: evidence.Field, Matched: evidence.Matched,
-		Snippet: evidence.Snippet, Encoding: evidence.Encoding, Truncated: evidence.Truncated}
+		Snippet: evidence.Snippet, Encoding: evidence.Encoding, Truncated: evidence.Truncated, Value: evidence.Value}
 }

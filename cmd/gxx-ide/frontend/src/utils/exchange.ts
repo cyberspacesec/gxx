@@ -1,7 +1,7 @@
 /**
  * 运行结果中交换记录的展示辅助：类型名称、失败阶段说明，以及 CEL 调试的变量与入参。
  */
-import type { EvaluateCELInput, Evidence, Exchange, FailureStage } from '@/types/api'
+import type { EvaluateCELInput, Evidence, Exchange, FailureStage, Redirect } from '@/types/api'
 
 export const KIND_LABELS: Record<string, string> = {
   http: 'HTTP',
@@ -16,6 +16,78 @@ export const KIND_LABELS: Record<string, string> = {
 /** 表达式是否用到 response.icon_hash：这类子规则在结果中列出本次运行的图标请求。 */
 export function usesIconHash(expression: string): boolean {
   return /\bicon_hash\b/.test(expression)
+}
+
+/**
+ * 证据中字段实际值的说明：不成立的谓词据此看到实际是多少（如 icon_hash 实际为 "0"）。成立且已有命中片段时
+ * 不重复显示；不存在的请求头 / 响应头说明没有这个头；正文类字段没有单一取值，返回空串。
+ */
+export function evidenceActual(ev: Evidence): string {
+  if (ev.matched && ev.snippet) return ''
+  const field = ev.field ?? ''
+  if (ev.value === undefined) {
+    const header = /^(response|request)\.headers\.(.+)$/.exec(field)
+    return header ? `实际：没有 ${header[2]} 头` : ''
+  }
+  let text = `实际值：${JSON.stringify(ev.value)}`
+  if (field === 'response.icon_hash' && (ev.value === '' || ev.value === '0')) {
+    text += ev.value === '' ? '（这个响应不计算图标）' : '（没有取到可用的图标：页面没有图标，或图标请求失败、超时）'
+  }
+  return text
+}
+
+const TECH_LABELS: Record<string, string> = {
+  web_servers: 'Web 服务器',
+  reverse_proxies: '反向代理',
+  java_script_frameworks: 'JavaScript 框架',
+  java_script_libraries: 'JavaScript 库',
+  web_frameworks: 'Web 框架',
+  static_site_generator: '静态站点生成器',
+  programming_languages: '编程语言',
+  caching: '缓存',
+  security: '安全',
+  hosting_panels: '主机面板',
+  cms: 'CMS',
+  databases: '数据库',
+  ecommerce: '电商',
+  cdn: 'CDN',
+  analytics: '统计分析',
+  operating_systems: '操作系统',
+  other: '其他',
+}
+
+/** 技术栈类别的显示名称。 */
+export function techLabel(key: string): string {
+  return TECH_LABELS[key] ?? key
+}
+
+/** 字节数的易读写法：1536 → "1.5 KiB"。 */
+export function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} 字节`
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1).replace(/\.0$/, '')} KiB`
+  return `${(bytes / 1024 / 1024).toFixed(1).replace(/\.0$/, '')} MiB`
+}
+
+/** 子规则求值时 response.icon_hash 的说明；value 取自子规则记录的 responseFields，未知时为 undefined。 */
+export function iconHashNote(value: string | undefined): string {
+  if (value === undefined) return '本次运行没有记录 response.icon_hash。'
+  if (value === '') return 'response.icon_hash 为空：这个响应不计算图标（不是 HTML 页面、30x 响应、非根路径的规则请求或 raw 请求）。'
+  if (value === '0') return 'response.icon_hash 为 "0"：没有取到可用的图标（页面没有图标，或图标请求失败、超时，见上方的图标请求）。'
+  return `response.icon_hash 为 "${value}"。`
+}
+
+const REDIRECT_LABELS: Record<Redirect['type'], string> = {
+  http: 'HTTP 跳转',
+  refresh: 'Refresh 跳转',
+  javascript: '脚本跳转',
+}
+
+/** 跳转链上一跳的说明，如 `HTTP 跳转 302：http://a/ → https://a/`；没有跟随的一跳注明原因。 */
+export function redirectSummary(hop: Redirect): string {
+  const label = REDIRECT_LABELS[hop.type] ?? hop.type
+  const status = hop.type === 'http' && hop.status ? ` ${hop.status}` : ''
+  const note = hop.followed ? '' : '（指向其他资产，没有跟随）'
+  return `${label}${status}：${hop.from} → ${hop.to}${note}`
 }
 
 export const STAGE_LABELS: Record<FailureStage, string> = {
@@ -110,6 +182,10 @@ export function exchangeVariables(ex: Exchange): Record<string, unknown> {
     latency: ex.latencyMs,
   }
   if (binary) response.encoding = 'base64'
+  // 图标哈希、TLS 信息与 JARM 不在报文中，取规则求值时引擎计算的值。
+  for (const [key, value] of Object.entries(ex.responseFields ?? {})) {
+    if (value !== undefined) response[key] = value
+  }
   const out: Record<string, unknown> = { response }
   if (ex.requestRaw) {
     const [requestHead, requestBody] = splitMessage(ex.requestRaw)
