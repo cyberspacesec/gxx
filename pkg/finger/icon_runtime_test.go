@@ -365,7 +365,7 @@ func TestIconAuthenticatedHeadersAndCookies(t *testing.T) {
 		t.Fatalf("认证上下文缓存次数: %d", calls.Load())
 	}
 	// Cookie 会话属于 ctx：同一次扫描内的请求共用，并参与图标缓存的隔离。
-	scan := network.WithCookieJar(context.Background())
+	scan := network.WithSession(context.Background())
 	for _, session := range []string{"first", "second", "first"} {
 		resp, err := c.GetResource(scan, s.URL+"/session?id="+session, network.OptionsRequest{Timeout: time.Second, FollowRedirects: true})
 		if err != nil {
@@ -392,6 +392,10 @@ func TestIconCrossOriginCredentials(t *testing.T) {
 		if r.Header.Get("Referer") != origin+"/" {
 			t.Errorf("跨源 Referer 未限制为源地址: %q", r.Header.Get("Referer"))
 		}
+		// 规则指定的 User-Agent 与浏览器一样发往任何主机。
+		if r.Header.Get("User-Agent") != "rule-agent" {
+			t.Errorf("跨源图标应使用规则指定的 User-Agent: %q", r.Header.Get("User-Agent"))
+		}
 		w.Header().Set("Content-Type", "image/png")
 		fmt.Fprint(w, "public image")
 	}))
@@ -403,7 +407,7 @@ func TestIconCrossOriginCredentials(t *testing.T) {
 	origin = s.URL
 	c := network.NewHTTPClient()
 	defer c.Close()
-	headers := map[string]string{"Authorization": "private", "X-Private-Token": "private", "Cookie": "private=secret"}
+	headers := map[string]string{"Authorization": "private", "X-Private-Token": "private", "Cookie": "private=secret", "user-agent": "rule-agent"}
 	for _, candidate := range []string{other.URL + "/real.png", s.URL + "/redirect.ico"} {
 		body := []byte(`<link rel='icon' href='` + candidate + `'>`)
 		if got := GetPageIconHash(context.Background(), c, s.URL+"/app/?token=private", body, network.OptionsRequest{Timeout: time.Second, CustomHeaders: headers}); got != expectedIconHash([]byte("public image")) {

@@ -60,3 +60,37 @@ func TestRandomStrings(t *testing.T) {
 		t.Fatalf("64 次并发调用只得到 %d 个不同结果", len(seen))
 	}
 }
+
+// RandomUA 只返回桌面浏览器：规则按桌面页面编写，手机浏览器常被带到移动版页面。
+func TestRandomUAIsDesktop(t *testing.T) {
+	browsers := make(map[string]bool)
+	for i := 0; i < 5000; i++ {
+		ua := RandomUA()
+		if !strings.HasPrefix(ua, "Mozilla/5.0 (") {
+			t.Fatalf("格式不对: %q", ua)
+		}
+		for _, mobile := range []string{"Mobile", "Android", "iPhone", "iPad"} {
+			if strings.Contains(ua, mobile) {
+				t.Fatalf("出现了手机浏览器: %q", ua)
+			}
+		}
+		switch {
+		case strings.Contains(ua, "Edg/"):
+			browsers["edge"] = true
+		case strings.Contains(ua, "Firefox/"):
+			browsers["firefox"] = true
+		case strings.Contains(ua, "Chrome/"):
+			browsers["chrome"] = true
+		case strings.Contains(ua, "Version/") && strings.Contains(ua, "Safari/"):
+			if !strings.Contains(ua, "Macintosh") {
+				t.Fatalf("Safari 只应出现在 Mac 上: %q", ua)
+			}
+			browsers["safari"] = true
+		default:
+			t.Fatalf("未知的浏览器: %q", ua)
+		}
+	}
+	if len(browsers) != 4 {
+		t.Fatalf("应覆盖 Chrome、Edge、Firefox 与 Safari: %v", browsers)
+	}
+}

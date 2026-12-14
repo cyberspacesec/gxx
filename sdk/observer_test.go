@@ -263,3 +263,55 @@ func TestObserverRecordsRequestBody(t *testing.T) {
 		t.Fatal("没有正文的请求不应标记截断")
 	}
 }
+
+// 一次扫描的入口、规则请求与图标请求（图标在其他主机上）用同一个桌面浏览器 User-Agent。
+func TestScanSharesUserAgent(t *testing.T) {
+	var mu sync.Mutex
+	agents := make(map[string]string)
+	record := func(r *http.Request) {
+		mu.Lock()
+		agents[r.Host+r.URL.Path] = r.Header.Get("User-Agent")
+		mu.Unlock()
+	}
+	icons := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		record(r)
+		w.Header().Set("Content-Type", "image/x-icon")
+		_, _ = w.Write([]byte("icon bytes"))
+	}))
+	defer icons.Close()
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		record(r)
+		if r.URL.Path == "/api" {
+			_, _ = w.Write([]byte(`{"ok":true}`))
+			return
+		}
+		_, _ = w.Write([]byte(`<html><head><link rel="icon" href="` + icons.URL + `/favicon.ico"></head></html>`))
+	}))
+	defer server.Close()
+	rule := "id: ua\ninfo:\n  name: ua\nrules:\n" +
+		"  r0:\n    request:\n      method: GET\n      path: /\n    expression: response.icon_hash != \"0\"\n" +
+		"  r1:\n    request:\n      method: GET\n      path: /api\n    expression: response.body.bcontains(b\"ok\")\n" +
+		"expression: r0() && r1()\n"
+	e := newRuleEngine(t, map[string]string{"ua": rule})
+	result, err := e.Scan(context.Background(), server.URL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(resultIDs(result)) != 1 {
+		t.Fatalf("规则应命中: %v", resultIDs(result))
+	}
+	mu.Lock()
+	defer mu.Unlock()
+	if len(agents) < 3 {
+		t.Fatalf("入口、规则与图标请求都应发出: %v", agents)
+	}
+	var ua string
+	for path, got := range agents {
+		if ua == "" {
+			ua = got
+		}
+		if got != ua || got == "" || strings.Contains(got, "Mobile") {
+			t.Fatalf("%s 的 User-Agent 与其他请求不同或不是桌面浏览器: %v", path, agents)
+		}
+	}
+}

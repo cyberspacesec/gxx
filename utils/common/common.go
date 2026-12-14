@@ -38,37 +38,25 @@ var (
 	chromeMajorVersions  = [...]int{128, 129, 130, 131, 132, 133, 134, 135}
 	firefoxMajorVersions = [...]int{128, 129, 130, 131, 132, 133, 134}
 	safariVersions       = [...]string{"17.4", "17.5", "17.6", "18.0", "18.1", "18.2"}
-	androidVersions      = [...]int{12, 13, 14, 15}
-	iosVersionPairs      = [...][2]int{{17, 5}, {17, 6}, {17, 7}, {18, 0}, {18, 1}, {18, 2}}
-	androidDevices       = [...]string{
-		"Pixel 8 Pro", "Pixel 9", "SM-S928B", "SM-S926B", "SM-A556B",
-		"SAMSUNG SM-S921B", "23127PN0CC", "V2304A", "2201123C",
-	}
 )
 
-// RandomUA 返回一个高度真实的随机 User-Agent
-// 保证平台-浏览器-版本号的搭配逻辑正确（如 Safari 只出现在 Apple 平台）
+// RandomUA 返回一个随机的桌面浏览器 User-Agent，平台、浏览器与版本号的搭配真实（如 Safari 只出现在
+// Apple 平台）。只取桌面浏览器：指纹规则按桌面页面编写，手机浏览器常被站点带到移动版页面。
 func RandomUA() string {
-	// 按真实市场份额加权：Chrome ~65%, Firefox ~8%, Edge ~5%, Safari ~18%, Mobile ~4%
+	// 按桌面浏览器的大致份额加权：Chrome ~70%，Safari ~12%，Firefox ~10%，Edge ~8%。
 	switch r := rand.IntN(100); {
-	case r < 40:
+	case r < 48:
 		return chromeDesktopUA()
-	case r < 52:
+	case r < 63:
 		return chromeDesktopMacUA()
-	case r < 58:
+	case r < 70:
 		return chromeDesktopLinuxUA()
-	case r < 66:
+	case r < 80:
 		return firefoxDesktopUA()
-	case r < 72:
-		return edgeDesktopUA()
-	case r < 82:
-		return safariDesktopUA()
 	case r < 88:
-		return chromeMobileAndroidUA()
-	case r < 94:
-		return safariMobileUA()
+		return edgeDesktopUA()
 	default:
-		return chromeMobileIOSUA()
+		return safariDesktopUA()
 	}
 }
 
@@ -110,30 +98,6 @@ func edgeDesktopUA() string {
 func safariDesktopUA() string {
 	sv := safariVersions[rand.IntN(len(safariVersions))]
 	return fmt.Sprintf("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/%s Safari/605.1.15", sv)
-}
-
-func chromeMobileAndroidUA() string {
-	v := randChromeVer()
-	av := androidVersions[rand.IntN(len(androidVersions))]
-	dev := androidDevices[rand.IntN(len(androidDevices))]
-	return fmt.Sprintf("Mozilla/5.0 (Linux; Android %d; %s) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/%d.0.0.0 Mobile Safari/537.36", av, dev, v)
-}
-
-func safariMobileUA() string {
-	ios := iosVersionPairs[rand.IntN(len(iosVersionPairs))]
-	sv := safariVersions[rand.IntN(len(safariVersions))]
-	devices := [...]string{"iPhone", "iPad"}
-	dev := devices[rand.IntN(len(devices))]
-	if dev == "iPad" {
-		return fmt.Sprintf("Mozilla/5.0 (%s; CPU OS %d_%d like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/%s Mobile/15E148 Safari/604.1", dev, ios[0], ios[1], sv)
-	}
-	return fmt.Sprintf("Mozilla/5.0 (%s; CPU iPhone OS %d_%d like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/%s Mobile/15E148 Safari/604.1", dev, ios[0], ios[1], sv)
-}
-
-func chromeMobileIOSUA() string {
-	v := randChromeVer()
-	ios := iosVersionPairs[rand.IntN(len(iosVersionPairs))]
-	return fmt.Sprintf("Mozilla/5.0 (iPhone; CPU iPhone OS %d_%d like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/%d.0.0.0 Mobile/15E148 Safari/604.1", ios[0], ios[1], v)
 }
 
 func ReverseString(s string) string {

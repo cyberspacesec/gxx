@@ -591,7 +591,7 @@ type HTTPResponse struct {
 }
 ```
 
-`SendRequest` 的请求方式与规则请求相同：URL 模式带与 HTTP 规则相同的默认请求头（随机 User-Agent 等）；Raw 模式与 `raw:` 规则相同，请求头按报文中的顺序发送，`Host` 与 `Content-Length` 由客户端按 URL 与请求体生成。代理、超时、证书校验与 `NetworkPolicy` 按 `RequestOptions`，没有限速。Raw 报文前的空行与缩进会去掉，只有请求行的报文也可以发送。URL 为空时返回 `ErrEmptyTarget`，不是 http / https 地址或 Raw 报文无法解析时返回 `ErrInvalidRequest`；请求被网络策略拒绝时可用 `errors.As` 取 `*DeniedError`。
+`SendRequest` 的请求方式与规则请求相同：URL 模式带与 HTTP 规则相同的默认请求头（随机选定的桌面浏览器 User-Agent 等，同一次调用的跳转与图标请求用同一个）；Raw 模式与 `raw:` 规则相同，请求头按报文中的顺序发送，`Host` 与 `Content-Length` 由客户端按 URL 与请求体生成。代理、超时、证书校验与 `NetworkPolicy` 按 `RequestOptions`，没有限速。Raw 报文前的空行与缩进会去掉，只有请求行的报文也可以发送。URL 为空时返回 `ErrEmptyTarget`，不是 http / https 地址或 Raw 报文无法解析时返回 `ErrInvalidRequest`；请求被网络策略拒绝时可用 `errors.As` 取 `*DeniedError`。
 
 ### TechStack
 

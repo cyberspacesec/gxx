@@ -72,6 +72,26 @@ func TestSendRequestURLMode(t *testing.T) {
 	if icon := out.Exchanges[len(out.Exchanges)-1]; icon.Kind != sdk.RequestIcon {
 		t.Fatalf("最后一条应是图标请求: %+v", icon)
 	}
+	// 发出的请求、跳转与图标请求用同一个桌面浏览器 User-Agent。
+	ua := first.RequestHeader.Get("User-Agent")
+	if ua == "" || strings.Contains(ua, "Mobile") {
+		t.Fatalf("User-Agent 应是桌面浏览器: %q", ua)
+	}
+	for _, ex := range out.Exchanges {
+		if got := ex.RequestHeader.Get("User-Agent"); got != ua {
+			t.Fatalf("%s %s 的 User-Agent %q 与入口请求的 %q 不同", ex.Method, ex.URL, got, ua)
+		}
+	}
+	// 自定义请求头中的 User-Agent 优先，图标请求也用它。
+	custom, err := sdk.SendRequest(context.Background(), sdk.HTTPRequest{URL: server.URL + "/start", Header: map[string]string{"User-Agent": "rule-agent"}, FollowRedirects: true}, sdk.RequestOptions{Timeout: 3 * time.Second})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, ex := range custom.Exchanges {
+		if got := ex.RequestHeader.Get("User-Agent"); got != "rule-agent" {
+			t.Fatalf("%s %s 的 User-Agent: %q", ex.Method, ex.URL, got)
+		}
+	}
 	// 没有可用的图标时为空，而不是 CEL 中表示没有图标的 "0"。
 	noIcon := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" {

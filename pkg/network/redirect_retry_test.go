@@ -8,6 +8,7 @@ import (
 	"net/http/httptest"
 	"slices"
 	"strings"
+	"sync"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -117,14 +118,14 @@ func TestCookieSessionScopedToContext(t *testing.T) {
 		body, _ := io.ReadAll(resp.Body)
 		return string(body)
 	}
-	scan := WithCookieJar(context.Background())
+	scan := WithSession(context.Background())
 	if got := get(scan, "/login", true); got != "user:abc" {
 		t.Fatalf("跳转链内应携带刚设置的 Cookie: %q", got)
 	}
 	if got := get(scan, "/home", false); got != "user:abc" {
 		t.Fatalf("同一会话中不跟随重定向的请求也应携带 Cookie: %q", got)
 	}
-	if got := get(WithCookieJar(context.Background()), "/home", true); got != "anonymous" {
+	if got := get(WithSession(context.Background()), "/home", true); got != "anonymous" {
 		t.Fatalf("其他会话不应看到 Cookie: %q", got)
 	}
 	if got := get(context.Background(), "/home", true); got != "anonymous" {
@@ -208,5 +209,66 @@ func TestRawRedirectResolvesAgainstRequestPath(t *testing.T) {
 	want := []string{server.URL + "/admin/login", server.URL + "/admin/dashboard?x=1"}
 	if string(body) != "/admin/dashboard?x=1" || resp.Request.URL.String() != want[1] || !slices.Equal(urls, want) {
 		t.Fatalf("body=%q url=%s 记录=%q", body, resp.Request.URL, urls)
+	}
+}
+
+// 会话固定一个桌面浏览器 User-Agent：会话内的请求、跳转与资源请求都用它，嵌套的
+// WithSession 沿用外层会话；自定义请求头中的 User-Agent 优先。
+func TestSessionUserAgent(t *testing.T) {
+	var mu sync.Mutex
+	var seen []string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		seen = append(seen, r.URL.Path+" "+r.Header.Get("User-Agent"))
+		mu.Unlock()
+		if r.URL.Path == "/start" {
+			http.Redirect(w, r, "/page", http.StatusFound)
+			return
+		}
+		_, _ = io.WriteString(w, "ok")
+	}))
+	defer srv.Close()
+	client := NewHTTPClient()
+	defer client.Close()
+	options := OptionsRequest{Timeout: 3 * time.Second, FollowRedirects: true}
+	drain := func(resp *http.Response, err error) {
+		t.Helper()
+		if err != nil {
+			t.Fatal(err)
+		}
+		_, _ = io.Copy(io.Discard, resp.Body)
+		_ = resp.Body.Close()
+	}
+	agents := func() map[string]bool {
+		mu.Lock()
+		defer mu.Unlock()
+		got := make(map[string]bool)
+		for _, line := range seen {
+			got[line[strings.IndexByte(line, ' ')+1:]] = true
+		}
+		seen = nil
+		return got
+	}
+
+	session := WithSession(context.Background())
+	drain(client.SendRequestHttp(session, http.MethodGet, srv.URL+"/start", "", options))
+	drain(client.SendRequestHttp(WithSession(session), http.MethodPost, srv.URL+"/rule", "a=1", options))
+	drain(client.GetResource(session, srv.URL+"/favicon.ico", options))
+	drain(client.GetSiteResource(session, srv.URL+"/robots.txt", options))
+	got := agents()
+	if len(got) != 1 {
+		t.Fatalf("同一会话的请求应共用一个 User-Agent: %v", got)
+	}
+	for ua := range got {
+		if ua == "" || strings.Contains(ua, "Mobile") {
+			t.Fatalf("会话 User-Agent 应是桌面浏览器: %q", ua)
+		}
+	}
+
+	custom := options
+	custom.CustomHeaders = map[string]string{"user-agent": "rule-agent"}
+	drain(client.SendRequestHttp(session, http.MethodGet, srv.URL+"/start", "", custom))
+	if got := agents(); len(got) != 1 || !got["rule-agent"] {
+		t.Fatalf("自定义 User-Agent 应覆盖会话的: %v", got)
 	}
 }

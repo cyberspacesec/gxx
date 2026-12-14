@@ -83,7 +83,11 @@ func setDefaults(options *OptionsRequest) {
 
 // configureHeaders 配置请求头信息。
 func configureHeaders(req *http.Request, options OptionsRequest) {
-	req.Header.Set("User-Agent", common.RandomUA())
+	ua := userAgentFrom(req.Context())
+	if ua == "" {
+		ua = common.RandomUA()
+	}
+	req.Header.Set("User-Agent", ua)
 	req.Header.Set("Accept", defaultAccept)
 	req.Header.Set("X-Forwarded-For", common.GetRandomIP())
 	req.Header.Set("Pragma", defaultPragma)

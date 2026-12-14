@@ -11,7 +11,6 @@ import (
 	"context"
 	"encoding/base64"
 	"github.com/cyberspacesec/gxx/pkg/network"
-	"github.com/cyberspacesec/gxx/utils/common"
 	"github.com/cyberspacesec/gxx/utils/logger"
 	"io"
 	"net/http"
@@ -32,12 +31,12 @@ type GetIconHash struct {
 	evidence      *IconEvidence
 }
 
-// NewGetIconHash 初始化 GetIconHash
+// NewGetIconHash 初始化 GetIconHash。User-Agent 取自请求所在的会话（与页面请求相同，见
+// network.WithSession），页面或规则自定义了 User-Agent 时由 WithHeaders 带上。
 func NewGetIconHash(iconURL string, proxy string) *GetIconHash {
 	return &GetIconHash{
 		iconURL: iconURL,
 		headers: map[string]string{
-			"User-Agent":      common.RandomUA(),
 			"Accept":          "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
 			"Accept-Language": "en-US,en;q=0.5",
 		},

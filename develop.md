@@ -124,7 +124,7 @@ gxx/
 │   └── cert.go                       # CertInfo / CertName
 │
 ├── utils/                            # 基础设施
-│   ├── common/                       # 通用工具：UA 池、编码、哈希、URL 处理
+│   ├── common/                       # 通用工具：桌面浏览器 UA、编码、哈希、URL 处理
 │   ├── logger/                       # 双 logger 架构（终端彩色 + 文件 plain），延迟格式化
 │   └── proto/                        # http.proto + 编译后的 http.pb.go（CEL 的 request/response 模型）
 │
@@ -161,7 +161,7 @@ main.go
        └─ 目标并发（默认 5）
             └─ (*Engine).Scan(ctx, target) → writer.Write → 终端结果行
                  └─ (*Runner).ScanTarget(ctx, target)
-                      ├─ network.WithCookieJar（一次扫描一个 Cookie 会话）
+                      ├─ network.WithSession（一次扫描一个会话：Cookie 与 User-Agent）
                       ├─ getBaseInfo(ctx)          // 入口逐跳导航：30x 总是跟随，页面内跳转只在资产内跟随
                       │    ├─ requestEntry          // 未带协议时 https → http
                       │    └─ nextHop               // 30x Location / Refresh / 跳转壳脚本
@@ -345,7 +345,7 @@ CEL 编译结果 `cel.Program` 是 stateless / thread-safe / cacheable 的，所
 - **Transport 缓存**（`transportCache sync.Map`）：按（代理，是否扫描级 `Dial`）缓存 `*http.Transport`；Keep-Alive 连接池每个主机最多 30 条并发、10 条空闲，全部主机合计 100 条空闲，空闲 90 秒关闭（常量见 `http.go`）
 - **Client 缓存**（`clientCache sync.Map`）：按 `(proxy, timeout, followRedirects, scoped)` 缓存 `*http.Client`，避免每次请求新建
 - **关闭即复位**（`policy.go` 的 `systemDialer`）：引擎自己拨号的 TCP 连接设置 `SO_LINGER=0`，关闭时发送 RST，本机不留 TIME_WAIT。同一目标的规则请求是并发发出的，每个目标通常要用几条连接；正常关闭时这些连接在本机保留 30–120 秒，连续扫描上千个目标会占满临时端口。策略自定义 `Dial` 返回的连接不做修改
-- **Cookie 会话**（`cookies.go`）：会话属于请求的 ctx 而不是客户端。`WithCookieJar` 为一次扫描建立独立会话，`requestTransport` 在每次往返时附加与回收 Cookie；扫描结束即释放，引擎不随目标数量累积 Cookie
+- **会话**（`cookies.go`）：会话属于请求的 ctx 而不是客户端。`WithSession` 为一次扫描建立独立会话：一个 Cookie 会话与一个随机选定的桌面浏览器 User-Agent。`requestTransport` 在每次往返时附加与回收 Cookie；入口、规则请求、跳转、图标与页面资源都用会话的 User-Agent（规则自定义的优先），站点按浏览器分流时各请求拿到同一版本的页面。User-Agent 只取桌面浏览器：规则按桌面页面编写，手机浏览器常被带到移动版页面。扫描结束即释放，引擎不随目标数量累积 Cookie
 - **LoggingTransport**：DEBUG 模式下转储请求/响应头到日志（不含 body）
 - **TLS 套件**：取标准库实现的全部套件（`tls.CipherSuites()` + `tls.InsecureCipherSuites()`），最低 TLS 1.0。扫描需要尽可能握手成功，包含老旧设备依赖的 RSA 密钥交换、CBC-SHA256 等；不能手写清单（曾漏掉 ECDSA+AES-GCM），也不能用 Go 默认值（1.22 起已移除 RSA 密钥交换）
 - **宽松回退**（`retry.go`）：不跟随重定向的规则请求与非 GET 请求遇到畸形 HTTP 响应时，以原始报文重发一次并宽松解析，用于兼容返回非标准 HTTP 报文的设备。回退与 Transport 使用同一个拨号函数，同样计入限速；配置了代理时不回退

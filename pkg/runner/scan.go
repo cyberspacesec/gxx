@@ -95,8 +95,8 @@ func (r *Runner) scanTarget(ctx context.Context, target string, opts ScanOptions
 	cache := r.cache.newScope()
 	defer cache.clearScope()
 	ctx = cel.WithResponseCacheBudget(ctx, r.cfg.ResponseCacheBudget)
-	// 一次扫描一个 Cookie 会话：入口、规则请求与页面资源共用，扫描结束即释放。
-	ctx = network.WithCookieJar(ctx)
+	// 一次扫描一个会话（Cookie 与 User-Agent）：入口、规则请求、图标与页面资源共用，扫描结束即释放。
+	ctx = network.WithSession(ctx)
 	var earlier []*scanPage
 	hasHTTP := false
 	for _, entry := range snap {

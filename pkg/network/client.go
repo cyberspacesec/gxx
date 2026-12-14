@@ -162,7 +162,7 @@ func (c *HTTPClient) SendRequestHttp(ctx context.Context, method, urlStr, body s
 		logger.FromContext(ctx).Debug("使用代理：%s", options.Proxy)
 	}
 	// 没有会话的独立调用使用一次性会话，覆盖本次请求的重定向链。
-	ctx = WithCookieJar(ctx)
+	ctx = WithSession(ctx)
 	var payload io.Reader
 	if body != "" {
 		payload = strings.NewReader(body)
@@ -193,7 +193,7 @@ func (c *HTTPClient) SendRequestHttp(ctx context.Context, method, urlStr, body s
 // maxRedirects 跳；离开请求的源之后不再携带自定义请求头。
 func (c *HTTPClient) GetResource(ctx context.Context, rawURL string, options OptionsRequest) (*http.Response, error) {
 	setDefaults(&options)
-	ctx = withKind(WithCookieJar(ctx), RequestIcon)
+	ctx = withKind(WithSession(ctx), RequestIcon)
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, rawURL, nil)
 	if err != nil {
 		return nil, err
@@ -231,7 +231,7 @@ func (c *HTTPClient) GetResource(ctx context.Context, rawURL string, options Opt
 // 不再携带自定义请求头。
 func (c *HTTPClient) GetSiteResource(ctx context.Context, rawURL string, options OptionsRequest) (*http.Response, error) {
 	setDefaults(&options)
-	ctx = withKind(WithCookieJar(ctx), RequestResource)
+	ctx = withKind(WithSession(ctx), RequestResource)
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, rawURL, nil)
 	if err != nil {
 		return nil, err
@@ -494,7 +494,7 @@ func (t *requestTransport) RoundTrip(req *http.Request) (*http.Response, error) 
 		}
 		return nil, err
 	}
-	// Cookie 会话来自请求的 ctx（见 WithCookieJar）。重定向的每一跳都经过这里，
+	// Cookie 会话来自请求的 ctx（见 WithSession）。重定向的每一跳都经过这里，
 	// 上一跳设置的 Cookie 会带到下一跳。附加 Cookie 时复制请求，不修改调用方的请求。
 	jar := cookieJarFrom(ctx)
 	if jar != nil {

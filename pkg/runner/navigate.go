@@ -283,7 +283,7 @@ func (r *Runner) ResolveTarget(ctx context.Context, target string) (string, erro
 	defer done()
 	options := r.buildHTTPOptions(r.requestTimeout(), false)
 	options.Probe = true
-	entry, resp, err := requestEntry(network.WithCookieJar(ctx), r.httpClient, target, options)
+	entry, resp, err := requestEntry(network.WithSession(ctx), r.httpClient, target, options)
 	if err != nil {
 		return "", err
 	}

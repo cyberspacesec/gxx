@@ -296,14 +296,18 @@ func pageIcon(ctx context.Context, client *network.HTTPClient, pageURL string, b
 	return "0", nil
 }
 
+// pageIconHeaders 返回请求图标时带的请求头。图标与页面同源时带上页面的全部自定义请求头；
+// 跨源时只带浏览器对任何主机都会发送的 User-Agent 与 Accept-Language，认证信息等其余
+// 请求头不离开页面所在的源。
 func pageIconHeaders(pageURL, iconURL string, custom map[string]string) map[string]string {
 	page, pageErr := url.Parse(pageURL)
 	icon, iconErr := url.Parse(iconURL)
 	same := pageErr == nil && iconErr == nil && strings.EqualFold(page.Scheme, icon.Scheme) && strings.EqualFold(page.Host, icon.Host)
 	headers := make(map[string]string)
-	if same && len(custom) > 0 {
-		for key, value := range custom {
-			headers[http.CanonicalHeaderKey(key)] = value
+	for key, value := range custom {
+		key = http.CanonicalHeaderKey(key)
+		if same || key == "User-Agent" || key == "Accept-Language" {
+			headers[key] = value
 		}
 	}
 	if pageErr == nil && headers["Referer"] == "" && (iconErr != nil || page.Scheme != "https" || icon.Scheme == "https") {

@@ -17,9 +17,10 @@ import (
 
 // HTTPRequest 是 SendRequest 发送的一次请求。
 //
-// Raw 为空时按 Method、URL、Header 与 Body 发送，与规则的 HTTP 请求相同：带随机 User-Agent 等默认
-// 请求头，Header 覆盖同名的默认值。Raw 不为空时把原始报文发往 URL 的主机，与 raw 规则相同：请求头按
-// 报文中的顺序发送，Header 覆盖同名的头，Host 与 Content-Length 由客户端按 URL 与请求体生成。
+// Raw 为空时按 Method、URL、Header 与 Body 发送，与规则的 HTTP 请求相同：带随机选定的桌面浏览器
+// User-Agent 等默认请求头（跳转与图标请求用同一个），Header 覆盖同名的默认值。Raw 不为空时把原始
+// 报文发往 URL 的主机，与 raw 规则相同：请求头按报文中的顺序发送，Header 覆盖同名的头，Host 与
+// Content-Length 由客户端按 URL 与请求体生成。
 type HTTPRequest struct {
 	URL             string
 	Method          string // 默认 GET；Raw 不为空时取报文中的方法
@@ -118,6 +119,8 @@ func SendRequest(ctx context.Context, req HTTPRequest, opts RequestOptions) (*HT
 		IconEvidence: true,
 	}
 
+	// 请求、跳转与图标共用一个会话：同一个 Cookie 会话与 User-Agent（自定义请求头中的优先）。
+	ctx = network.WithSession(ctx)
 	var mu sync.Mutex
 	var exchanges []Exchange
 	recorder := network.NewRecorder(func(ex Exchange) {
