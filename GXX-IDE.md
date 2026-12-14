@@ -51,7 +51,7 @@ GXX IDE 是 **GXX 指纹引擎的伴随工具**：
 
 ### 2.3 请求测试（`/request`）
 
-用 `sdk.SendRequest` 发送单个请求，方式与规则请求相同：URL 模式带与 HTTP 规则相同的默认请求头（自定义请求头覆盖同名的值）；Raw 模式与 `raw:` 规则相同，报文发往其 Host 头所在的主机，请求头按报文顺序发送，Host 与 Content-Length 由客户端生成。查看状态、按服务器顺序的响应头、正文（UTF-8 / Hex / Base64）、实际发出的请求报文与证书，提取标题、Server 与 favicon 哈希（与 `response.icon_hash` 相同），并显示计算哈希的图标地址（图标常在其他主机上）。
+用 `sdk.SendRequest` 发送单个请求，方式与规则请求相同：URL 模式带与 HTTP 规则相同的默认请求头（含随机选定的桌面浏览器 User-Agent，跳转与图标请求用同一个）；请求头一栏默认留空，填写的覆盖同名的值；Raw 模式与 `raw:` 规则相同，报文发往其 Host 头所在的主机，请求头按报文顺序发送，Host 与 Content-Length 由客户端生成。查看状态、按服务器顺序的响应头、正文（UTF-8 / Hex / Base64）、实际发出的请求报文与证书，提取标题、Server 与 favicon 哈希（与 `response.icon_hash` 相同），并显示计算哈希的图标地址（图标常在其他主机上）。
 
 ---
 

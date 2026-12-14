@@ -71,7 +71,8 @@ const form = reactive<RequestForm>({
   raw: '',
 })
 
-const customHeadersText = ref('User-Agent: Mozilla/5.0\nAccept: */*')
+// 默认不加请求头：与规则请求相同，用扫描时的默认请求头（含桌面浏览器 User-Agent），填写的覆盖同名的值。
+const customHeadersText = ref('')
 
 const loading = ref(false)
 const response = ref<SendRequestOutput | null>(null)
@@ -229,7 +230,12 @@ onBeforeUnmount(() => {
           <div class="form-grid">
             <div class="form-col">
               <label class="sub-label">请求头（每行 Key: Value）</label>
-              <textarea v-model="customHeadersText" class="input textarea" rows="3"></textarea>
+              <textarea
+                v-model="customHeadersText"
+                class="input textarea"
+                rows="3"
+                placeholder="留空用与规则请求相同的默认请求头；例如 X-Token: abc"
+              ></textarea>
             </div>
             <div class="form-col">
               <label class="sub-label">请求体</label>
