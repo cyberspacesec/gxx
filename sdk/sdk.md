@@ -93,6 +93,7 @@ func main() {
 | `ProductCatalog() ([]ProductDefinition, error)` | 内置产品目录的独立副本，由内置规则的产品声明生成 |
 | `ValidateRule(content []byte, opts ValidateOptions) []Diagnostic` | 不发请求校验一条规则，结论与 `NewEngine` 加载一致 |
 | `InspectRule(content []byte, opts ValidateOptions) RuleInspection` | 不创建 Engine，校验一条规则并返回与 `RuleCatalog` 相同的元数据 |
+| `ExtractPageMetadata(body []byte, contentType string) PageMetadata` | 不发请求，从已经取得的页面正文提取标题与 ICP 备案号，规则与扫描相同 |
 | `EvaluateExpression(ctx, in ExpressionInput) (ExpressionResult, error)` | 不发请求，在给定的请求、响应与变量上求值一个 CEL 表达式，环境与扫描相同 |
 | `SendRequest(ctx, req HTTPRequest, opts RequestOptions) (*HTTPResponse, error)` | 不需要 Engine 与规则，用扫描的同一套逻辑发送一次 HTTP / Raw 请求（GET 页面与扫描入口相同），提取标题、Server、证书、TLS 与图标哈希，结果与规则看到的相同 |
 | `FetchIcon(ctx, req IconRequest, opts RequestOptions) (*IconEvidence, error)` | 不需要 Engine 与页面，按扫描读取页面图标的方式读取一个给定的图标地址（http / https 或 data URL），返回与 `response.icon_hash` 算法相同的 MMH3、SHA256 与原始字节 |
@@ -585,6 +586,26 @@ type ExpressionResult struct {
 ```
 
 `EvaluateExpression` 使用与扫描相同的 CEL 环境与自定义函数，`request`、`response` 的派生字段按扫描的方式生成：`headers` 的键为小写、同名的多个值以 `, ` 连接，`content_type` 取 `Content-Type`，`raw_header` 是状态行与按 `HeaderOrder` 顺序写出的响应头（以 `\n` 分隔，多值头各占一行），`raw` 是 `raw_header`、空行与正文；HTML 正文按声明的字符集转为 UTF-8。用 `ScanObserver` 记录的 `Exchange` 填写 `ExpressionResponse`（`URL`、`StatusCode`、`ResponseHeader`、`ResponseHeaderOrder`、`ResponseBody`），可以离线复现规则在该响应上的结论；`ResponseBody` 超过 `MaxBody` 时只有前面的部分。对象类型的结果（如 `response.url`）转为字段名到值的映射，`Evidence` 与扫描的命中证据相同。表达式无法编译或运行出错时返回 CEL 的错误。
+
+### ExtractPageMetadata
+
+```go
+type PageMetadata struct {
+    Title string `json:"title"`
+    ICP   string `json:"icp,omitempty"`
+}
+
+func ExtractPageMetadata(body []byte, contentType string) PageMetadata
+```
+
+调用方已经取得页面正文（自己发出的请求、`Exchange.ResponseBody`、浏览器渲染后的 HTML）时，用 `ExtractPageMetadata` 提取与扫描结果相同的标题与备案号，不发请求，不需要 Engine。`body` 是解码分块与压缩后的正文，`contentType` 是 `Content-Type` 响应头，可以为空。
+
+规则与扫描相同：正文按 `contentType` 与 `<meta charset>` 声明的字符集解码为 UTF-8，未声明时合法 UTF-8 原样使用、其余按 GB18030 解码；`Title` 取 `<title>` 中的标题（还原 HTML 实体、合并空白），以及脚本中 `document.title` 给出的标题，`ICP` 与 `TargetResult.ICP` 相同，识别范围见 [网站元数据识别](../docs/网站元数据识别.md)。唯一的不同：页面通过同一资产上的 i18n 脚本设置标题时，扫描会读取该脚本取标题，`ExtractPageMetadata` 不发请求，返回正文本身给出的标题。不判断正文是不是 HTML；返回的字符串不引用 `body`。
+
+```go
+meta := sdk.ExtractPageMetadata(body, resp.Header.Get("Content-Type"))
+fmt.Println(meta.Title, meta.ICP)
+```
 
 ### SendRequest
 

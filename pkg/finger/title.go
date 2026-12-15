@@ -35,50 +35,8 @@ func GetTitleFromBody(ctx context.Context, urlStr string, resp *http.Response, b
 		return ""
 	}
 
-	var title string
+	title := documentTitle(logger.FromContext(ctx), body)
 	var titleURL string
-
-	// 使用正则表达式查找标题，使用(?s)模式修饰符支持跨行匹配
-	titleRegex := titlePattern3
-	titleMatches := titleRegex.FindSubmatch(body)
-	if len(titleMatches) > 1 {
-		title = cleanTitle(string(titleMatches[1]))
-		logger.FromContext(ctx).Debug("通过正则表达式识别到标题: %s", title)
-	}
-
-	// 在JavaScript中查找document.title
-	domTitleRegex := titlePattern4
-	var domTitleMatches [][]byte
-	// 该模式必须含左括号；缺失时无需运行整页正则。
-	if bytes.Contains(body, []byte("(")) {
-		domTitleMatches = domTitleRegex.FindSubmatch(body)
-	}
-	if len(domTitleMatches) > 1 {
-		domSource := string(domTitleMatches[1])
-		logger.FromContext(ctx).Debug("识别到DOM渲染的标题: %s", domSource)
-		domTitle := strings.ReplaceAll(domSource, "\"", "")
-
-		invalidTitles := []string{"title", ".title", "top.", ".login", "=", "||", "''", "null"}
-		isInvalid := false
-		for _, invalid := range invalidTitles {
-			if strings.Contains(domTitle, invalid) {
-				isInvalid = true
-				break
-			}
-		}
-		if !isInvalid && len(domTitle) > 0 {
-			lowerDomTitle := strings.ToLower(domTitle)
-			if !strings.Contains(lowerDomTitle, "null") && !strings.Contains(lowerDomTitle, "--") && !strings.Contains(title, ".title") && !strings.Contains(title, "document") && len(title)-len(domTitle) > 30 {
-				logger.FromContext(ctx).Debug("DOM标题符合要求，更新标题")
-				title = domTitle
-			} else {
-				logger.FromContext(ctx).Debug("DOM标题不符合要求，跳过")
-			}
-		} else {
-			logger.FromContext(ctx).Debug("DOM标题不符合要求，跳过")
-		}
-
-	}
 
 	// 查找i18n JavaScript文件
 	i18nRegex := titlePattern5
@@ -126,6 +84,62 @@ func GetTitleFromBody(ctx context.Context, urlStr string, resp *http.Response, b
 
 	// 返回值可能来自整页 HTML 或脚本的子串，结果只持有标题本身。
 	return strings.Clone(title)
+}
+
+// PageTitle 从已经取得的页面正文提取标题，不发出请求：正文按 contentType 与 <meta charset> 声明的字符集
+// 解码为 UTF-8，取 <title> 与脚本中 document.title 给出的标题，与 GetTitleFromBody 相同；页面通过同一
+// 资产上的 i18n 脚本设置标题时，GetTitleFromBody 会读取该脚本，PageTitle 不读取。
+func PageTitle(body []byte, contentType string) string {
+	return strings.Clone(documentTitle(logger.Discard(), decodeHTMLBody(body, contentType)))
+}
+
+// documentTitle 从已解码为 UTF-8 的正文取 <title> 与脚本中 document.title 给出的标题，不读取外部脚本。
+// 返回值可能引用正文。
+func documentTitle(log logger.Sink, body []byte) string {
+	var title string
+
+	// 使用正则表达式查找标题，使用(?s)模式修饰符支持跨行匹配
+	titleRegex := titlePattern3
+	titleMatches := titleRegex.FindSubmatch(body)
+	if len(titleMatches) > 1 {
+		title = cleanTitle(string(titleMatches[1]))
+		log.Debug("通过正则表达式识别到标题: %s", title)
+	}
+
+	// 在JavaScript中查找document.title
+	domTitleRegex := titlePattern4
+	var domTitleMatches [][]byte
+	// 该模式必须含左括号；缺失时无需运行整页正则。
+	if bytes.Contains(body, []byte("(")) {
+		domTitleMatches = domTitleRegex.FindSubmatch(body)
+	}
+	if len(domTitleMatches) > 1 {
+		domSource := string(domTitleMatches[1])
+		log.Debug("识别到DOM渲染的标题: %s", domSource)
+		domTitle := strings.ReplaceAll(domSource, "\"", "")
+
+		invalidTitles := []string{"title", ".title", "top.", ".login", "=", "||", "''", "null"}
+		isInvalid := false
+		for _, invalid := range invalidTitles {
+			if strings.Contains(domTitle, invalid) {
+				isInvalid = true
+				break
+			}
+		}
+		if !isInvalid && len(domTitle) > 0 {
+			lowerDomTitle := strings.ToLower(domTitle)
+			if !strings.Contains(lowerDomTitle, "null") && !strings.Contains(lowerDomTitle, "--") && !strings.Contains(title, ".title") && !strings.Contains(title, "document") && len(title)-len(domTitle) > 30 {
+				log.Debug("DOM标题符合要求，更新标题")
+				title = domTitle
+			} else {
+				log.Debug("DOM标题不符合要求，跳过")
+			}
+		} else {
+			log.Debug("DOM标题不符合要求，跳过")
+		}
+
+	}
+	return title
 }
 
 // cleanTitle 移除空白字符并清理标题字符串
