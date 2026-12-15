@@ -46,6 +46,9 @@ cmd/gxx-ide/frontend/dist/*.css
 cmd/gxx-ide/docs/swagger.json
 cmd/gxx-ide/docs/swagger.yaml
 
+# 本机的核对记录与扫描输出（含真实目标地址，不入库）
+/本地资料/
+
 # 本机的编辑器与助手配置
 .claude/
 .cursor/hooks/
