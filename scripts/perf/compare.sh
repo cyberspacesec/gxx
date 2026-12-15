@@ -18,6 +18,7 @@ usage() {
   -br N         Go 基准的轮数，默认 6（benchstat 至少 6 个样本才给出置信区间）
   -n N          扫描场景的站点数，默认 1000；延迟场景用一半
   -t N          CLI 并发线程数（-t），默认 50
+  -p PORT       本地站点的第一个端口，默认 18100；控制端口为 PORT-1，站点占用 PORT 起的 N 个端口
   --skip-bench  跳过 Go 基准
   --skip-scan   跳过 CLI 扫描对比与端口压力
   --ide         核对 IDE 后端接口（30 项）并统计耗时
@@ -25,7 +26,7 @@ usage() {
 EOF
 }
 
-BASE_REF=""; ROUNDS=4; BENCH_ROUNDS=6; SITES=1000; THREADS=50; BENCH=1; SCAN=1; IDE=0; KEEP=0
+BASE_REF=""; ROUNDS=4; BENCH_ROUNDS=6; SITES=1000; THREADS=50; PORT_BASE=18100; BENCH=1; SCAN=1; IDE=0; KEEP=0
 while [[ $# -gt 0 ]]; do
   case "$1" in
     -b) BASE_REF="$2"; shift 2 ;;
@@ -33,6 +34,7 @@ while [[ $# -gt 0 ]]; do
     -br) BENCH_ROUNDS="$2"; shift 2 ;;
     -n) SITES="$2"; shift 2 ;;
     -t) THREADS="$2"; shift 2 ;;
+    -p) PORT_BASE="$2"; shift 2 ;;
     --skip-bench) BENCH=0; shift ;;
     --skip-scan) SCAN=0; shift ;;
     --ide) IDE=1; shift ;;
@@ -103,15 +105,16 @@ fi
 go build -o "$WORK/fixture" ./scripts/perf/fixture
 go build -o "$WORK/resultdiff" ./scripts/perf/resultdiff
 FIXTURE_N=$SITES; (( FIXTURE_N < 6 )) && FIXTURE_N=6
+CONTROL_PORT=$((PORT_BASE - 1))
 
 start_fixture() { # 延迟
   if [[ -n "$FIXTURE_PID" ]]; then kill "$FIXTURE_PID" 2>/dev/null; wait "$FIXTURE_PID" 2>/dev/null || true; FIXTURE_PID=""; fi
-  "$WORK/fixture" -n "$FIXTURE_N" -delay "$1" > "$WORK/fixture.log" 2>&1 &
+  "$WORK/fixture" -base "$PORT_BASE" -n "$FIXTURE_N" -delay "$1" > "$WORK/fixture.log" 2>&1 &
   FIXTURE_PID=$!
-  for _ in $(seq 1 100); do curl -sf http://127.0.0.1:18099/count >/dev/null 2>&1 && return 0; sleep 0.1; done
-  echo "本地站点没有启动（端口 18099–$((18099 + FIXTURE_N)) 是否被占用？）" >&2; cat "$WORK/fixture.log" >&2; exit 1
+  for _ in $(seq 1 100); do curl -sf "http://127.0.0.1:$CONTROL_PORT/count" >/dev/null 2>&1 && return 0; sleep 0.1; done
+  echo "本地站点没有启动（端口 $CONTROL_PORT–$((CONTROL_PORT + FIXTURE_N)) 是否被占用？可用 -p 换一段端口）" >&2; cat "$WORK/fixture.log" >&2; exit 1
 }
-counter() { curl -sf "http://127.0.0.1:18099/$1"; }
+counter() { curl -sf "http://127.0.0.1:$CONTROL_PORT/$1"; }
 time_wait() { netstat -an 2>/dev/null | grep -c TIME_WAIT || true; }
 # 等本机 TIME_WAIT 降下来再测，避免上一轮占用的临时端口影响结果（最多等 90 秒）。
 drain() { for _ in $(seq 1 90); do (( $(time_wait) < 300 )) && return; sleep 1; done; }
@@ -146,7 +149,7 @@ if [[ "$SCAN" == 1 ]]; then
 
   scenario() { # 名称 站点数 延迟
     local name="$1" n="$2" delay="$3" i t line diff_fail=0
-    for i in $(seq 0 $((n - 1))); do echo "http://127.0.0.1:$((18100 + i))"; done > "$WORK/targets-$name.txt"
+    for i in $(seq 0 $((n - 1))); do echo "http://127.0.0.1:$((PORT_BASE + i))"; done > "$WORK/targets-$name.txt"
     start_fixture "$delay"
     echo; echo "== 扫描对比：$n 个站点，响应延迟 ${delay}，$ROUNDS 轮（交替先跑）"
     printf "  %-5s %-4s %8s %10s %8s %8s\n" 版本 轮次 耗时秒 峰值内存MiB 请求数 连接数
@@ -206,7 +209,7 @@ if [[ "$IDE" == 1 ]]; then
   GXX_IDE_TOKEN="$token" "$WORK/gxx-ide" -headless -port 19527 > "$WORK/ide.log" 2>&1 &
   IDE_PID=$!
   for _ in $(seq 1 100); do curl -sf http://127.0.0.1:19527/healthz >/dev/null 2>&1 && break; sleep 0.1; done
-  go run ./scripts/perf/ideapi -api http://127.0.0.1:19527 -token "$token" -lib fingerYaml || IDE_FAIL=1
+  go run ./scripts/perf/ideapi -api http://127.0.0.1:19527 -token "$token" -lib fingerYaml -site-base "$PORT_BASE" || IDE_FAIL=1
   echo "  后端常驻内存: $(ps -o rss= -p "$IDE_PID" | awk '{printf "%.0f MiB", $1/1024}')"
 fi
 
