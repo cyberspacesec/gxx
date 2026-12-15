@@ -95,6 +95,7 @@ func main() {
 | `InspectRule(content []byte, opts ValidateOptions) RuleInspection` | 不创建 Engine，校验一条规则并返回与 `RuleCatalog` 相同的元数据 |
 | `EvaluateExpression(ctx, in ExpressionInput) (ExpressionResult, error)` | 不发请求，在给定的请求、响应与变量上求值一个 CEL 表达式，环境与扫描相同 |
 | `SendRequest(ctx, req HTTPRequest, opts RequestOptions) (*HTTPResponse, error)` | 不需要 Engine 与规则，用扫描的同一套逻辑发送一次 HTTP / Raw 请求（GET 页面与扫描入口相同），提取标题、Server、证书、TLS 与图标哈希，结果与规则看到的相同 |
+| `FetchIcon(ctx, iconURL string, opts RequestOptions) (*IconEvidence, error)` | 不需要 Engine 与页面，按扫描读取页面图标的方式读取一个给定的图标地址（http / https 或 data URL），返回与 `response.icon_hash` 算法相同的 MMH3、SHA256 与原始字节 |
 | `(*Engine).PoolStats() PoolStats` | 规则池统计快照 |
 | `(*Engine).IsClosed() bool` | 引擎是否已 Close |
 | `(*Engine).Close() error` | 释放所有资源（线程安全，可重复调用） |
@@ -160,7 +161,7 @@ var (
     ErrEmptyResult            error // 空结果
     ErrLoadFinger             error // 指纹加载失败
     ErrRulePolicy             error // 规则违反 WithRulePolicy；errors.As 取 *RulePolicyError
-    ErrInvalidRequest         error // SendRequest 的输入无效（URL 不是 http / https 地址、Raw 报文无法解析、选项非法）
+    ErrInvalidRequest         error // SendRequest / FetchIcon 的输入无效（URL 不是 http / https 地址、Raw 报文无法解析、选项非法）
     ErrInvalidExpressionInput error // EvaluateExpression 的输入无效（表达式为空、地址无法解析、变量不受支持）
 )
 ```
@@ -639,6 +640,23 @@ type HTTPResponse struct {
 | `Raw` 不为空 | `raw:` 规则 | 同上 | 不计算 |
 
 GET 请求的 `Header` 相当于扫描的 `WithCustomHeaders`。请求带与规则请求相同的默认请求头（随机选定的桌面浏览器 User-Agent 等，同一次调用的跳转与图标请求用同一个），`Header` 覆盖同名的值；Raw 模式的请求头按报文中的顺序发送，`Host` 与 `Content-Length` 由客户端按 URL 与请求体生成。代理、超时、证书校验与 `NetworkPolicy` 按 `RequestOptions`，没有限速。Raw 报文前的空行与缩进会去掉，只有请求行的报文也可以发送。URL 为空时返回 `ErrEmptyTarget`，不是 http / https 地址或 Raw 报文无法解析时返回 `ErrInvalidRequest`；请求被网络策略拒绝时可用 `errors.As` 取 `*DeniedError`。
+
+### FetchIcon
+
+```go
+func FetchIcon(ctx context.Context, iconURL string, opts RequestOptions) (*IconEvidence, error)
+```
+
+调用方已经知道图标地址（如浏览器渲染后从页面取得的图标地址、data URL）时，用 `FetchIcon` 读取并计算图标哈希，不需要 Engine，也不请求页面。读取方式与扫描读取页面图标相同：按浏览器的方式跟随跳转（最多 5 跳），只接受状态码 200 且内容是图片的响应（PNG、ICO、JPEG、GIF、WebP 的文件签名，首个元素为 `svg` 的 SVG，或 `Content-Type` 为 `image/*` 且不是 HTML），读取到 EOF 计算哈希；data URL 解码后计算。`MMH3` 与规则中 `response.icon_hash` 的算法相同（与 FOFA、Shodan 一致），`SHA256`、`Bytes` 描述完整的图标，`Data` 按 `IconEvidenceData` 保留原始字节；没有页面可比较，`CrossOrigin` 总为 `false`。
+
+地址没有可用的图标（状态码不是 200、内容不是图片、data URL 不是图片或没有内容）时返回 `nil, nil`。地址为空返回 `ErrEmptyTarget`，不是 http / https 地址或 data URL、`IconEvidenceData` 为负数时返回 `ErrInvalidRequest`；被网络策略拒绝时可用 `errors.As` 取 `*DeniedError`（`CheckTarget` 的 `Kind` 为 `icon`，跟随的每一跳同样经过 `Redirect`）。`RequestOptions` 中代理、超时、证书校验、`NetworkPolicy` 与 `IconEvidenceData` 生效，`BodyLimit` 不适用；请求带随机选定的桌面浏览器 User-Agent，没有限速，每次调用使用新的客户端，不缓存结果。
+
+```go
+icon, err := sdk.FetchIcon(ctx, "https://example.com/static/logo.ico", sdk.RequestOptions{Timeout: 5 * time.Second, IconEvidenceData: 128 << 10})
+if err == nil && icon != nil {
+    fmt.Println(icon.MMH3, icon.SHA256, icon.ContentType, len(icon.Data))
+}
+```
 
 ### TechStack
 
