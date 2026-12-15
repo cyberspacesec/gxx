@@ -6,10 +6,10 @@ info:
   description: 检测到同城多用户商城系统或组件的特征
   created: 2025/04/24
   product:
-    id: tongcheng-duoyonghu-shangcheng.tongcheng-duoyonghu-shangcheng
-    name: 同城多用户商城
+    id: generic.tongcheng-duoyonghu-shangcheng
+    name: 同城多用户商城（未识别厂商）
     category: cms
-    identity: product
+    identity: signal
     assurance: inferred
     tags:
       - ecommerce

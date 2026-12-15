@@ -37,7 +37,7 @@ func builtinRules(t *testing.T) map[string]*finger2.Finger {
 // 每条规则声明产品，同一产品的声明一致，verified 产品都有参考链接。
 func TestBuiltinLibraryLayoutAndDeclarations(t *testing.T) {
 	rules := builtinRules(t)
-	if len(rules) != 2343 {
+	if len(rules) != 2334 {
 		t.Fatalf("内置规则数量变化: %d", len(rules))
 	}
 	// 磁盘上的每个规则文件都在嵌入库中：嵌入模式只收 <分类>/*.yaml，放错位置或用 .yml
@@ -117,8 +117,9 @@ func readCSV(t *testing.T, name string) [][]string {
 }
 
 // 标识对照表覆盖全部 2,349 条旧规则：每条现有规则恰好由一条 renamed 或 added 记录对应，被合并的规则
-// 指向保留规则，旧标识与旧路径不重复；v1.7.0 之后新增的规则记为 added，旧标识与旧路径为空。
-// 核对表与对照表逐行对应，产品信息与规则声明一致，每行写有归属依据。
+// 指向保留规则，删除的规则记为 removed（新标识、新路径与产品为空），旧标识与旧路径不重复；
+// v1.7.0 之后新增的规则记为 added，旧标识与旧路径为空。核对表与对照表逐行对应，产品信息与规则
+// 声明一致（删除的规则为空），每行写有归属依据或删除原因。
 func TestBuiltinLibraryIDMapCoversAllOldRules(t *testing.T) {
 	rules := builtinRules(t)
 	idMap := readCSV(t, "指纹标识对照表.csv")
@@ -144,6 +145,12 @@ func TestBuiltinLibraryIDMapCoversAllOldRules(t *testing.T) {
 			if !slices.ContainsFunc(sourceDirs, func(dir string) bool { return strings.HasPrefix(oldPath, dir) }) {
 				t.Fatalf("旧路径不在原来源目录中: %v", row)
 			}
+		}
+		if action == "removed" {
+			if newID != "" || newPath != "" || productID != "" {
+				t.Fatalf("删除的规则不应有新标识、新路径或产品: %v", row)
+			}
+			continue
 		}
 		rule, exists := rules[newID]
 		if !exists {
@@ -178,6 +185,12 @@ func TestBuiltinLibraryIDMapCoversAllOldRules(t *testing.T) {
 		t.Fatalf("核对表 %d 行，对照表 %d 行", len(review), len(idMap))
 	}
 	for index, row := range review[1:] {
+		if rows[index][5] == "removed" {
+			if row[0] != rows[index][0] || slices.ContainsFunc(row[1:8], func(v string) bool { return v != "" }) || strings.TrimSpace(row[10]) == "" {
+				t.Fatalf("核对表第 %d 行（删除的规则）应只有旧标识与删除原因: %v", index+2, row)
+			}
+			continue
+		}
 		product := rules[row[1]].Info.Product
 		if row[0] != rows[index][0] || row[1] != rows[index][2] || row[2] != product.ID || row[3] != product.Name || row[4] != product.Vendor ||
 			row[5] != product.Category || row[6] != product.Identity || row[7] != product.Assurance || !slices.Contains([]string{"high", "medium", "low"}, row[8]) ||

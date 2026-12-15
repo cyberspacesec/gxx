@@ -244,7 +244,7 @@ web-bad-debt-management-system,bad-debt-management,bad-debt-management.bad-debt-
 web-baidu-subaidu,baidu-yunjiasu,baidu.yunjiasu,百度云加速,百度,other,signal,inferred,high,,元素 id yunjiasu_link，页面使用百度云加速，属服务线索。
 web-baishijia-cms,baishijia-cms,baishijia.cms,Baishijia CMS,,cms,product,inferred,low,条件过宽：特征仅 /resource/images/cms.ico，极通用，误报风险高,特征仅 /resource/images/cms.ico，极通用，误报风险高；产品与厂商只能从规则名推断。
 web-bamboocloud-bim,bamboocloud-bim,bamboocloud.bim,竹云 BIM 统一身份管理,竹云,security,product,inferred,medium,,正文“bim 开发配置与运维控制台”；竹云 BIM 身份管理，产品全称未核实。
-web-办公平台,bangong-pingtai,bangong-pingtai.bangong-pingtai,办公平台,,application,product,inferred,low,规则名为通用描述：规则名为泛称“办公平台”，仅 xbsj/css/login.css,仅 xbsj/css/login.css，规则名为泛称“办公平台”，产品与厂商不明。
+web-办公平台,bangong-pingtai,generic.bangong-pingtai,办公平台（未识别厂商）,,application,signal,inferred,low,,仅 xbsj/css/login.css，规则名为泛称“办公平台”，产品与厂商不明。2026-12 人工核对：规则名为通用描述，厂商与产品无法确定，降为线索（generic.bangong-pingtai，signal）。
 web-bangyong-pm2,bangyong-pm2,bangyong.pm2,邦永PM2项目管理系统,邦永科技,application,product,inferred,high,,正文“pm2项目管理系统bs版增强工具.zip”，邦永 PM2 项目管理系统。
 web-宝塔控制面板,bt-panel,bt.panel,宝塔面板,宝塔,hosting-panel,product,verified,high,,BT_PANEL Cookie、bt.cn 与入口校验提示，宝塔面板。
 web-barracuda-ssl-vpn,barracuda-ssl-vpn,barracuda.ssl-vpn,Barracuda SSL VPN,Barracuda Networks,security,product,inferred,high,,正文 barracuda ssl vpn。
@@ -297,7 +297,7 @@ web-bulletlink-newspaper-template,bulletlink-newspaper-template,bulletlink.newsp
 web-bullwark,bullwark-momentum-series,bullwark.momentum-series,Bullwark Momentum Series,Bullwark,device,product,inferred,medium,,标题 Bullwark Momentum Series，监控录像设备。
 web-burning-board-lite,woltlab-burning-board-lite,woltlab.burning-board-lite,Burning Board Lite,WoltLab,cms,product,inferred,medium,,2026-12 人工核对：去掉会命中完整版的“powered by burning board”；只匹配 burning board lite。
 web-business-paperless-system,business-paperless,business-paperless.business-paperless,Business Paperless System,,application,product,inferred,low,,注释“获取营业台席pc机 ip地址 mac地址”，疑为运营商营业厅无纸化系统，开发厂商不明。
-web-business-system,business-system,business-system.business-system,business-system,,application,product,inferred,low,规则名为通用描述：规则名 business-system 为泛称；条件过宽：五个通用 JS 函数名或图片路径任一命中即成立,五个通用 JS 函数名/图片路径任一命中，规则名为泛称，误报风险高，产品与厂商不明。
+web-business-system,business-system,generic.business-system,业务系统（未识别厂商）,,application,signal,inferred,low,,五个通用 JS 函数名/图片路径任一命中，规则名为泛称，误报风险高，产品与厂商不明。2026-12 人工核对：规则名为通用描述，厂商与产品无法确定，降为线索（generic.business-system，signal）。
 web-bxemail,bxemail,bxemail.bxemail,bxemail,,application,product,inferred,low,,仅示例邮箱地址 abc@bxemail.com 提示语；邮件系统厂商不明。
 web-byzoro-安全网关,byzoro-patrolflow,byzoro.patrolflow,PatrolFlow 多业务安全网关,百卓网络,security,product,inferred,high,,正文“patrolflow 多业务安全网关”，百卓网络 PatrolFlow。
 web-byzoro-百卓审计网关,byzoro-audit-gateway,byzoro.audit-gateway,百卓审计网关,百卓网络,security,product,inferred,low,"条件过宽：“百卓网络”与通用标题 technology, inc. 组合，只能确认厂商，审计网关产品名来自规则名","“百卓网络”与通用标题 technology, inc. 组合，只能确认厂商，审计网关产品名来自规则名。"
@@ -453,7 +453,7 @@ web-大华智慧园区综合管理平台,dahua-smart-park,dahua.smart-park,大�
 web-dandian-crm,dandian-crm,dandian.crm,单点CRM,,application,product,inferred,medium,,meta 含“单点crm系统”，厂商不明。
 web-darkstat,darkstat,darkstat.darkstat,darkstat,,application,product,inferred,high,,Server 头为 darkstat，开源网络流量统计工具。
 web-das-intellitech-c3,das-intellitech-c3,das-intellitech.c3,达实 C3,达实智能,application,product,inferred,medium,,规则名 das-intellitech 对应达实智能，特征为 single/empmain2.aspx 跳转，C3 的具体产品含义未核实。
-web-das-usmb-,das-usmb,das.usmb,USMB,,application,product,inferred,low,规则名与实际匹配存疑：特征为混淆变量名与 OEM 登录标志，规则名中的 das 可能指达实智能或安恒信息，无法确定,特征为混淆变量名与 OEM 登录标志，厂商段 das 可能指达实智能或安恒信息（DAS-Security），无法确定。
+web-das-usmb-,,,,,,,,,,2026-12 人工核对：删除。特征为混淆函数名与 loadoem 路径，看不出对应的厂商与产品，公网搜不到资产。
 web-datalife-engine,softnews-datalife-engine,softnews.datalife-engine,DataLife Engine,SoftNews Media Group,cms,product,inferred,high,,generator 含 datalife engine。
 web-datanet,datanet-scada,datanet.scada,DataNet SCADA,,iot,product,inferred,low,,链接文字 datanet scada interface，产品与厂商未核实。
 web-daydao-system,daydao-daydao-system,daydao.daydao-system,DayDao 系统,,application,product,inferred,low,,唯一特征是一句修改页面标题的玩笑脚本，产品与厂商仅来自规则名。
@@ -822,7 +822,7 @@ web-hitachi-maintenance-utility,hitachi-maintenance-utility,hitachi.maintenance-
 web-hitachi-virtual-storage-platform,hitachi-virtual-storage-platform,hitachi.virtual-storage-platform,Hitachi Virtual Storage Platform,Hitachi,device,product,inferred,medium,,smryset.cgi 路径对应日立 VSP 存储管理界面，未逐一核实型号。
 web-hivemail,hivemail,hivemail.hivemail,HiveMail,,application,product,inferred,medium,,meta 含 hivemail，对应 HiveMail Webmail；开发商未核实。
 web-hjtcloud,hjtcloud,hjtcloud.hjtcloud,HJTCloud,,application,product,inferred,low,,仅有 /him/api 接口路径，hjtcloud 对应的厂商与产品无法确认。
-web-hnjycy,hnjycy-woke,hnjycy.woke,沃科网,,application,product,inferred,low,规则指向单一站点：页脚链接 hnjycy.com 与“沃科网”，可能只是站点版权而非软件产品,页脚链接 hnjycy.com 与“沃科网”，可能只是站点版权而非软件产品。
+web-hnjycy,,,,,,,,,,2026-12 人工核对：删除。厂商站点已下线（HTTP 502），产品已停止服务，公网搜不到资产。
 web-hollysys-mes,hollysys-mes,hollysys.mes,和利时 MES,和利时,application,product,inferred,medium,条件过宽：特征 resource=title_sub 较通用，和利时 MES 归属来自规则名称,特征 resource=title_sub 较通用，和利时 MES 归属来自规则名称。
 web-honeypot,generic-honeypot,generic.honeypot,蜜罐特征,,security,signal,inferred,low,,仅匹配 blog comments 标题，推测为某种蜜罐页面的通用特征，无法对应具体产品。
 web-honeywell-intermec-easylan,honeywell-intermec-easylan,honeywell.intermec-easylan,Intermec EasyLAN,Honeywell,device,product,inferred,high,,页面含 intermec easylan，为 Intermec（已并入 Honeywell）打印服务器网页。
@@ -907,7 +907,7 @@ web-ibm-websphere,ibm-websphere-application-server,ibm.websphere-application-ser
 web-ibm_openadmin_tool,ibm-openadmin-tool,ibm.openadmin-tool,OpenAdmin Tool for Informix,IBM,application,product,inferred,high,,class=oat oneui 为 Informix OpenAdmin Tool 界面。
 web-ibot-cloud,ibot-cloud,ibot.cloud,iBot Cloud,,application,product,inferred,low,,仅有作者注释 lvzhaohua，产品与厂商无法核实。
 web-icall-cms,icall-cms,icall.cms,iCall CMS,,application,product,inferred,low,条件过宽：仅有通用的 getElementById 脚本，iCall CMS 对应的产品无法核实,仅有通用的 getElementById 脚本，iCall CMS 对应的产品无法核实。
-web-icbc-gyj,icbc-gyj,icbc.gyj,工商银行 gyj 应用,中国工商银行,application,product,inferred,low,规则指向单一站点：脚本引用 gyj.icbc.com.cn，可能只是接入工行服务的站点，不一定是工行自有系统,脚本引用 gyj.icbc.com.cn，可能只是接入工行服务的站点，不一定是工行自有系统。
+web-icbc-gyj,,,,,,,,,,2026-12 人工核对：删除。特征指向工银聚托管服务，公网搜索结果全为广告页，没有真实业务资产。
 web-iceflow-下一代防火墙,iceflow-ngfw,iceflow.ngfw,IceFlow 下一代防火墙,,security,product,inferred,low,,仅匹配“fw下一代防火墙”标题，iceflow 归属来自规则名称，厂商未知。
 web-iceflow-vpn,iceflow-vpn,iceflow.vpn,IceFlow VPN,,security,product,inferred,medium,,iceflow/tweb 路径与 icevpn.org 链接对应 IceFlow VPN，开发商未核实。
 web-icinga,icinga-icinga-web,icinga.icinga-web,Icinga Web 2,Icinga,application,product,verified,high,,标题 Icinga Web 2 Login 与 icingaweb2 资源。
@@ -1232,7 +1232,7 @@ web-mjniohttpdaemon,mjniohttpdaemon,mjniohttpdaemon.mjniohttpdaemon,MJNioHttpDae
 web-mkey,dcloud-mkey,dcloud.mkey,mKey,北京数字天堂信息科技有限责任公司,application,product,inferred,low,条件过宽：仅匹配公司名“北京数字天堂信息科技有限责任公司”（DCloud），该公司任何页面都会命中，产品无法确认,仅匹配公司名“北京数字天堂信息科技有限责任公司”（DCloud），该公司任何页面都会命中，产品无法确认
 web-mkportal,mkportal,mkportal.mkportal,MKPortal,,cms,product,inferred,high,,meta 与链接文字 mkportal
 web-mlflow,mlflow,mlflow.mlflow,MLflow,,application,product,verified,high,,页面标题 MLflow；Databricks 发起的开源项目，现由 Linux Foundation 托管
-web-mobile-office-system,yidong-bangong-xitong-redirect,yidong-bangong-xitong.yidong-bangong-xitong,移动办公系统,,application,product,inferred,low,规则名为通用描述：规则名 mobile-office-system 为通用描述；条件过宽：仅有跳转到 /ui/html/login.html 的脚本,仅有跳转到 /ui/html/login.html 的脚本，特征通用，无法确认具体产品〔汇总：产品键由 mobile-office.mobile-office-system 改为 yidong-bangong-xitong.yidong-bangong-xitong〕
+web-mobile-office-system,yidong-bangong-xitong-redirect,generic.yidong-bangong-xitong,移动办公系统（未识别厂商）,,application,signal,inferred,low,,仅有跳转到 /ui/html/login.html 的脚本，特征通用，无法确认具体产品〔汇总：产品键由 mobile-office.mobile-office-system 改为 yidong-bangong-xitong.yidong-bangong-xitong〕。2026-12 人工核对：规则名为通用描述，厂商与产品无法确定，降为线索（generic.yidong-bangong-xitong，signal）。
 web-mobileiron-mdm,ivanti-endpoint-manager-mobile,ivanti.endpoint-manager-mobile,Ivanti Endpoint Manager Mobile,Ivanti,application,product,inferred,medium,,引用 /whitelabel/mobileiron/ favicon，推断为 MobileIron Core（现 Ivanti EPMM）；无法排除 MobileIron 其他产品线。2026-12 人工核对：实测 MobileIron 其他产品线不命中。
 web-mobilityguard,mobilityguard,mobilityguard.mobilityguard,MobilityGuard,MobilityGuard,security,product,inferred,medium,,页面含 MobilityGuard 说明链接；产品线名称未核实
 web-modlogan,modlogan,modlogan.modlogan,ModLogAn,,application,product,inferred,high,,modlogan.css 与页面文字，开源 Web 日志分析工具
@@ -1310,7 +1310,7 @@ web-neusoft-neteye防火墙,neusoft-neteye-firewall,neusoft.neteye-firewall,NetE
 web-neusoft-senginx,neusoft-senginx,neusoft.senginx,SEnginx,东软,web-server,product,inferred,high,,senginx-robot-mitigation 为 SEnginx 机器人缓解功能特征
 web-neusoft-uniportal,neusoft-unieap,neusoft.unieap,UniEAP,东软,framework,product,inferred,medium,,样式路径 unieap/ria 属东软 UniEAP RIA 平台，命中说明应用基于该平台；与规则名 UniPortal 的对应关系未核实
 web-new-rock-ip-pbx-management-system,newrock-ip-pbx,newrock.ip-pbx,New Rock IP PBX,,device,product,inferred,low,条件过宽：唯一特征为脚本 formatparams(params.data)，非常通用,唯一特征为脚本 formatparams(params.data)，非常通用；New Rock 疑为迅时通信，未核实
-web-news,news,news.news,news,,application,product,inferred,low,规则名为通用描述：规则名 news 过于笼统；条件过宽：仅有通用的 Angular 登录表单与验证码接口,仅有通用的 Angular 登录表单与验证码接口，规则名过于笼统，无法确认产品
+web-news,news,generic.news,新闻系统登录页（未识别厂商）,,application,signal,inferred,low,,仅有通用的 Angular 登录表单与验证码接口，规则名过于笼统，无法确认产品。2026-12 人工核对：规则名为通用描述，厂商与产品无法确定，降为线索（generic.news，signal）。
 web-newton,newton,newton.newton,Newton,,application,product,inferred,low,,仅有表单字段 group_sn，无法确认产品与厂商
 web-nexpose-security-console,rapid7-nexpose,rapid7.nexpose,Rapid7 Nexpose,Rapid7,security,product,inferred,high,,nexpose 专用样式、脚本与登录字段 nexposeccpassword
 web-nexpose,rapid7-nexpose-login-icon,rapid7.nexpose,Rapid7 Nexpose,Rapid7,security,product,inferred,high,,登录字段 nexposeccusername 与图标哈希同时命中，与 web-nexpose-security-console 为同一产品
@@ -1406,7 +1406,7 @@ web-oracle-weblogic,oracle-weblogic,oracle.weblogic,Oracle WebLogic Server,Oracl
 web-oracle-xdb,oracle-database,oracle.database,Oracle Database,Oracle,database,product,inferred,high,,Server 头 Oracle XML DB 为 Oracle 数据库内置 XML DB HTTP 服务
 web-orangehrm,orangehrm,orangehrm.orangehrm,OrangeHRM,OrangeHRM,application,product,verified,high,,欢迎文字与 orangehrm.com 链接
 web-orderbook,orderbook,orderbook.orderbook,Orderbook,,application,product,inferred,low,条件过宽：仅有脚本片段 getorderbook: function，像交易所前端的通用写法，无法确认产品,仅有脚本片段 getorderbook: function，像交易所前端的通用写法，无法确认产品
-web-ordermanagementsystem,dingdan-guanli-xitong,dingdan-guanli-xitong.dingdan-guanli-xitong,订单管理系统,,application,product,inferred,low,规则指向单一站点：仅有页面提示“联系新订单系统开发同事进行修改”，属某企业自研系统；规则名为通用描述：订单管理系统,仅有页面提示“联系新订单系统开发同事进行修改”，属某企业自研系统，产品键用拼音
+web-ordermanagementsystem,,,,,,,,,,2026-12 人工核对：删除。特征为某单位内部订单系统的提示文字“联系新订单系统开发同事进行修改”，公网搜不到资产。
 web-orenosv,orenosv,orenosv.orenosv,Orenosv,,web-server,product,inferred,medium,,Server 头 orenosv；日本个人开发的 HTTP 服务器，作者未核实
 web-oscommerce,oscommerce,oscommerce.oscommerce,osCommerce,,cms,product,inferred,high,,oscommerce.png 与 osCsid Cookie
 web-oscshop,oscshop,oscshop.oscshop,OSCshop,,cms,product,inferred,medium,,X-Powered-By: oscshop；国内开源商城，厂商未核实
@@ -1543,7 +1543,7 @@ web-pritlog,pritlog,pritlog.pritlog,Pritlog,,cms,product,inferred,medium,,powere
 web-pro-chat-rooms,prochatrooms-pro-chat-rooms,prochatrooms.pro-chat-rooms,Pro Chat Rooms,,application,product,inferred,medium,,prochatrooms.com 链接
 web-processmaker,processmaker,processmaker.processmaker,ProcessMaker,ProcessMaker,application,product,verified,high,,版本文字与 processmaker.com 链接
 web-profense-firewall,profense,profense.profense,Profense,,security,product,inferred,medium,,Server 头 profense；Profense WAF 厂商（Armorlogic）凭记忆未填
-web-project-management-system,project-management-project-management-system,project-management.project-management-system,项目管理系统,,application,product,inferred,low,规则名为通用描述：规则名“项目管理系统”过于笼统，仅有登录跳转脚本,仅有登录跳转脚本，规则名过于笼统，无法确认产品
+web-project-management-system,project-management-project-management-system,generic.project-management-system,项目管理系统（未识别厂商）,,application,signal,inferred,low,,仅有登录跳转脚本，规则名过于笼统，无法确认产品。2026-12 人工核对：规则名为通用描述，厂商与产品无法确定，降为线索（generic.project-management-system，signal）。
 web-promail,promail,promail.promail,ProMail,,application,product,inferred,low,,基于 SquirrelMail 的定制登录页 promail™，厂商不明
 web-prometheus,prometheus,prometheus.prometheus,Prometheus,,application,product,verified,high,,沿用已有目录产品；标题 Prometheus
 web-promise-webpam,promise-webpam,promise.webpam,WebPAM,Promise Technology,application,product,inferred,high,,logo_promise.png 与 promise.js
@@ -1691,7 +1691,7 @@ web-sangfor-reporting,sangfor-ad-report,sangfor.ad,深信服应用交付 AD,深�
 web-sangfor-sip,sangfor-sip,sangfor.sip,深信服安全感知平台 SIP,深信服,security,product,verified,high,,secvisual 静态资源与 auth_manage 登录接口，深信服 SIP。
 web-sangfor-tamper-resistance,sangfor-web-tamper-protection-style,sangfor.web-tamper-protection,深信服 Web 防篡改管理系统,深信服,security,product,inferred,medium,,特征 tamper/style/control.css。
 web-sangfor-virtualization-management,sangfor-virtualization-management,sangfor.virtualization-management,深信服虚拟化管理平台,深信服,application,product,inferred,medium,,webkit|ie-stand 与 privacytipwin；与超融合 HCI 的界限未确认。
-web-sanshuichinatelecombusinesssupportroomsystem,chinatelecom-sanshui-business-support-system,chinatelecom.sanshui-business-support-system,三水电信业务支撑室系统,,application,product,inferred,low,规则指向单一站点：疑为单一运营商内部系统，非通用产品,疑为单一运营商内部系统，非通用产品；特征仅为背景图。
+web-sanshuichinatelecombusinesssupportroomsystem,,,,,,,,,,2026-12 人工核对：删除。唯一特征为通用背景图 images/vista.jpg，搜索结果多为无关的广告站点，没有精准资产。
 web-sap-sybase,sap-sql-anywhere,sap.sql-anywhere,SAP SQL Anywhere,SAP,database,product,inferred,high,,Server: adaptiveserveranywhere，即 SAP SQL Anywhere 内置 HTTP 服务。
 web-sap-web-application-server,sap-netweaver-as,sap.netweaver-as,SAP NetWeaver Application Server,SAP,middleware,product,inferred,high,,Server 头 SAP Web Application Server / NetWeaver / J2EE Engine。
 web-sarg,sarg,sarg.sarg,SARG,,application,product,inferred,high,,页面链接 sarg.sourceforge.net。
@@ -1721,7 +1721,7 @@ web-serendipity-php-architecture,s9y-serendipity,s9y.serendipity,Serendipity,,cm
 web-serv-u-ftp,solarwinds-serv-u,solarwinds.serv-u,Serv-U,SolarWinds,application,product,verified,high,,alt=serv-u ftp server。
 web-sgp-managerial-system,sgp-sgp-managerial-system,sgp.sgp-managerial-system,sgp-managerial-system,,application,product,inferred,low,,仅 logo 路径含 sgp，产品与厂商不明。
 web-山石网科防火墙,hillstone-ngfw,hillstone.ngfw,山石网科下一代防火墙,山石网科,security,product,inferred,high,,页面含 Hillstone 与“山石网科下一代防火墙”。
-web-shanshanes-system,shanshan-energy-storage-monitoring,shanshan.energy-storage-monitoring,杉杉储能监控平台,,iot,product,inferred,low,规则指向单一站点：标题“杉杉储能监控平台”疑为单一企业系统；条件过宽：r0 仅 layui.css，误报风险高,标题“杉杉储能监控平台”疑为单一企业系统；r0 仅 layui.css，误报风险高。
+web-shanshanes-system,,,,,,,,,,2026-12 人工核对：删除。特征为 layui 样式与高德地图鼠标工具等通用前端代码，实测与大量无关站点相撞，没有精准资产。
 web-sheca-cert,sheca-yizhengtong,sheca.yizhengtong,SHECA 一证通,上海市数字证书认证中心,security,product,inferred,medium,,页面提示“获取一证通信息异常”，上海 CA 一证通。
 web-深信服安全感知平台,sangfor-sip-title,sangfor.sip,深信服安全感知平台 SIP,深信服,security,product,verified,high,,页面含“安全感知平台”与图标哈希。
 web-深信服BBC集中安全管理平台,sangfor-bbc,sangfor.bbc,深信服 BBC 集中安全管理平台,深信服,security,product,verified,high,,跳转 /bbc/index。
@@ -1760,7 +1760,7 @@ web-shopxo,shopxo,shopxo.shopxo,ShopXO,,application,product,inferred,medium,,仅
 web-showdoc,showdoc,showdoc.showdoc,ShowDoc,,application,product,verified,high,,“本网站基于开源版showdoc搭建”。
 web-数字化校园综合管理系统,generic-digital-campus-management,generic.digital-campus-management,数字化校园综合管理系统,,application,signal,inferred,low,,名称为通用描述，厂商不明，按 signal 处理。
 web-shunde-cms,shunde-shunde-cms,shunde.shunde-cms,shunde-cms,,cms,product,inferred,low,,仅 ASP.NET 控件“crm帐号”，产品与厂商不明。
-web-shwatermeter-system,shwatermeter-shwatermeter-system,shwatermeter.shwatermeter-system,shwatermeter-system,,application,product,inferred,low,规则名与实际匹配不符：特征为一段正则教程文字，与规则名无明显关联，疑似误采,特征为一段正则教程文字，与规则名无明显关联，疑似误采。
+web-shwatermeter-system,,,,,,,,,,2026-12 人工核对：删除。唯一特征是一本书中正则表达式章节的句子，与产品无关，任何转载该文字的页面都会命中；公网也搜不到资产。
 web-思科-Wireless-LAN-Controller,cisco-wireless-lan-controller,cisco.wireless-lan-controller,Cisco Wireless LAN Controller,Cisco,network-device,product,inferred,high,,css/icon_styles_ciscologo.css，Cisco WLC 登录页。
 web-siangsoft-filesystem,siangsoft-filesystem,siangsoft.filesystem,siangsoft-filesystem,,application,product,inferred,low,,仅 cookie 名 sianglng，产品与厂商不明。
 web-signature-verification-management-system,geer-guoxin-signature-verification-management-system,geer-guoxin.signature-verification-management-system,签名验签管理系统,北京格尔国信科技有限公司,security,product,inferred,medium,,页面版权“北京格尔国信科技有限公司”，产品名依规则名。
@@ -1946,7 +1946,7 @@ web-天融信VPN,topsec-vpn,topsec.vpn,天融信 VPN,天融信,security,product,
 web-天融信下一代VPN,topsec-vpn-next-gen,topsec.vpn,天融信 VPN,天融信,security,product,verified,high,,vone/pub 资源与 topsec.com.cn；与 VPN 同一产品线归并。
 web-天行网安-安全单向导入系统,topwalk-one-way-import,topwalk.one-way-import,天行安全单向导入系统,天行网安,security,product,inferred,high,,页面含“天行安全单向导入系统”。
 web-天行网安-视频图像安全监控接入系统,topwalk-video-access,topwalk.video-access,天行视频图像安全监控接入系统,天行网安,security,product,inferred,high,,页面含“天行视频图像安全监控接入系统”。
-web-tianyang-bpm-system,tianyang-bpm-system,tianyang.bpm-system,tianyang-bpm-system,,application,product,inferred,low,规则指向单一站点：特征为 sinopec.ad 域选项，疑为企业内部部署,特征为 sinopec.ad 域选项，疑为企业内部部署，厂商不明。
+web-tianyang-bpm-system,,,,,,,,,,2026-12 人工核对：删除。特征为 sinopec.ad 等内网域账号字段，厂商与产品无法确定，公网搜不到资产。
 web-tiger-ip-connect,tiger-ip-connect,tiger.ip-connect,Tiger IP Connect,,application,product,inferred,medium,,tiger.css、tms.css 与 firedigit.css；厂商全称未填。
 web-tightvnc,tightvnc,tightvnc.tightvnc,TightVNC,GlavSoft,application,product,inferred,medium,,2026-12 人工核对：去掉 ThinVNC 脚本；TightVNC Java 查看器页面。
 web-tiki-wiki-cms,tiki-tiki-wiki-cms-groupware,tiki.tiki-wiki-cms-groupware,Tiki Wiki CMS Groupware,,cms,product,verified,high,,jquerytiki 对象。
@@ -1965,10 +1965,10 @@ web-todaymail,todaynic-todaymail,todaynic.todaymail,TodayMail,时代互联,appli
 web-tomatocart,tomatocart,tomatocart.tomatocart,TomatoCart,,cms,product,inferred,high,,页面 meta 与 powered by 链接直接指向 TomatoCart 开源商城。
 web-tomatocms,tomatocms,tomatocms.tomatocms,TomatoCMS,,cms,product,inferred,high,,页面含 tomato.core 组件加载脚本与 powered by TomatoCMS 链接。
 web-tomcat-monitor-uses-wadl,tomcat-monitor,tomcat-monitor.tomcat-monitor,Tomcat Monitor,,application,product,inferred,low,,页面文字描述以 WADL 暴露服务的 Tomcat 监控程序，并非 Apache Tomcat 本身，具体产品与厂商无法确认。
-web-同城多用户商城,tongcheng-duoyonghu-shangcheng,tongcheng-duoyonghu-shangcheng.tongcheng-duoyonghu-shangcheng,同城多用户商城,,cms,product,inferred,low,规则名为通用描述：仅凭 /style_chaoshi/ 路径识别，名称为通用描述，无法对应具体产品,仅凭 /style_chaoshi/ 路径识别，名称为通用描述，产品与厂商均无法核实。
+web-同城多用户商城,tongcheng-duoyonghu-shangcheng,generic.tongcheng-duoyonghu-shangcheng,同城多用户商城（未识别厂商）,,cms,signal,inferred,low,,仅凭 /style_chaoshi/ 路径识别，名称为通用描述，产品与厂商均无法核实。2026-12 人工核对：规则名为通用描述，厂商与产品无法确定，降为线索（generic.tongcheng-duoyonghu-shangcheng，signal）。
 web-通达OA,tongda-office-anywhere,tongda.office-anywhere,通达OA,通达信科,application,product,verified,high,,页面含 tongda.ico、Office Anywhere 与 tongda2000.com 官网链接，确认为通达OA。
 web-通天星CMS,tongtianxing-cmsv6,tongtianxing.cmsv6,CMSV6 车辆监控平台,,application,product,inferred,medium,,/808gps/ 路径对应通天星 CMSV6 车载视频监控平台（此处 CMS 不是内容管理系统），厂商全称未核实故留空。
-web-topbpm-user-authorization-center,topbpm-user-authorization-center,topbpm.user-authorization-center,TopBPM 用户授权中心,,application,product,inferred,low,规则指向单一站点：唯一特征为 sinopeclogo.png，可能只对应中石化内部部署,唯一特征为 sinopeclogo.png，可能只对应中石化内部部署，产品与厂商无法核实。
+web-topbpm-user-authorization-center,,,,,,,,,,2026-12 人工核对：删除。中石化统一身份认证（内网部署），特征只有 sinopeclogo.png，公网搜不到资产。
 web-topfreeweb-charging,topfreeweb-charging-system,topfreeweb.charging-system,TopFreeWeb 收费系统,,application,product,inferred,low,条件过宽：特征为通用背景图与“经理”下拉选项，产品与厂商均无法核实,特征为通用背景图与“经理”下拉选项，产品与厂商均无法核实。
 web-topper-nms,kenstar-topper-nms,kenstar.topper-nms,Topper NMS,,application,product,inferred,low,,页面联系邮箱为 kenstar-group.com，厂商段据此取 kenstar，但厂商规范名与产品均未核实。
 web-topsec-dlp,topsec-dlp-loading-page,topsec.dlp,天融信数据防泄漏系统,天融信,security,product,inferred,medium,条件过宽：名称指向天融信 DLP，但特征仅为通用的 loading 提示，误报风险较高,名称指向天融信 DLP，但特征仅为通用的 loading 提示，误报风险较高。
@@ -2047,7 +2047,7 @@ web-vcalendar,vcalendar,vcalendar.vcalendar,VCalendar,,application,product,infer
 web-vcms,vcms,vcms.vcms,VCMS 全能网站管理系统,,cms,product,inferred,medium,,页面同时含 VCMS 与“VCMS全能网站管理系统”标题，厂商未能确认。
 web-vectr,securityriskadvisors-vectr,securityriskadvisors.vectr,VECTR,Security Risk Advisors,security,product,inferred,high,,302 跳转至 /sra-purpletools-webui/app，为 Security Risk Advisors 的 VECTR 紫队平台。
 web-vectra-product,vectra-vectra-platform,vectra.vectra-platform,Vectra AI 平台,Vectra AI,security,product,inferred,medium,,仅凭 vectra.base.css 对应 Vectra AI，具体产品线未能确认。
-web-vehiclemonitoringcloudplatform,vehicle-monitoring-platform,vehicle-monitoring-platform.vehicle-monitoring-platform,车辆监控云平台,,application,product,inferred,low,规则名为通用描述：仅凭 gps-web 内嵌框架，名称为通用描述，无法对应具体产品,仅凭 gps-web 内嵌框架，名称为通用描述，产品与厂商均无法核实。
+web-vehiclemonitoringcloudplatform,vehicle-monitoring-platform,generic.vehicle-monitoring-platform,车辆监控云平台（未识别厂商）,,application,signal,inferred,low,,仅凭 gps-web 内嵌框架，名称为通用描述，产品与厂商均无法核实。2026-12 人工核对：规则名为通用描述，厂商与产品无法确定，降为线索（generic.vehicle-monitoring-platform，signal）。
 web-veritas-netbackup,veritas-netbackup,veritas.netbackup,Veritas NetBackup,Veritas,application,product,inferred,high,,/opscenter/ 站点图标路径为 Veritas NetBackup OpsCenter 特征。
 web-vertiv-system,vertiv-vertiv-system,vertiv.vertiv-system,Vertiv 系统,,application,product,inferred,low,,唯一特征为端口变量 9528，与 Vertiv 的关联无法核实，厂商留空。
 web-vertx,eclipse-vertx,eclipse.vertx,Eclipse Vert.x,Eclipse Foundation,framework,product,verified,high,,Set-Cookie vertx-web.session 为 Vert.x Web 默认会话 Cookie。
@@ -2056,9 +2056,9 @@ web-vicidial,vicidial,vicidial.vicidial,VICIdial,,application,product,verified,h
 web-victorysoft-performance-management-system,victorysoft-performance-management-system,victorysoft.performance-management-system,Victorysoft 绩效管理系统,,application,product,inferred,low,,特征为样式路径 casui/themes/siam，厂商段取自规则名 victorysoft，产品与厂商均未核实。
 web-victorysoft,victorysoft-victorysoft-system,victorysoft.victorysoft-system,Victorysoft 系统,,application,product,inferred,low,条件过宽：特征为通用样式与 Flash 安装脚本路径，无法对应具体产品,特征为通用样式与 Flash 安装脚本路径，无法对应具体产品。
 web-videosoon,linksoon-videosoon,linksoon.videosoon,VideoSoon,,application,product,inferred,medium,,页面署名 power by linksoon - videosoon，厂商规范名未核实故留空。
-web-videosurveillancemanagementplatform,video-surveillance-platform,video-surveillance-platform.video-surveillance-platform,视频监控管理平台,,application,product,inferred,low,规则名为通用描述：仅凭一句平台介绍文字，名称为通用描述，无法对应具体产品,仅凭一句平台介绍文字，名称为通用描述，产品与厂商均无法核实。
+web-videosurveillancemanagementplatform,video-surveillance-platform,generic.video-surveillance-platform,视频监控管理平台（未识别厂商）,,application,signal,inferred,low,,仅凭一句平台介绍文字，名称为通用描述，产品与厂商均无法核实。2026-12 人工核对：规则名为通用描述，厂商与产品无法确定，降为线索（generic.video-surveillance-platform，signal）。
 web-viewgood-streammedia,viewgood-streaming-media,viewgood.streaming-media,ViewGood 流媒体系统,,application,product,inferred,medium,条件过宽：厂商未核实，且 fgetquery 单独匹配区分度低,页面含 viewgood 虚拟目录与路径，为 ViewGood 流媒体系统；厂商未核实，且 fgetquery 单独匹配区分度低。
-web-violation-outreach-monitoring-system,violation-outreach-monitoring,violation-outreach-monitoring.violation-outreach-monitoring,违规外联监控平台,,security,product,inferred,low,规则名为通用描述：页面文字“欢迎登录违规外联平台”为通用描述；条件过宽：login.action 跳转区分度低,页面文字“欢迎登录违规外联平台”为通用描述，产品与厂商无法确认，且 login.action 跳转区分度低。
+web-violation-outreach-monitoring-system,violation-outreach-monitoring,generic.violation-outreach-monitoring,违规外联监控平台（未识别厂商）,,security,signal,inferred,low,,页面文字“欢迎登录违规外联平台”为通用描述，产品与厂商无法确认，且 login.action 跳转区分度低。2026-12 人工核对：规则名为通用描述，厂商与产品无法确定，降为线索（generic.violation-outreach-monitoring，signal）。
 web-virtualmin,virtualmin,virtualmin.virtualmin,Virtualmin,,hosting-panel,product,verified,high,,页面含 virtualmin-password-recovery 链接，为 Virtualmin 主机面板登录页。
 web-visualware-myconnection-server,visualware-myconnection-server,visualware.myconnection-server,MyConnection Server,Visualware,application,product,inferred,high,,页面含 MyConnection Server applet 注释，为 Visualware 网络测速服务器。
 web-vmedia-multimedia-publishing-platform,vmedia-multimedia-publishing-platform,vmedia.multimedia-publishing-platform,VMedia 多媒体发布平台,,application,product,inferred,low,条件过宽：特征为通用的 toggle 函数与 video_00 样式，区分度低，产品与厂商无法核实,特征为通用的 toggle 函数与 video_00 样式，区分度低，产品与厂商无法核实。
@@ -2106,14 +2106,14 @@ web-网御运维安全网关,leadsec-ops-security-gateway,leadsec.ops-security-g
 web-wantit-erp,wantit-erp,wantit.erp,WantIT ERP,,application,product,inferred,low,,仅凭 witfunctions.js 脚本，产品与厂商均无法核实。
 web-wap,generic-wap-redirect,generic.wap-redirect,WAP 页面跳转,,other,signal,inferred,medium,,特征为跳转到 wap.htm 的通用脚本，无法对应具体产品，标为线索。
 web-waspd,waspd,waspd.waspd,WASPD,,application,product,inferred,low,,仅凭 pending waspd activities 字样，产品与厂商均无法核实。
-web-wat-system,wat-production-planning-statistics,wat.production-planning-statistics,生产经营计划统计一体化管理信息系统,,application,product,inferred,low,规则名为通用描述：页面文字为该系统安装程序标题，名称为通用描述，无法对应具体产品,页面文字为该系统安装程序标题，名称为通用描述，产品与厂商无法核实。
+web-wat-system,wat-production-planning-statistics,generic.wat-production-planning-statistics,生产经营计划统计一体化管理信息系统（未识别厂商）,,application,signal,inferred,low,,页面文字为该系统安装程序标题，名称为通用描述，产品与厂商无法核实。2026-12 人工核对：规则名为通用描述，厂商与产品无法确定，降为线索（generic.wat-production-planning-statistics，signal）。
 web-waterssslvpn,ivanti-connect-secure-welcome-cgi,ivanti.connect-secure,Ivanti Connect Secure,Ivanti,security,product,inferred,medium,,welcome.cgi?p=logo&signinid=url_default 为 Juniper/Pulse Secure（现 Ivanti Connect Secure）SSL VPN 登录页结构，规则名中的 waters 疑为部署单位。
 web-wavetop-days,wavetop-days,wavetop.days,Wavetop DAYS,,application,product,inferred,low,,仅凭 logo_wavetop.png，厂商段取自规则名，产品与厂商均未核实。
 web-wayos维盟ac集中管理系统,wayos-router,wayos.router,维盟智能路由管理系统,维盟科技,network-device,product,inferred,medium,,2026-12 人工核对：并入 wayos-router-favicon；标题、Server 含 httpd_gw 或图标哈希 343858396。
 web-wdlinux-wdcpsystem,wdlinux-wdcp,wdlinux.wdcp,wdCP,,hosting-panel,product,inferred,high,条件过宽：“linux云主机”单独匹配区分度低,Set-Cookie wdcpsessionid 与 wdlinux.cn 链接为 wdCP 主机管理面板特征；“linux云主机”单独匹配区分度低。
 web-we7,we7-title,we7.we7,微擎,微擎,application,product,inferred,medium,,页面标题含“微擎”并出现 w7.cc，与第 129 条同为微擎。
 web-weatimages,weatimages,weatimages.weatimages,Weatimages,,application,product,inferred,high,,generator 为 weatimages 并链接作者项目页，为 Weatimages 相册程序。
-web-web-control-panel,web-control-panel,web-control-panel.web-control-panel,Web Control Panel,,application,product,inferred,low,规则名为通用描述：仅凭 wcpe.gif 图片，名称为通用描述，无法对应具体产品,仅凭 wcpe.gif 图片，名称为通用描述，产品与厂商无法核实。
+web-web-control-panel,web-control-panel,generic.web-control-panel,Web Control Panel（未识别厂商）,,application,signal,inferred,low,,仅凭 wcpe.gif 图片，名称为通用描述，产品与厂商无法核实。2026-12 人工核对：规则名为通用描述，厂商与产品无法确定，降为线索（generic.web-control-panel，signal）。
 web-web-crossing-server,webcrossing-web-crossing,webcrossing.web-crossing,Web Crossing,,application,product,inferred,medium,,响应头 Server: Web Crossing 为 Web Crossing 协作服务器，厂商规范名未核实故留空。
 web-web-data-administrator,microsoft-web-data-administrator,microsoft.web-data-administrator,Web Data Administrator,Microsoft,application,product,inferred,low,条件过宽：名称指向 Microsoft Web Data Administrator，但特征只是通用的 ASP.NET webform1 表单，误报风险高,名称指向 Microsoft Web Data Administrator，但特征只是通用的 ASP.NET webform1 表单，误报风险高。
 web-web-erp-network-system,web-erp-network-system,web-erp-network-system.web-erp-network-system,Web ERP 网络系统,,application,product,inferred,low,,仅凭跳转到 /www/login.html，产品与厂商无法核实。
@@ -2151,7 +2151,7 @@ web-whir-flexoffice,wanhu-flexoffice,wanhu.flexoffice,万户 FlexOffice,万户�
 web-whir,wanhu-vendor-mark,wanhu.vendor-mark,万户网络厂商标识,万户网络,application,signal,inferred,low,,仅凭 css_whir.css 样式，只能判断为万户网络产品，无法细分具体产品，故标为线索。〔汇总：产品键由 wanhu.product-family 改为 wanhu.vendor-mark〕
 web-whmcs,whmcs,whmcs.whmcs,WHMCS,WHMCS,hosting-panel,product,verified,high,,页面含 powered by whmcs.com 链接与 clientarea 登录入口。
 web-whtzjkj-erp,whtzjkj-erp,whtzjkj.erp,WHTZJKJ ERP,,application,product,inferred,low,,仅凭 tzjlog.ico 图标，产品与厂商均无法核实。
-web-wifi安全终端设备管理,wifi-security-terminal-management,wifi-security-terminal-management.wifi-security-terminal-management,WiFi 安全终端设备管理,,network-device,product,inferred,low,规则名为通用描述：页面标题“wifi安全终端设备管理”为通用描述，无法对应具体产品,页面标题为通用描述“wifi安全终端设备管理”，产品与厂商无法核实。
+web-wifi安全终端设备管理,wifi-security-terminal-management,generic.wifi-security-terminal-management,WiFi 安全终端设备管理（未识别厂商）,,network-device,signal,inferred,low,,页面标题为通用描述“wifi安全终端设备管理”，产品与厂商无法核实。2026-12 人工核对：规则名为通用描述，厂商与产品无法确定，降为线索（generic.wifi-security-terminal-management，signal）。
 web-wildfly-server,redhat-wildfly,redhat.wildfly,WildFly,Red Hat,middleware,product,verified,high,,页面含 wildfly project 字样，为 WildFly 欢迎页。
 web-WildFly,redhat-wildfly-favicon,redhat.wildfly,WildFly,Red Hat,middleware,product,verified,high,,以站点图标哈希识别 WildFly。
 web-willfar-interface-management-tool,willfar-interface-management-tool,willfar.interface-management-tool,接口应用管理工具,,application,product,inferred,medium,,页面署名 the wasion software foundation 与“接口应用管理工具”；按经验 Willfar 为威胜信息，未核实故厂商留空。
@@ -2196,12 +2196,12 @@ web-小米路由器,xiaomi-router,xiaomi.router,小米路由器,小米,network-d
 web-xiaomayi,xiaomayi,xiaomayi.xiaomayi,小蚂蚁系统,,cms,product,inferred,low,,仅凭 /template/ant/ 样式路径，产品与厂商均无法核实。
 web-xiaonaodai,xiaonaodai-stat,xiaonaodai.stat,小脑袋统计,,other,signal,inferred,medium,,页面引用 stat.xiaonaodai.com 统计脚本，属第三方统计线索。
 web-协达oa,xieda-oa,xieda.oa,协达OA,,application,product,inferred,low,条件过宽：唯一特征为一段通用的高度计算脚本，区分度低,唯一特征为一段通用的高度计算脚本，区分度低；厂商公司全称未核实。
-web-协同办公系统,xietong-bangong,xietong-bangong.xietong-bangong,协同办公系统,,application,product,inferred,low,规则名为通用描述：名称为通用描述，特征为复选框 ckbisaday，无法对应具体产品,名称为通用描述，特征为复选框 ckbisaday，产品与厂商无法核实。
+web-协同办公系统,xietong-bangong,generic.xietong-bangong,协同办公系统（未识别厂商）,,application,signal,inferred,low,,名称为通用描述，特征为复选框 ckbisaday，产品与厂商无法核实。2026-12 人工核对：规则名为通用描述，厂商与产品无法确定，降为线索（generic.xietong-bangong，signal）。
 web-协众oa,cnoa-oa-session-cookie,cnoa.oa,协众OA,,application,product,inferred,medium,,302 跳转与 CNOAOASESSID Cookie 为协众OA 特征，厂商公司全称未核实。
 web-信呼OA,xinhu-oa,xinhu.oa,信呼OA,,application,product,verified,high,,页面含“信呼开发团队”与 rockoa.com 技术支持链接，为开源信呼OA。
 web-新网互联-准讯邮件系统,zhunxun-mail,zhunxun.mail,准讯邮件系统,,application,product,inferred,medium,,规则名称归属新网互联，而第 50 条同特征被命名为 xinnet（新网数码）；两家公司不同，厂商留空待核实。
 web-新网全球邮,xinnet-global-mail,xinnet.global-mail,新网企业邮箱（全球邮）,新网数码,application,product,inferred,medium,,2026-12 人工核对：省心邮是新网企业邮箱的贴牌，同一平台；仅凭站点图标哈希。
-web-信息安全管理系统,xinxi-anquan-guanli,xinxi-anquan-guanli.xinxi-anquan-guanli,信息安全管理系统,,security,product,inferred,low,规则名为通用描述：名称为通用描述；条件过宽：特征为 lblmsg_container 与 piwik.js,名称为通用描述，特征为 lblmsg_container 与 piwik.js，产品与厂商无法核实。
+web-信息安全管理系统,xinxi-anquan-guanli,generic.xinxi-anquan-guanli,信息安全管理系统（未识别厂商）,,security,signal,inferred,low,,名称为通用描述，特征为 lblmsg_container 与 piwik.js，产品与厂商无法核实。2026-12 人工核对：规则名为通用描述，厂商与产品无法确定，降为线索（generic.xinxi-anquan-guanli，signal）。
 web-xinhaisoft-system,xinhai-psychological-system,xinhai.psychological-system,心海心理测评系统,心海导航,application,product,inferred,medium,,页面署名“北京心海导航教育科技股份有限公司-中国心理网”，产品名称按经验判断为心理测评系统。
 web-xinnet-enterprise-mail,xinnet-enterprise-mail,xinnet.enterprise-mail,新网企业邮箱,新网数码,application,product,inferred,high,,页面版权为“北京新网数码信息技术有限公司”，为新网企业邮箱。
 web-xinnet-mail,zhunxun-mail-tamail,zhunxun.mail,准讯邮件系统,,application,product,inferred,medium,,特征与第 45 条相同（getloginimg.php、tamail.css），归为同一准讯邮件系统。
@@ -2228,10 +2228,10 @@ web-yapi,qunar-yapi,qunar.yapi,YApi,去哪儿网,application,product,verified,hi
 web-yearning,yearning,yearning.yearning,Yearning,,application,product,inferred,low,"r3 只要求 id=""app"" 与 /front/assets/index.，通用性强，需更多样本核实",2026-12 人工核对：标题 Yearning，或 id=Subnet 与前端资源路径。
 web-yelala,yelala,yelala.yelala,Yelala,,application,product,inferred,low,条件过宽：特征为 knockout 脚本与通用登录表单，产品与厂商均无法核实,特征为 knockout 脚本与通用登录表单，产品与厂商均无法核实。
 web-yfidea-oa,yfidea-oa,yfidea.oa,Yfidea OA,,application,product,inferred,low,,仅凭 oa/images/index/oalogin.jpg，产品与厂商均无法核实。
-web-移动办公及工作督办系统,yidong-bangong-duban,yidong-bangong-duban.yidong-bangong-duban,移动办公及工作督办系统,,application,product,inferred,low,规则名为通用描述：名称为通用描述，特征为图标样式类名，无法对应具体产品,名称为通用描述，特征为图标样式类名，产品与厂商无法核实。
-web-移动办公oa,yidong-bangong-oa,yidong-bangong-oa.yidong-bangong-oa,移动办公OA,,application,product,inferred,low,规则名为通用描述：名称为通用描述，特征为二维码脚本与样式类名，无法对应具体产品,名称为通用描述，特征为二维码脚本与样式类名，产品与厂商无法核实。
-web-移动办公系统,yidong-bangong-xitong,yidong-bangong-xitong.yidong-bangong-xitong,移动办公系统,,application,product,inferred,low,规则名为通用描述：名称为通用描述；条件过宽：仅跳转到 /ui/html/login.html 的脚本与“移动办公系统”字样,名称为通用描述，特征为跳转到 /ui/html/login.html，产品与厂商无法核实。
-web-移动消息管理平台,yidong-xiaoxi-guanli,yidong-xiaoxi-guanli.yidong-xiaoxi-guanli,移动消息管理平台,,application,product,inferred,low,规则名为通用描述：页面文字“移动管理平台消息服务”为通用描述，无法对应具体产品,页面文字“移动管理平台消息服务”为通用描述，产品与厂商无法核实。
+web-移动办公及工作督办系统,yidong-bangong-duban,generic.yidong-bangong-duban,移动办公及工作督办系统（未识别厂商）,,application,signal,inferred,low,,名称为通用描述，特征为图标样式类名，产品与厂商无法核实。2026-12 人工核对：规则名为通用描述，厂商与产品无法确定，降为线索（generic.yidong-bangong-duban，signal）。
+web-移动办公oa,yidong-bangong-oa,generic.yidong-bangong-oa,移动办公OA（未识别厂商）,,application,signal,inferred,low,,名称为通用描述，特征为二维码脚本与样式类名，产品与厂商无法核实。2026-12 人工核对：规则名为通用描述，厂商与产品无法确定，降为线索（generic.yidong-bangong-oa，signal）。
+web-移动办公系统,yidong-bangong-xitong,generic.yidong-bangong-xitong,移动办公系统（未识别厂商）,,application,signal,inferred,low,,名称为通用描述，特征为跳转到 /ui/html/login.html，产品与厂商无法核实。2026-12 人工核对：规则名为通用描述，厂商与产品无法确定，降为线索（generic.yidong-bangong-xitong，signal）。
+web-移动消息管理平台,yidong-xiaoxi-guanli,generic.yidong-xiaoxi-guanli,移动消息管理平台（未识别厂商）,,application,signal,inferred,low,,页面文字“移动管理平台消息服务”为通用描述，产品与厂商无法核实。2026-12 人工核对：规则名为通用描述，厂商与产品无法确定，降为线索（generic.yidong-xiaoxi-guanli，signal）。
 web-移动云防火墙,yidongyun-cloud-firewall,yidongyun.cloud-firewall,移动云下一代防火墙,,security,product,inferred,low,,页面含“云下一代防火墙”与 checknum_creat.php 验证码路径，规则名指向移动云，实际设备厂商未核实。
 web-一米OA,yimioa,yimioa.yimioa,一米OA,,application,product,inferred,medium,,页面提供 yimioa.apk 下载，为一米OA，厂商未能确认。
 web-亿赛通电子文档安全管理系统,esafenet-cdg,esafenet.cdg,亿赛通电子文档安全管理系统,亿赛通,security,product,inferred,high,,cdgserver3 为亿赛通 CDG 电子文档安全管理系统服务路径。
@@ -2274,7 +2274,7 @@ web-youphptube-encoder,youphptube-encoder,youphptube.encoder,YouPHPTube Encoder,
 web-yuanian-accounting-software,yuanian-accounting-software,yuanian.accounting-software,元年财务软件,元年科技,application,product,inferred,medium,,页面引用 yuannian.css 与 yuannian.gif，按经验对应元年科技财务软件，未核实。
 web-yulong-hids,ysrc-yulong-hids,ysrc.yulong-hids,驭龙 HIDS,,security,product,verified,high,,页面含“驭龙”与 yulong - a cool hids system，为 YSRC 开源驭龙 HIDS。
 web-云深互联-红芯安全管控平台,yunshen-redcore-security-platform,yunshen.redcore-security-platform,红芯安全管控平台,云深互联,security,product,inferred,medium,,页面含“红芯安全管控平台”，厂商取自规则名“云深互联”，厂商段用拼音。
-web-运维安全管理平台,usm-ops-security-management,usm.ops-security-management,运维安全管理平台 USM,,security,product,inferred,low,规则名为通用描述：名称为通用描述，特征为 usm 与“运维安全管理平台”字样，具体厂商无法确认,名称为通用描述，特征为 usm 与“运维安全管理平台”字样，具体厂商无法确认。
+web-运维安全管理平台,usm-ops-security-management,generic.usm-ops-security-management,运维安全管理平台 USM（未识别厂商）,,security,signal,inferred,low,,名称为通用描述，特征为 usm 与“运维安全管理平台”字样，具体厂商无法确认。2026-12 人工核对：规则名为通用描述，厂商与产品无法确定，降为线索（generic.usm-ops-security-management，signal）。
 web-yuneasy-ipcalling,yuneasy-ip-call-center,yuneasy.ip-call-center,云翌 IP 呼叫中心,,application,product,inferred,medium,,页面含“云翌ip呼叫中心”，厂商公司全称未核实。
 web-yunec,yunec,yunec.yunec,Yunec 系统,,application,product,inferred,low,,仅凭 /17rec.html 链接，产品与厂商均无法核实。
 web-yunhezi,yunhezi,yunhezi.yunhezi,云盒子,,application,product,inferred,medium,,页面含 seaconfig.js 与客户端列表样式，按规则名对应云盒子企业网盘，厂商未核实。
@@ -2296,7 +2296,7 @@ web-zhengdazhongri-education,zhengdazhongri-education-system,zhengdazhongri.educ
 web-致远OA,seeyon-oa,seeyon.oa,致远OA,致远互联,application,product,verified,high,条件过宽：其中 /seeyon/ 单独匹配较宽,页面含 /seeyon/ 路径、seeyonproductid、M3/M1 服务等致远互联 OA 特征；其中 /seeyon/ 单独匹配较宽。
 web-zhirui,zhirui,zhirui.zhirui,智睿软件系统,,application,product,inferred,low,,页面 meta 含“智睿软件”并引用 zhirui.js，具体产品无法确认。
 web-中电福富-安全基线管理,ffcs-security-baseline-management,ffcs.security-baseline-management,安全基线管理系统,中电福富,security,product,inferred,medium,,页面署名“福富软件”；中电福富英文简称按经验取 ffcs，未核实。
-web-终端安全管理系统报表系统,terminal-security-report,terminal-security-report.terminal-security-report,终端安全管理系统报表系统,,security,product,inferred,low,规则名为通用描述：名称为通用描述，特征仅为 loadprogress.gif，无法对应具体产品,名称为通用描述，特征仅为 loadprogress.gif，产品与厂商无法核实。
+web-终端安全管理系统报表系统,terminal-security-report,generic.terminal-security-report,终端安全管理系统报表系统（未识别厂商）,,security,signal,inferred,low,,名称为通用描述，特征仅为 loadprogress.gif，产品与厂商无法核实。2026-12 人工核对：规则名为通用描述，厂商与产品无法确定，降为线索（generic.terminal-security-report，signal）。
 web-中国电信-天翼宽带政企网关,chinatelecom-tianyi-gateway,chinatelecom.tianyi-gateway,天翼宽带政企网关,中国电信,network-device,product,inferred,medium,,页面含 loid_regist() 注册入口，为中国电信定制天翼网关，实际设备制造商不定。
 web-中科博华-网龙防火墙,bohua-wanglong-firewall,bohua.wanglong-firewall,博华网龙防火墙,,security,product,inferred,medium,,页面含“博华网龙防火墙”，规则名指向中科博华，厂商全称未核实故留空。
 web-中科曙光-龙芯防火墙,sugon-loongson-firewall,sugon.loongson-firewall,曙光龙芯防火墙,曙光,security,product,inferred,medium,,页面含“曙光龙芯防火墙”。
@@ -2332,7 +2332,7 @@ web-zkteco,zkteco-smart-park,zkteco.smart-park,智慧园区综合管理平台,�
 web-zkwell-corrosion-monitoring-and-corrosion-protection-management-system,zkwell-corrosion-monitoring,zkwell.corrosion-monitoring,腐蚀监测与防腐管理系统,,application,product,inferred,low,,唯一特征为 devicebg.jpg 背景图，产品名称取自规则名，厂商未核实。
 web-znv-digital-campus,znv-digital-campus,znv.digital-campus,数字校园系统,,application,product,inferred,low,条件过宽：唯一特征 list.asp?caseid= 非常通用，与 ZNV 的关联无法核实,唯一特征 list.asp?caseid= 非常通用，与 ZNV 的关联无法核实。
 web-zoneminder,zoneminder,zoneminder.zoneminder,ZoneMinder,,application,product,inferred,high,,页面含 zoneminder login，为 ZoneMinder 开源视频监控系统。
-web-综合办公系统,zonghe-bangong,zonghe-bangong.zonghe-bangong,综合办公系统,,application,product,inferred,low,规则名为通用描述：名称为通用描述，特征为 irmmain 元素，无法对应具体产品,名称为通用描述，特征为 irmmain 元素，产品与厂商无法核实。
+web-综合办公系统,zonghe-bangong,generic.zonghe-bangong,综合办公系统（未识别厂商）,,application,signal,inferred,low,,名称为通用描述，特征为 irmmain 元素，产品与厂商无法核实。2026-12 人工核对：规则名为通用描述，厂商与产品无法确定，降为线索（generic.zonghe-bangong，signal）。
 web-zonghousc-system,zonghousc-zonghousc-system,zonghousc.zonghousc-system,Zonghousc 系统,,application,product,inferred,low,,特征为 frui.css 与用户名校验提示，产品与厂商均无法核实。
 web-zoom-search-engine,wrensoft-zoom-search-engine,wrensoft.zoom-search-engine,Zoom Search Engine,Wrensoft,application,product,inferred,high,,页面含 zoom_query 搜索参数，为 Wrensoft Zoom Search Engine。
 web-zoommeeting,zoommeeting,zoommeeting.zoommeeting,ZoomMeeting,,application,product,inferred,low,条件过宽：唯一特征为样式类名 zoom-newmessage，与 Zoom 官方产品的关联无法确认,唯一特征为样式类名 zoom-newmessage，与 Zoom 官方产品的关联无法确认，厂商留空。

@@ -6,10 +6,10 @@ info:
   description: 检测到移动办公及工作督办系统系统或组件的特征
   created: 2025/04/24
   product:
-    id: yidong-bangong-duban.yidong-bangong-duban
-    name: 移动办公及工作督办系统
+    id: generic.yidong-bangong-duban
+    name: 移动办公及工作督办系统（未识别厂商）
     category: application
-    identity: product
+    identity: signal
     assurance: inferred
     tags:
       - oa

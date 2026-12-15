@@ -6,10 +6,10 @@ info:
   description: 检测到wat-system系统或组件的特征
   created: 2025/04/24
   product:
-    id: wat.production-planning-statistics
-    name: 生产经营计划统计一体化管理信息系统
+    id: generic.wat-production-planning-statistics
+    name: 生产经营计划统计一体化管理信息系统（未识别厂商）
     category: application
-    identity: product
+    identity: signal
     assurance: inferred
 rules:
   r0:

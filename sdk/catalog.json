@@ -3385,19 +3385,6 @@
       ]
     },
     {
-      "id": "bangong-pingtai.bangong-pingtai",
-      "name": "办公平台",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
-      "tags": [
-        "oa"
-      ],
-      "rule_ids": [
-        "bangong-pingtai"
-      ]
-    },
-    {
       "id": "bangyong.pm2",
       "name": "邦永PM2项目管理系统",
       "vendor": "邦永科技",
@@ -4065,16 +4052,6 @@
       ]
     },
     {
-      "id": "business-system.business-system",
-      "name": "business-system",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
-      "rule_ids": [
-        "business-system"
-      ]
-    },
-    {
       "id": "butian.etl",
       "name": "补天 ETL 系统",
       "category": "application",
@@ -4669,19 +4646,6 @@
       "assurance": "inferred",
       "rule_ids": [
         "chinatelecom-risk-management-platform"
-      ]
-    },
-    {
-      "id": "chinatelecom.sanshui-business-support-system",
-      "name": "三水电信业务支撑室系统",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
-      "aliases": [
-        "sanshuichinatelecombusinesssupportroomsystem"
-      ],
-      "rule_ids": [
-        "chinatelecom-sanshui-business-support-system"
       ]
     },
     {
@@ -6112,19 +6076,6 @@
       ]
     },
     {
-      "id": "das.usmb",
-      "name": "USMB",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
-      "aliases": [
-        "das-usmb"
-      ],
-      "rule_ids": [
-        "das-usmb"
-      ]
-    },
-    {
       "id": "data-angle-guard.data-angle-guard",
       "name": "Data Angle Guard Database",
       "category": "application",
@@ -6790,16 +6741,6 @@
       ],
       "rule_ids": [
         "digiwin-vendor-mark"
-      ]
-    },
-    {
-      "id": "dingdan-guanli-xitong.dingdan-guanli-xitong",
-      "name": "订单管理系统",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
-      "rule_ids": [
-        "dingdan-guanli-xitong"
       ]
     },
     {
@@ -9435,6 +9376,29 @@
       ]
     },
     {
+      "id": "generic.bangong-pingtai",
+      "name": "办公平台（未识别厂商）",
+      "category": "application",
+      "identity": "signal",
+      "assurance": "inferred",
+      "tags": [
+        "oa"
+      ],
+      "rule_ids": [
+        "bangong-pingtai"
+      ]
+    },
+    {
+      "id": "generic.business-system",
+      "name": "业务系统（未识别厂商）",
+      "category": "application",
+      "identity": "signal",
+      "assurance": "inferred",
+      "rule_ids": [
+        "business-system"
+      ]
+    },
+    {
       "id": "generic.digital-campus-management",
       "name": "数字化校园综合管理系统",
       "category": "application",
@@ -9526,6 +9490,19 @@
       ]
     },
     {
+      "id": "generic.news",
+      "name": "新闻系统登录页（未识别厂商）",
+      "category": "application",
+      "identity": "signal",
+      "assurance": "inferred",
+      "tags": [
+        "login"
+      ],
+      "rule_ids": [
+        "news"
+      ]
+    },
+    {
       "id": "generic.oem-firewall",
       "name": "OEM 防火墙通用特征",
       "category": "security",
@@ -9536,6 +9513,16 @@
       ],
       "rule_ids": [
         "generic-oem-firewall"
+      ]
+    },
+    {
+      "id": "generic.project-management-system",
+      "name": "项目管理系统（未识别厂商）",
+      "category": "application",
+      "identity": "signal",
+      "assurance": "inferred",
+      "rule_ids": [
+        "project-management-project-management-system"
       ]
     },
     {
@@ -9595,6 +9582,29 @@
       ]
     },
     {
+      "id": "generic.terminal-security-report",
+      "name": "终端安全管理系统报表系统（未识别厂商）",
+      "category": "security",
+      "identity": "signal",
+      "assurance": "inferred",
+      "rule_ids": [
+        "terminal-security-report"
+      ]
+    },
+    {
+      "id": "generic.tongcheng-duoyonghu-shangcheng",
+      "name": "同城多用户商城（未识别厂商）",
+      "category": "cms",
+      "identity": "signal",
+      "assurance": "inferred",
+      "tags": [
+        "ecommerce"
+      ],
+      "rule_ids": [
+        "tongcheng-duoyonghu-shangcheng"
+      ]
+    },
+    {
       "id": "generic.unix",
       "name": "Unix",
       "category": "operating-system",
@@ -9602,6 +9612,55 @@
       "assurance": "inferred",
       "rule_ids": [
         "generic-unix"
+      ]
+    },
+    {
+      "id": "generic.usm-ops-security-management",
+      "name": "运维安全管理平台 USM（未识别厂商）",
+      "category": "security",
+      "identity": "signal",
+      "assurance": "inferred",
+      "tags": [
+        "bastion"
+      ],
+      "rule_ids": [
+        "usm-ops-security-management"
+      ]
+    },
+    {
+      "id": "generic.vehicle-monitoring-platform",
+      "name": "车辆监控云平台（未识别厂商）",
+      "category": "application",
+      "identity": "signal",
+      "assurance": "inferred",
+      "tags": [
+        "iot-platform"
+      ],
+      "rule_ids": [
+        "vehicle-monitoring-platform"
+      ]
+    },
+    {
+      "id": "generic.video-surveillance-platform",
+      "name": "视频监控管理平台（未识别厂商）",
+      "category": "application",
+      "identity": "signal",
+      "assurance": "inferred",
+      "tags": [
+        "camera"
+      ],
+      "rule_ids": [
+        "video-surveillance-platform"
+      ]
+    },
+    {
+      "id": "generic.violation-outreach-monitoring",
+      "name": "违规外联监控平台（未识别厂商）",
+      "category": "security",
+      "identity": "signal",
+      "assurance": "inferred",
+      "rule_ids": [
+        "violation-outreach-monitoring"
       ]
     },
     {
@@ -9628,6 +9687,26 @@
       ]
     },
     {
+      "id": "generic.wat-production-planning-statistics",
+      "name": "生产经营计划统计一体化管理信息系统（未识别厂商）",
+      "category": "application",
+      "identity": "signal",
+      "assurance": "inferred",
+      "rule_ids": [
+        "wat-production-planning-statistics"
+      ]
+    },
+    {
+      "id": "generic.web-control-panel",
+      "name": "Web Control Panel（未识别厂商）",
+      "category": "application",
+      "identity": "signal",
+      "assurance": "inferred",
+      "rule_ids": [
+        "web-control-panel"
+      ]
+    },
+    {
       "id": "generic.websocket",
       "name": "WebSocket 服务",
       "category": "other",
@@ -9645,6 +9724,102 @@
       "assurance": "inferred",
       "rule_ids": [
         "generic-websocket-server-index"
+      ]
+    },
+    {
+      "id": "generic.wifi-security-terminal-management",
+      "name": "WiFi 安全终端设备管理（未识别厂商）",
+      "category": "network-device",
+      "identity": "signal",
+      "assurance": "inferred",
+      "rule_ids": [
+        "wifi-security-terminal-management"
+      ]
+    },
+    {
+      "id": "generic.xietong-bangong",
+      "name": "协同办公系统（未识别厂商）",
+      "category": "application",
+      "identity": "signal",
+      "assurance": "inferred",
+      "tags": [
+        "oa"
+      ],
+      "rule_ids": [
+        "xietong-bangong"
+      ]
+    },
+    {
+      "id": "generic.xinxi-anquan-guanli",
+      "name": "信息安全管理系统（未识别厂商）",
+      "category": "security",
+      "identity": "signal",
+      "assurance": "inferred",
+      "rule_ids": [
+        "xinxi-anquan-guanli"
+      ]
+    },
+    {
+      "id": "generic.yidong-bangong-duban",
+      "name": "移动办公及工作督办系统（未识别厂商）",
+      "category": "application",
+      "identity": "signal",
+      "assurance": "inferred",
+      "tags": [
+        "oa"
+      ],
+      "rule_ids": [
+        "yidong-bangong-duban"
+      ]
+    },
+    {
+      "id": "generic.yidong-bangong-oa",
+      "name": "移动办公OA（未识别厂商）",
+      "category": "application",
+      "identity": "signal",
+      "assurance": "inferred",
+      "tags": [
+        "oa"
+      ],
+      "rule_ids": [
+        "yidong-bangong-oa"
+      ]
+    },
+    {
+      "id": "generic.yidong-bangong-xitong",
+      "name": "移动办公系统（未识别厂商）",
+      "category": "application",
+      "identity": "signal",
+      "assurance": "inferred",
+      "tags": [
+        "oa"
+      ],
+      "rule_ids": [
+        "yidong-bangong-xitong",
+        "yidong-bangong-xitong-redirect"
+      ]
+    },
+    {
+      "id": "generic.yidong-xiaoxi-guanli",
+      "name": "移动消息管理平台（未识别厂商）",
+      "category": "application",
+      "identity": "signal",
+      "assurance": "inferred",
+      "rule_ids": [
+        "yidong-xiaoxi-guanli"
+      ]
+    },
+    {
+      "id": "generic.zonghe-bangong",
+      "name": "综合办公系统（未识别厂商）",
+      "category": "application",
+      "identity": "signal",
+      "assurance": "inferred",
+      "tags": [
+        "oa"
+      ],
+      "rule_ids": [
+        "zonghe-bangong"
       ]
     },
     {
@@ -11535,19 +11710,6 @@
       ]
     },
     {
-      "id": "hnjycy.woke",
-      "name": "沃科网",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
-      "aliases": [
-        "hnjycy"
-      ],
-      "rule_ids": [
-        "hnjycy-woke"
-      ]
-    },
-    {
       "id": "hollysys.mes",
       "name": "和利时 MES",
       "vendor": "和利时",
@@ -12655,23 +12817,6 @@
       ],
       "rule_ids": [
         "icall-cms"
-      ]
-    },
-    {
-      "id": "icbc.gyj",
-      "name": "工商银行 gyj 应用",
-      "vendor": "中国工商银行",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
-      "tags": [
-        "payment"
-      ],
-      "aliases": [
-        "icbc-gyj"
-      ],
-      "rule_ids": [
-        "icbc-gyj"
       ]
     },
     {
@@ -18175,19 +18320,6 @@
       ]
     },
     {
-      "id": "news.news",
-      "name": "news",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
-      "tags": [
-        "login"
-      ],
-      "rule_ids": [
-        "news"
-      ]
-    },
-    {
       "id": "newsoft.ewebs",
       "name": "极通EWEBS",
       "category": "application",
@@ -21409,16 +21541,6 @@
       ]
     },
     {
-      "id": "project-management.project-management-system",
-      "name": "项目管理系统",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
-      "rule_ids": [
-        "project-management-project-management-system"
-      ]
-    },
-    {
       "id": "promail.promail",
       "name": "ProMail",
       "category": "application",
@@ -24267,19 +24389,6 @@
       ]
     },
     {
-      "id": "shanshan.energy-storage-monitoring",
-      "name": "杉杉储能监控平台",
-      "category": "iot",
-      "identity": "product",
-      "assurance": "inferred",
-      "tags": [
-        "monitoring"
-      ],
-      "rule_ids": [
-        "shanshan-energy-storage-monitoring"
-      ]
-    },
-    {
       "id": "sheca.yizhengtong",
       "name": "SHECA 一证通",
       "vendor": "上海市数字证书认证中心",
@@ -24501,16 +24610,6 @@
       "assurance": "inferred",
       "rule_ids": [
         "shunde-shunde-cms"
-      ]
-    },
-    {
-      "id": "shwatermeter.shwatermeter-system",
-      "name": "shwatermeter-system",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
-      "rule_ids": [
-        "shwatermeter-shwatermeter-system"
       ]
     },
     {
@@ -26503,16 +26602,6 @@
       ]
     },
     {
-      "id": "terminal-security-report.terminal-security-report",
-      "name": "终端安全管理系统报表系统",
-      "category": "security",
-      "identity": "product",
-      "assurance": "inferred",
-      "rule_ids": [
-        "terminal-security-report"
-      ]
-    },
-    {
       "id": "teslamate.teslamate",
       "name": "TeslaMate",
       "category": "application",
@@ -26724,16 +26813,6 @@
       ],
       "rule_ids": [
         "tianmai-video-surveillance"
-      ]
-    },
-    {
-      "id": "tianyang.bpm-system",
-      "name": "tianyang-bpm-system",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
-      "rule_ids": [
-        "tianyang-bpm-system"
       ]
     },
     {
@@ -26971,19 +27050,6 @@
       ]
     },
     {
-      "id": "tongcheng-duoyonghu-shangcheng.tongcheng-duoyonghu-shangcheng",
-      "name": "同城多用户商城",
-      "category": "cms",
-      "identity": "product",
-      "assurance": "inferred",
-      "tags": [
-        "ecommerce"
-      ],
-      "rule_ids": [
-        "tongcheng-duoyonghu-shangcheng"
-      ]
-    },
-    {
       "id": "tongda.office-anywhere",
       "name": "通达OA",
       "vendor": "通达信科",
@@ -27019,19 +27085,6 @@
       ],
       "rule_ids": [
         "tongtianxing-cmsv6"
-      ]
-    },
-    {
-      "id": "topbpm.user-authorization-center",
-      "name": "TopBPM 用户授权中心",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
-      "tags": [
-        "sso"
-      ],
-      "rule_ids": [
-        "topbpm-user-authorization-center"
       ]
     },
     {
@@ -28072,19 +28125,6 @@
       ]
     },
     {
-      "id": "usm.ops-security-management",
-      "name": "运维安全管理平台 USM",
-      "category": "security",
-      "identity": "product",
-      "assurance": "inferred",
-      "tags": [
-        "bastion"
-      ],
-      "rule_ids": [
-        "usm-ops-security-management"
-      ]
-    },
-    {
       "id": "utrust.infosec-utrust",
       "name": "UTrust 系统",
       "category": "security",
@@ -28287,19 +28327,6 @@
       ],
       "rule_ids": [
         "vectra-vectra-platform"
-      ]
-    },
-    {
-      "id": "vehicle-monitoring-platform.vehicle-monitoring-platform",
-      "name": "车辆监控云平台",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
-      "tags": [
-        "iot-platform"
-      ],
-      "rule_ids": [
-        "vehicle-monitoring-platform"
       ]
     },
     {
@@ -28519,19 +28546,6 @@
       ]
     },
     {
-      "id": "video-surveillance-platform.video-surveillance-platform",
-      "name": "视频监控管理平台",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
-      "tags": [
-        "camera"
-      ],
-      "rule_ids": [
-        "video-surveillance-platform"
-      ]
-    },
-    {
       "id": "viewgood.streaming-media",
       "name": "ViewGood 流媒体系统",
       "category": "application",
@@ -28539,16 +28553,6 @@
       "assurance": "inferred",
       "rule_ids": [
         "viewgood-streaming-media"
-      ]
-    },
-    {
-      "id": "violation-outreach-monitoring.violation-outreach-monitoring",
-      "name": "违规外联监控平台",
-      "category": "security",
-      "identity": "product",
-      "assurance": "inferred",
-      "rule_ids": [
-        "violation-outreach-monitoring"
       ]
     },
     {
@@ -29084,16 +29088,6 @@
       ]
     },
     {
-      "id": "wat.production-planning-statistics",
-      "name": "生产经营计划统计一体化管理信息系统",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
-      "rule_ids": [
-        "wat-production-planning-statistics"
-      ]
-    },
-    {
       "id": "wavetop.days",
       "name": "Wavetop DAYS",
       "category": "application",
@@ -29261,16 +29255,6 @@
       "rule_ids": [
         "weaver-e-office",
         "weaver-e-office-v10"
-      ]
-    },
-    {
-      "id": "web-control-panel.web-control-panel",
-      "name": "Web Control Panel",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
-      "rule_ids": [
-        "web-control-panel"
       ]
     },
     {
@@ -29674,16 +29658,6 @@
       ],
       "rule_ids": [
         "whtzjkj-erp"
-      ]
-    },
-    {
-      "id": "wifi-security-terminal-management.wifi-security-terminal-management",
-      "name": "WiFi 安全终端设备管理",
-      "category": "network-device",
-      "identity": "product",
-      "assurance": "inferred",
-      "rule_ids": [
-        "wifi-security-terminal-management"
       ]
     },
     {
@@ -30150,19 +30124,6 @@
       ]
     },
     {
-      "id": "xietong-bangong.xietong-bangong",
-      "name": "协同办公系统",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
-      "tags": [
-        "oa"
-      ],
-      "rule_ids": [
-        "xietong-bangong"
-      ]
-    },
-    {
       "id": "xinghe.regional-lis",
       "name": "杏和区域检验业务协同平台",
       "category": "application",
@@ -30254,16 +30215,6 @@
       ],
       "rule_ids": [
         "xinnet-site-builder"
-      ]
-    },
-    {
-      "id": "xinxi-anquan-guanli.xinxi-anquan-guanli",
-      "name": "信息安全管理系统",
-      "category": "security",
-      "identity": "product",
-      "assurance": "inferred",
-      "rule_ids": [
-        "xinxi-anquan-guanli"
       ]
     },
     {
@@ -30575,56 +30526,6 @@
       "assurance": "inferred",
       "rule_ids": [
         "yichao-yichao-system"
-      ]
-    },
-    {
-      "id": "yidong-bangong-duban.yidong-bangong-duban",
-      "name": "移动办公及工作督办系统",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
-      "tags": [
-        "oa"
-      ],
-      "rule_ids": [
-        "yidong-bangong-duban"
-      ]
-    },
-    {
-      "id": "yidong-bangong-oa.yidong-bangong-oa",
-      "name": "移动办公OA",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
-      "tags": [
-        "oa"
-      ],
-      "rule_ids": [
-        "yidong-bangong-oa"
-      ]
-    },
-    {
-      "id": "yidong-bangong-xitong.yidong-bangong-xitong",
-      "name": "移动办公系统",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
-      "tags": [
-        "oa"
-      ],
-      "rule_ids": [
-        "yidong-bangong-xitong",
-        "yidong-bangong-xitong-redirect"
-      ]
-    },
-    {
-      "id": "yidong-xiaoxi-guanli.yidong-xiaoxi-guanli",
-      "name": "移动消息管理平台",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
-      "rule_ids": [
-        "yidong-xiaoxi-guanli"
       ]
     },
     {
@@ -31839,19 +31740,6 @@
       ],
       "rule_ids": [
         "zoneminder"
-      ]
-    },
-    {
-      "id": "zonghe-bangong.zonghe-bangong",
-      "name": "综合办公系统",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
-      "tags": [
-        "oa"
-      ],
-      "rule_ids": [
-        "zonghe-bangong"
       ]
     },
     {

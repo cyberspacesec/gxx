@@ -6,10 +6,10 @@ info:
   description: 检测到协同办公系统系统或组件的特征
   created: 2025/04/24
   product:
-    id: xietong-bangong.xietong-bangong
-    name: 协同办公系统
+    id: generic.xietong-bangong
+    name: 协同办公系统（未识别厂商）
     category: application
-    identity: product
+    identity: signal
     assurance: inferred
     tags:
       - oa
