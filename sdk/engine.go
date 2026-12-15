@@ -626,6 +626,7 @@ func convertCerts(certs []*types.CertInfo) []CertInfo {
 			SerialNumber:          c.SerialNumber,
 			PublicKeyAlgorithm:    c.PublicKeyAlgorithm,
 			PublicKey:             c.PublicKey,
+			SHA256:                c.SHA256,
 			SignatureAlgorithm:    c.SignatureAlgorithm,
 			Version:               c.Version,
 			DNSNames:              c.DNSNames,

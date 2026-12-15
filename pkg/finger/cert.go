@@ -9,6 +9,7 @@ package finger
 
 import (
 	"crypto/sha1"
+	"crypto/sha256"
 	"encoding/hex"
 	"github.com/cyberspacesec/gxx/types"
 	"net/http"
@@ -84,6 +85,9 @@ func GetCertInfos(resp *http.Response) []*types.CertInfo {
 			sum := sha1.Sum(c.RawSubjectPublicKeyInfo)
 			info.PublicKey = strings.ToUpper(hex.EncodeToString(sum[:]))
 		}
+		// 证书指纹区分同一密钥续签的不同证书，公钥指纹做不到。
+		fingerprint := sha256.Sum256(c.Raw)
+		info.SHA256 = hex.EncodeToString(fingerprint[:])
 		results = append(results, info)
 	}
 	return results
