@@ -63,6 +63,9 @@ gxx/
 │   ├── validate.go                   # ValidateRule / InspectRule：不创建 Engine 校验单条规则并读取元数据
 │   ├── expression.go                 # EvaluateExpression：在给定请求与响应上求值 CEL 表达式
 │   ├── request.go                    # SendRequest：用扫描的逻辑发送单个请求（GET 页面走 runner.FetchEntry，其余同规则请求）
+│   ├── icon.go                       # FetchIcon：按扫描读取页面图标的方式读取给定的图标地址，返回图标证据
+│   ├── icon_hash.go                  # IconHash：计算已有图标字节的哈希（与 FOFA、Shodan 相同）
+│   ├── page.go                       # ExtractPageMetadata：不发请求，从已有正文提取标题、ICP 与公安联网备案号
 │   ├── catalog.json                  # 内置产品目录（go generate ./sdk 由 fingerYaml/ 生成）
 │   ├── validations.json              # 专项样本记录（样本测试 -update-validations 据实写入）
 │   ├── writer.go / writer_test.go    # 实例化 Writer 抽象（File/Sock/Multi/Nop）

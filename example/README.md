@@ -189,4 +189,3 @@ if errors.Is(err, sdk.ErrEngineClosed) {
 
 - SDK 详细文档：[sdk/sdk.md](../sdk/sdk.md)
 - 开发者文档：[develop.md](../develop.md)
-- 优化方案：[optimization-plan.md](../optimization-plan.md)

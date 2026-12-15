@@ -9,6 +9,7 @@ GXX 是一款高性能指纹识别工具，基于 YAML 配置的 CEL 表达式�
 - **多协议支持** - HTTP/HTTPS、TCP、UDP、Raw HTTP
 - **代理链路** - HTTP/HTTPS/SOCKS5/SOCKS5h 代理；TCP 经 CONNECT/SOCKS5，UDP 经 SOCKS5 UDP ASSOCIATE
 - **字符集识别** - 按 Content-Type / `<meta charset>` 解码 UTF-8/GBK/GB18030/Big5/Shift_JIS/ISO-8859-1，未声明时回退 GB18030
+- **页面元数据** - 标题、Server、证书（含证书指纹）、TLS 信息、ICP 与公安联网备案号、favicon 哈希（与 FOFA `icon_hash`、Shodan `http.favicon.hash` 一致）
 - **技术栈识别** - 内置 Wappalyzer 引擎识别网站技术组件，分类覆盖 Web 服务器、CMS、数据库、电商、CDN、统计分析等，未归类项保留在 Other
 - **多格式输出** - TXT / CSV / JSON，支持 Unix Domain Socket 实时推送
 - **SDK 接口** - 独立 SDK 包，所有对外类型自包含，支持 `context.Context`；自带实例化 Writer 抽象（`WithOutputFile` / `WithWriter`），多 Engine 互不影响
@@ -95,6 +96,8 @@ func main() {
     }
 }
 ```
+
+不需要 Engine 的函数可以单独使用：`ValidateRule` / `InspectRule` 校验规则，`EvaluateExpression` 求值 CEL 表达式，`SendRequest` 按扫描的逻辑发送单个请求，`FetchIcon` 读取给定的图标地址，`IconHash` 计算已有图标字节的哈希，`ExtractPageMetadata` 从已有正文提取标题与备案号。
 
 详细 SDK 文档参见 [sdk/sdk.md](sdk/sdk.md)。
 
@@ -264,7 +267,7 @@ GOTOOLCHAIN=go1.27.4 go test ./sdk -run '^$' -bench 'BenchmarkFullFingerprints|B
 
 ### 响应处理与结果内存
 
-标题提取消费只读正文的字节视图，只为命中的字段建立字符串；字符集回退仍使用原有转换流程。标题与 ICP 备案号独立持有返回字段，结果长期保留时不引用完整 HTML 或 i18n 脚本。DOM / i18n 正则只在必要字符存在时运行，脚本按原有顺序消费到第一个适用项。合法 UTF-8 正文缺少“号”时可直接排除备案号候选，网络正文入口无需先复制整页为字符串。图标哈希逐块编码并累计，暂存区固定为 2,465 字节；公开 `StandBase64` 返回独立数组，行宽、补齐和最终换行遵循原有格式。图标成功缓存和失败后备请求行为保持一致。
+标题提取消费只读正文的字节视图，只为命中的字段建立字符串；字符集回退仍使用原有转换流程。标题、ICP 与公安联网备案号独立持有返回字段，结果长期保留时不引用完整 HTML 或 i18n 脚本。DOM / i18n 正则只在必要字符存在时运行，脚本按原有顺序消费到第一个适用项。合法 UTF-8 正文缺少“号”时可直接排除备案号候选，网络正文入口无需先复制整页为字符串。图标哈希逐块编码并累计，暂存区固定为 2,465 字节；编码与 FOFA、Shodan 相同（每 76 个字符一行，每一行以一个换行结束，见[网站元数据识别](docs/网站元数据识别.md)），调用方已有图标字节时用 `sdk.IconHash` 计算同一个哈希。图标成功缓存和失败后备请求行为保持一致。
 
 2026-09-30，以当日保存的批量调度实现为基线，同样使用 Go 1.25.0、全部 2,348 条指纹和固定本机响应交替测量 3 组。256 KiB 分块响应耗时中位数为 37.96 → 27.20 ms，已知长度响应为 37.23 → 26.49 ms，5 目标并发大响应的批次均摊耗时为 17.05 → 11.58 ms，复杂 HTML 为 165.66 → 106.83 ms。复杂 HTML 每目标累计分配量为 35.90 → 30.32 MiB；32 个短标题与 32 个短备案号的独立内存回归，GC 后存活堆增量为 32.54 MiB → 7.37 KiB。512 KiB 图标哈希的额外分配为约 3.34 MiB → 2.70 KiB，此数不包含原始响应正文。
 
