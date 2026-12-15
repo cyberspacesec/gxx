@@ -52,8 +52,8 @@ type RequestOptions struct {
 
 // HTTPResponse 是 SendRequest 的结果，描述最终的页面。Title、Server、Certs、TLS 与 IconHash 的
 // 提取方式与扫描相同。IconHash 与规则在该页面上看到的 response.icon_hash 相同，只是没有图标时为空
-// （CEL 中 HTML 页面为 "0"）：GET 页面为每个 HTML 页面计算，其他方法只为根路径 GET 的 HTML 响应
-// 计算（与规则请求相同），Raw 请求不计算。IconURL 是计算 IconHash 的图标地址，可能在其他主机上；
+// （CEL 中 HTML 页面为 "0"）：GET 页面只为入口跳转链的最后一页计算，不跟随跳转而扫描会从这一页
+// 继续跳转时不计算；其他方法只为根路径 GET 的 HTML 响应计算（与规则请求相同），Raw 请求不计算。IconURL 是计算 IconHash 的图标地址，可能在其他主机上；
 // data URL 只保留媒体类型部分。Redirects 与 RedirectTo 是 GET 页面的跳转链，与扫描结果的同名字段
 // 相同。Exchanges 是本次的全部交换（请求、跳转、图标与标题脚本），按完成顺序编号，第一条是发出的请求。
 type HTTPResponse struct {

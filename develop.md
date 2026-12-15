@@ -166,7 +166,7 @@ main.go
                       │    ├─ walkEntry             // 与 runner.FetchEntry（sdk.SendRequest 的 GET 页面）共用
                       │    │    ├─ requestEntry     // 未带协议时 https → http
                       │    │    └─ nextHop          // 30x Location / Refresh / 跳转壳脚本
-                      │    └─ describeLastPage      // 最后一页的标题、证书、Server；链上每个 HTML 页面各算图标
+                      │    └─ describeLastPage      // 最后一页的标题、证书、Server；图标只为最后一页计算
                       ├─ warmUpRequestCache()       // 跳转链各页写入缓存
                       └─ executeFingerprintMatching(ctx, ...)
                            └─ RulePool.Submit(RuleTask{Ctx: ctx, ...})
@@ -631,7 +631,7 @@ make release-embed     # 同 make release
 6. CSV 输出未使用 `strings.Replace` 转义 quote 字符（依赖 `encoding/csv` 自动处理），但 Headers 字段做了 `\n → \\n` 的人工转义，建议统一策略
 7. YAML 规则解析使用调用内状态；并发加载、直接解码 `Rule` 和重复规则名称均有回归用例
 8. **Cookie 会话按扫描隔离**：每次扫描使用独立的会话，同一 Engine 对同一目标的多次扫描互不影响；图标哈希缓存按 Cookie 摘要隔离
-9. **技术栈只用跳转链最后一页**：中间跳的响应头不参与 Wappalyzer 识别，但参与指纹规则匹配，每一页有自己的 `response.icon_hash`（见 [资产与跳转](docs/资产与跳转.md)）
+9. **技术栈只用跳转链最后一页**：中间跳的响应头不参与 Wappalyzer 识别，但参与指纹规则匹配；`response.icon_hash` 只为最后一页计算，较早各页为空（见 [资产与跳转](docs/资产与跳转.md)）
 10. **磁盘指纹库查找**：默认（非 embed）构建从工作目录逐级向上、以及二进制同级目录查找 `fingerYaml/`，但只接受"看起来像内置库"的目录（含产品分类子目录中的至少两个，如 `application`、`web-server`），避免无关同名目录被静默采用；找不到时使用编入程序的规则。自定义规则请用 `PocFile`/`PocYaml` 显式指定
 11. **字符集解码**：`decodeHTMLBody` 按显式声明解码，无声明时 UTF-8 保留、否则 GB18030 兜底。页面谎报字符集（如标 utf-8 实为 GBK）时以标注为准，由 GB18030 兜底覆盖常见中文误标
 12. **请求测试与扫描同源**：`sdk.SendRequest` 不另写请求逻辑，GET 页面调用 `runner.FetchEntry`（与扫描入口共用 `walkEntry` 与 `describeLastPage`），其他请求按规则请求构造响应；交换记录的 `ResponseFields` 是规则求值时引擎计算的 `response` 字段，IDE 的 CEL 调试据此与规则看到的值一致

@@ -9,6 +9,7 @@ import (
 	"net/http/httptest"
 	"slices"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -138,10 +139,16 @@ func TestSendRequestRuleRequest(t *testing.T) {
 	}
 }
 
-// 请求测试与扫描看到同一个页面：只对 IE 执行的脚本跳转不跟随；无条件的脚本跳转跟随，
-// 跳转前后两页各有自己的图标，规则在哪一页求值就是哪一页的 response.icon_hash。
+// 请求测试与扫描看到同一个页面：只对 IE 执行的脚本跳转不跟随；无条件的脚本跳转跟随。
+// 图标只为跳转链的最后一页计算：跳转壳上的 response.icon_hash 为空，不请求跳转壳声明的图标；
+// 不跟随时取到的跳转壳与 follow_redirects: false 的规则看到的一样没有图标。
 func TestSendRequestMatchesScan(t *testing.T) {
+	var iconMu sync.Mutex
+	iconHits := map[string]int{}
 	iconServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		iconMu.Lock()
+		iconHits[r.URL.Path]++
+		iconMu.Unlock()
 		w.Header().Set("Content-Type", "image/x-icon")
 		_, _ = w.Write([]byte("icon:" + r.URL.Path))
 	}))
@@ -176,12 +183,15 @@ func TestSendRequestMatchesScan(t *testing.T) {
 		t.Fatalf("只对 IE 的跳转不应跟随: %+v", ie)
 	}
 	shell, login := send("/shell", false), send("/shell", true)
-	if !strings.HasSuffix(shell.URL, "/shell") || shell.Title != "跳转中" || shell.IconHash == "" {
-		t.Fatalf("不跟随时是跳转壳本身: %+v", shell)
+	if !strings.HasSuffix(shell.URL, "/shell") || shell.Title != "跳转中" || shell.IconHash != "" {
+		t.Fatalf("不跟随时是跳转壳本身，扫描会继续跳转，不计算图标: %+v", shell)
 	}
-	if !strings.HasSuffix(login.URL, "/login") || login.Title != "登录" || login.IconHash == "" || login.IconHash == shell.IconHash ||
+	if !strings.HasSuffix(login.URL, "/login") || login.Title != "登录" || login.IconHash == "" ||
 		len(login.Redirects) != 1 || login.Redirects[0].Type != "javascript" || !login.Redirects[0].Followed {
 		t.Fatalf("跟随时是脚本跳转后的页面: %+v", login)
+	}
+	if direct := send("/login", false); direct.IconHash != login.IconHash {
+		t.Fatalf("不跟随、页面也不再跳转时它就是最后一页，应计算图标: %+v", direct)
 	}
 
 	// 规则看到的 response.icon_hash 与请求测试显示的相同。
@@ -191,8 +201,8 @@ func TestSendRequestMatchesScan(t *testing.T) {
 	rules := map[string]string{
 		"ie":          rule("ie", "", `response.icon_hash == "`+ie.IconHash+`"`),
 		"login":       rule("login", "", `response.icon_hash == "`+login.IconHash+`" && response.body.bcontains(b"login")`),
-		"shell":       rule("shell", "", `response.icon_hash == "`+shell.IconHash+`" && response.body.bcontains(b"/login")`),
-		"shell-first": rule("shell-first", "      follow_redirects: false\n", `response.icon_hash == "`+shell.IconHash+`"`),
+		"shell":       rule("shell", "", `response.icon_hash == "" && response.body.bcontains(b"跳转中")`),
+		"shell-first": rule("shell-first", "      follow_redirects: false\n", `response.icon_hash == "" && response.body.bcontains(b"跳转中")`),
 	}
 	e := newRuleEngine(t, rules)
 	for target, want := range map[string][]string{"/ie": {"ie"}, "/shell": {"login", "shell", "shell-first"}} {
@@ -205,6 +215,50 @@ func TestSendRequestMatchesScan(t *testing.T) {
 		if !slices.Equal(got, want) {
 			t.Fatalf("%s: 命中 %v，应为 %v", target, got, want)
 		}
+	}
+	iconMu.Lock()
+	defer iconMu.Unlock()
+	if iconHits["/shell.ico"] != 0 || iconHits["/login.ico"] == 0 {
+		t.Fatalf("只应请求最后一页的图标: %v", iconHits)
+	}
+}
+
+// 首页用 meta refresh 跳到登录页、两页都没有声明图标时，只为最后一页请求默认的 /favicon.ico
+// （失败时按设计再试一次），跳转前的首页不请求；根路径规则在跳转后的页面上照样命中。
+func TestEntryIconOnlyForLastPage(t *testing.T) {
+	var mu sync.Mutex
+	favicon := 0
+	site := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/":
+			w.Header().Set("Content-Type", "text/html")
+			_, _ = w.Write([]byte(`<html><head><meta http-equiv="refresh" content="0;url=/ymail/cgi/index.cgi"></head></html>`))
+		case "/ymail/cgi/index.cgi":
+			w.Header().Set("Content-Type", "text/html")
+			_, _ = w.Write([]byte(`<html><head><title>YMail</title><script src="/ymail/default/js/menu.js"></script></head></html>`))
+		case "/favicon.ico":
+			mu.Lock()
+			favicon++
+			mu.Unlock()
+			http.NotFound(w, r)
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer site.Close()
+	e := newRuleEngine(t, map[string]string{"ymail": "id: ymail\ninfo:\n  name: ymail\n  author: test\nrules:\n  r0:\n    request:\n      method: GET\n      path: /\n" +
+		"    expression: response.body.bcontains(b\"/ymail/default/js/\") && response.icon_hash == \"0\"\nexpression: r0()\n"})
+	result, err := e.Scan(context.Background(), site.URL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := resultIDs(result); !slices.Equal(got, []string{"ymail"}) {
+		t.Fatalf("命中 %v", got)
+	}
+	mu.Lock()
+	defer mu.Unlock()
+	if favicon != 2 {
+		t.Fatalf("/favicon.ico 请求了 %d 次，应只为最后一页请求 2 次", favicon)
 	}
 }
 

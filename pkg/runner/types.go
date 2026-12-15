@@ -50,6 +50,8 @@ type BaseInfoResponse struct {
 	Resources []Resource
 	pages     []*scanPage
 	origin    *url.URL // 入口所在的资产
+	// cut 为 true 表示只取了第一页，而扫描会从这一页继续跳转：这一页不是入口链的最后一页。
+	cut bool
 }
 
 // Redirect 入口跳转链上的一跳。Followed 为 false 表示页面里识别出的跳转指向其他资产，没有访问。

@@ -614,7 +614,7 @@ type HTTPResponse struct {
 
 | 请求 | 与扫描中的哪一处相同 | 跳转 | 图标 |
 |---|---|---|---|
-| GET 且没有请求体 | 扫描入口（URL 即扫描目标） | `FollowRedirects` 为 `true` 时逐跳跟随：30x 总是跟随，Refresh、meta 与脚本跳转只在同一资产内跟随，结果是跳转链最后一页，即 `path: /` 的 GET 规则首先匹配的页面；为 `false` 时只取第一个响应，即 `follow_redirects: false` 的根路径规则看到的页面 | 每个 HTML 页面（30x 除外） |
+| GET 且没有请求体 | 扫描入口（URL 即扫描目标） | `FollowRedirects` 为 `true` 时逐跳跟随：30x 总是跟随，Refresh、meta 与脚本跳转只在同一资产内跟随，结果是跳转链最后一页，即 `path: /` 的 GET 规则首先匹配的页面；为 `false` 时只取第一个响应，即 `follow_redirects: false` 的根路径规则看到的页面 | 跳转链的最后一页（30x 除外）；不跟随而这一页还会继续跳转时不计算 |
 | 其他方法或带请求体 | HTTP 规则请求 | `FollowRedirects` 为 `true` 时只跟随 30x | 只有根路径 GET 的 HTML 响应 |
 | `Raw` 不为空 | `raw:` 规则 | 同上 | 不计算 |
 

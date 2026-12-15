@@ -71,7 +71,7 @@ export function formatBytes(bytes: number): string {
 /** 子规则求值时 response.icon_hash 的说明；value 取自子规则记录的 responseFields，未知时为 undefined。 */
 export function iconHashNote(value: string | undefined): string {
   if (value === undefined) return '本次运行没有记录 response.icon_hash。'
-  if (value === '') return 'response.icon_hash 为空：这个响应不计算图标（不是 HTML 页面、30x 响应、非根路径的规则请求或 raw 请求）。'
+  if (value === '') return 'response.icon_hash 为空：这个响应不计算图标（不是 HTML 页面、30x 响应、入口跳转链上最后一页之前的页面、非根路径的规则请求或 raw 请求）。'
   if (value === '0') return 'response.icon_hash 为 "0"：没有取到可用的图标（页面没有图标，或图标请求失败、超时，见上方的图标请求）。'
   return `response.icon_hash 为 "${value}"。`
 }
