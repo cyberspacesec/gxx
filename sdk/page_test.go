@@ -13,10 +13,10 @@ import (
 	"github.com/cyberspacesec/gxx/sdk"
 )
 
-// ExtractPageMetadata 在已经取得的正文上得到与扫描相同的标题与备案号：字符集解码、HTML 实体、
+// ExtractPageMetadata 在已经取得的正文上得到与扫描相同的标题与两种备案号：字符集解码、HTML 实体、
 // document.title、被行内标签拆开的备案号与备案官网链接优先都一致。
 func TestExtractPageMetadataMatchesScan(t *testing.T) {
-	gbk, err := simplifiedchinese.GBK.NewEncoder().Bytes([]byte(`<html><head><title>中文 标题</title></head><body>粤ICP备12345678号</body></html>`))
+	gbk, err := simplifiedchinese.GBK.NewEncoder().Bytes([]byte(`<html><head><title>中文 标题</title></head><body>粤ICP备12345678号 粤公网安备 44030502000001号</body></html>`))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -24,21 +24,21 @@ func TestExtractPageMetadataMatchesScan(t *testing.T) {
 	pages := []struct {
 		name, contentType string
 		body              []byte
-		title, icp        string
+		want              sdk.PageMetadata
 	}{
-		{"gbk header", "text/html; charset=gbk", gbk, "中文 标题", "粤ICP备12345678号"},
-		{"gbk without declaration", "text/html", gbk, "中文 标题", "粤ICP备12345678号"},
-		{"meta charset", "", append([]byte(`<meta charset="gbk">`), gbk...), "中文 标题", "粤ICP备12345678号"},
-		{"entities and spaces", "text/html", []byte("<title>\n  A &amp; B\t</title><footer>京ICP备<span>1234</span>5678号-2</footer>"), "A & B", "京ICP备12345678号-2"},
-		{"document.title", "text/html", []byte(`<title>` + longTitle + `</title><script>document.title = ("控制台")</script>`), "控制台", ""},
-		{"official link first", "text/html", []byte(`<p>沪ICP备11111111号</p><a href="https://beian.miit.gov.cn/">沪ICP备22222222号</a>`), "", "沪ICP备22222222号"},
-		{"comment sample ignored", "text/html", []byte(`<title>t</title><!-- 京ICP备00000000号 --><script>var s="京ICP备99999999号"</script>`), "t", ""},
+		{"gbk header", "text/html; charset=gbk", gbk, sdk.PageMetadata{Title: "中文 标题", ICP: "粤ICP备12345678号", Gongan: "粤公网安备44030502000001号"}},
+		{"gbk without declaration", "text/html", gbk, sdk.PageMetadata{Title: "中文 标题", ICP: "粤ICP备12345678号", Gongan: "粤公网安备44030502000001号"}},
+		{"meta charset", "", append([]byte(`<meta charset="gbk">`), gbk...), sdk.PageMetadata{Title: "中文 标题", ICP: "粤ICP备12345678号", Gongan: "粤公网安备44030502000001号"}},
+		{"entities and spaces", "text/html", []byte("<title>\n  A &amp; B\t</title><footer>京ICP备<span>1234</span>5678号-2</footer>"), sdk.PageMetadata{Title: "A & B", ICP: "京ICP备12345678号-2"}},
+		{"document.title", "text/html", []byte(`<title>` + longTitle + `</title><script>document.title = ("控制台")</script>`), sdk.PageMetadata{Title: "控制台"}},
+		{"official link first", "text/html", []byte(`<p>沪ICP备11111111号 沪公网安备31010402001111号</p><a href="https://beian.miit.gov.cn/">沪ICP备22222222号</a><a href="https://beian.mps.gov.cn/#/query/webSearch"><img src="/ga.png">沪公网安备 <span>31010402002222</span>号</a>`), sdk.PageMetadata{ICP: "沪ICP备22222222号", Gongan: "沪公网安备31010402002222号"}},
+		{"comment sample ignored", "text/html", []byte(`<title>t</title><!-- 京ICP备00000000号 京公网安备11010502012345号 --><script>var s="京ICP备99999999号"</script>`), sdk.PageMetadata{Title: "t"}},
 	}
 	for _, page := range pages {
 		t.Run(page.name, func(t *testing.T) {
 			got := sdk.ExtractPageMetadata(page.body, page.contentType)
-			if got.Title != page.title || got.ICP != page.icp {
-				t.Fatalf("ExtractPageMetadata = %+v, want title=%q icp=%q", got, page.title, page.icp)
+			if got != page.want {
+				t.Fatalf("ExtractPageMetadata = %+v, want %+v", got, page.want)
 			}
 			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				if r.URL.Path != "/" {
@@ -55,8 +55,8 @@ func TestExtractPageMetadataMatchesScan(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if out.Title != got.Title || out.ICP != got.ICP {
-				t.Fatalf("扫描 title=%q icp=%q，ExtractPageMetadata %+v", out.Title, out.ICP, got)
+			if out.Title != got.Title || out.ICP != got.ICP || out.Gongan != got.Gongan {
+				t.Fatalf("扫描 title=%q icp=%q gongan=%q，ExtractPageMetadata %+v", out.Title, out.ICP, out.Gongan, got)
 			}
 			if again := sdk.ExtractPageMetadata(out.Body, out.Header.Get("Content-Type")); again != got {
 				t.Fatalf("对 SendRequest 返回的正文提取: %+v, want %+v", again, got)

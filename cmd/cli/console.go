@@ -51,6 +51,10 @@ func resultLine(result *sdk.TargetResult) string {
 		b.WriteString("  备案号：")
 		b.WriteString(icp)
 	}
+	if gongan := strings.TrimSpace(result.Gongan); gongan != "" {
+		b.WriteString("  公安备案号：")
+		b.WriteString(gongan)
+	}
 	if len(result.Matches) == 0 {
 		b.WriteString("  匹配结果：\033[31m未匹配\033[0m")
 		return b.String()

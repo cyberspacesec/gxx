@@ -93,6 +93,41 @@ func TestICPVisibleTextVariants(t *testing.T) {
 	}
 }
 
+func TestGonganVisibleTextVariants(t *testing.T) {
+	for _, tc := range []struct{ name, body, want string }{
+		{"普通文本", "京公网安备 11010502012345号", "京公网安备11010502012345号"},
+		{"紧挨数字", "<p>沪公网安备31010402001234号</p>", "沪公网安备31010402001234号"},
+		{"嵌套标签", `<a href="https://beian.mps.gov.cn/#/query/webSearch?code=11010502012345"><img src="/ga.png"><b>京</b>公网安备 <span>1101050201</span>2345号</a>`, "京公网安备11010502012345号"},
+		{"数字实体", "<p>&#31908;&#20844;&#32593;&#23433;&#22791;44030502000001&#21495;</p>", "粤公网安备44030502000001号"},
+		{"空白分隔", "<p>京 公网安备&nbsp; 1101 0502 0123 45 号</p>", "京公网安备11010502012345号"},
+		{"全角数字", "<p>京公网安备１１０１０５０２０１２３４５号</p>", "京公网安备11010502012345号"},
+		{"繁体字", "<p>京公網安備11010502012345號</p>", "京公网安备11010502012345号"},
+		{"零宽分隔", "<p>京公网\u200b安备1101050201\ufeff2345号</p>", "京公网安备11010502012345号"},
+		{"GB18030", "<p>\xbe\xa9\xb9\xab\xcd\xf8\xb0\xb2\xb1\xb8" + "11010502012345" + "\xba\xc5</p>", "京公网安备11010502012345号"},
+		{"官网链接优先", `<p>浙公网安备33010602011111号</p><a href='//WWW.BEIAN.GOV.CN/portal/registerSystemInfo'>浙公网安备33010602022222号</a>`, "浙公网安备33010602022222号"},
+		{"虚假官网域名", `<p>浙公网安备33010602011111号</p><a href='https://beian.mps.gov.cn.evil.example.com/'>浙公网安备33010602022222号</a>`, "浙公网安备33010602011111号"},
+		{"无效候选之后", "<p>公网安备号：待审核，京公网安备11010502012345号</p>", "京公网安备11010502012345号"},
+		{"与 ICP 并列", "<footer>京ICP备12345678号-1 京公网安备11010502012345号</footer>", "京公网安备11010502012345号"},
+		{"缺少省份", "<p>公网安备11010502012345号</p>", ""},
+		{"缺少字号", "<p>京公网安备11010502012345</p>", ""},
+		{"位数不足", "<p>京公网安备1101050201234号</p>", ""},
+		{"位数过多", "<p>京公网安备110105020123450号</p>", ""},
+		{"禁止跨段拼接", "<p>京公网安备</p><p>11010502012345号</p>", ""},
+		{"模板中的样例", "<template><p>京公网安备11010502012345号</p></template>", ""},
+		{"脚本样例", `<script>const example="京公网安备11010502012345号";</script><p>普通页面</p>`, ""},
+		{"注释样例", "<!-- 京公网安备11010502012345号 -->", ""},
+		{"样式样例", "<style>body:after{content:'京公网安备11010502012345号'}</style>", ""},
+		{"属性样例", "<div title='京公网安备11010502012345号'>普通页面</div>", ""},
+		{"无记录", "<p>京ICP备12345678号</p>", ""},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := ExtractGonganRecordFromBody([]byte(tc.body)); got != tc.want {
+				t.Fatalf("公安联网备案号: got=%q want=%q", got, tc.want)
+			}
+		})
+	}
+}
+
 func BenchmarkMetadataExtraction(b *testing.B) {
 	padding := strings.Repeat("x", 256<<10)
 	for name, body := range map[string]string{
@@ -103,14 +138,20 @@ func BenchmarkMetadataExtraction(b *testing.B) {
 		"ICPLarge":         `<html><body>` + padding + `<p>京ICP备12345678号</p></body></html>`,
 		"ICPEntity":        `<a href="https://beian.miit.gov.cn/">&#20140;ICP&#22791;12345678&#21495;</a>`,
 		"ICPWithoutRecord": strings.Repeat(`<div><span>普通正文</span></div>`, 8000),
+		"GonganPlain":      `<p>京公网安备 11010502012345号</p>`,
+		"GonganLarge":      `<html><body>` + padding + `<p>京公网安备 11010502012345号</p></body></html>`,
+		"GonganNoRecord":   strings.Repeat(`<div><span>普通正文</span></div>`, 8000),
 	} {
 		b.Run(name, func(b *testing.B) {
 			b.ReportAllocs()
 			b.SetBytes(int64(len(body)))
 			for i := 0; i < b.N; i++ {
-				if strings.HasPrefix(name, "Icon") {
+				switch {
+				case strings.HasPrefix(name, "Icon"):
 					GetIconURL("https://example.com/app/login.html", body)
-				} else {
+				case strings.HasPrefix(name, "Gongan"):
+					ExtractGonganRecordFromBody([]byte(body))
+				default:
 					ExtractICPRecord(body)
 				}
 			}

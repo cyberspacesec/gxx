@@ -137,39 +137,17 @@ func metadataRune[S metadataSource](body S) (rune, int) {
 }
 
 func extractICPText[S metadataSource](body S) string {
-	lexer := metadataLexer[S]{body: body}
 	var match icpMatcher
-	official := false
-	templateDepth := 0
+	walker := visibleTextWalker[S]{lexer: metadataLexer[S]{body: body}, authority: isICPAuthority}
 	for {
-		tok, ok := lexer.next()
+		event, ok := walker.next()
 		if !ok {
 			break
 		}
-		if len(tok.name) == 0 {
-			if templateDepth == 0 && !tok.raw {
-				feedICPText(&match, tok.text, official)
-			}
-		} else if metadataEqualFold(tok.name, "template") {
+		if event.boundary {
 			match.boundary()
-			if tok.end {
-				if templateDepth > 0 {
-					templateDepth--
-				}
-			} else {
-				templateDepth++
-			}
-		} else if templateDepth == 0 {
-			if metadataEqualFold(tok.name, "a") {
-				match.boundary()
-				if tok.end {
-					official = false
-				} else {
-					official = isICPAuthority(metadataAttribute(tok.attrs, "href"))
-				}
-			} else if isMetadataBlock(tok.name) || metadataEqualFold(tok.name, "script") || metadataEqualFold(tok.name, "style") {
-				match.boundary()
-			}
+		} else {
+			feedICPText(&match, event.text, event.official)
 		}
 		if match.authoritative != "" {
 			return match.authoritative
@@ -180,6 +158,58 @@ func extractICPText[S metadataSource](body S) string {
 		return match.authoritative
 	}
 	return match.first
+}
+
+// visibleTextWalker 按文档顺序给出正文中的可见文本与候选边界：模板内的内容与脚本、样式等原始文本
+// 不给出，注释与属性不是文本。链接的开始与结束、模板、块级元素、脚本与样式是边界，打断未完成的
+// 候选；authority 判断链接的 href 是否指向备案官网，官网链接内的文本标记 official。
+type visibleTextWalker[S metadataSource] struct {
+	lexer         metadataLexer[S]
+	authority     func(string) bool
+	official      bool
+	templateDepth int
+}
+
+type visibleTextEvent[S metadataSource] struct {
+	text     S
+	official bool
+	boundary bool
+}
+
+// next 返回下一段可见文本或边界，正文结束时 ok 为 false。
+func (w *visibleTextWalker[S]) next() (visibleTextEvent[S], bool) {
+	for {
+		tok, ok := w.lexer.next()
+		if !ok {
+			return visibleTextEvent[S]{}, false
+		}
+		if len(tok.name) == 0 {
+			if w.templateDepth == 0 && !tok.raw {
+				return visibleTextEvent[S]{text: tok.text, official: w.official}, true
+			}
+		} else if metadataEqualFold(tok.name, "template") {
+			if tok.end {
+				if w.templateDepth > 0 {
+					w.templateDepth--
+				}
+			} else {
+				w.templateDepth++
+			}
+			return visibleTextEvent[S]{boundary: true}, true
+		} else if w.templateDepth == 0 {
+			if metadataEqualFold(tok.name, "a") {
+				if tok.end {
+					w.official = false
+				} else {
+					w.official = w.authority(metadataAttribute(tok.attrs, "href"))
+				}
+				return visibleTextEvent[S]{boundary: true}, true
+			}
+			if isMetadataBlock(tok.name) || metadataEqualFold(tok.name, "script") || metadataEqualFold(tok.name, "style") {
+				return visibleTextEvent[S]{boundary: true}, true
+			}
+		}
+	}
 }
 
 func isICPAuthority(raw string) bool {
@@ -224,21 +254,9 @@ func feedICPText[S metadataSource](m *icpMatcher, text S, official bool) {
 			}
 		}
 		if text[i] == '&' {
-			end := i + 1
-			for end < len(text) && end-i <= 40 {
-				c := text[end]
-				if c == ';' {
-					end++
-					break
-				}
-				if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '#') {
-					break
-				}
-				end++
-			}
+			end := metadataEntityEnd(text, i)
 			raw := string(text[i:end])
-			decoded := html.UnescapeString(raw)
-			if decoded != raw {
+			if decoded := html.UnescapeString(raw); decoded != raw {
 				for _, r := range decoded {
 					m.feed(r, official)
 				}
@@ -250,6 +268,23 @@ func feedICPText[S metadataSource](m *icpMatcher, text S, official bool) {
 		m.feed(r, official)
 		i += size
 	}
+}
+
+// metadataEntityEnd 返回 text[i] 处 '&' 开始的字符引用可能的结束位置；调用方解码 text[i:end]，
+// 解码结果与原文相同时 '&' 按普通字符处理。
+func metadataEntityEnd[S metadataSource](text S, i int) int {
+	end := i + 1
+	for end < len(text) && end-i <= 40 {
+		c := text[end]
+		if c == ';' {
+			return end + 1
+		}
+		if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '#') {
+			break
+		}
+		end++
+	}
+	return end
 }
 
 // 识别状态只保存一个短候选。数字、字号和连接号可跨行内标签，块级

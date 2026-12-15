@@ -27,7 +27,7 @@ import (
 //
 // 流程：
 //  1. 获取实例共享的目标并发名额
-//  2. 对 HTTP 规则执行探活，提取标题 / 证书 / Server / ICP / Wappalyzer
+//  2. 对 HTTP 规则执行探活，提取标题 / 证书 / Server / ICP / 公安联网备案号 / Wappalyzer
 //  3. warmUpRequestCache：把基础请求 / 响应写入缓存供后续规则复用
 //  4. executeFingerprintMatching：把所有适用指纹提交到规则池并发评估
 //  5. 清理本目标的缓存条目
@@ -197,6 +197,7 @@ func (r *Runner) applyBaseInfo(result *TargetResult, base *BaseInfoResponse) {
 	result.Wappalyzer = base.Wappalyzer
 	result.URL = base.Url
 	result.ICP = base.ICP
+	result.Gongan = base.Gongan
 	result.Certs = base.Certs
 	result.FinalURL = base.FinalURL
 	result.RedirectTo = base.RedirectTo

@@ -399,6 +399,7 @@ func (w *fileWriter) writeTXT(result *TargetResult) error {
 	}
 	line("技术栈", strings.Join(techStackSummary(result.TechStack), "; "))
 	line("ICP备案号", result.ICP)
+	line("公安备案号", result.Gongan)
 	line("产品", strings.Join(productSummary(result.Products), ", "))
 	line("匹配指纹", strings.Join(matchNames(result.Matches), ", "))
 	line("证书", strings.Join(certSummary(result.Certs), "; "))

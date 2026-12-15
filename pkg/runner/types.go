@@ -36,6 +36,7 @@ type BaseInfoResponse struct {
 	Wappalyzer *wappalyzer.TypeWappalyzer
 	BodyBytes  []byte
 	ICP        string
+	Gongan     string // 公安联网备案号
 	Certs      []*types.CertInfo
 	// FinalURL 是跳转链最后一页的地址；RedirectTo 是页面里识别出的、指向其他资产而未跟随的跳转目标。
 	FinalURL   string
@@ -87,6 +88,7 @@ type TargetResult struct {
 	LastRequest  *proto.Request
 	LastResponse *proto.Response
 	ICP          string
+	Gongan       string
 	Certs        []*types.CertInfo
 	FinalURL     string
 	RedirectTo   string
