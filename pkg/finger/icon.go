@@ -10,6 +10,8 @@ package finger
 import (
 	"context"
 	"encoding/base64"
+	"errors"
+	"fmt"
 	"github.com/cyberspacesec/gxx/pkg/network"
 	"github.com/cyberspacesec/gxx/utils/logger"
 	"io"
@@ -92,6 +94,31 @@ func (g *GetIconHash) getIconHash(ctx context.Context, iconURL string) int32 {
 	return g.hashHTTPURL(ctx, iconURL)
 }
 
+// FetchIcon 读取一个给定的图标地址（http / https 地址或 data URL）并返回证据。请求、跟随跳转与内容
+// 校验与页面图标相同，证据来自计算哈希的同一次读取，原始字节最多保留 options.IconEvidenceData 字节；
+// 不查找页面中的候选，不使用也不写入图标缓存。地址没有返回可用的图标（状态码不是 200、内容不是图片、
+// data URL 不是图片或没有内容）时返回 nil 与 nil；请求失败、读取中断或 ctx 结束时返回错误。
+func FetchIcon(ctx context.Context, client *network.HTTPClient, iconURL string, options network.OptionsRequest) (*IconEvidence, error) {
+	g := NewGetIconHash(iconURL, options.Proxy).WithHTTPClient(client).WithTimeout(options.Timeout).
+		WithHeaders(options.CustomHeaders).WithEvidence(options.IconEvidenceData)
+	var hash int32
+	if len(iconURL) >= 5 && strings.EqualFold(iconURL[:5], "data:") {
+		if err := iconContextErr(ctx); err != nil {
+			return nil, err
+		}
+		hash = g.hashDataURL(iconURL)
+	} else {
+		var err error
+		if hash, err = g.fetchHTTPIcon(ctx, iconURL); err != nil {
+			return nil, err
+		}
+	}
+	if hash == 0 {
+		return nil, nil
+	}
+	return g.evidence, nil
+}
+
 // hashDataURL 处理 data URL 并计算 hash 值
 func (g *GetIconHash) hashDataURL(iconURL string) int32 {
 	header, payload, found := strings.Cut(iconURL, ",")
@@ -122,10 +149,20 @@ func (g *GetIconHash) hashDataURL(iconURL string) int32 {
 	return hash
 }
 
-// hashHTTPURL 处理 HTTP URL 并计算 hash 值。
+// hashHTTPURL 处理 HTTP URL 并计算 hash 值，请求或读取失败时为 0。
 func (g *GetIconHash) hashHTTPURL(parentCtx context.Context, iconURL string) int32 {
-	if iconContextExpired(parentCtx) {
-		return 0
+	hash, err := g.fetchHTTPIcon(parentCtx, iconURL)
+	if err != nil && parentCtx != nil {
+		logger.FromContext(parentCtx).Debug("%s", err)
+	}
+	return hash
+}
+
+// fetchHTTPIcon 请求图标并计算 hash 值。响应不是可用的图标（状态码不是 200、内容不是图片）时
+// 返回 0 与 nil；请求失败、读取中断或超时返回错误，不生成前缀哈希。
+func (g *GetIconHash) fetchHTTPIcon(parentCtx context.Context, iconURL string) (int32, error) {
+	if err := iconContextErr(parentCtx); err != nil {
+		return 0, err
 	}
 	timeout := g.timeout
 	if timeout <= 0 {
@@ -146,13 +183,12 @@ func (g *GetIconHash) hashHTTPURL(parentCtx context.Context, iconURL string) int
 
 	resp, err := g.httpClient().GetResource(reqCtx, iconURL, options)
 	if err != nil {
-		logger.FromContext(reqCtx).Debug("创建请求失败: %s", err)
-		return 0
+		return 0, fmt.Errorf("请求图标失败: %w", err)
 	}
 	defer func() { _ = resp.Body.Close() }()
 
 	if resp.StatusCode != http.StatusOK {
-		return 0
+		return 0, nil
 	}
 	imageMIME := strings.HasPrefix(strings.ToLower(strings.TrimSpace(resp.Header.Get("Content-Type"))), "image/")
 	probe := iconContentProbe{validate: true, imageMIME: imageMIME}
@@ -163,21 +199,23 @@ func (g *GetIconHash) hashHTTPURL(parentCtx context.Context, iconURL string) int
 		body = capture
 	}
 	hash, err := hashIconReader(body, &probe)
-	if err != nil {
-		logger.FromContext(reqCtx).Debug("读取图标失败: %s", err)
-		return 0
+	if errors.Is(err, errNotIcon) {
+		return 0, nil
 	}
-	if iconContextExpired(reqCtx) {
-		return 0
+	if err != nil {
+		return 0, fmt.Errorf("读取图标失败: %w", err)
+	}
+	if err := iconContextErr(reqCtx); err != nil {
+		return 0, err
 	}
 	probe.finish()
 	if probe.binary || probe.elementIs("svg") || imageMIME && !probe.html() {
 		if capture != nil && hash != 0 {
 			g.evidence = capture.evidence(iconURL, resp.Header.Get("Content-Type"), strconv.FormatInt(int64(hash), 10))
 		}
-		return hash
+		return hash, nil
 	}
-	return 0
+	return 0, nil
 }
 
 // encodeIconBase64 每 57 个输入字节产生一行 76 字节的编码，满行末尾写换行。
@@ -206,12 +244,20 @@ func encodeIconBase64(dst, raw []byte) int {
 
 // context 的取消通知受调度影响，候选请求同时核对实际截止时间。
 func iconContextExpired(ctx context.Context) bool {
+	return iconContextErr(ctx) != nil
+}
+
+// iconContextErr 返回 ctx 已取消或已到截止时间的原因；截止时间已到而取消通知未送达时为
+// context.DeadlineExceeded。
+func iconContextErr(ctx context.Context) error {
 	if ctx == nil {
-		return false
+		return nil
 	}
-	if ctx.Err() != nil {
-		return true
+	if err := ctx.Err(); err != nil {
+		return err
 	}
-	deadline, ok := ctx.Deadline()
-	return ok && !time.Now().Before(deadline)
+	if deadline, ok := ctx.Deadline(); ok && !time.Now().Before(deadline) {
+		return context.DeadlineExceeded
+	}
+	return nil
 }
