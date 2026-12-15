@@ -36,6 +36,8 @@ export interface CertSummary {
   serialNumber: string
   publicKeyAlgorithm: string
   publicKey?: string
+  /** 证书指纹：DER 编码的 SHA256（小写十六进制）。 */
+  sha256?: string
   signatureAlgorithm: string
   version: number
   dnsNames?: string[]
@@ -83,6 +85,8 @@ export interface SendRequestOutput {
   techStack?: TechCategory[]
   /** GET 页面的备案号。 */
   icp?: string
+  /** GET 页面的公安联网备案号。 */
+  gongan?: string
   /** 规范化后的 Server 值（sdk.ServerInfo.ServerType）。 */
   serverType?: string
   /** 从 Server 中解析出的版本。 */

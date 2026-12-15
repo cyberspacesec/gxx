@@ -2,7 +2,9 @@ package service
 
 import (
 	"context"
+	"crypto/sha256"
 	"encoding/base64"
+	"encoding/hex"
 	"fmt"
 	"io"
 	"net"
@@ -728,5 +730,25 @@ func TestRequestAndRunSeeSamePage(t *testing.T) {
 	}
 	if entry == nil || cached == nil || entry.ResponseFields == nil || cached.ResponseFields == nil || entry.ResponseFields.IconHash != req.IconHash || *entry.ResponseFields != *cached.ResponseFields {
 		t.Fatalf("记录的 response 字段: entry=%+v cached=%+v", entry, cached)
+	}
+}
+
+// 请求测试显示 SDK 提取的 ICP 与公安联网备案号，证书带证书指纹（DER 编码的 SHA256）。
+func TestRequestReportsRecordsAndCertFingerprint(t *testing.T) {
+	site := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		_, _ = w.Write([]byte(`<html><head><title>备案</title></head><body><footer>京ICP备12345678号 <a href="http://www.beian.gov.cn/portal/registerSystemInfo">京公网安备 11010502012345号</a></footer></body></html>`))
+	}))
+	defer site.Close()
+	out, err := NewRequestService().Send(context.Background(), &model.SendRequestInput{Mode: model.RequestModeURL, Target: site.URL, Method: "GET", TimeoutSeconds: 3})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if out.ICP != "京ICP备12345678号" || out.Gongan != "京公网安备11010502012345号" {
+		t.Fatalf("备案号: icp=%q gongan=%q", out.ICP, out.Gongan)
+	}
+	der := sha256.Sum256(site.Certificate().Raw)
+	if len(out.Certs) == 0 || out.Certs[0].SHA256 != hex.EncodeToString(der[:]) {
+		t.Fatalf("证书指纹: %+v", out.Certs)
 	}
 }

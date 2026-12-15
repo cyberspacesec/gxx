@@ -230,6 +230,7 @@ async function copyCurrent() {
         <span v-if="response.server" class="chip">Server：{{ response.server }}</span>
         <span v-if="response.tls" class="chip" :title="response.tls.cipherSuite">{{ response.tls.version }}</span>
         <span v-if="response.icp" class="chip title">备案：{{ response.icp }}</span>
+        <span v-if="response.gongan" class="chip title">公安备案：{{ response.gongan }}</span>
         <span v-if="response.iconHash" class="chip">favicon：{{ response.iconHash }}</span>
         <span v-if="response.iconUrl" class="chip title" :title="response.iconUrl">图标：{{ response.iconUrl }}</span>
         <span v-if="response.finalUrl" class="chip title">URL：{{ response.finalUrl }}</span>
@@ -322,6 +323,8 @@ async function copyCurrent() {
           </dd>
           <dt>备案号</dt>
           <dd>{{ response.icp || '—' }}</dd>
+          <dt>公安备案号</dt>
+          <dd>{{ response.gongan || '—' }}</dd>
           <dt>技术栈</dt>
           <dd>
             <template v-if="response.techStack?.length">
@@ -377,7 +380,8 @@ async function copyCurrent() {
             <div class="cert-row"><b>版本</b><span>v{{ c.version }}</span></div>
             <div class="cert-row"><b>签名算法</b><span>{{ c.signatureAlgorithm }}</span></div>
             <div class="cert-row"><b>公钥算法</b><span>{{ c.publicKeyAlgorithm }}</span></div>
-            <div v-if="c.publicKey" class="cert-row"><b>公钥指纹</b><span class="mono">{{ c.publicKey }}</span></div>
+            <div v-if="c.sha256" class="cert-row"><b>证书指纹</b><span class="mono">SHA256 {{ c.sha256 }}</span></div>
+            <div v-if="c.publicKey" class="cert-row"><b>公钥指纹</b><span class="mono">SHA1 {{ c.publicKey }}</span></div>
             <div v-if="c.dnsNames?.length" class="cert-row"><b>DNS</b><span>{{ c.dnsNames.join(', ') }}</span></div>
             <div v-if="c.ipAddresses?.length" class="cert-row"><b>IP</b><span>{{ c.ipAddresses.join(', ') }}</span></div>
             <div v-if="c.emailAddresses?.length" class="cert-row"><b>Email</b><span>{{ c.emailAddresses.join(', ') }}</span></div>

@@ -96,6 +96,7 @@ func convertHTTPResponse(out *sdk.HTTPResponse) *model.SendRequestOutput {
 		FinalURL:     out.URL,
 		RedirectTo:   out.RedirectTo,
 		ICP:          out.ICP,
+		Gongan:       out.Gongan,
 		TechStack:    techCategories(out.TechStack),
 	}
 	if out.TLS != nil {
@@ -156,7 +157,7 @@ func convertCert(cert sdk.CertInfo) model.CertSummary {
 		Subject: convertCertName(cert.Subject), SubjectDN: distinguishedName(cert.Subject),
 		Issuer: convertCertName(cert.Issuer), IssuerDN: distinguishedName(cert.Issuer),
 		NotBefore: cert.NotBefore, NotAfter: cert.NotAfter, Valid: cert.Valid, SerialNumber: cert.SerialNumber,
-		PublicKeyAlgorithm: cert.PublicKeyAlgorithm, PublicKey: cert.PublicKey, SignatureAlgorithm: cert.SignatureAlgorithm,
+		PublicKeyAlgorithm: cert.PublicKeyAlgorithm, PublicKey: cert.PublicKey, SHA256: cert.SHA256, SignatureAlgorithm: cert.SignatureAlgorithm,
 		Version: cert.Version, DNSNames: cert.DNSNames, IPAddresses: cert.IPAddresses, EmailAddresses: cert.EmailAddresses,
 		OCSPServer: cert.OCSPServer, CRLDistributionPoints: cert.CRLDistributionPoints,
 	}

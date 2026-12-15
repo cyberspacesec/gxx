@@ -57,7 +57,7 @@ GXX IDE 是 **GXX 指纹引擎的伴随工具**：
 - **其他方法或带请求体**：与 HTTP 规则请求相同，“重定向”只跟随 30x。
 - **Raw 模式**：与 `raw:` 规则相同，报文发往其 Host 头所在的主机，请求头按报文顺序发送，Host 与 Content-Length 由客户端生成。
 
-请求带与规则请求相同的默认请求头（含随机选定的桌面浏览器 User-Agent，跳转与图标请求用同一个）；请求头一栏默认留空，填写的覆盖同名的值。查看状态、按服务器顺序的响应头、正文（UTF-8 / Hex / Base64）、实际发出的请求报文与证书（含 OCSP、CRL），提取标题、Server 与 favicon 哈希，并显示计算哈希的图标地址（图标常在其他主机上）。“页面信息”页列出最终地址与跳转链、标题、Server（原始值与解析出的版本）、备案号、技术栈、TLS（版本、套件、ALPN、JA3S）与图标（预览、地址、类型、大小、MMH3、SHA256，原始字节的 Base64 可以复制，最多 1 MiB）；备案号与技术栈只对 GET 页面提取，与扫描结果相同。favicon 哈希与规则在同一页面上看到的 `response.icon_hash` 相同：GET 页面只为跳转链的最后一页计算（不勾选重定向而页面还会继续跳转时不计算），其他方法只为根路径 GET 的 HTML 响应计算，Raw 请求不计算。
+请求带与规则请求相同的默认请求头（含随机选定的桌面浏览器 User-Agent，跳转与图标请求用同一个）；请求头一栏默认留空，填写的覆盖同名的值。查看状态、按服务器顺序的响应头、正文（UTF-8 / Hex / Base64）、实际发出的请求报文与证书（含证书指纹 SHA256、公钥指纹、OCSP、CRL），提取标题、Server 与 favicon 哈希，并显示计算哈希的图标地址（图标常在其他主机上）。“页面信息”页列出最终地址与跳转链、标题、Server（原始值与解析出的版本）、ICP 备案号、公安联网备案号、技术栈、TLS（版本、套件、ALPN、JA3S）与图标（预览、地址、类型、大小、MMH3、SHA256，原始字节的 Base64 可以复制，最多 1 MiB）；两种备案号与技术栈只对 GET 页面提取，与扫描结果相同。favicon 哈希与规则在同一页面上看到的 `response.icon_hash` 相同：GET 页面只为跳转链的最后一页计算（不勾选重定向而页面还会继续跳转时不计算），其他方法只为根路径 GET 的 HTML 响应计算，Raw 请求不计算。
 
 ---
 
@@ -157,7 +157,7 @@ cmd/gxx-ide/                            # 独立 Go module（go.mod 与主项目
 |------|------|------|
 | GET  | `/healthz` | 健康检查，`version` 为当前运行的版本（标题下方显示） |
 | GET  | `/swagger/*any` | Swagger UI |
-| POST | `/api/v1/request/send` | `sdk.SendRequest` 发送请求：状态、响应头、正文、实际发出的请求报文、证书、标题、Server、图标哈希与跳转链 |
+| POST | `/api/v1/request/send` | `sdk.SendRequest` 发送请求：状态、响应头、正文、实际发出的请求报文、证书（含证书指纹）、标题、Server、图标哈希、ICP 与公安联网备案号、跳转链 |
 | POST | `/api/v1/yaml/validate` | `sdk.ValidateRule` 严格校验：`errors`（无法加载或求值）与 `warnings`（不符合标准格式），均带 `code`、`field`、行列号；`valid` 只看错误，`standard` 表示两者都没有 |
 | POST | `/api/v1/finger/run` | `sdk.Engine.DebugRule` 运行一条规则：`matched`、`completed`、产品与版本、子规则结论 / 证据 / 输出 / 失败、全部请求记录 |
 | POST | `/api/v1/cel/evaluate` | `sdk.EvaluateExpression` 在给定的 `request`、`response` 与 `variables`（set 变量）上求值：返回结果文本、类型与匹配证据；`response.encoding` 为 `base64` 时正文是二进制内容 |

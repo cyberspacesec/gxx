@@ -764,6 +764,10 @@ const docTemplate = `{
                 "serialNumber": {
                     "type": "string"
                 },
+                "sha256": {
+                    "description": "证书指纹：DER 编码的 SHA256（sdk.CertInfo.SHA256）",
+                    "type": "string"
+                },
                 "signatureAlgorithm": {
                     "type": "string"
                 },
@@ -1415,6 +1419,10 @@ const docTemplate = `{
                     }
                 },
                 "finalUrl": {
+                    "type": "string"
+                },
+                "gongan": {
+                    "description": "GET 页面的公安联网备案号（sdk.HTTPResponse.Gongan）",
                     "type": "string"
                 },
                 "headers": {

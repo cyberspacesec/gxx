@@ -2,11 +2,14 @@ package sdk
 
 import (
 	"bufio"
+	"bytes"
 	"context"
+	"encoding/csv"
 	"encoding/json"
 	"net"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -96,9 +99,17 @@ func TestFileWriter_CSVWritesHeaderAndRow(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ReadFile: %v", err)
 	}
-	text := string(raw)
-	if !strings.Contains(text, "URL") || !strings.Contains(text, "https://example.com") {
-		t.Fatalf("CSV missing expected content: %q", text)
+	rows, err := csv.NewReader(bytes.NewReader(raw)).ReadAll()
+	if err != nil || len(rows) != 2 || len(rows[0]) != len(rows[1]) {
+		t.Fatalf("CSV 应为表头与一行、列数相同: %v %q", err, raw)
+	}
+	header, row := rows[0], rows[1]
+	icp := slices.Index(header, "ICP备案号")
+	if icp < 0 || icp+1 >= len(header) || header[icp+1] != "公安备案号" {
+		t.Fatalf("公安备案号应紧跟 ICP备案号: %v", header)
+	}
+	if row[0] != "https://example.com" || row[icp] != "京ICP备12345号" || row[icp+1] != "京公网安备11010502012345号" {
+		t.Fatalf("CSV 行与表头不对应: %v", row)
 	}
 }
 

@@ -436,7 +436,7 @@ func (w *fileWriter) writeTXTHeader() error {
 
 // csvHeader 返回 CSV 表头字段，与 buildCSVRow 顺序保持一致。
 func csvHeader() []string {
-	return []string{"URL", "最终URL", "未跟随的页面跳转", "状态码", "标题", "服务器", "技术栈", "产品", "指纹ID", "指纹名称", "匹配结果", "ICP备案号", "证书", "响应头", "错误"}
+	return []string{"URL", "最终URL", "未跟随的页面跳转", "状态码", "标题", "服务器", "技术栈", "产品", "指纹ID", "指纹名称", "匹配结果", "ICP备案号", "公安备案号", "证书", "响应头", "错误"}
 }
 
 // buildCSVRow 把 TargetResult 序列化为 csvHeader 对应的字段顺序。
@@ -462,6 +462,7 @@ func buildCSVRow(r *TargetResult) []string {
 		strings.Join(matchNames(r.Matches), ","),
 		strconv.FormatBool(len(r.Matches) > 0),
 		strings.TrimSpace(r.ICP),
+		strings.TrimSpace(r.Gongan),
 		strings.Join(certSummary(r.Certs), "; "),
 		r.Headers,
 		r.Error,

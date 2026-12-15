@@ -53,6 +53,7 @@ type CertSummary struct {
 	SerialNumber          string   `json:"serialNumber"`
 	PublicKeyAlgorithm    string   `json:"publicKeyAlgorithm"`
 	PublicKey             string   `json:"publicKey,omitempty"`
+	SHA256                string   `json:"sha256,omitempty"` // 证书指纹：DER 编码的 SHA256（sdk.CertInfo.SHA256）
 	SignatureAlgorithm    string   `json:"signatureAlgorithm"`
 	Version               int      `json:"version"`
 	DNSNames              []string `json:"dnsNames,omitempty"`
@@ -96,6 +97,7 @@ type SendRequestOutput struct {
 	Icon         *IconDetail       `json:"icon,omitempty"`
 	TechStack    []TechCategory    `json:"techStack,omitempty"`
 	ICP          string            `json:"icp,omitempty"`
+	Gongan       string            `json:"gongan,omitempty"`        // GET 页面的公安联网备案号（sdk.HTTPResponse.Gongan）
 	ServerType   string            `json:"serverType,omitempty"`    // 规范化后的 Server 值（sdk.ServerInfo.ServerType）
 	ServerVer    string            `json:"serverVersion,omitempty"` // 从 Server 中解析出的版本
 }
