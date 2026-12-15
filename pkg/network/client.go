@@ -478,7 +478,7 @@ func (t *requestTransport) RoundTrip(req *http.Request) (*http.Response, error) 
 	// 重定向的每一跳由 net/http 新建请求，Response 字段指向发出跳转的响应。
 	redirect := req.Response != nil
 	rec := RecorderFrom(ctx)
-	if rec != nil && rec.Full() {
+	if rec != nil && rec.Skip(ctx) {
 		rec = nil
 	}
 	start := time.Now()

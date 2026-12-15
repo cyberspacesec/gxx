@@ -171,14 +171,17 @@ func ScanObserver(observe func(Exchange), limits ExchangeLimits) ScanOption {
 
 // SubRuleDebug 是单条子规则的中间结果。Result 为 nil 表示没有得到布尔结论（请求失败、
 // 表达式出错或扫描取消）；Exchanges 是该子规则使用的交换记录，复用已有响应时为 Cached 记录。
+// ExchangesTruncated 为 true 表示本次调试中这条子规则有交换因达到 ExchangeLimits.MaxExchanges
+// （ScanObserver 设置，默认 10000）没有记录，Exchanges 不完整。
 type SubRuleDebug struct {
-	Key        string             `json:"key"`
-	Expression string             `json:"expression"`
-	Result     *bool              `json:"result"`
-	Exchanges  []Exchange         `json:"-"`
-	Evidence   []MatchEvidence    `json:"evidence,omitempty"`
-	Outputs    map[string]string  `json:"outputs,omitempty"`
-	Failure    *EvaluationFailure `json:"failure,omitempty"`
+	Key                string             `json:"key"`
+	Expression         string             `json:"expression"`
+	Result             *bool              `json:"result"`
+	Exchanges          []Exchange         `json:"exchanges,omitempty"`
+	ExchangesTruncated bool               `json:"exchanges_truncated,omitempty"`
+	Evidence           []MatchEvidence    `json:"evidence,omitempty"`
+	Outputs            map[string]string  `json:"outputs,omitempty"`
+	Failure            *EvaluationFailure `json:"failure,omitempty"`
 }
 
 // RuleDebug 是单条规则的调试结果。Match 为 nil 表示未命中。入口跳转链上有多页时，
@@ -220,7 +223,7 @@ func (e *Engine) DebugRule(ctx context.Context, target, ruleID string, opts ...S
 	}
 	out := &RuleDebug{Evaluation: debug.Evaluation, SubRules: make([]SubRuleDebug, 0, len(debug.SubRules))}
 	for _, sub := range debug.SubRules {
-		item := SubRuleDebug{Key: sub.Key, Expression: sub.Expression, Result: sub.Result, Exchanges: sub.Exchanges, Outputs: sub.Outputs, Failure: sub.Failure}
+		item := SubRuleDebug{Key: sub.Key, Expression: sub.Expression, Result: sub.Result, Exchanges: sub.Exchanges, ExchangesTruncated: sub.ExchangesTruncated, Outputs: sub.Outputs, Failure: sub.Failure}
 		for _, evidence := range sub.Evidence {
 			item.Evidence = append(item.Evidence, MatchEvidence(evidence))
 		}

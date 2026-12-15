@@ -5,6 +5,9 @@ import (
 	"crypto/sha256"
 	"crypto/x509"
 	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"fmt"
 	"hash"
 	"io"
 	"net/http"
@@ -34,30 +37,81 @@ import (
 // 在构造规则响应之前生成，为 nil，规则使用这些页面时另有 Cached 记录。
 //
 // 记录中的切片与映射只读，多个记录可能共用同一份数据；回调需要保留时自行复制。
+//
+// JSON 中 Certificates 写作各证书 DER 编码的 base64 数组（certificates），Err 写作错误文本
+// （error），Latency 是纳秒数；从 JSON 还原时 Err 是带同样文本的普通错误。
 type Exchange struct {
-	Sequence             int
-	Kind                 RequestKind
-	RuleID               string
-	SubRule              string
-	Method               string
-	URL                  string
-	Redirect             bool
-	StatusCode           int
-	RequestHeader        http.Header
-	RequestHeaderOrder   []string
-	RequestBody          []byte
-	RequestBodyTruncated bool
-	ResponseHeader       http.Header
-	ResponseHeaderOrder  []string
-	ResponseBody         []byte
-	BodyTruncated        bool
-	BodyBytes            int64
-	BodySHA256           string
-	Certificates         []*x509.Certificate
-	Latency              time.Duration
-	Cached               bool
-	Err                  error
-	ResponseFields       *ResponseFields
+	Sequence             int                 `json:"sequence"`
+	Kind                 RequestKind         `json:"kind"`
+	RuleID               string              `json:"rule_id,omitempty"`
+	SubRule              string              `json:"sub_rule,omitempty"`
+	Method               string              `json:"method,omitempty"`
+	URL                  string              `json:"url"`
+	Redirect             bool                `json:"redirect,omitempty"`
+	StatusCode           int                 `json:"status_code"`
+	RequestHeader        http.Header         `json:"request_header,omitempty"`
+	RequestHeaderOrder   []string            `json:"request_header_order,omitempty"`
+	RequestBody          []byte              `json:"request_body,omitempty"`
+	RequestBodyTruncated bool                `json:"request_body_truncated,omitempty"`
+	ResponseHeader       http.Header         `json:"response_header,omitempty"`
+	ResponseHeaderOrder  []string            `json:"response_header_order,omitempty"`
+	ResponseBody         []byte              `json:"response_body,omitempty"`
+	BodyTruncated        bool                `json:"body_truncated,omitempty"`
+	BodyBytes            int64               `json:"body_bytes"`
+	BodySHA256           string              `json:"body_sha256,omitempty"`
+	Certificates         []*x509.Certificate `json:"-"`
+	Latency              time.Duration       `json:"latency"`
+	Cached               bool                `json:"cached,omitempty"`
+	Err                  error               `json:"-"`
+	ResponseFields       *ResponseFields     `json:"response_fields,omitempty"`
+}
+
+// exchangeJSON 是 Exchange 中没有直接 JSON 形式的字段。
+type exchangeJSON struct {
+	CertificatesDER [][]byte `json:"certificates,omitempty"`
+	ErrorText       string   `json:"error,omitempty"`
+}
+
+// MarshalJSON 把 Certificates 写作 DER 编码，Err 写作错误文本。
+func (ex Exchange) MarshalJSON() ([]byte, error) {
+	type plain Exchange
+	out := struct {
+		plain
+		exchangeJSON
+	}{plain: plain(ex)}
+	for _, cert := range ex.Certificates {
+		if cert != nil {
+			out.CertificatesDER = append(out.CertificatesDER, cert.Raw)
+		}
+	}
+	if ex.Err != nil {
+		out.ErrorText = ex.Err.Error()
+	}
+	return json.Marshal(out)
+}
+
+// UnmarshalJSON 还原 MarshalJSON 的结果：证书按 DER 解析，错误文本还原为普通错误。
+func (ex *Exchange) UnmarshalJSON(data []byte) error {
+	type plain Exchange
+	var in struct {
+		plain
+		exchangeJSON
+	}
+	if err := json.Unmarshal(data, &in); err != nil {
+		return err
+	}
+	*ex = Exchange(in.plain)
+	for i, der := range in.CertificatesDER {
+		cert, err := x509.ParseCertificate(der)
+		if err != nil {
+			return fmt.Errorf("exchange certificate %d: %w", i, err)
+		}
+		ex.Certificates = append(ex.Certificates, cert)
+	}
+	if in.ErrorText != "" {
+		ex.Err = errors.New(in.ErrorText)
+	}
+	return nil
 }
 
 // ResponseFields 是 CEL 中 response 变量由引擎计算的字段，含义见规则格式说明：IconHash 是
@@ -104,6 +158,8 @@ type Recorder struct {
 	seq     int
 	pending map[*http.Response]*observedBody
 	bound   map[any]*observedBody
+	// dropped 是达到上限后没有记录的交换所属的规则与子规则。
+	dropped map[[2]string]bool
 }
 
 // NewRecorder 创建一次扫描的记录器；observe 在发出请求的协程中串行调用，应尽快返回。
@@ -142,18 +198,40 @@ func RecorderFrom(ctx context.Context) *Recorder {
 // full 报告是否已达到记录上限；调用方持有 mu。
 func (r *Recorder) full() bool { return r.seq >= r.limits.MaxExchanges }
 
-// Full 报告是否已达到记录上限，达到后不再采集新的记录。
-func (r *Recorder) Full() bool {
+// Skip 报告是否已达到记录上限，达到后不再采集新的记录；返回 true 时记下 ctx 中请求所属的
+// 规则与子规则（见 Dropped）。
+func (r *Recorder) Skip(ctx context.Context) bool {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	return r.full()
+	if !r.full() {
+		return false
+	}
+	info := RequestInfoFrom(ctx)
+	r.drop(info.RuleID, info.SubRule)
+	return true
 }
 
-// emit 编号并回调；达到上限后丢弃。
+// drop 记下一条因达到上限而没有记录的交换；调用方持有 mu。
+func (r *Recorder) drop(ruleID, subRule string) {
+	if r.dropped == nil {
+		r.dropped = make(map[[2]string]bool)
+	}
+	r.dropped[[2]string{ruleID, subRule}] = true
+}
+
+// Dropped 报告规则 ruleID 的子规则 subRule 是否有交换因达到上限没有记录。
+func (r *Recorder) Dropped(ruleID, subRule string) bool {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	return r.dropped[[2]string{ruleID, subRule}]
+}
+
+// emit 编号并回调；达到上限后丢弃，记下所属的规则与子规则。
 func (r *Recorder) emit(ex Exchange) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	if r.full() {
+		r.drop(ex.RuleID, ex.SubRule)
 		return
 	}
 	r.seq++

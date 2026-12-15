@@ -413,7 +413,7 @@ type EvaluationFailure struct {
 }
 ```
 
-求值报告只说明结论是否完整，不改变普通匹配语义：`Matches` 与不带报告的扫描相同。各阶段的含义：
+求值报告只说明结论是否完整，不改变普通匹配语义：`Matches` 与不带报告的扫描相同。三种类型带 snake_case 的 JSON 标签（`complete`、`rules`、`truncated`，`rule_id`、`source_sha256`、`completed`、`matched`、`failures`，`rule_id`、`sub_rule`、`stage`、`message`），可以直接序列化。各阶段的含义：
 
 | Stage | 含义 |
 |---|---|
@@ -471,6 +471,8 @@ type ExchangeLimits struct{ MaxBody, MaxHeader, MaxExchanges int } // 零值取 
 
 回调在发出请求的协程中串行执行，应尽快返回；记录中的切片与映射只读，多条记录可能共用同一份数据，需要保留时自行复制。并发的多次扫描各自回调，互不串扰。
 
+`Exchange` 可以直接序列化与还原：字段名为 snake_case（`sequence`、`kind`、`rule_id`、`sub_rule`、`url`、`status_code`、`request_header`、`response_body`、`body_sha256`、`latency`、`cached`、`response_fields` 等，正文为 base64，`latency` 为纳秒数）；`Certificates` 写作 `certificates`，每张证书是 DER 编码的 base64，还原时重新解析；`Err` 写作错误文本 `error`，还原为带同样文本的普通错误（不再能用 `errors.As` 取 `*DeniedError`）。
+
 ### RuleDebug
 
 ```go
@@ -481,16 +483,19 @@ type RuleDebug struct {
 }
 
 type SubRuleDebug struct {
-    Key, Expression string
-    Result          *bool // nil：请求失败、表达式出错或扫描取消
-    Exchanges       []Exchange
-    Evidence        []MatchEvidence
-    Outputs         map[string]string
-    Failure         *EvaluationFailure
+    Key, Expression    string
+    Result             *bool // nil：请求失败、表达式出错或扫描取消
+    Exchanges          []Exchange
+    ExchangesTruncated bool  // 有交换因达到 ExchangeLimits.MaxExchanges 没有记录，Exchanges 不完整
+    Evidence           []MatchEvidence
+    Outputs            map[string]string
+    Failure            *EvaluationFailure
 }
 ```
 
-入口跳转链上有多页时，`SubRules` 描述决定结果的那次评估：命中的那一页，未命中时为最后一页。调试总是采集证据，结果不交给 Writer。
+入口跳转链上有多页时，`SubRules` 描述决定结果的那次评估：命中的那一页，未命中时为最后一页。根路径的子规则复用入口页面，`Exchanges` 中是该页的 `Cached` 记录，请求与响应与原始记录相同；入口与各跳的原始记录不属于任何子规则，需要时用 `ScanObserver` 取得（`RuleID` 为空，`Redirect` 标记跟随的跳转）。调试总是采集证据，结果不交给 Writer。
+
+交换记录按 `ScanObserver` 的 `ExchangeLimits.MaxExchanges`（默认 10000）计数，达到上限后观察回调与 `SubRules` 都不再收到新记录，受影响的子规则 `ExchangesTruncated` 为 `true`（入口跳转链上有多页时按整次调试判断）。`RuleDebug` 可以直接 `json.Marshal`，交换记录写在 `exchanges` 中。
 
 ### RulePolicy / ValidateRule / InspectRule
 

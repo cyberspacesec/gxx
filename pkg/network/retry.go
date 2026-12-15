@@ -133,7 +133,7 @@ func (c *HTTPClient) tolerantRoundTrip(req *http.Request, options OptionsRequest
 	var ex Exchange
 	start := time.Now()
 	if rec != nil {
-		if rec.Full() {
+		if rec.Skip(ctx) {
 			rec = nil
 		} else {
 			ex = rec.requestExchange(ctx, info.Kind, req, false)

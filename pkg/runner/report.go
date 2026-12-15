@@ -28,28 +28,28 @@ const (
 
 // EvaluationFailure 是一处使结论不完整的原因。Message 是有界文本，不含响应正文。
 type EvaluationFailure struct {
-	RuleID  string
-	SubRule string
-	Stage   FailureStage
-	Message string
+	RuleID  string       `json:"rule_id"`
+	SubRule string       `json:"sub_rule,omitempty"`
+	Stage   FailureStage `json:"stage"`
+	Message string       `json:"message"`
 }
 
 // RuleEvaluation 是一条规则的求值情况。Completed 为 true 表示每个子规则都取得了响应
 // 并正常求值；Matched 与普通扫描的命中结果一致。
 type RuleEvaluation struct {
-	RuleID       string
-	SourceSHA256 string
-	Completed    bool
-	Matched      bool
-	Failures     []EvaluationFailure
+	RuleID       string              `json:"rule_id"`
+	SourceSHA256 string              `json:"source_sha256"`
+	Completed    bool                `json:"completed"`
+	Matched      bool                `json:"matched"`
+	Failures     []EvaluationFailure `json:"failures,omitempty"`
 }
 
 // EvaluationReport 报告一次扫描中每条规则是否完整求值，不改变普通匹配语义。
 // Complete 为 true 表示全部规则都已执行且没有任何失败；Truncated 表示记录超出上限被省略。
 type EvaluationReport struct {
-	Complete  bool
-	Rules     []RuleEvaluation
-	Truncated bool
+	Complete  bool             `json:"complete"`
+	Rules     []RuleEvaluation `json:"rules"`
+	Truncated bool             `json:"truncated,omitempty"`
 }
 
 // 记录上限：规则记录数、每条规则的失败数与单条消息长度。
