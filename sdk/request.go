@@ -74,6 +74,7 @@ type HTTPResponse struct {
 	Icon          *IconEvidence `json:"icon,omitempty"`        // 计算 IconHash 的图标的证据（地址、类型、大小、摘要与原始字节）
 	TechStack     *TechStack    `json:"tech_stack,omitempty"`  // GET 页面：与扫描结果相同的技术栈
 	ICP           string        `json:"icp,omitempty"`         // GET 页面：与扫描结果相同的备案号
+	Gongan        string        `json:"gongan,omitempty"`      // GET 页面：与扫描结果相同的公安联网备案号
 	RedirectTo    string        `json:"redirect_to,omitempty"` // 页面里识别出的、指向其他资产而没有跟随的跳转地址
 	Redirects     []Redirect    `json:"redirects,omitempty"`
 	Latency       time.Duration `json:"latency"` // 从发出请求到读完正文；GET 页面为跳转链各页请求的耗时之和
@@ -214,6 +215,7 @@ func sendPage(ctx context.Context, client *network.HTTPClient, target string, op
 		RedirectTo:    base.RedirectTo,
 		Redirects:     convertRedirects(base.Redirects),
 		ICP:           base.ICP,
+		Gongan:        base.Gongan,
 	}
 	if base.TLS != nil {
 		out.TLS = convertTLS(base.TLS)

@@ -362,7 +362,7 @@ func TestSendRequestErrors(t *testing.T) {
 	}
 }
 
-// GET 页面带有与扫描结果相同的图标证据、技术栈与备案号；IconEvidenceData 控制保留的图标原始字节。
+// GET 页面带有与扫描结果相同的图标证据、技术栈与两种备案号；IconEvidenceData 控制保留的图标原始字节。
 func TestSendRequestPageDetails(t *testing.T) {
 	icon := []byte{0, 0, 1, 0, 1, 0, 16, 16, 0, 0, 1, 0, 32, 0, 'g', 'x', 'x'}
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -373,15 +373,15 @@ func TestSendRequestPageDetails(t *testing.T) {
 		}
 		w.Header().Set("Server", "nginx/1.25.3")
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		_, _ = w.Write([]byte(`<html><head><title>备案页</title></head><body>京ICP备12345678号-1</body></html>`))
+		_, _ = w.Write([]byte(`<html><head><title>备案页</title></head><body>京ICP备12345678号-1 京公网安备 11010502012345号</body></html>`))
 	}))
 	defer server.Close()
 	out, err := sdk.SendRequest(context.Background(), sdk.HTTPRequest{URL: server.URL, FollowRedirects: true}, sdk.RequestOptions{Timeout: 3 * time.Second, IconEvidenceData: 1024})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if out.ICP != "京ICP备12345678号-1" || out.TechStack == nil || !slices.ContainsFunc(out.TechStack.WebServers, func(name string) bool { return strings.HasPrefix(name, "Nginx") }) {
-		t.Fatalf("备案号与技术栈: icp=%q tech=%+v", out.ICP, out.TechStack)
+	if out.ICP != "京ICP备12345678号-1" || out.Gongan != "京公网安备11010502012345号" || out.TechStack == nil || !slices.ContainsFunc(out.TechStack.WebServers, func(name string) bool { return strings.HasPrefix(name, "Nginx") }) {
+		t.Fatalf("备案号与技术栈: icp=%q gongan=%q tech=%+v", out.ICP, out.Gongan, out.TechStack)
 	}
 	if out.Icon == nil || out.Icon.MMH3 != out.IconHash || out.Icon.URL != server.URL+"/favicon.ico" || out.Icon.Bytes != int64(len(icon)) || string(out.Icon.Data) != string(icon) || out.Icon.SHA256 == "" {
 		t.Fatalf("图标证据: %+v", out.Icon)

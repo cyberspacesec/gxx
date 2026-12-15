@@ -13,7 +13,7 @@ GXX 是一款用 Go 编写的网络资产指纹识别引擎，核心目标是「
 - **YAML 规则引擎**：以 YAML 为规则载体、以 Google CEL（Common Expression Language）为匹配语言，规则编写简洁、表达力强
 - **两级并发调度**：URL 级 + 规则级独立线程池，ants 协程池底层支撑，支持 200~5000 并发规则
 - **多协议支持**：HTTP/HTTPS、TCP、UDP、Raw HTTP（基于 projectdiscovery/rawhttp）
-- **多维度信息提取**：标题、Server 头、证书、ICP 备案号、Favicon Hash、Wappalyzer 技术栈
+- **多维度信息提取**：标题、Server 头、证书、ICP 备案号、公安联网备案号、Favicon Hash、Wappalyzer 技术栈
 - **多格式输出**：TXT / CSV / JSON 三种文件格式 + Unix Domain Socket 实时流式输出
 - **双形态交付**：CLI 二进制（`cmd/main.go`）+ Go SDK 库（`sdk/`），SDK 所有对外类型自包含、支持 `context.Context`
 - **指纹库可嵌入**：通过 `go:embed` 将 `fingerYaml/` 下 2,335 条规则编入二进制，单文件部署
@@ -88,6 +88,7 @@ gxx/
 │   │   ├── server.go                 # 从 Server 头提取服务器类型与版本
 │   │   ├── cert.go                   # TLS 证书结构化提取
 │   │   ├── icp.go                    # HTML 内 ICP 备案号提取（多重正则 + 锚文本兜底）
+│   │   ├── gongan.go                 # HTML 内公安联网备案号提取（与 ICP 共用可见文本遍历）
 │   │   └── icon.go                   # Favicon URL 解析 + Mmh3 Hash 计算
 │   │
 │   ├── cel/                          # CEL 表达式引擎封装
@@ -190,7 +191,7 @@ sdk.NewEngine → *runner.Runner（字段一一对应，无全局共享状态）
 目标输入 ─┬─> ① 存活探测 ─┬─> 标题
           │   (GET /)      ├─> 证书
           │                ├─> Server
-          │                ├─> ICP
+          │                ├─> ICP / 公安联网备案号
           │                └─> Wappalyzer
           │
           ├─> ② 缓存预热（GET / 的请求/响应写入 Runner 实例缓存）

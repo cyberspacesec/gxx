@@ -48,7 +48,7 @@ func (r *Runner) getBaseInfo(ctx context.Context, target string, timeout time.Du
 }
 
 // describeLastPage 填写最后一页（识别结果所描述的页面）的地址、状态码、正文、标题、证书、Server、
-// 备案号与技术栈。扫描入口与 FetchEntry 共用，两者对同一页面提取的信息相同。
+// ICP 与公安联网备案号、技术栈。扫描入口与 FetchEntry 共用，两者对同一页面提取的信息相同。
 func describeLastPage(ctx, navCtx context.Context, client *network.HTTPClient, base *BaseInfoResponse, options network.OptionsRequest) error {
 	last := base.pages[len(base.pages)-1]
 	final := pageResponse(last)
@@ -62,6 +62,7 @@ func describeLastPage(ctx, navCtx context.Context, client *network.HTTPClient, b
 	base.Certs = finger.GetCertInfos(base.Response)
 	base.Server = finger.GetServerInfoFromResponse(final)
 	base.ICP = finger.ExtractICPRecordFromBody(last.body)
+	base.Gongan = finger.ExtractGonganRecordFromBody(last.body)
 	if wapp, err := wappalyzer.NewWappalyzer(); err == nil {
 		if data, err := wapp.GetWappalyzer(last.header, last.body); err == nil {
 			base.Wappalyzer = data

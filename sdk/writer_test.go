@@ -21,6 +21,7 @@ func sampleResult() *TargetResult {
 		Title:      "Example",
 		Server:     &ServerInfo{ServerType: "nginx"},
 		ICP:        "京ICP备12345号",
+		Gongan:     "京公网安备11010502012345号",
 		Matches: []FingerMatch{
 			{
 				Info:   FingerInfo{ID: "fp-1", Name: "Nginx"},
@@ -121,7 +122,7 @@ func TestFileWriter_TXTContainsCoreFields(t *testing.T) {
 		t.Fatalf("ReadFile: %v", err)
 	}
 	text := string(raw)
-	for _, want := range []string{"https://example.com", "Example", "Nginx"} {
+	for _, want := range []string{"https://example.com", "Example", "Nginx", "公安备案号: 京公网安备11010502012345号"} {
 		if !strings.Contains(text, want) {
 			t.Fatalf("txt missing %q in output: %s", want, text)
 		}

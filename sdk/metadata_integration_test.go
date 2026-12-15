@@ -44,14 +44,14 @@ func TestScanEntryMetadataAfterRedirect(t *testing.T) {
 					} else {
 						w.Header()["Content-Type"] = nil
 					}
-					fmt.Fprint(w, `<!DOCTYPE html><html><head><title>入口页面</title><base href='../assets/'><LINK HREF='missing.ico' REL='icon'><link href='real.ico?token=a%2Bb+z&amp;next=https://cdn.example.com//x' rel='icon'></head><body><!-- 京ICP备00000000号 --><a href='https://beian.miit.gov.cn/'>&#20140;ICP<span>备12345678</span>号-2</a></body></html>`)
+					fmt.Fprint(w, `<!DOCTYPE html><html><head><title>入口页面</title><base href='../assets/'><LINK HREF='missing.ico' REL='icon'><link href='real.ico?token=a%2Bb+z&amp;next=https://cdn.example.com//x' rel='icon'></head><body><!-- 京ICP备00000000号 --><a href='https://beian.miit.gov.cn/'>&#20140;ICP<span>备12345678</span>号-2</a><p>京公网安备 <b>11010502012345</b>号</p></body></html>`)
 				}
 			}))
 			defer s.Close()
 			rules := fmt.Sprintf("  r0:\n    request:\n      method: GET\n      path: /\n    expression: response.icon_hash == '%s'\n", hash)
 			e := engine(t, rules)
 			result, err := e.Scan(context.Background(), s.URL+"/entry")
-			if err != nil || result == nil || result.ICP != "京ICP备12345678号-2" || result.Title != "入口页面" || len(result.Matches) != 1 {
+			if err != nil || result == nil || result.ICP != "京ICP备12345678号-2" || result.Gongan != "京公网安备11010502012345号" || result.Title != "入口页面" || len(result.Matches) != 1 {
 				t.Fatalf("入口页元数据或指纹缺失: result=%+v err=%v", result, err)
 			}
 			mu.Lock()

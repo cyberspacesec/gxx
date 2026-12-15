@@ -93,7 +93,7 @@ func main() {
 | `ProductCatalog() ([]ProductDefinition, error)` | 内置产品目录的独立副本，由内置规则的产品声明生成 |
 | `ValidateRule(content []byte, opts ValidateOptions) []Diagnostic` | 不发请求校验一条规则，结论与 `NewEngine` 加载一致 |
 | `InspectRule(content []byte, opts ValidateOptions) RuleInspection` | 不创建 Engine，校验一条规则并返回与 `RuleCatalog` 相同的元数据 |
-| `ExtractPageMetadata(body []byte, contentType string) PageMetadata` | 不发请求，从已经取得的页面正文提取标题与 ICP 备案号，规则与扫描相同 |
+| `ExtractPageMetadata(body []byte, contentType string) PageMetadata` | 不发请求，从已经取得的页面正文提取标题、ICP 备案号与公安联网备案号，规则与扫描相同 |
 | `EvaluateExpression(ctx, in ExpressionInput) (ExpressionResult, error)` | 不发请求，在给定的请求、响应与变量上求值一个 CEL 表达式，环境与扫描相同 |
 | `SendRequest(ctx, req HTTPRequest, opts RequestOptions) (*HTTPResponse, error)` | 不需要 Engine 与规则，用扫描的同一套逻辑发送一次 HTTP / Raw 请求（GET 页面与扫描入口相同），提取标题、Server、证书、TLS 与图标哈希，结果与规则看到的相同 |
 | `FetchIcon(ctx, req IconRequest, opts RequestOptions) (*IconEvidence, error)` | 不需要 Engine 与页面，按扫描读取页面图标的方式读取一个给定的图标地址（http / https 或 data URL），返回与 `response.icon_hash` 算法相同的 MMH3、SHA256 与原始字节 |
@@ -200,6 +200,7 @@ type TargetResult struct {
     Matches    []FingerMatch `json:"matches"`
     TechStack  *TechStack    `json:"tech_stack,omitempty"`
     ICP        string        `json:"icp,omitempty"`
+    Gongan     string        `json:"gongan,omitempty"`      // 公安联网备案号，如「京公网安备11010502012345号」
     Certs      []CertInfo    `json:"certs,omitempty"`
     Products   []ProductMatch `json:"products,omitempty"`
     HeaderOrder []string      `json:"header_order,omitempty"` // 最后一页的响应头名称，按服务器顺序
@@ -223,7 +224,7 @@ type Redirect struct {
 }
 ```
 
-`StatusCode`、`Title`、`TechStack`、`ICP`、`Headers` 描述 `FinalURL` 对应的页面。`BaseInfo` 带有相同的 `FinalURL`、`RedirectTo`、`Redirects` 字段。
+`StatusCode`、`Title`、`TechStack`、`ICP`、`Gongan`、`Headers` 描述 `FinalURL` 对应的页面。`BaseInfo` 带有相同的 `FinalURL`、`RedirectTo`、`Redirects` 字段。
 
 ### FingerMatch
 
@@ -352,6 +353,7 @@ type BaseInfo struct {
     Server      *ServerInfo   `json:"server,omitempty"`
     TechStack   *TechStack    `json:"tech_stack,omitempty"`
     ICP         string        `json:"icp,omitempty"`
+    Gongan      string        `json:"gongan,omitempty"`
     Certs       []CertInfo    `json:"certs,omitempty"`
     HeaderOrder []string      `json:"header_order,omitempty"`
     TLS         *TLSInfo      `json:"tls,omitempty"`
@@ -592,19 +594,20 @@ type ExpressionResult struct {
 ```go
 type PageMetadata struct {
     Title string `json:"title"`
-    ICP   string `json:"icp,omitempty"`
+    ICP    string `json:"icp,omitempty"`
+    Gongan string `json:"gongan,omitempty"`
 }
 
 func ExtractPageMetadata(body []byte, contentType string) PageMetadata
 ```
 
-调用方已经取得页面正文（自己发出的请求、`Exchange.ResponseBody`、浏览器渲染后的 HTML）时，用 `ExtractPageMetadata` 提取与扫描结果相同的标题与备案号，不发请求，不需要 Engine。`body` 是解码分块与压缩后的正文，`contentType` 是 `Content-Type` 响应头，可以为空。
+调用方已经取得页面正文（自己发出的请求、`Exchange.ResponseBody`、浏览器渲染后的 HTML）时，用 `ExtractPageMetadata` 提取与扫描结果相同的标题与两种备案号，不发请求，不需要 Engine。`body` 是解码分块与压缩后的正文，`contentType` 是 `Content-Type` 响应头，可以为空。
 
-规则与扫描相同：正文按 `contentType` 与 `<meta charset>` 声明的字符集解码为 UTF-8，未声明时合法 UTF-8 原样使用、其余按 GB18030 解码；`Title` 取 `<title>` 中的标题（还原 HTML 实体、合并空白），以及脚本中 `document.title` 给出的标题，`ICP` 与 `TargetResult.ICP` 相同，识别范围见 [网站元数据识别](../docs/网站元数据识别.md)。唯一的不同：页面通过同一资产上的 i18n 脚本设置标题时，扫描会读取该脚本取标题，`ExtractPageMetadata` 不发请求，返回正文本身给出的标题。不判断正文是不是 HTML；返回的字符串不引用 `body`。
+规则与扫描相同：正文按 `contentType` 与 `<meta charset>` 声明的字符集解码为 UTF-8，未声明时合法 UTF-8 原样使用、其余按 GB18030 解码；`Title` 取 `<title>` 中的标题（还原 HTML 实体、合并空白），以及脚本中 `document.title` 给出的标题，`ICP`、`Gongan` 与 `TargetResult` 的同名字段相同，识别范围见 [网站元数据识别](../docs/网站元数据识别.md)。唯一的不同：页面通过同一资产上的 i18n 脚本设置标题时，扫描会读取该脚本取标题，`ExtractPageMetadata` 不发请求，返回正文本身给出的标题。不判断正文是不是 HTML；返回的字符串不引用 `body`。
 
 ```go
 meta := sdk.ExtractPageMetadata(body, resp.Header.Get("Content-Type"))
-fmt.Println(meta.Title, meta.ICP)
+fmt.Println(meta.Title, meta.ICP, meta.Gongan)
 ```
 
 ### SendRequest
@@ -645,6 +648,7 @@ type HTTPResponse struct {
     Icon          *IconEvidence // 计算 IconHash 的图标的证据：地址、类型、字节数、SHA256、MMH3，Data 按 IconEvidenceData 保留
     TechStack     *TechStack  // GET 页面：与扫描结果相同的技术栈
     ICP           string      // GET 页面：与扫描结果相同的备案号
+    Gongan        string      // GET 页面：与扫描结果相同的公安联网备案号
     RedirectTo    string      // GET 页面：识别出的、指向其他资产而没有跟随的跳转地址
     Redirects     []Redirect  // GET 页面：跳转链，与扫描结果的同名字段相同
     Latency       time.Duration // 从发出请求到读完正文；GET 页面为跳转链各页请求的耗时之和

@@ -147,7 +147,7 @@ type Redirect struct {
 // TargetResult 单个目标的完整扫描结果。
 //
 // 一个目标由协议、主机、端口确定。入口的 HTTP 30x 总是跟随（可以指向其他主机），
-// FinalURL 是跳转链最后一页的地址，StatusCode、Title、TechStack、ICP 描述该页面。
+// FinalURL 是跳转链最后一页的地址，StatusCode、Title、TechStack、ICP、Gongan 描述该页面。
 // 页面里识别出的跳转（meta refresh、脚本）只在当前页所在的资产内跟随，指向其他
 // 资产时不访问，地址记入 RedirectTo。
 type TargetResult struct {
@@ -162,6 +162,7 @@ type TargetResult struct {
 	Matches    []FingerMatch  `json:"matches"`
 	TechStack  *TechStack     `json:"tech_stack,omitempty"`
 	ICP        string         `json:"icp,omitempty"`
+	Gongan     string         `json:"gongan,omitempty"` // 公安联网备案号，如「京公网安备11010502012345号」
 	Certs      []CertInfo     `json:"certs,omitempty"`
 	Products   []ProductMatch `json:"products,omitempty"`
 	// HeaderOrder 是最终页面的响应头名称，按服务器返回的顺序，保留重复与原始大小写。
@@ -188,6 +189,7 @@ type BaseInfo struct {
 	Server     *ServerInfo `json:"server,omitempty"`
 	TechStack  *TechStack  `json:"tech_stack,omitempty"`
 	ICP        string      `json:"icp,omitempty"`
+	Gongan     string      `json:"gongan,omitempty"` // 公安联网备案号，与 TargetResult.Gongan 相同
 	Certs      []CertInfo  `json:"certs,omitempty"`
 	// HeaderOrder、TLS、Icon 与 Resources 的含义与 TargetResult 相同。
 	HeaderOrder []string      `json:"header_order,omitempty"`
