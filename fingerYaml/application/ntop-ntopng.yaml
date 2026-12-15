@@ -32,9 +32,4 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"/css/ntopng.css") || response.body.ibcontains(b"/dist/ntopng.css") || response.body.ibcontains(b"ntopng.min.css")
-  r3:
-    request:
-      method: GET
-      path: /lua/login.lua
-    expression: response.status == 200 && response.body.ibcontains(b"ntopng")
-expression: r0() || r1() || r2() || r3()
+expression: r0() || r1() || r2()

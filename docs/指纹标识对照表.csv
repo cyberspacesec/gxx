@@ -2349,3 +2349,4 @@ web-zzcms,fingerYaml/jiajiu/zzcms.yaml,zzcms,fingerYaml/cms/zzcms.yaml,zzcms.zzc
 web-zzsmit-public-bicycle-management-system,fingerYaml/jiajiu/zzsmit-public-bicycle-management-system.yaml,zzsmit-public-bicycle-management,fingerYaml/application/zzsmit-public-bicycle-management.yaml,zzsmit.public-bicycle-management,renamed
 web-zzzcms,fingerYaml/jiajiu/zzzcms.yaml,zzzcms,fingerYaml/cms/zzzcms.yaml,zzzcms.zzzcms,renamed
 ,,panalog,fingerYaml/network-device/panalog.yaml,panabit.panalog,added
+,,hedgedoc,fingerYaml/application/hedgedoc.yaml,hedgedoc.hedgedoc,added

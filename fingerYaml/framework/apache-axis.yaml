@@ -33,9 +33,4 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"moved to an internationalized")
-  r2:
-    request:
-      method: GET
-      path: /happyaxis.jsp
-    expression: response.body.ibcontains(b"happyaxis") && response.body.ibcontains(b"apache axis")
-expression: r0() || r1() || r2()
+expression: r0() || r1()

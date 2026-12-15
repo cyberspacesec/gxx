@@ -24,15 +24,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: '"location" in response.headers && response.headers["location"].contains("name_jpgraph_antispam")'
-  r1:
-    request:
-      method: GET
-      path: /login.html
     expression: response.body.ibcontains(b" = function(str, key)") && response.body.ibcontains(b"content=\"must-revalidate\"") && response.body.ibcontains(b"content=\"no-cache\"") && response.body.ibcontains(b"content=\"text/html; charset=utf-8\" />")
-  r2:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b" = function(str, key)") && response.body.ibcontains(b"content=\"must-revalidate\"") && response.body.ibcontains(b"content=\"no-cache\"") && response.body.ibcontains(b"content=\"text/html; charset=utf-8\" />")
-expression: r0() || r1() || r2()
+expression: r0()

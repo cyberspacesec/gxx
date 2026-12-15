@@ -20,16 +20,11 @@ rules:
   r0:
     request:
       method: GET
-      path: /login
-    expression: response.body.ibcontains(b"pg-sp-container") && response.body.ibcontains(b"pgAdmin")
+      path: /
+    expression: response.icon_hash == "1502815117"
   r1:
-    request:
-      method: GET
-      path: /static/favicon.ico
-    expression: response.status == 200 && faviconHash(response.body) == 1502815117
-  r2:
     request:
       method: GET
       path: /
     expression: (response.body.ibcontains(b"pg-sp-container") && response.body.ibcontains(b"pgAdmin")) || response.body.ibcontains(b"pg-sp-icon")
-expression: r0() || r1() || r2()
+expression: r0() || r1()

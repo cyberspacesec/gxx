@@ -11169,6 +11169,24 @@
       ]
     },
     {
+      "id": "hedgedoc.hedgedoc",
+      "name": "HedgeDoc",
+      "vendor": "HedgeDoc",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "wiki"
+      ],
+      "references": [
+        "https://hedgedoc.org/",
+        "https://github.com/hedgedoc/hedgedoc"
+      ],
+      "rule_ids": [
+        "hedgedoc"
+      ]
+    },
+    {
       "id": "hejia.oa",
       "name": "Hejia OA",
       "category": "application",

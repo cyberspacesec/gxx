@@ -22,9 +22,4 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"burning board lite")
-  r1:
-    request:
-      method: GET
-      path: /index.php
-    expression: response.body.ibcontains(b"burning board lite")
-expression: r0() || r1()
+expression: r0()

@@ -1,0 +1,39 @@
+id: hedgedoc
+info:
+  name: HedgeDoc
+  author: zhizhuo
+  verified: false
+  description: 检测到 HedgeDoc 协作 Markdown 编辑器的特征（1.x 的 HedgeDoc-Version 响应头与首页页脚，2.x 的页面描述）
+  created: 2026/12/15
+  product:
+    id: hedgedoc.hedgedoc
+    name: HedgeDoc
+    vendor: HedgeDoc
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - wiki
+    references:
+      - https://hedgedoc.org/
+      - https://github.com/hedgedoc/hedgedoc
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: '"hedgedoc-version" in response.headers'
+    output:
+      product_version: >-
+        "^(?<version>[0-9]+(?:[.][0-9]+){1,3})".submatch(response.headers["hedgedoc-version"])["version"]
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.bcontains(b"Powered by <a href=\"https://hedgedoc.org\">HedgeDoc</a>")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.bcontains(b"HedgeDoc - Ideas grow better together")
+expression: r0() || r1() || r2()

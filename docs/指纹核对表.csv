@@ -155,7 +155,7 @@ web-apache-ambari,apache-ambari,apache.ambari,Apache Ambari,Apache Software Foun
 web-apache-apisix-dashboard,apache-apisix-dashboard,apache.apisix-dashboard,Apache APISIX Dashboard,Apache Software Foundation,hosting-panel,product,verified,high,,沿用目录产品；标题 apache apisix dashboard。
 web-apache-apisix,apache-apisix,apache.apisix,Apache APISIX,Apache Software Foundation,middleware,product,verified,high,,沿用目录产品；Server: APISIX 与 404 Route Not Found。
 web-apache-archiva,apache-archiva,apache.archiva,Apache Archiva,Apache Software Foundation,application,product,verified,high,,沿用目录产品。
-web-apache-axis,apache-axis,apache.axis,Apache Axis,Apache Software Foundation,framework,product,verified,high,,2026-12 人工核对：去掉 Axis2 链接特征；标题 Apache-Axis、旧版首页迁移提示或 /happyaxis.jsp。
+web-apache-axis,apache-axis,apache.axis,Apache Axis,Apache Software Foundation,framework,product,verified,high,,2026-12 人工核对：去掉 Axis2 链接特征；标题 Apache-Axis 或旧版首页迁移提示。/happyaxis.jsp 属于暴露检测，不作为指纹。
 web-apache-axis2,apache-axis2,apache.axis2,Apache Axis2,Apache Software Foundation,framework,product,verified,high,,沿用目录产品；axis2-admin 与 axis2-web。
 web-apache-cocoon,apache-cocoon,apache.cocoon,Apache Cocoon,Apache Software Foundation,framework,product,verified,high,,沿用目录产品；X-Cocoon-Version 头。
 web-apache-couchdb,apache-couchdb,apache.couchdb,Apache CouchDB,Apache Software Foundation,database,product,verified,high,,沿用目录产品；Server: CouchDB。
@@ -295,7 +295,7 @@ web-bugfree,bugfree,bugfree.bugfree,BugFree,,application,product,inferred,high,,
 web-bugzilla,mozilla-bugzilla,mozilla.bugzilla,Bugzilla,Mozilla,application,product,verified,high,,enter_bug.cgi，Bugzilla。
 web-bulletlink-newspaper-template,bulletlink-newspaper-template,bulletlink.newspaper-template,BulletLink Newspaper Template,,cms,product,inferred,medium,,powered by bulletlink；厂商不明。
 web-bullwark,bullwark-momentum-series,bullwark.momentum-series,Bullwark Momentum Series,Bullwark,device,product,inferred,medium,,标题 Bullwark Momentum Series，监控录像设备。
-web-burning-board-lite,woltlab-burning-board-lite,woltlab.burning-board-lite,Burning Board Lite,WoltLab,cms,product,inferred,medium,,2026-12 人工核对：去掉会命中完整版的“powered by burning board”；只匹配 burning board lite。
+web-burning-board-lite,woltlab-burning-board-lite,woltlab.burning-board-lite,Burning Board Lite,WoltLab,cms,product,inferred,medium,,2026-12 人工核对：去掉会命中完整版的“powered by burning board”；只匹配首页的 burning board lite，/index.php 与首页是同一页。
 web-business-paperless-system,business-paperless,business-paperless.business-paperless,Business Paperless System,,application,product,inferred,low,,注释“获取营业台席pc机 ip地址 mac地址”，疑为运营商营业厅无纸化系统，开发厂商不明。
 web-business-system,business-system,generic.business-system,业务系统（未识别厂商）,,application,signal,inferred,low,,五个通用 JS 函数名/图片路径任一命中，规则名为泛称，误报风险高，产品与厂商不明。2026-12 人工核对：规则名为通用描述，厂商与产品无法确定，降为线索（generic.business-system，signal）。
 web-bxemail,bxemail,bxemail.bxemail,bxemail,,application,product,inferred,low,,仅示例邮箱地址 abc@bxemail.com 提示语；邮件系统厂商不明。
@@ -662,7 +662,7 @@ web-forsun-科盾安全网关控制台,kedun-security-gateway,kedun.security-gat
 web-FortiClient防护软件,fortinet-fortigate-sslvpn,fortinet.fortigate,FortiGate,Fortinet,security,product,inferred,medium,,2026-12 人工核对：并入 fortinet-fortigate-sslvpn；该图标哈希实为 FortiGate SSL VPN 门户的图标，FortiClient 是客户端软件。
 web-fortinet-ensilo,fortinet-fortiedr,fortinet.fortiedr,FortiEDR,Fortinet,security,product,inferred,medium,,页面引用 ensilo_logo.png，enSilo 被 Fortinet 收购后更名 FortiEDR。
 web-fortinet-firewall,fortinet-fortigate,fortinet.fortigate,FortiGate,Fortinet,security,product,inferred,high,,登录页含 FortiToken 相关提示与 str_table.mail_token_msg。
-web-fortinet-fortigate,fortinet-fortigate-sslvpn,fortinet.fortigate,FortiGate,Fortinet,security,product,inferred,high,,2026-12 人工核对：并入 fortinet-forticlient 的门户图标；根路径跳转到 /remote/login、门户图标或 launchforticlient。
+web-fortinet-fortigate,fortinet-fortigate-sslvpn,fortinet.fortigate,FortiGate,Fortinet,security,product,inferred,high,,2026-12 人工核对：并入 fortinet-forticlient 的门户图标；首页脚本跳转到 /remote/login（引擎跟随）、门户图标或登录页的 launchforticlient。
 web-fortinet-fortiguard,fortinet-fortiguard-web-filtering,fortinet.fortiguard-web-filtering,FortiGuard Web Filtering,Fortinet,security,signal,inferred,medium,,页面为 FortiGuard Web 过滤拦截页，说明访问路径上有 Fortinet 设备，不代表目标即该产品。
 web-fortinet-fortimail,fortinet-fortimail,fortinet.fortimail,FortiMail,Fortinet,security,product,verified,high,,跳转 /m/webmail/ 为 FortiMail Web 邮件入口。
 web-fortinet-sslvpn,fortinet-fortigate-sslvpn-lang,fortinet.fortigate,FortiGate,Fortinet,security,product,inferred,medium,,唯一特征 fgt_lang 为 FortiGate 登录与 SSL VPN 页面的脚本变量。
@@ -1346,10 +1346,10 @@ web-NSFOCUS绿盟安全设备,nsfocus-vendor-mark,nsfocus.vendor-mark,绿盟科�
 web-nsfocus-sg安全网关,nsfocus-sg,nsfocus.sg,绿盟安全网关,绿盟科技,security,product,inferred,medium,,登录 logo login_logo_sg；产品正式名称凭规则名
 web-nsfocus-vpn,nsfocus-vpn,nsfocus.vpn,绿盟 VPN,绿盟科技,security,product,inferred,medium,,登录 logo logo_login_nsfocus.png，与 VPN 的对应关系仅凭规则名
 web-nsoc-bigdata,nsoc-bigdata-analysis,nsoc.bigdata-analysis,NSOC 大数据分析系统,,security,product,inferred,low,,页面标题“nsoc大数据分析系统”与 /nfw/ 资源，厂商不明
-web-nstc-software,nstc-treasury-management,nstc.treasury-management,九恒星资金管理系统,,application,product,inferred,low,,验证码脚本 skysz.fw 与规则名 nstc；NSTC 疑为九恒星，未核实。2026-12 人工核对：实测为九恒星资金管理系统；补充新版 portal 资源特征。
+web-nstc-software,nstc-treasury-management,nstc.treasury-management,九恒星资金管理系统,,application,product,inferred,low,,验证码脚本 skysz.fw 与规则名 nstc；NSTC 疑为九恒星，未核实。2026-12 人工核对：实测为九恒星资金管理系统；补充新版 portal 首页资源 windowLoading.js。
 web-nstrong-itmaster,netstrong-itmaster,netstrong.itmaster,网强 ITMaster,,application,product,inferred,low,,/stormweb 路径与 netstrong 字样；网强厂商与产品名均凭推断
 web-ntop,ntop,ntop.ntop,ntop,ntop,application,product,verified,high,,2026-12 人工核对：去掉与 ntopng 重叠的 ntopng.css 分支；global traffic statistics 与 ntopmenuid。
-web-ntopng,ntop-ntopng,ntop.ntopng,ntopng,ntop,application,product,verified,high,,2026-12 人工核对：generated by ntopng、ntop.org 标志链接、ntopng 样式表或 /lua/login.lua。
+web-ntopng,ntop-ntopng,ntop.ntopng,ntopng,ntop,application,product,verified,high,,2026-12 人工核对：generated by ntopng、ntop.org 标志链接或 ntopng 样式表；未登录时首页 302 到 /lua/login.lua，登录页引用 /dist/ntopng.css。
 web-nuance-safecom,nuance-safecom,nuance.safecom,SafeCom,Nuance,application,product,inferred,medium,,页面含 SafeCom Mobile Print；SafeCom 后随 Nuance 文档业务转归 Kofax，厂商随时期不同
 web-nucleus-cms,nucleuscms-nucleus-cms,nucleuscms.nucleus-cms,Nucleus CMS,,cms,product,inferred,high,,nucleuscms.org 链接与 nucleus_lf_name
 web-nuxtjs,nuxt,nuxt.nuxt,Nuxt,,framework,product,verified,high,,页面含 __nuxt 与 buildAssetsDir
@@ -1457,7 +1457,7 @@ web-pexip,pexip-infinity,pexip.infinity,Pexip Infinity,Pexip,application,product
 web-pfsense,netgate-pfsense,netgate.pfsense,pfSense,Netgate,security,product,verified,high,,登录页文字与 Rubicon Communications（Netgate）版权
 web-pg-real-estate-solution,pilotgroup-pg-real-estate,pilotgroup.pg-real-estate,PG Real Estate,,application,product,inferred,medium,,页面标题文字；PG 系列疑为 Pilot Group 产品，厂商未核实
 web-pg-roomate-finder-solution,pilotgroup-pg-roommate-finder,pilotgroup.pg-roommate-finder,PG Roommate Finder,,application,product,inferred,medium,,powered by 文字与 realtysoft.pro 链接；厂商未核实
-web-pgadmin,pgadmin,pgadmin.pgadmin,pgAdmin 4,,application,product,inferred,medium,,2026-12 人工核对：/login 或首页含 pg-sp-container 与 pgAdmin（或 pg-sp-icon），/static/favicon.ico 的图标哈希为 1502815117。
+web-pgadmin,pgadmin,pgadmin.pgadmin,pgAdmin 4,,application,product,inferred,medium,,2026-12 人工核对：首页含 pg-sp-container 与 pgAdmin（或 pg-sp-icon），或跳转链最后一页的图标哈希为 1502815117；未登录时首页跳到登录页，各页都声明同一图标，不再单独请求 /login 与 /static/favicon.ico。
 web-phabricator,phacility-phabricator,phacility.phabricator,Phabricator,Phacility,application,product,inferred,high,,phabricator 应用启动容器与 res/phabricator 资源；项目已停止维护
 web-phocas,phocas,phocas.phocas,Phocas,Phocas Software,application,product,inferred,medium,条件过宽：只匹配指向 phocassoftware.com 的链接，只说明页面引用了厂商官网,页面链接 phocassoftware.com，特征只说明引用了厂商官网
 web-phonix-pacs,phonix-phonix-pacs,phonix.phonix-pacs,Phonix PACS,,application,product,inferred,low,,仅有 /pacs/ logo 路径，产品与厂商无法确认
@@ -1685,7 +1685,7 @@ web-sandu-oa,sandu-oa,sandu.oa,叁度 OA,青岛叁度信息技术有限公司,ap
 web-sangfor-ba,sangfor-ba,sangfor.ba,深信服 BA,深信服,security,product,inferred,low,条件过宽：仅深信服设备通用的混淆函数名,仅深信服设备通用的混淆函数名；BA 具体指哪款产品未确认。
 web-sangfor-edr,sangfor-edr,sangfor.edr,深信服终端检测响应平台 EDR,深信服,security,product,inferred,high,,客户端下载页 download_installer_win.php，深信服 EDR。
 web-sangfor-employee-internet-management,sangfor-ac,sangfor.ac,深信服全网行为管理 AC,深信服,security,product,inferred,high,,sangfor_session_hash 与“上网优化管理”，深信服上网行为管理 AC。2026-12 人工核对：产品名与 sangfor-ac-login 同步更新为全网行为管理。
-web-sangfor-ipsec-vpn,sangfor-ipsec-vpn,sangfor.ipsec-vpn,深信服 IPSec VPN,深信服,security,product,inferred,medium,,2026-12 人工核对：IPSec VPN 与 SSL VPN 的登录入口不重叠；正文含 sangfor-ipsec。
+web-sangfor-ipsec-vpn,sangfor-ipsec-vpn,sangfor.ipsec-vpn,深信服 IPSec VPN,深信服,security,product,inferred,medium,,2026-12 人工核对：IPSec VPN 与 SSL VPN 的登录入口不重叠；首页正文含 sangfor-ipsec。不再探测 SSL VPN 的登录接口 /cgi-bin/login.cgi，其条件与首页相同。
 web-sangfor-osm,sangfor-osm,sangfor.osm,深信服运维安全管理系统 OSM,深信服,security,product,verified,high,,跳转 /fort/login，深信服运维安全管理（堡垒机）。
 web-sangfor-reporting,sangfor-ad-report,sangfor.ad,深信服应用交付 AD,深信服,network-device,product,inferred,low,条件过宽：仅“ad report”字样，泛化严重,仅“ad report”字样，泛化严重；推测为 AD 报表中心。
 web-sangfor-sip,sangfor-sip,sangfor.sip,深信服安全感知平台 SIP,深信服,security,product,verified,high,,secvisual 静态资源与 auth_manage 登录接口，深信服 SIP。
@@ -1733,7 +1733,7 @@ web-深信服零信任访问控制系统aTrust,sangfor-atrust,sangfor.atrust,深
 web-深信服零信任访问控制系统aTrust20,sangfor-atrust-v2,sangfor.atrust,深信服零信任访问控制系统 aTrust,深信服,security,product,verified,high,,标题 aTrust，2.0 版本作为变体。
 web-深信服日志审计,sangfor-log-audit,sangfor.log-audit,深信服日志审计系统,深信服,security,product,inferred,medium,,window.SF={} 与 webkit|ie-stand，依规则名判断。
 web-深信服SD-WAN安全智能路由器,sangfor-sd-wan-router,sangfor.sd-wan-router,深信服 SD-WAN 安全智能路由器,深信服,network-device,product,inferred,low,条件过宽：仅 es6_polyfill 路径，应用交付规则也含同类路径，误报风险高,仅 es6_polyfill 路径，应用交付规则也含同类路径，误报风险高。
-web-深信服上网行为管理系统,sangfor-ac-login,sangfor.ac,深信服全网行为管理 AC,深信服,security,product,inferred,medium,,2026-12 人工核对：产品名更新为全网行为管理；跳转地址含 name_jpgraph_antispam，或首页、/login.html 同时含混淆函数与原有的三个 meta 片段。
+web-深信服上网行为管理系统,sangfor-ac-login,sangfor.ac,深信服全网行为管理 AC,深信服,security,product,inferred,medium,,2026-12 人工核对：产品名更新为全网行为管理；首页（未登录时 302 到 /login.html）同时含混淆函数与原有的三个 meta 片段。去掉 Location 含 name_jpgraph_antispam 的分支，深信服 aTrust / SSL VPN 门户同样使用该参数。
 web-深信服身份认证系统,sangfor-authentication-system,sangfor.authentication-system,深信服身份认证系统,深信服,security,product,inferred,low,条件过宽：r1 只匹配“身份认证系统”字样，误报风险高,r1 只匹配“身份认证系统”字样，误报风险高；产品对应关系未确认。
 web-深信服数据中心管理系统,sangfor-data-center,sangfor.data-center,深信服数据中心,深信服,security,product,inferred,medium,,acloglogin.php 与 cfwloginout.php，深信服数据中心（日志中心）。
 web-深信服SSLVPN-Error,sangfor-ssl-vpn-error-page,sangfor.ssl-vpn,深信服 SSL VPN,深信服,security,product,verified,high,,错误页含 sangforsvpn@sangfor.com.cn。
@@ -1926,7 +1926,7 @@ web-thinksns,thinksns,thinksns.thinksns,ThinkSNS,,cms,product,inferred,medium,,p
 web-thoughtconduit,thoughtconduit,thoughtconduit.thoughtconduit,thoughtconduit,,application,product,inferred,low,条件过宽：特征为通用错误页 HTML，误报风险高,特征为通用错误页 HTML，误报风险高。
 web-threatconnect-platform,threatconnect-threatconnect-platform,threatconnect.threatconnect-platform,ThreatConnect Platform,ThreatConnect,security,product,inferred,high,,meta 含 threatconnect。
 web-天迈科技网络视频监控系统,tianmai-video-surveillance,tianmai.video-surveillance,天迈科技网络视频监控系统,天迈科技,application,product,inferred,medium,,页面含“天迈科技”“网络视频监控系统”。
-web-天清汉马VPN,venustech-tianqing-hanma-vpn,venustech.tianqing-hanma-vpn,天清汉马 VPN,启明星辰,security,product,inferred,medium,leadsec 分支属于网御（Leadsec）VPN 的页面，与天清汉马 VPN 是否同一产品待核实,2026-12 人工核对：标题“天清汉马VPN安全网关”或 leadsec 资源；去掉只要求 index.php?R=login 与 Public/default/ 的分支。
+web-天清汉马VPN,venustech-tianqing-hanma-vpn,venustech.tianqing-hanma-vpn,天清汉马 VPN,启明星辰,security,product,inferred,medium,,2026-12 人工核对：图标哈希 -15980305、标题“天清汉马VPN安全网关”或 leadsec 资源（FingerprintHub 的天清汉马 VPN 指纹同样以 leadsec.js 识别，公开资料把网御星云 VPN 与天清汉马 VPN 归为同一产品线）；去掉只要求 index.php?R=login 与 Public/default/ 的分支。
 web-天融信-安全管理系统,topsec-security-management,topsec.security-management,天融信安全管理系统,天融信,security,product,inferred,medium,,页面含“天融信安全管理”，具体产品名未确认。
 web-天融信-安全审计,topsec-security-audit,topsec.security-audit,天融信安全审计系统,天融信,security,product,inferred,medium,,“topsec单点登录系统”与“安全审计”。
 web-天融信-入侵防御系统topidp,topsec-topidp,topsec.topidp,天融信入侵防御系统 TopIDP,天融信,security,product,verified,high,,页面含“天融信入侵防御系统topidp”。
@@ -2235,7 +2235,7 @@ web-移动消息管理平台,yidong-xiaoxi-guanli,generic.yidong-xiaoxi-guanli,�
 web-移动云防火墙,yidongyun-cloud-firewall,yidongyun.cloud-firewall,移动云下一代防火墙,,security,product,inferred,low,,页面含“云下一代防火墙”与 checknum_creat.php 验证码路径，规则名指向移动云，实际设备厂商未核实。
 web-一米OA,yimioa,yimioa.yimioa,一米OA,,application,product,inferred,medium,,页面提供 yimioa.apk 下载，为一米OA，厂商未能确认。
 web-亿赛通电子文档安全管理系统,esafenet-cdg,esafenet.cdg,亿赛通电子文档安全管理系统,亿赛通,security,product,inferred,high,,cdgserver3 为亿赛通 CDG 电子文档安全管理系统服务路径。
-web-易邮-智能反垃圾邮件系统,ymail-anti-spam,ymail.anti-spam,易邮智能反垃圾邮件系统,,security,product,inferred,medium,,2026-12 人工核对：并入 ymail-anti-spam-menu-js；menu.js 与“智能反垃圾邮件系统”、跳转到 /ymail/cgi/index.cgi 或该登录页。
+web-易邮-智能反垃圾邮件系统,ymail-anti-spam,ymail.anti-spam,易邮智能反垃圾邮件系统,,security,product,inferred,medium,,2026-12 人工核对：并入 ymail-anti-spam-menu-js；menu.js 与“智能反垃圾邮件系统”，或首页 meta refresh 到 /ymail/cgi/index.cgi，跳转后的登录页含 YMail 与 /ymail/default/js/。
 web-yichao-crmreporting,yichao-crm-reporting,yichao.crm-reporting,Yichao CRM 报表,,application,product,inferred,low,,仅凭带哈希的打包样式文件名，产品与厂商均无法核实。
 web-yichao-system,yichao-yichao-system,yichao.yichao-system,Yichao 系统,,application,product,inferred,low,,仅凭 amy/webos/jpmanager.js，产品与厂商均无法核实。
 web-yii-framework,yiisoft-yii,yiisoft.yii,Yii Framework,Yii Software,framework,product,verified,high,,页面含 get started with yii 或 YII_CSRF_TOKEN，为 Yii 框架特征。
@@ -2349,3 +2349,4 @@ web-zzcms,zzcms,zzcms.zzcms,zzcms,,cms,product,inferred,medium,,仅凭 /inc/show
 web-zzsmit-public-bicycle-management-system,zzsmit-public-bicycle-management,zzsmit.public-bicycle-management,公共自行车管理系统,,application,product,inferred,low,,仅凭 skins/bicycle 样式路径，厂商段取自规则名，产品与厂商均未核实。
 web-zzzcms,zzzcms,zzzcms.zzzcms,ZZZcms,,cms,product,verified,high,,页面含 powered by ZZZcms 链接。
 ,panalog,panabit.panalog,Panalog 日志分析系统,派网软件,network-device,product,inferred,medium,,"2026-12 人工核对：由 panabit 拆分；正文含 id=""codeno"" 与“日志系统”，或 Panalog 与 Maintain。"
+,hedgedoc,hedgedoc.hedgedoc,HedgeDoc,HedgeDoc,application,product,verified,high,,2026-12 新增：HedgeDoc 源码 lib/web/middleware/hedgeDocVersion.js 为响应加 HedgeDoc-Version 头（版本取自该头），1.x 首页页脚为 Powered by HedgeDoc 链接，2.x 页面描述为 HedgeDoc - Ideas grow better together；与 nuclei hedgedoc-detect 一致。

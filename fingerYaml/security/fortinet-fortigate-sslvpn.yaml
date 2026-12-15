@@ -33,6 +33,6 @@ rules:
   r2:
     request:
       method: GET
-      path: /remote/login
+      path: /
     expression: response.body.ibcontains(b"launchforticlient")
 expression: r0() || r1() || r2()

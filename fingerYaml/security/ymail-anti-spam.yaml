@@ -30,6 +30,6 @@ rules:
   r2:
     request:
       method: GET
-      path: /ymail/cgi/index.cgi
+      path: /
     expression: response.status == 200 && response.body.ibcontains(b"YMail") && response.body.ibcontains(b"/ymail/default/js/")
 expression: r0() || r1() || r2()

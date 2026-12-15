@@ -27,11 +27,6 @@ rules:
   r1:
     request:
       method: GET
-      path: /portal/main.do
-    expression: response.body.ibcontains(b"themes/theme2/js/security.js")
-  r2:
-    request:
-      method: GET
       path: /
     expression: response.body.ibcontains(b"skysz.fw.index.validatecodenew")
-expression: r0() || r1() || r2()
+expression: r0() || r1()
