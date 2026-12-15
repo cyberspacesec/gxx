@@ -7,6 +7,8 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"slices"
+	"sync"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -108,43 +110,43 @@ func TestFetchIcon(t *testing.T) {
 	if err != nil || scan.IconHash == "" {
 		t.Fatalf("页面图标: %v %+v", err, scan)
 	}
-	icon, err := sdk.FetchIcon(ctx, server.URL+"/fav.png", sdk.RequestOptions{Timeout: 3 * time.Second, IconEvidenceData: 1024})
+	icon, err := sdk.FetchIcon(ctx, sdk.IconRequest{URL: server.URL + "/fav.png"}, sdk.RequestOptions{Timeout: 3 * time.Second, IconEvidenceData: 1024})
 	if err != nil || icon == nil || icon.URL != server.URL+"/fav.png" || icon.ContentType != "image/png" || icon.Bytes != int64(len(png)) ||
 		icon.SHA256 != digest(png) || icon.MMH3 != scan.IconHash || !bytes.Equal(icon.Data, png) || icon.TooLarge || icon.CrossOrigin {
 		t.Fatalf("图标证据: %v %+v", err, icon)
 	}
-	if moved, err := sdk.FetchIcon(ctx, server.URL+"/moved", sdk.RequestOptions{}); err != nil || moved == nil || moved.MMH3 != scan.IconHash || moved.Data != nil {
+	if moved, err := sdk.FetchIcon(ctx, sdk.IconRequest{URL: server.URL + "/moved"}, sdk.RequestOptions{}); err != nil || moved == nil || moved.MMH3 != scan.IconHash || moved.Data != nil {
 		t.Fatalf("跟随跳转、默认不保留原始字节: %v %+v", err, moved)
 	}
-	if small, err := sdk.FetchIcon(ctx, server.URL+"/fav.png", sdk.RequestOptions{IconEvidenceData: 16}); err != nil || small == nil || !small.TooLarge || small.Data != nil || small.SHA256 != digest(png) {
+	if small, err := sdk.FetchIcon(ctx, sdk.IconRequest{URL: server.URL + "/fav.png"}, sdk.RequestOptions{IconEvidenceData: 16}); err != nil || small == nil || !small.TooLarge || small.Data != nil || small.SHA256 != digest(png) {
 		t.Fatalf("超过上限: %v %+v", err, small)
 	}
 	for _, path := range []string{"/soft404.ico", "/missing.ico"} {
-		if none, err := sdk.FetchIcon(ctx, server.URL+path, sdk.RequestOptions{}); err != nil || none != nil {
+		if none, err := sdk.FetchIcon(ctx, sdk.IconRequest{URL: server.URL + path}, sdk.RequestOptions{}); err != nil || none != nil {
 			t.Fatalf("%s 不是可用的图标: %v %+v", path, err, none)
 		}
 	}
 
-	inline, err := sdk.FetchIcon(ctx, "data:image/png;base64,"+base64.StdEncoding.EncodeToString(png), sdk.RequestOptions{IconEvidenceData: 1024})
+	inline, err := sdk.FetchIcon(ctx, sdk.IconRequest{URL: "data:image/png;base64," + base64.StdEncoding.EncodeToString(png)}, sdk.RequestOptions{IconEvidenceData: 1024})
 	if err != nil || inline == nil || inline.URL != "data:image/png;base64," || inline.ContentType != "image/png" || inline.MMH3 != scan.IconHash || !bytes.Equal(inline.Data, png) {
 		t.Fatalf("内联图标: %v %+v", err, inline)
 	}
-	if none, err := sdk.FetchIcon(ctx, "data:text/plain;base64,aGk=", sdk.RequestOptions{}); err != nil || none != nil {
+	if none, err := sdk.FetchIcon(ctx, sdk.IconRequest{URL: "data:text/plain;base64,aGk="}, sdk.RequestOptions{}); err != nil || none != nil {
 		t.Fatalf("不是图片的 data URL: %v %+v", err, none)
 	}
 }
 
 func TestFetchIconErrors(t *testing.T) {
 	ctx := context.Background()
-	if _, err := sdk.FetchIcon(ctx, " ", sdk.RequestOptions{}); !errors.Is(err, sdk.ErrEmptyTarget) {
+	if _, err := sdk.FetchIcon(ctx, sdk.IconRequest{URL: " "}, sdk.RequestOptions{}); !errors.Is(err, sdk.ErrEmptyTarget) {
 		t.Fatalf("空地址: %v", err)
 	}
 	for _, target := range []string{"ftp://example.com/a.ico", "favicon.ico", "http://"} {
-		if _, err := sdk.FetchIcon(ctx, target, sdk.RequestOptions{}); !errors.Is(err, sdk.ErrInvalidRequest) {
+		if _, err := sdk.FetchIcon(ctx, sdk.IconRequest{URL: target}, sdk.RequestOptions{}); !errors.Is(err, sdk.ErrInvalidRequest) {
 			t.Fatalf("%s: %v", target, err)
 		}
 	}
-	if _, err := sdk.FetchIcon(ctx, "http://127.0.0.1/a.ico", sdk.RequestOptions{IconEvidenceData: -1}); !errors.Is(err, sdk.ErrInvalidRequest) {
+	if _, err := sdk.FetchIcon(ctx, sdk.IconRequest{URL: "http://127.0.0.1/a.ico"}, sdk.RequestOptions{IconEvidenceData: -1}); !errors.Is(err, sdk.ErrInvalidRequest) {
 		t.Fatalf("负数上限: %v", err)
 	}
 
@@ -159,18 +161,72 @@ func TestFetchIconErrors(t *testing.T) {
 		return errors.New("blocked")
 	}}
 	var denied *sdk.DeniedError
-	if _, err := sdk.FetchIcon(ctx, server.URL+"/favicon.ico", sdk.RequestOptions{InsecureSkipVerify: true, NetworkPolicy: deny}); !errors.As(err, &denied) || len(kinds) == 0 || kinds[0] != sdk.RequestIcon {
+	if _, err := sdk.FetchIcon(ctx, sdk.IconRequest{URL: server.URL + "/favicon.ico"}, sdk.RequestOptions{InsecureSkipVerify: true, NetworkPolicy: deny}); !errors.As(err, &denied) || len(kinds) == 0 || kinds[0] != sdk.RequestIcon {
 		t.Fatalf("应被网络策略拒绝: %v kinds=%v", err, kinds)
 	}
-	if _, err := sdk.FetchIcon(ctx, server.URL+"/favicon.ico", sdk.RequestOptions{}); err == nil {
+	if _, err := sdk.FetchIcon(ctx, sdk.IconRequest{URL: server.URL + "/favicon.ico"}, sdk.RequestOptions{}); err == nil {
 		t.Fatal("默认校验证书，自签名证书应失败")
 	}
-	if icon, err := sdk.FetchIcon(ctx, server.URL+"/favicon.ico", sdk.RequestOptions{InsecureSkipVerify: true}); err != nil || icon == nil {
+	if icon, err := sdk.FetchIcon(ctx, sdk.IconRequest{URL: server.URL + "/favicon.ico"}, sdk.RequestOptions{InsecureSkipVerify: true}); err != nil || icon == nil {
 		t.Fatalf("跳过证书校验: %v %+v", err, icon)
 	}
 	cancelled, cancel := context.WithCancel(ctx)
 	cancel()
-	if _, err := sdk.FetchIcon(cancelled, server.URL+"/favicon.ico", sdk.RequestOptions{InsecureSkipVerify: true}); !errors.Is(err, context.Canceled) {
+	if _, err := sdk.FetchIcon(cancelled, sdk.IconRequest{URL: server.URL + "/favicon.ico"}, sdk.RequestOptions{InsecureSkipVerify: true}); !errors.Is(err, context.Canceled) {
 		t.Fatalf("取消: %v", err)
+	}
+}
+
+// IconRequest.Header 与 SendRequest 的 HTTPRequest.Header 相同：覆盖默认的随机 User-Agent 等请求头；
+// 跳转离开图标所在的源后只保留 User-Agent、Accept 与 Accept-Language。
+func TestFetchIconHeaders(t *testing.T) {
+	png := append([]byte("\x89PNG\r\n\x1a\n"), bytes.Repeat([]byte{5}, 64)...)
+	type seen struct{ userAgent, token, accept string }
+	var mu sync.Mutex
+	var requests []seen
+	record := func(r *http.Request) {
+		mu.Lock()
+		defer mu.Unlock()
+		requests = append(requests, seen{r.Header.Get("User-Agent"), r.Header.Get("X-Token"), r.Header.Get("Accept")})
+	}
+	other := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		record(r)
+		w.Header().Set("Content-Type", "image/png")
+		_, _ = w.Write(png)
+	}))
+	defer other.Close()
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		record(r)
+		if r.URL.Path == "/away" {
+			http.Redirect(w, r, other.URL+"/logo.png", http.StatusFound)
+			return
+		}
+		w.Header().Set("Content-Type", "image/png")
+		_, _ = w.Write(png)
+	}))
+	defer server.Close()
+	header := map[string]string{"user-agent": "IconProbe/1.0", "X-Token": "secret", "Accept": "image/*"}
+
+	if icon, err := sdk.FetchIcon(context.Background(), sdk.IconRequest{URL: server.URL + "/fav.png", Header: header}, sdk.RequestOptions{}); err != nil || icon == nil {
+		t.Fatalf("同源图标: %v %+v", err, icon)
+	}
+	if icon, err := sdk.FetchIcon(context.Background(), sdk.IconRequest{URL: server.URL + "/away", Header: header}, sdk.RequestOptions{}); err != nil || icon == nil {
+		t.Fatalf("跨源跳转: %v %+v", err, icon)
+	}
+	if icon, err := sdk.FetchIcon(context.Background(), sdk.IconRequest{URL: server.URL + "/fav.png"}, sdk.RequestOptions{}); err != nil || icon == nil {
+		t.Fatalf("默认请求头: %v %+v", err, icon)
+	}
+	mu.Lock()
+	defer mu.Unlock()
+	want := []seen{
+		{"IconProbe/1.0", "secret", "image/*"},
+		{"IconProbe/1.0", "secret", "image/*"},
+		{"IconProbe/1.0", "", "image/*"},
+	}
+	if len(requests) != 4 || !slices.Equal(requests[:3], want) {
+		t.Fatalf("请求头: %+v", requests)
+	}
+	if last := requests[3]; last.userAgent == "" || last.userAgent == "IconProbe/1.0" || last.token != "" {
+		t.Fatalf("没有自定义请求头时使用默认的 User-Agent: %+v", last)
 	}
 }
