@@ -94,6 +94,7 @@ func main() {
 | `ValidateRule(content []byte, opts ValidateOptions) []Diagnostic` | 不发请求校验一条规则，结论与 `NewEngine` 加载一致 |
 | `InspectRule(content []byte, opts ValidateOptions) RuleInspection` | 不创建 Engine，校验一条规则并返回与 `RuleCatalog` 相同的元数据 |
 | `EvaluateExpression(ctx, in ExpressionInput) (ExpressionResult, error)` | 不发请求，在给定的请求、响应与变量上求值一个 CEL 表达式，环境与扫描相同 |
+| `IconHash(data []byte) string` | 不发请求，计算已有图标字节的哈希，与 `response.icon_hash`、FOFA 的 `icon_hash`、Shodan 的 `http.favicon.hash` 相同 |
 | `SendRequest(ctx, req HTTPRequest, opts RequestOptions) (*HTTPResponse, error)` | 不需要 Engine 与规则，用扫描的同一套逻辑发送一次 HTTP / Raw 请求（GET 页面与扫描入口相同），提取标题、Server、证书、TLS 与图标哈希，结果与规则看到的相同 |
 | `(*Engine).PoolStats() PoolStats` | 规则池统计快照 |
 | `(*Engine).IsClosed() bool` | 引擎是否已 Close |
@@ -390,6 +391,18 @@ type Resource struct {
 ```
 
 TLS 版本、套件、ALPN 与 JA3S 取自扫描已有的那次握手，不增加连接；图标证据来自计算 `icon_hash` 的同一次请求，不二次请求。详见 [TLS 信息与指纹](../docs/TLS信息与指纹.md) 与 [附属资源](../docs/附属资源.md)。
+
+### IconHash
+
+```go
+func IconHash(data []byte) string
+```
+
+调用方已有图标的原始字节（上传的图标文件、自己下载的图标）时，用 `IconHash` 计算哈希，不发请求，不需要 Engine。结果是 32 位 MurmurHash3 的有符号十进制，算法与规则中的 `response.icon_hash`、CEL 的 `faviconHash`、`IconEvidence.MMH3`、FOFA 的 `icon_hash` 与 Shodan 的 `http.favicon.hash` 相同，即 `mmh3.hash(base64.encodebytes(data))`。不校验内容是不是图片；`data` 为空时返回 `"0"`，与 HTML 页面没有可用图标时的 `response.icon_hash` 相同。
+
+```go
+fmt.Println(sdk.IconHash(iconBytes)) // 如 "-287647055"
+```
 
 ### EvaluationReport
 
