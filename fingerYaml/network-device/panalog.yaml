@@ -20,7 +20,7 @@ rules:
   r0:
     request: { method: GET, path: / }
     expression: >-
-      response.body.ibcontains(b"codeno")
+      response.body.ibcontains(b"id=\"codeno\"")
       && response.body.ibcontains(b"日志系统")
   r1:
     request: { method: GET, path: / }

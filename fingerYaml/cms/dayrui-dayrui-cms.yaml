@@ -3,7 +3,7 @@ info:
   name: dayrui-cms
   author: Moyu_Friday
   verified: false
-  description: 检测到Dayrui CMS（迅睿CMS）站点的特征
+  description: 检测到 Dayrui 内核（迅睿CMS / FineCMS / POSCMS，同一厂商同一内核）站点的特征
   created: 2025/04/24
   product:
     id: dayrui.dayrui-cms
@@ -17,10 +17,17 @@ info:
       - dayrui-cms
       - 迅睿CMS
       - xunruicms
+      - FineCMS
+      - POSCMS
 rules:
   r0:
     request:
       method: GET
       path: /
     expression: response.body.ibcontains(b"keyword=dayrui")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"dayrui/statics")
+expression: r0() || r1()

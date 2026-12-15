@@ -1,9 +1,9 @@
 id: join-cheer-netrep-financial
 info:
-  name: join-cheer-general-financial-system
+  name: 久其网络报表系统
   author: Moyu_Friday
   verified: false
-  description: 检测到join-cheer-general-financial-system系统或组件的特征
+  description: 检测到久其网络报表系统（NetRep）的特征
   created: 2025/04/24
   product:
     id: join-cheer.netrep

@@ -10,7 +10,7 @@ info:
     name: 开普云 UCAP 站内搜索
     vendor: 开普云
     category: application
-    identity: product
+    identity: signal
     assurance: inferred
     aliases:
       - UCAP

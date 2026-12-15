@@ -398,7 +398,7 @@ web-cmstop,fingerYaml/jiajiu/cmstop.yaml,cmstop,fingerYaml/cms/cmstop.yaml,cmsto
 web-cmstuan,fingerYaml/jiajiu/cmstuan.yaml,cmstuan,fingerYaml/hosting-panel/cmstuan.yaml,cmstuan.cmstuan,renamed
 web-cndatacom-smsp,fingerYaml/jiajiu/cndatacom-smsp.yaml,cndatacom-smsp,fingerYaml/application/cndatacom-smsp.yaml,cndatacom.smsp,renamed
 web-cnoa-oa,fingerYaml/jiajiu/cnoa-oa.yaml,cnoa-oa,fingerYaml/application/cnoa-oa.yaml,cnoa.oa,renamed
-web-cnpower-oa,fingerYaml/jiajiu/cnpower-oa.yaml,huatian-oa-oaapp-path,fingerYaml/application/huatian-oa-oaapp-path.yaml,huatian.oa,renamed
+web-cnpower-oa,fingerYaml/jiajiu/cnpower-oa.yaml,huatian-oa,fingerYaml/application/huatian-oa.yaml,huatian.oa,merged
 web-cnrdm-product,fingerYaml/jiajiu/cnrdm-product.yaml,qingtongqi-rdm,fingerYaml/application/qingtongqi-rdm.yaml,qingtongqi.rdm,renamed
 web-CNS网络核心系统,fingerYaml/jiajiu/cns-wang-luo-he-xin-xi-tong.yaml,cns-network-core-platform,fingerYaml/application/cns-network-core-platform.yaml,cns.network-core-platform,renamed
 web-cnvp-jcms,fingerYaml/jiajiu/cnvp-jcms.yaml,cnvp-jcms,fingerYaml/cms/cnvp-jcms.yaml,cnvp.jcms,renamed

@@ -5427,6 +5427,7 @@
     {
       "id": "cnvp.jcms",
       "name": "JCMS",
+      "vendor": "捷点科技",
       "category": "cms",
       "identity": "product",
       "assurance": "inferred",
@@ -6171,7 +6172,9 @@
       "aliases": [
         "dayrui-cms",
         "迅睿CMS",
-        "xunruicms"
+        "xunruicms",
+        "FineCMS",
+        "POSCMS"
       ],
       "rule_ids": [
         "dayrui-dayrui-cms"
@@ -11892,8 +11895,7 @@
         "华天动力协同oa办公系统"
       ],
       "rule_ids": [
-        "huatian-oa",
-        "huatian-oa-oaapp-path"
+        "huatian-oa"
       ]
     },
     {
@@ -14376,7 +14378,7 @@
       "name": "开普云 UCAP 站内搜索",
       "vendor": "开普云",
       "category": "application",
-      "identity": "product",
+      "identity": "signal",
       "assurance": "inferred",
       "aliases": [
         "UCAP",

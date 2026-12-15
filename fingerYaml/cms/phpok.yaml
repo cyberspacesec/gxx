@@ -23,5 +23,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.icon_hash == "474815207" || response.icon_hash == "aea2803f24d6f4156bde7681f17c3253"
+    expression: response.icon_hash == "474815207"
 expression: r0() || r1()

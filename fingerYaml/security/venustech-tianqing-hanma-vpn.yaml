@@ -21,14 +21,9 @@ rules:
   r1:
     request: { method: GET, path: / }
     expression: >-
-      response.body.ibcontains(b"index.php?R=login")
-      && response.body.ibcontains(b"Public/default/")
-  r2:
-    request: { method: GET, path: / }
-    expression: >-
       response.body.ibcontains(b"leadsec")
       && (response.body.ibcontains(b"auth_home") || response.body.ibcontains(b"/vpn/"))
-  r3:
+  r2:
     request: { method: GET, path: /vpn/user/common/auth_home.html }
     expression: response.body.ibcontains(b"leadsec")
-expression: r0() || r1() || r2() || r3()
+expression: r0() || r1() || r2()

@@ -8,6 +8,7 @@ info:
   product:
     id: cnvp.jcms
     name: JCMS
+    vendor: 捷点科技
     category: cms
     identity: product
     assurance: inferred

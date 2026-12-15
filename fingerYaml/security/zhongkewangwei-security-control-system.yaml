@@ -24,5 +24,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"con_r_b_r") && response.body.ibcontains(b"btn_bg")
+    expression: response.body.ibcontains(b"<div class=\"con_r_b_r\"> <input class=\"btn_bg")
 expression: r0() || r1()
