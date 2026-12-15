@@ -6,6 +6,7 @@ import (
 	"crypto/elliptic"
 	"crypto/rand"
 	"crypto/sha1"
+	"crypto/sha256"
 	"crypto/tls"
 	"crypto/x509"
 	"crypto/x509/pkix"
@@ -68,8 +69,8 @@ func tlsFixture(t *testing.T) (*httptest.Server, *x509.Certificate) {
 	return server, cert
 }
 
-// TestCertificateExtraction 锁定 HTTPS 目标的证书提取：Scan、GetBaseInfo 与
-// 内部结构输出的字段一致，SAN 中的 URI 与签发者地址不丢失。
+// TestCertificateExtraction 锁定 HTTPS 目标的证书提取：Scan、GetBaseInfo、SendRequest 与
+// 内部结构输出的字段一致，SAN 中的 URI 与签发者地址不丢失，证书指纹是 DER 编码的 SHA256。
 func TestCertificateExtraction(t *testing.T) {
 	server, want := tlsFixture(t)
 	e := engine(t, "id: tlsprobe\ninfo:\n  name: tlsprobe\nrules:\n  r0:\n    request:\n      path: /\n    expression: response.status == 200\nexpression: r0()\n")
@@ -81,6 +82,7 @@ func TestCertificateExtraction(t *testing.T) {
 		}
 		c := certs[0]
 		spki := sha1.Sum(want.RawSubjectPublicKeyInfo)
+		der := sha256.Sum256(want.Raw)
 		checks := []struct {
 			name      string
 			got, want any
@@ -98,6 +100,7 @@ func TestCertificateExtraction(t *testing.T) {
 			{"public key alg", c.PublicKeyAlgorithm, "ECDSA"},
 			{"signature alg", c.SignatureAlgorithm, "ECDSA-SHA256"},
 			{"spki sha1", c.PublicKey, strings.ToUpper(hex.EncodeToString(spki[:]))},
+			{"der sha256", c.SHA256, hex.EncodeToString(der[:])},
 			{"not before", c.NotBefore, want.NotBefore.UTC().Format("2006-01-02 15:04:05")},
 			{"not after", c.NotAfter, want.NotAfter.UTC().Format("2006-01-02 15:04:05")},
 			{"dns", c.DNSNames, []string{"gxx.test", "www.gxx.test"}},
@@ -128,6 +131,13 @@ func TestCertificateExtraction(t *testing.T) {
 			t.Fatal(err)
 		}
 		check(t, info.Certs)
+	})
+	t.Run("send request", func(t *testing.T) {
+		page, err := sdk.SendRequest(context.Background(), sdk.HTTPRequest{URL: server.URL}, sdk.RequestOptions{InsecureSkipVerify: true, Timeout: 5 * time.Second})
+		if err != nil {
+			t.Fatal(err)
+		}
+		check(t, page.Certs)
 	})
 	t.Run("plain http has no certs", func(t *testing.T) {
 		plain := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { fmt.Fprint(w, "ok") }))

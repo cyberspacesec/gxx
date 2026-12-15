@@ -12,7 +12,7 @@ type TLSInfo struct {
 }
 ```
 
-`TargetResult.TLS` 与 `BaseInfo.TLS` 描述跳转链最后一页的连接，与 `Certs` 来自同一次握手；明文目标为 `nil`。
+`TargetResult.TLS` 与 `BaseInfo.TLS` 描述跳转链最后一页的连接，与 `Certs` 来自同一次握手；明文目标为 `nil`。`Certs` 中每张证书的 `SHA256` 是 DER 编码的 SHA256（小写十六进制），即证书指纹；`PublicKey` 是公钥的 SHA1，同一密钥续签的证书相同，不能区分证书。
 
 ## 版本、套件、ALPN 与 JA3S
 

@@ -358,6 +358,26 @@ type BaseInfo struct {
 }
 ```
 
+### CertInfo
+
+```go
+type CertInfo struct {
+    Subject, Issuer     CertName // CN、O、OU、C、ST、L 等
+    NotBefore, NotAfter string   // UTC，格式 "2006-01-02 15:04:05"
+    Valid               bool     // 扫描时是否在有效期内
+    SerialNumber        string
+    PublicKeyAlgorithm  string
+    PublicKey           string   // SubjectPublicKeyInfo 的 SHA1（大写十六进制），同一密钥续签的证书相同
+    SHA256              string   // 证书 DER 编码的 SHA256（小写十六进制），即证书指纹
+    SignatureAlgorithm  string
+    Version             int
+    DNSNames, IPAddresses, EmailAddresses, URIs          []string // SAN
+    OCSPServer, CRLDistributionPoints, IssuingCertificateURL []string
+}
+```
+
+`Certs` 按服务端在握手中发送的顺序列出证书链，第一张是站点证书。`TargetResult`、`BaseInfo` 与 `SendRequest` 的 `HTTPResponse` 使用同一种提取方式。
+
 ### TLSInfo / IconEvidence / Resource
 
 ```go

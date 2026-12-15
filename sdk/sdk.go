@@ -56,7 +56,9 @@ type CertName struct {
 	SerialNumber       string   `json:"serial_number_dn,omitempty"`
 }
 
-// CertInfo 证书信息。
+// CertInfo 证书信息。NotBefore 与 NotAfter 是 UTC 时间，格式为 "2006-01-02 15:04:05"；
+// PublicKey 是 SubjectPublicKeyInfo 的 SHA1（大写十六进制），同一密钥续签的证书相同；
+// SHA256 是证书 DER 编码的 SHA256（小写十六进制），即证书指纹，每张证书不同。
 type CertInfo struct {
 	Subject               CertName `json:"subject"`
 	Issuer                CertName `json:"issuer"`
@@ -66,6 +68,7 @@ type CertInfo struct {
 	SerialNumber          string   `json:"serial_number"`
 	PublicKeyAlgorithm    string   `json:"public_key_algorithm"`
 	PublicKey             string   `json:"public_key,omitempty"`
+	SHA256                string   `json:"sha256"`
 	SignatureAlgorithm    string   `json:"signature_algorithm"`
 	Version               int      `json:"version"`
 	DNSNames              []string `json:"dns_names,omitempty"`

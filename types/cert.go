@@ -17,12 +17,13 @@ type CertName struct {
 type CertInfo struct {
 	Subject               CertName `json:"subject"`                           // 证书主体
 	Issuer                CertName `json:"issuer"`                            // 颁发者
-	NotBefore             string   `json:"not_before"`                        // 生效时间（UTC）
-	NotAfter              string   `json:"not_after"`                         // 到期时间（UTC）
+	NotBefore             string   `json:"not_before"`                        // 生效时间（UTC，格式 2006-01-02 15:04:05）
+	NotAfter              string   `json:"not_after"`                         // 到期时间（UTC，格式 2006-01-02 15:04:05）
 	Valid                 bool     `json:"valid"`                             // 当前是否有效（UTC）
 	SerialNumber          string   `json:"serial_number"`                     // 证书序列号
 	PublicKeyAlgorithm    string   `json:"public_key_algorithm"`              // 公钥算法
 	PublicKey             string   `json:"public_key"`                        // 公钥指纹（SubjectPublicKeyInfo 的 SHA1 十六进制）
+	SHA256                string   `json:"sha256"`                            // 证书指纹（DER 编码的 SHA256 小写十六进制）
 	SignatureAlgorithm    string   `json:"signature_algorithm"`               // 签名算法
 	Version               int      `json:"version"`                           // 证书版本
 	OCSPServer            []string `json:"ocsp_server,omitempty"`             // OCSP 服务地址
