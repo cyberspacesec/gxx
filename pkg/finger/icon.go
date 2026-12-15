@@ -180,8 +180,9 @@ func (g *GetIconHash) hashHTTPURL(parentCtx context.Context, iconURL string) int
 	return 0
 }
 
-// encodeIconBase64 每 57 个输入字节产生一行 76 字节的编码。
-// 满行末尾保留换行；调用方另写最终换行，保持项目哈希约定的双换行边界。
+// encodeIconBase64 每 57 个输入字节产生一行 76 字节的编码，满行末尾写换行。
+// 调用方在编码不以换行结束时补最后一个换行，结果与 Python 的 base64.encodebytes 相同，
+// 即 FOFA、Shodan 计算图标哈希时使用的编码。
 func encodeIconBase64(dst, raw []byte) int {
 	n := 0
 	for len(raw) >= 57 {

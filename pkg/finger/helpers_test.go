@@ -28,23 +28,16 @@ func extractIconURLs[S metadataSource](pageURL string, body S) []string {
 
 func ExtractICPRecord(body string) string { return ExtractICPRecordFromBody([]byte(body)) }
 
-// StandBase64 是图标哈希约定的参考实现：每 76 个字符换行，结尾再加一个换行。
+// StandBase64 是图标哈希编码的参考实现，照搬 Python base64.encodebytes 的做法：每 57 个
+// 字节一块，每块编码后加一个换行（FOFA、Shodan 用 mmh3.hash(base64.encodebytes(data))）。
 func StandBase64(raw []byte) []byte {
-	if len(raw) == 0 {
-		return []byte{}
-	}
-	encoded := base64.StdEncoding.EncodeToString(raw)
 	var out bytes.Buffer
-	for len(encoded) > 76 {
-		out.WriteString(encoded[:76])
+	for len(raw) > 0 {
+		chunk := raw[:min(len(raw), 57)]
+		out.WriteString(base64.StdEncoding.EncodeToString(chunk))
 		out.WriteByte('\n')
-		encoded = encoded[76:]
+		raw = raw[len(chunk):]
 	}
-	out.WriteString(encoded)
-	if len(encoded) == 76 {
-		out.WriteByte('\n')
-	}
-	out.WriteByte('\n')
 	return out.Bytes()
 }
 

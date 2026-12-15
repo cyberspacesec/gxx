@@ -171,18 +171,23 @@ func Mmh3Hash32(raw []byte) int32 {
 	return int32(h32.Sum32())
 }
 
-// Base64Encode base64 encode
+// Base64Encode 返回计算图标哈希用的 base64 文本：每 76 个字符一行，每一行（含最后一行）以
+// 一个换行结束，与 Python 的 base64.encodebytes 相同，即 FOFA、Shodan 的图标哈希口径
+// （mmh3.hash(base64.encodebytes(data))）。空输入返回空。
 func Base64Encode(braw []byte) []byte {
 	bckd := base64.StdEncoding.EncodeToString(braw)
 	var buffer bytes.Buffer
+	buffer.Grow(len(bckd) + len(bckd)/76 + 1)
 	for i := 0; i < len(bckd); i++ {
-		ch := bckd[i]
-		buffer.WriteByte(ch)
+		buffer.WriteByte(bckd[i])
 		if (i+1)%76 == 0 {
 			buffer.WriteByte('\n')
 		}
 	}
-	buffer.WriteByte('\n')
+	// 最后一行恰好 76 个字符时上面已经写过换行。
+	if len(bckd)%76 != 0 {
+		buffer.WriteByte('\n')
+	}
 	return buffer.Bytes()
 }
 

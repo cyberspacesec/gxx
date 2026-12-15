@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/base64"
 	"fmt"
+	"io"
 	"math/rand/v2"
 	"net/http"
 	"net/http/httptest"
@@ -17,11 +18,9 @@ import (
 	"github.com/cyberspacesec/gxx/utils/common"
 )
 
-// 参考历史编码定义，独立验证补齐、行宽以及最终换行。
+// legacyIconBase64 以另一种写法给出同一编码：整段编码后每 76 个字符换行，最后一行
+// 不足 76 个字符时再补一个换行，独立验证补齐、行宽以及最终换行。
 func legacyIconBase64(raw []byte) []byte {
-	if len(raw) == 0 {
-		return []byte{}
-	}
 	encoded := base64.StdEncoding.EncodeToString(raw)
 	var out bytes.Buffer
 	for i := range encoded {
@@ -30,8 +29,47 @@ func legacyIconBase64(raw []byte) []byte {
 			out.WriteByte('\n')
 		}
 	}
-	out.WriteByte('\n')
+	if len(encoded)%76 != 0 {
+		out.WriteByte('\n')
+	}
 	return out.Bytes()
+}
+
+// pythonIconHashes 由 Python 计算：data[i] = byte(i*31+7)，mmh3.hash(base64.encodebytes(data))。
+// 覆盖字节数除以 57 余 0、55、56 的情况：最后一行恰好 76 个字符，只以一个换行结束。
+var pythonIconHashes = []struct {
+	size int
+	hash int32
+}{
+	{1, 1615126829}, {2, 786329593}, {3, -1182640635},
+	{54, 11228822}, {55, -445779949}, {56, 1459111812}, {57, 562879395}, {58, 93851409}, {59, -2146234155},
+	{111, -959211624}, {112, 1847644934}, {113, 980767208}, {114, -1965086512}, {115, -1285375202},
+	{1823, -653521719}, {1824, -636969445}, {1825, -612724504},
+	{1879, -1364351183}, {1880, 340723247}, {1881, 57270502},
+	{3648, -905503566}, {4286, 984898072},
+}
+
+// 图标哈希与 FOFA、Shodan 相同：流式实现（扫描、请求测试）、data URL 与 CEL 的 faviconHash
+// 都得到 Python 计算的值。
+func TestIconHashMatchesFOFA(t *testing.T) {
+	for _, tc := range pythonIconHashes {
+		data := make([]byte, tc.size)
+		for i := range data {
+			data[i] = byte(i*31 + 7)
+		}
+		for _, step := range []int{1, 7, 57, 1824, 4096} {
+			got, err := hashIconReader(&iconFragmentReader{data, step, io.EOF}, nil)
+			if err != nil || got != tc.hash {
+				t.Fatalf("流式哈希与 FOFA 不同: size=%d step=%d got=%d want=%d err=%v", tc.size, step, got, tc.hash, err)
+			}
+		}
+		if got := common.Mmh3Hash32(common.Base64Encode(data)); got != tc.hash {
+			t.Fatalf("faviconHash 与 FOFA 不同: size=%d got=%d want=%d", tc.size, got, tc.hash)
+		}
+		if got := (&GetIconHash{}).hashDataURL("data:image/png;base64," + base64.StdEncoding.EncodeToString(data)); got != tc.hash {
+			t.Fatalf("data URL 哈希与 FOFA 不同: size=%d got=%d want=%d", tc.size, got, tc.hash)
+		}
+	}
 }
 
 func TestIconEncodingAndHashParity(t *testing.T) {

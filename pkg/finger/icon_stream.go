@@ -17,6 +17,8 @@ func hashIconReader(reader io.Reader, probe *iconContentProbe) (int32, error) {
 	var raw [57 * 32]byte
 	var encoded [77*32 + 1]byte
 	total := int64(0)
+	// lineEnded 表示已编码的内容以换行结束（最后一行恰好 76 个字符）。
+	lineEnded := false
 	for {
 		read, emptyReads := 0, 0
 		var err error
@@ -44,12 +46,20 @@ func hashIconReader(reader io.Reader, probe *iconContentProbe) (int32, error) {
 			}
 		}
 		n := encodeIconBase64(encoded[:], raw[:read])
+		if n > 0 {
+			lineEnded = encoded[n-1] == '\n'
+		}
 		if err == io.EOF {
 			if total == 0 {
 				return 0, nil
 			}
-			encoded[n] = '\n'
-			_, _ = h.Write(encoded[:n+1])
+			// 与 Python 的 base64.encodebytes 相同，每一行（含最后一行）以一个换行结束：
+			// 最后一行恰好 76 个字符时已经写过换行，不再补。
+			if !lineEnded {
+				encoded[n] = '\n'
+				n++
+			}
+			_, _ = h.Write(encoded[:n])
 			return int32(h.Sum32()), nil
 		}
 		_, _ = h.Write(encoded[:n])

@@ -262,6 +262,40 @@ func TestEntryIconOnlyForLastPage(t *testing.T) {
 	}
 }
 
+// 图标哈希与 FOFA 相同：1,880 字节的图标（除以 57 余 56，Base64 最后一行恰好 76 个字符）
+// 按 FOFA 的 icon_hash 写的规则能命中，请求测试显示同一个值。期望值由 Python 对同样的字节计算：
+// data[i] = byte(i*31+7)、前 8 字节换成 PNG 签名，mmh3.hash(base64.encodebytes(data))。
+func TestIconHashMatchesFOFAEndToEnd(t *testing.T) {
+	icon := make([]byte, 1880)
+	for i := range icon {
+		icon[i] = byte(i*31 + 7)
+	}
+	copy(icon, "\x89PNG\r\n\x1a\n")
+	site := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/i.png" {
+			w.Header().Set("Content-Type", "image/png")
+			_, _ = w.Write(icon)
+			return
+		}
+		w.Header().Set("Content-Type", "text/html")
+		_, _ = w.Write([]byte(`<html><head><link rel="icon" href="/i.png"></head><body>fofa</body></html>`))
+	}))
+	defer site.Close()
+	const want = "-287647055"
+	out, err := sdk.SendRequest(context.Background(), sdk.HTTPRequest{URL: site.URL, FollowRedirects: true}, sdk.RequestOptions{Timeout: 3 * time.Second})
+	if err != nil || out.IconHash != want {
+		t.Fatalf("请求测试的图标哈希应与 FOFA 相同: %v %q", err, out.IconHash)
+	}
+	e := newRuleEngine(t, map[string]string{"fofa-icon": "id: fofa-icon\ninfo:\n  name: fofa-icon\n  author: test\nrules:\n  r0:\n    request:\n      method: GET\n      path: /\n    expression: response.icon_hash == \"" + want + "\"\nexpression: r0()\n"})
+	result, err := e.Scan(context.Background(), site.URL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := resultIDs(result); !slices.Equal(got, []string{"fofa-icon"}) {
+		t.Fatalf("按 FOFA 图标哈希写的规则应命中: %v", got)
+	}
+}
+
 // Raw 模式与 raw 规则相同：报文发往 URL 的主机，自定义请求头覆盖同名的头。
 func TestSendRequestRawMode(t *testing.T) {
 	server := requestServer(t, false)
