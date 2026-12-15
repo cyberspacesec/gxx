@@ -82,6 +82,9 @@ func (r *Runner) scanTarget(ctx context.Context, target string, opts ScanOptions
 	if opts.Observer != nil {
 		state.recorder = network.NewRecorder(opts.Observer, opts.ExchangeLimits)
 		ctx = network.WithRecorder(ctx, state.recorder)
+		if debug != nil {
+			debug.recorder = state.recorder
+		}
 	}
 	// 引擎级与扫描级策略合并后放入 ctx，TCP、UDP 与 Raw 请求同样读取它。
 	ctx = r.httpClient.WithPolicy(ctx, opts.Policy)

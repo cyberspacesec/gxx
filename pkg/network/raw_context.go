@@ -65,7 +65,7 @@ func (c *HTTPClient) SendRawRequest(ctx context.Context, rawText, baseURL string
 			return nil, fmt.Errorf("无效的 Raw HTTP 重定向: %s", u)
 		}
 		rec := RecorderFrom(ctx)
-		if rec != nil && rec.Full() {
+		if rec != nil && rec.Skip(ctx) {
 			rec = nil
 		}
 		start := time.Now()

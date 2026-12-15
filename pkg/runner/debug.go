@@ -11,15 +11,17 @@ import (
 
 // SubRuleDebug 是单条子规则在一次评估中的中间结果。Result 为 nil 表示没有得到
 // 布尔结论（请求失败、表达式出错或扫描取消）。Exchanges 是该子规则使用的交换记录，
-// 复用本次扫描已有响应时为 Cached 记录。
+// 复用本次扫描已有响应时为 Cached 记录；ExchangesTruncated 表示本次调试中这条子规则有交换
+// 因达到 ExchangeLimits.MaxExchanges 没有记录，Exchanges 不完整。
 type SubRuleDebug struct {
-	Key        string
-	Expression string
-	Result     *bool
-	Exchanges  []network.Exchange
-	Evidence   []cel.Evidence
-	Outputs    map[string]string
-	Failure    *EvaluationFailure
+	Key                string
+	Expression         string
+	Result             *bool
+	Exchanges          []network.Exchange
+	ExchangesTruncated bool
+	Evidence           []cel.Evidence
+	Outputs            map[string]string
+	Failure            *EvaluationFailure
 }
 
 // RuleDebug 是单条规则按扫描方式执行一次的完整中间结果。Match 为 nil 表示未命中。
@@ -54,6 +56,8 @@ type debugCollector struct {
 	mu        sync.Mutex
 	exchanges []network.Exchange
 	chosen    *ruleDebug
+	// recorder 是本次调试的记录器，用来查询哪些子规则的交换因达到上限没有记录。
+	recorder *network.Recorder
 }
 
 func (c *debugCollector) observe(ex network.Exchange) {
@@ -84,6 +88,11 @@ func (c *debugCollector) result() []SubRuleDebug {
 			if subRules[i].Key == ex.SubRule {
 				subRules[i].Exchanges = append(subRules[i].Exchanges, ex)
 			}
+		}
+	}
+	if c.recorder != nil {
+		for i := range subRules {
+			subRules[i].ExchangesTruncated = c.recorder.Dropped(c.ruleID, subRules[i].Key)
 		}
 	}
 	return subRules
