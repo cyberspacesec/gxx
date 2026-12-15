@@ -1,7 +1,6 @@
 package finger
 
 import (
-	"bytes"
 	"context"
 	"encoding/base64"
 	"strconv"
@@ -31,14 +30,14 @@ func ExtractICPRecord(body string) string { return ExtractICPRecordFromBody([]by
 // StandBase64 是图标哈希编码的参考实现，照搬 Python base64.encodebytes 的做法：每 57 个
 // 字节一块，每块编码后加一个换行（FOFA、Shodan 用 mmh3.hash(base64.encodebytes(data))）。
 func StandBase64(raw []byte) []byte {
-	var out bytes.Buffer
+	out := make([]byte, 0, base64.StdEncoding.EncodedLen(len(raw))+(len(raw)+56)/57)
 	for len(raw) > 0 {
 		chunk := raw[:min(len(raw), 57)]
-		out.WriteString(base64.StdEncoding.EncodeToString(chunk))
-		out.WriteByte('\n')
+		out = base64.StdEncoding.AppendEncode(out, chunk)
+		out = append(out, '\n')
 		raw = raw[len(chunk):]
 	}
-	return out.Bytes()
+	return out
 }
 
 // hashIconBytes 用参考实现计算整段图片的哈希，与流式实现对照。
