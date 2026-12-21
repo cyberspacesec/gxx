@@ -1,0 +1,31 @@
+id: dionaea-smb
+info:
+  name: Dionaea SMB
+  author: kkx600
+  verified: false
+  description: 检测到 Dionaea 蜜罐的 SMB 服务：对请求扩展安全的 SMB1 协商请求，应答中的 ServerGUID 是源码中的固定值；探测报文的 MID 取 0x0a0d，使 HTTP 服务立即返回 400；扫描目标须为 SMB 服务端口
+  created: 2026/12/21
+  product:
+    id: dionaea.dionaea
+    name: Dionaea
+    category: security
+    identity: product
+    assurance: verified
+    tags:
+      - honeypot
+    references:
+      - https://github.com/DinoTools/dionaea
+  services:
+    - protocol: smb
+      transport: tcp
+      ports: [445]
+rules:
+  r0:
+    request:
+      type: tcp
+      data: 0000002fff534d4272000000001801c80000000000000000000000000000000000000d0a000c00024e54204c4d20302e313200
+      data-type: hex
+      read-size: 1024
+      read-timeout: 3
+    expression: response.raw.bcontains(b"\xffSMBr") && response.raw.bcontains(b"\x0b\xff\x65\x38\x54\x7e\x6c\x42\xa4\x3e\x12\xd2\x11\x97\x16\x44")
+expression: r0()
