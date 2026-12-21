@@ -8,15 +8,30 @@ info:
   product:
     id: ce.cloud-mail
     name: CE云邮
+    vendor: 中企动力
     category: application
     identity: product
     assurance: inferred
     tags:
       - mail
+    aliases:
+      - 中企动力企业邮箱
+      - Growforce 邮件系统
+      - growforce-email
 rules:
   r0:
     request:
       method: GET
       path: /
     expression: response.body.ibcontains(b"href=\"/page/help/mailconfig/config/index.html") && response.body.ibcontains(b"href=\"http://webmail.zmail300.cn")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"href=\"http://webmail.zmail300.cn")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"href=\"/page/help/mailconfig/config/index.html")
+expression: r0() || r1() || r2()

@@ -11,6 +11,10 @@ info:
     category: application
     identity: product
     assurance: inferred
+    tags:
+      - login
+    aliases:
+      - FEMR Smart Outpatient Management System
 rules:
   r0:
     request:
@@ -22,4 +26,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"/res/images/login-bg-1.png")
-expression: r0() || r1()
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.bcontains(b"/res/vendor/bootstrap-3.3.5/css/bootstrap.min.css") || response.body.bcontains(b"res/images/login-bg-1.png")
+expression: r0() || r1() || r2()

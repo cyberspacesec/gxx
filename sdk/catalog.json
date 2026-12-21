@@ -4307,11 +4307,17 @@
     {
       "id": "ce.cloud-mail",
       "name": "CE云邮",
+      "vendor": "中企动力",
       "category": "application",
       "identity": "product",
       "assurance": "inferred",
       "tags": [
         "mail"
+      ],
+      "aliases": [
+        "中企动力企业邮箱",
+        "Growforce 邮件系统",
+        "growforce-email"
       ],
       "rule_ids": [
         "ce-cloud-mail"
@@ -7148,7 +7154,8 @@
         "oa"
       ],
       "aliases": [
-        "drrui-cloud-office-system"
+        "drrui-cloud-office-system",
+        "睿博士云办公系统"
       ],
       "rule_ids": [
         "drrui-cloud-office"
@@ -8712,21 +8719,14 @@
       "category": "application",
       "identity": "product",
       "assurance": "inferred",
-      "rule_ids": [
-        "femr"
-      ]
-    },
-    {
-      "id": "femr.smart-outpatient",
-      "name": "FEMR Smart Outpatient Management System",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
       "tags": [
         "login"
       ],
+      "aliases": [
+        "FEMR Smart Outpatient Management System"
+      ],
       "rule_ids": [
-        "femr-smart-outpatient"
+        "femr"
       ]
     },
     {
@@ -10560,22 +10560,6 @@
       ]
     },
     {
-      "id": "growforce.email",
-      "name": "Growforce 邮件系统",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
-      "tags": [
-        "mail"
-      ],
-      "aliases": [
-        "growforce-email"
-      ],
-      "rule_ids": [
-        "growforce-email"
-      ]
-    },
-    {
       "id": "guahao.appointment-registration",
       "name": "预约挂号系统",
       "category": "application",
@@ -10691,7 +10675,9 @@
       "identity": "product",
       "assurance": "inferred",
       "aliases": [
-        "gzsa-intranet-security"
+        "gzsa-intranet-security",
+        "世安内网终端安全管理系统",
+        "世无忧"
       ],
       "rule_ids": [
         "gzsa-intranet-security"
@@ -23097,19 +23083,6 @@
       ]
     },
     {
-      "id": "riicy.cloud-office",
-      "name": "睿博士云办公系统",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
-      "tags": [
-        "oa"
-      ],
-      "rule_ids": [
-        "riicy-cloud-office"
-      ]
-    },
-    {
       "id": "rising.antivirus-wall",
       "name": "瑞星防毒墙",
       "vendor": "瑞星",
@@ -23185,28 +23158,15 @@
       "tags": [
         "oa"
       ],
+      "aliases": [
+        "iOA 爱办公",
+        "ioa"
+      ],
       "references": [
         "https://www.ioa.cn/"
       ],
       "rule_ids": [
         "rongneng-aibangong-oa"
-      ]
-    },
-    {
-      "id": "rongneng.ioa",
-      "name": "iOA 爱办公",
-      "vendor": "厦门容能科技有限公司",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
-      "tags": [
-        "oa"
-      ],
-      "aliases": [
-        "ioa"
-      ],
-      "rule_ids": [
-        "rongneng-ioa"
       ]
     },
     {
@@ -24606,19 +24566,6 @@
       ],
       "rule_ids": [
         "shiji-xms"
-      ]
-    },
-    {
-      "id": "shiwuyou.intranet-security",
-      "name": "世安内网终端安全管理系统",
-      "category": "security",
-      "identity": "product",
-      "assurance": "inferred",
-      "aliases": [
-        "世无忧"
-      ],
-      "rule_ids": [
-        "shiwuyou-intranet-security"
       ]
     },
     {
@@ -26133,20 +26080,6 @@
       ]
     },
     {
-      "id": "suremail.secure-mail",
-      "name": "安邮安全邮件系统",
-      "vendor": "北京国信安邮科技有限公司",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
-      "tags": [
-        "mail"
-      ],
-      "rule_ids": [
-        "suremail-secure-mail"
-      ]
-    },
-    {
       "id": "suremail.suremail",
       "name": "SureMail",
       "vendor": "北京国信安邮科技有限公司",
@@ -26155,6 +26088,9 @@
       "assurance": "inferred",
       "tags": [
         "mail"
+      ],
+      "aliases": [
+        "安邮安全邮件系统"
       ],
       "rule_ids": [
         "suremail"
