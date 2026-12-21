@@ -27,4 +27,14 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"nfr=\"true\"") && response.body.ibcontains(b"data-i18n=\"[html]username\">#username&nbsp;&nbsp;</td>")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"data-i18n=\"[html]username\">#username&nbsp;&nbsp;</td>")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"nfr=\"true\"")
+expression: r0() || r1() || r2()

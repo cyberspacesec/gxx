@@ -20,4 +20,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"神盾fs<sup>3</sup>文档安全共享系统v2.0</div>") && response.body.ibcontains(b"神盾fs3文档安全共享系统v2.0")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"神盾fs<sup>3</sup>文档安全共享系统v2.0</div>")
+expression: r0() || r1()

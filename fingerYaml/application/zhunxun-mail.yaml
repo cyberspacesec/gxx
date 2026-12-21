@@ -19,4 +19,14 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"/webmail//cssv2/tamail.css\"") && response.body.ibcontains(b"src=\"cgijson/getloginimg.php?img=logo")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"src=\"cgijson/getloginimg.php?img=logo")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/webmail//cssv2/tamail.css")
+expression: r0() || r1() || r2()

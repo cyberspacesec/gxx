@@ -21,4 +21,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"ccaq_kf@unisk.cn") && response.body.ibcontains(b"信息安全综合管理平台")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"ccaq_kf@unisk.cn")
+expression: r0() || r1()

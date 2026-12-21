@@ -23,4 +23,9 @@ rules:
       method: GET
       path: /
     expression: 'response.body.ibcontains(b"type=application/x-xtx-axhost") && response.body.ibcontains(b"id=mtokenplugin width=0 height=0 style=\"position: absolute;left: 0px; top: 0px\"") && response.icon_hash == "-616328301"'
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"application/x-xtx-axhost")
+expression: r0() || r1()

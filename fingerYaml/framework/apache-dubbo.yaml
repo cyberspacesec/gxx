@@ -31,4 +31,9 @@ rules:
       method: GET
       path: /
     expression: 'response.raw_header.ibcontains(b"www-authenticate: Basic realm=\"dubbo\"")'
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.raw_header.ibcontains(b"Basic realm=\"dubbo")
+expression: r0() || r1()

@@ -426,8 +426,7 @@
         "安博通深度安全网关"
       ],
       "rule_ids": [
-        "abt-security-gateway",
-        "abt-security-gateway-app-gateway"
+        "abt-security-gateway"
       ]
     },
     {
@@ -1152,8 +1151,7 @@
         "Alimail"
       ],
       "rule_ids": [
-        "alibaba-alimail",
-        "alibaba-alimail-login-form"
+        "alibaba-alimail"
       ]
     },
     {
@@ -1925,8 +1923,7 @@
       ],
       "description": "微服务 RPC 通信、服务发现与治理框架。",
       "rule_ids": [
-        "apache-dubbo",
-        "apache-dubbo-basic-realm"
+        "apache-dubbo"
       ]
     },
     {
@@ -3638,8 +3635,7 @@
         "BDS"
       ],
       "rule_ids": [
-        "biscom-delivery-server",
-        "biscom-delivery-server-page-assets"
+        "biscom-delivery-server"
       ]
     },
     {
@@ -3886,7 +3882,6 @@
       ],
       "rule_ids": [
         "bossmail",
-        "bossmail-v2",
         "bossmail-visualhost"
       ]
     },
@@ -4249,8 +4244,7 @@
         "mail"
       ],
       "rule_ids": [
-        "carizen-rainmail",
-        "carizen-rainmail-v2"
+        "carizen-rainmail"
       ]
     },
     {
@@ -5552,8 +5546,7 @@
         "科来-网络全流量安全分析系统"
       ],
       "rule_ids": [
-        "colasoft-tsa",
-        "colasoft-tsa-v2"
+        "colasoft-tsa"
       ]
     },
     {
@@ -8095,8 +8088,7 @@
         "mail"
       ],
       "rule_ids": [
-        "eqmail",
-        "eqmail-webmail-frame"
+        "eqmail"
       ]
     },
     {
@@ -9877,8 +9869,7 @@
         "oa"
       ],
       "rule_ids": [
-        "yidong-bangong-xitong",
-        "yidong-bangong-xitong-redirect"
+        "yidong-bangong-xitong"
       ]
     },
     {
@@ -10644,8 +10635,7 @@
         "gm-electronic-security-document-management-system"
       ],
       "rule_ids": [
-        "guomai-document-security-management",
-        "guomai-document-security-management-copyright"
+        "guomai-document-security-management"
       ]
     },
     {
@@ -14880,8 +14870,7 @@
         "科信软件-kxmail"
       ],
       "rule_ids": [
-        "kexin-kxmail",
-        "kexin-kxmail-powered-by"
+        "kexin-kxmail"
       ]
     },
     {
@@ -14976,8 +14965,7 @@
         "猎鹰安全-金山毒霸企业版"
       ],
       "rule_ids": [
-        "kingsoft-duba-enterprise",
-        "kingsoft-duba-enterprise-falcon"
+        "kingsoft-duba-enterprise"
       ]
     },
     {
@@ -15360,8 +15348,7 @@
         "landray-蓝凌eis智慧协同平台"
       ],
       "rule_ids": [
-        "landray-eis",
-        "landray-eis-script"
+        "landray-eis"
       ]
     },
     {
@@ -15675,8 +15662,7 @@
         "联软科技-it安全运维管理系统"
       ],
       "rule_ids": [
-        "leagsoft-it-security-om",
-        "leagsoft-it-security-om-login"
+        "leagsoft-it-security-om"
       ]
     },
     {
@@ -16547,8 +16533,7 @@
         "ecommerce"
       ],
       "rule_ids": [
-        "mallbuilder",
-        "mallbuilder-v2"
+        "mallbuilder"
       ]
     },
     {
@@ -18786,8 +18771,7 @@
         "ESPC"
       ],
       "rule_ids": [
-        "nsfocus-espc",
-        "nsfocus-espc-logo"
+        "nsfocus-espc"
       ]
     },
     {
@@ -19422,8 +19406,7 @@
       ],
       "description": "OpenPrinting 维护的打印服务系统。",
       "rule_ids": [
-        "openprinting-cups",
-        "openprinting-cups-server-header"
+        "openprinting-cups"
       ]
     },
     {
@@ -20485,8 +20468,7 @@
         "vpn"
       ],
       "rule_ids": [
-        "pcitc-ssl-vpn",
-        "pcitc-ssl-vpn-placeholder-script"
+        "pcitc-ssl-vpn"
       ]
     },
     {
@@ -20906,8 +20888,7 @@
         "mail"
       ],
       "rule_ids": [
-        "phplist",
-        "phplist-meta"
+        "phplist"
       ]
     },
     {
@@ -22059,8 +22040,7 @@
         "SecFox"
       ],
       "rule_ids": [
-        "qianxin-secfox-bastion",
-        "qianxin-secfox-bastion-xtx-plugin"
+        "qianxin-secfox-bastion"
       ]
     },
     {
@@ -22114,8 +22094,7 @@
         "奇安信天机"
       ],
       "rule_ids": [
-        "qianxin-tianji",
-        "qianxin-tianji-console"
+        "qianxin-tianji"
       ]
     },
     {
@@ -22144,7 +22123,6 @@
         "qianxin-tianqing",
         "qianxin-tianqing-legacy-360",
         "qianxin-tianqing-license-page",
-        "qianxin-tianqing-skylar-appid",
         "qianxin-tianqing-skylar-cookie"
       ]
     },
@@ -23878,8 +23856,7 @@
         "https://www.sangfor.com.cn/"
       ],
       "rule_ids": [
-        "sangfor-atrust",
-        "sangfor-atrust-v2"
+        "sangfor-atrust"
       ]
     },
     {
@@ -27519,7 +27496,6 @@
       "rule_ids": [
         "topsec-vpn",
         "topsec-vpn-next-gen",
-        "topsec-vpn-portal-cookie",
         "topsec-vpn-ssl"
       ]
     },
@@ -28236,8 +28212,7 @@
         "联通时科-信息安全综合管理平台"
       ],
       "rule_ids": [
-        "unisk-information-security-management-platform",
-        "unisk-information-security-management-platform-support-email"
+        "unisk-information-security-management-platform"
       ]
     },
     {
@@ -29195,8 +29170,7 @@
         "SQR反垃圾邮件系统"
       ],
       "rule_ids": [
-        "wangjisian-mail-security-gateway",
-        "wangjisian-mail-security-gateway-sqr-antispam"
+        "wangjisian-mail-security-gateway"
       ]
     },
     {
@@ -30238,8 +30212,7 @@
         "Xecure VPN Manager"
       ],
       "rule_ids": [
-        "xecure-xecure-vpn",
-        "xecure-xecure-vpn-stylesheet"
+        "xecure-xecure-vpn"
       ]
     },
     {
@@ -30648,8 +30621,7 @@
         "file-transfer"
       ],
       "rule_ids": [
-        "yadongsoft-fs3",
-        "yadongsoft-fs3-version-banner"
+        "yadongsoft-fs3"
       ]
     },
     {
@@ -31229,8 +31201,7 @@
         "mailgard-webmail"
       ],
       "rule_ids": [
-        "youyou-mailgard",
-        "youyou-mailgard-hechen-link"
+        "youyou-mailgard"
       ]
     },
     {
@@ -31746,8 +31717,7 @@
         "mail"
       ],
       "rule_ids": [
-        "zhunxun-mail",
-        "zhunxun-mail-tamail"
+        "zhunxun-mail"
       ]
     },
     {
