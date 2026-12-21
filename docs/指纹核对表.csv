@@ -795,7 +795,7 @@ web-help-desk-software,freehelpdesk-free-help-desk,freehelpdesk.free-help-desk,F
 web-hercules-logistics,hercules-logistics,hercules.logistics,Hercules Logistics,,application,product,inferred,low,,仅有 4pl07username cookie 脚本，产品与厂商均无法核实。
 web-hesk,hesk,hesk.hesk,HESK,,application,product,verified,high,,资源名与 powered by 链接指向 hesk.com 的 HESK 帮助台系统。
 web-hetongkj,hetongkj,hetongkj.hetongkj,Hetongkj,,application,product,inferred,low,条件过宽：仅有通用 favicon 路径，规则名 hetongkj 无法对应已知产品,仅有通用 favicon 路径，规则名 hetongkj 无法对应已知产品。
-web-hfish,hfish,hfish.hfish,HFish,,security,product,inferred,medium,,标题、图片与 GitHub 链接指向 HFish 蜜罐；现维护方是否为微步在线未核实，厂商留空。
+web-hfish,hfish,hfish.hfish,HFish,微步在线,security,product,verified,high,,2026-12 人工核对：HFish 官网说明 HFish 是微步在线旗下的社区型免费蜜罐，补充厂商与官网链接；标题、图片与 GitHub 链接指向 HFish 早期版本的管理页面。
 web-hfs,rejetto-hfs,rejetto.hfs,HFS (HTTP File Server),rejetto,web-server,product,verified,high,,标题 HFS / 为 rejetto HTTP File Server 的目录页。
 web-hibernating-rhinos-ravendb,ravendb,ravendb.ravendb,RavenDB,Hibernating Rhinos,database,product,inferred,high,,页面 alt=ravendb，对应 Hibernating Rhinos 的 RavenDB Studio。
 web-hiki,hiki,hiki.hiki,Hiki,,cms,product,inferred,high,,meta 与 hikiwiki.org 链接指向 Ruby 实现的 Hiki Wiki 引擎。
@@ -824,7 +824,7 @@ web-hivemail,hivemail,hivemail.hivemail,HiveMail,,application,product,inferred,m
 web-hjtcloud,hjtcloud,hjtcloud.hjtcloud,HJTCloud,,application,product,inferred,low,,仅有 /him/api 接口路径，hjtcloud 对应的厂商与产品无法确认。
 web-hnjycy,,,,,,,,,,2026-12 人工核对：删除。厂商站点已下线（HTTP 502），产品已停止服务，公网搜不到资产。
 web-hollysys-mes,hollysys-mes,hollysys.mes,和利时 MES,和利时,application,product,inferred,medium,条件过宽：特征 resource=title_sub 较通用，和利时 MES 归属来自规则名称,特征 resource=title_sub 较通用，和利时 MES 归属来自规则名称。
-web-honeypot,generic-honeypot,generic.honeypot,蜜罐特征,,security,signal,inferred,low,,仅匹配 blog comments 标题，推测为某种蜜罐页面的通用特征，无法对应具体产品。
+web-honeypot,glastopf,glastopf.glastopf,Glastopf,,security,product,verified,high,,2026-12 人工核对：Blog Comments 标题出自 Glastopf 的页面模板 modules/handlers/emulators/data/templates/base.html，改归 Glastopf，条件补上同一模板的留言提示与 comments 表单；原产品 generic.honeypot 不再使用。
 web-honeywell-intermec-easylan,honeywell-intermec-easylan,honeywell.intermec-easylan,Intermec EasyLAN,Honeywell,device,product,inferred,high,,页面含 intermec easylan，为 Intermec（已并入 Honeywell）打印服务器网页。
 web-红帆ioffice,hongfan-ioffice,hongfan.ioffice,iOffice.net,红帆,application,product,inferred,high,,标题 iOffice.net 为红帆医院协同办公系统。
 web-红海云OA,honghaiyun-redsea-platform,honghaiyun.redsea-platform,红海云 OA,红海云,application,product,inferred,medium,,页面含 RedseaPlatform，对应红海云平台；OA 与 eHR 共用平台，厂商段用拼音。
@@ -2350,3 +2350,9 @@ web-zzsmit-public-bicycle-management-system,zzsmit-public-bicycle-management,zzs
 web-zzzcms,zzzcms,zzzcms.zzzcms,ZZZcms,,cms,product,verified,high,,页面含 powered by ZZZcms 链接。
 ,panalog,panabit.panalog,Panalog 日志分析系统,派网软件,network-device,product,inferred,medium,,"2026-12 人工核对：由 panabit 拆分；正文含 id=""codeno"" 与“日志系统”，或 Panalog 与 Maintain。"
 ,hedgedoc,hedgedoc.hedgedoc,HedgeDoc,HedgeDoc,application,product,verified,high,,2026-12 新增：HedgeDoc 源码 lib/web/middleware/hedgeDocVersion.js 为响应加 HedgeDoc-Version 头（版本取自该头），1.x 首页页脚为 Powered by HedgeDoc 链接，2.x 页面描述为 HedgeDoc - Ideas grow better together；与 nuclei hedgedoc-detect 一致。
+,telekom-security-t-pot,telekom-security.t-pot,T-Pot,Telekom Security,security,product,verified,high,,2026-12 新增：T-Pot 仓库 docker/nginx/dist/html/index.html 的标题为 T-Pot，并有指向 telekom-security/tpotce 的 T-Pot @ Github 链接，与 nuclei tpot-honeypot-detect 一致；该页由 tpotweb.conf 在 64297 端口提供并要求 Basic 认证，未认证时不可见。
+,elasticpot,elasticpot.elasticpot,ElasticPot,,security,product,verified,high,,2026-12 新增：ElasticPot（T-Pot 采用的 bontchev 版本）core/protocol.py 的应答固定带 Server: Apache，根路径按 data/responses/banner.json 以排序后的键名缩进输出，build_hash 为 Elasticsearch 1.7.1 的值；真实 Elasticsearch 不返回 Server 头，tagline 在最后。
+,conpot,conpot.conpot,Conpot,,security,product,verified,high,,2026-12 新增：Conpot 默认模板 templates/default/http/htdocs/index.html 的标题为 Overview - 加系统描述，正文有 System uptime 与 timeticks (deciseconds)，http.toml 把 / 302 跳转到 /index.html；Release_0.6.0 与当前版本一致。
+,thinkst-opencanary,thinkst.opencanary,OpenCanary,Thinkst,security,product,verified,high,,2026-12 新增：OpenCanary modules/data/http/skin 下的 nasLogin（settings.json 的默认皮肤）与 basicLogin 登录页；nasLogin 仿冒 Synology 登录页，DemoSite 应用名与 client_time 隐藏字段 1421151203 为固定值，根路径跳转到 /index.html。
+,snare,snare.snare,SNARE,,security,product,verified,high,,2026-12 新增：SNARE snare/server.py 以 Tanner 返回的会话标识下发 sess_uuid Cookie，Tanner 的 sessions/session.py 生成 str(uuid4())，服务基于 aiohttp，未设置 --server-header 时 Server 为 aiohttp 默认值；Tanner 不可用时不下发该 Cookie，不能识别。
+,dionaea,dionaea.dionaea,Dionaea,,security,product,verified,high,,2026-12 新增：Dionaea modules/python/dionaea/http.py 的目录列表与 send_error 页面；conf/services/http.yaml 与 T-Pot 配置都设置 Server: nginx，默认响应头只有 Content-Type、Content-Length 与 Connection，没有 Date。T-Pot 的 www 根目录为空，根路径为目录列表；根目录不存在时为 404 页面。

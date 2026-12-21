@@ -5660,6 +5660,22 @@
       ]
     },
     {
+      "id": "conpot.conpot",
+      "name": "Conpot",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "honeypot"
+      ],
+      "references": [
+        "https://github.com/mushorg/conpot"
+      ],
+      "rule_ids": [
+        "conpot"
+      ]
+    },
+    {
       "id": "contec.solarview-compact",
       "name": "SolarView Compact",
       "vendor": "CONTEC",
@@ -6757,6 +6773,22 @@
       ]
     },
     {
+      "id": "dionaea.dionaea",
+      "name": "Dionaea",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "honeypot"
+      ],
+      "references": [
+        "https://github.com/DinoTools/dionaea"
+      ],
+      "rule_ids": [
+        "dionaea"
+      ]
+    },
+    {
       "id": "disqus.disqus",
       "name": "Disqus",
       "vendor": "Disqus",
@@ -7682,6 +7714,22 @@
       ],
       "rule_ids": [
         "elastichd"
+      ]
+    },
+    {
+      "id": "elasticpot.elasticpot",
+      "name": "ElasticPot",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "honeypot"
+      ],
+      "references": [
+        "https://gitlab.com/bontchev/elasticpot"
+      ],
+      "rule_ids": [
+        "elasticpot"
       ]
     },
     {
@@ -9458,22 +9506,6 @@
       ]
     },
     {
-      "id": "generic.honeypot",
-      "name": "蜜罐特征",
-      "category": "security",
-      "identity": "signal",
-      "assurance": "inferred",
-      "tags": [
-        "honeypot"
-      ],
-      "aliases": [
-        "honeypot"
-      ],
-      "rule_ids": [
-        "generic-honeypot"
-      ]
-    },
-    {
       "id": "generic.http-basic-auth",
       "name": "HTTP 基本认证",
       "category": "other",
@@ -10068,6 +10100,22 @@
       ],
       "rule_ids": [
         "gitstack"
+      ]
+    },
+    {
+      "id": "glastopf.glastopf",
+      "name": "Glastopf",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "honeypot"
+      ],
+      "references": [
+        "https://github.com/mushorg/glastopf"
+      ],
+      "rule_ids": [
+        "glastopf"
       ]
     },
     {
@@ -11253,13 +11301,15 @@
     {
       "id": "hfish.hfish",
       "name": "HFish",
+      "vendor": "微步在线",
       "category": "security",
       "identity": "product",
-      "assurance": "inferred",
+      "assurance": "verified",
       "tags": [
         "honeypot"
       ],
       "references": [
+        "https://hfish.net/",
         "https://github.com/hacklcx/HFish"
       ],
       "rule_ids": [
@@ -25010,6 +25060,22 @@
       ]
     },
     {
+      "id": "snare.snare",
+      "name": "SNARE",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "honeypot"
+      ],
+      "references": [
+        "https://github.com/mushorg/snare"
+      ],
+      "rule_ids": [
+        "snare"
+      ]
+    },
+    {
       "id": "snb.stock-trading-software",
       "name": "snb-stock-trading-software",
       "category": "application",
@@ -26435,6 +26501,23 @@
       ]
     },
     {
+      "id": "telekom-security.t-pot",
+      "name": "T-Pot",
+      "vendor": "Telekom Security",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "honeypot"
+      ],
+      "references": [
+        "https://github.com/telekom-security/tpotce"
+      ],
+      "rule_ids": [
+        "telekom-security-t-pot"
+      ]
+    },
+    {
       "id": "telenor.4g-router",
       "name": "Telenor 4G 路由器",
       "category": "network-device",
@@ -26778,6 +26861,23 @@
       ],
       "rule_ids": [
         "thinksns"
+      ]
+    },
+    {
+      "id": "thinkst.opencanary",
+      "name": "OpenCanary",
+      "vendor": "Thinkst",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "honeypot"
+      ],
+      "references": [
+        "https://github.com/thinkst/opencanary"
+      ],
+      "rule_ids": [
+        "thinkst-opencanary"
       ]
     },
     {

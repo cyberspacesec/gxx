@@ -72,7 +72,89 @@ var productSamples = []productSample{
 	{"nginx-missing-header", "nginx", nil, "application version 1.26.3", 200, false, ""},
 	{"arl-title", "arl", nil, "<title>资产灯塔系统</title>", 200, true, ""},
 	{"arl-negative", "arl", nil, "<title>普通资产系统</title>", 200, false, ""},
+	// 蜜罐：阳性样本按各项目源码中的页面模板与应答构造，阴性样本为相似的普通服务。
+	{"glastopf-index", "glastopf", map[string]string{"Server": "Apache/2.0.48"}, glastopfPage, 200, true, ""},
+	{"glastopf-blog-heading-only", "glastopf", nil, "<h2>Blog Comments</h2><p>No comments yet.</p>", 200, false, ""},
+	{"t-pot-landing", "telekom-security-t-pot", nil, tpotPage, 200, true, ""},
+	{"t-pot-title-only", "telekom-security-t-pot", nil, "<title>T-Pot</title><p>Teapot shop</p>", 200, false, ""},
+	{"elasticpot-banner", "elasticpot", map[string]string{"Server": "Apache"}, elasticpotBanner, 200, true, ""},
+	{"elasticsearch-1-7-1", "elasticpot", nil, elasticsearchBanner, 200, false, ""},
+	{"elasticsearch-behind-apache", "elasticpot", map[string]string{"Server": "Apache"}, elasticsearchBanner, 200, false, ""},
+	{"conpot-overview", "conpot", nil, conpotPage, 200, true, ""},
+	{"conpot-overview-title-only", "conpot", nil, "<TITLE>Overview - Dashboard</TITLE><b>Status:</b>", 200, false, ""},
+	{"opencanary-nas-login", "thinkst-opencanary", map[string]string{"Server": "Apache/2.2.22 (Ubuntu)"}, opencanaryNASPage, 200, true, ""},
+	{"opencanary-basic-login", "thinkst-opencanary", map[string]string{"Server": "Apache/2.2.22 (Ubuntu)"}, opencanaryBasicPage, 200, true, ""},
+	{"synology-login", "thinkst-opencanary", nil, synologyPage, 200, false, ""},
+	{"snare-session", "snare", map[string]string{"Server": "Python/3.10 aiohttp/3.8.3", "Set-Cookie": "sess_uuid=3f1c2a8e-5b7d-4c1e-9a2b-7d6e5f4a3b2c"}, "<html><body>cloned page</body></html>", 200, true, ""},
+	{"aiohttp-other-cookie", "snare", map[string]string{"Server": "Python/3.10 aiohttp/3.8.3", "Set-Cookie": "session=3f1c2a8e-5b7d-4c1e-9a2b-7d6e5f4a3b2c"}, "<html></html>", 200, false, ""},
+	{"sess-uuid-other-server", "snare", map[string]string{"Server": "nginx", "Set-Cookie": "sess_uuid=3f1c2a8e-5b7d-4c1e-9a2b-7d6e5f4a3b2c"}, "<html></html>", 200, false, ""},
+	{"dionaea-listing", "dionaea", map[string]string{"Server": "nginx", "Date": ""}, dionaeaListing, 200, true, ""},
+	{"dionaea-not-found", "dionaea", map[string]string{"Server": "nginx", "Date": ""}, dionaeaNotFound, 404, true, ""},
+	{"nginx-with-date-listing", "dionaea", map[string]string{"Server": "nginx"}, dionaeaListing, 200, false, ""},
+	{"nginx-with-date-not-found", "dionaea", map[string]string{"Server": "nginx"}, dionaeaNotFound, 404, false, ""},
 }
+
+// 蜜罐样本正文，取自各项目源码的模板与默认配置。
+const (
+	glastopfPage = `<html>
+    <head>
+        <title> Welcome </title>
+    </head>
+    <body>
+            <form action="/" method="post" class="niceform">
+                <h2>Login Form</h2>
+            </form>
+            <form action="comments" method="POST" class="niceform">
+                <h2>Blog Comments</h2>
+                <label for="comment">Please post your comments for the blog</label>
+            </form>
+    </body>
+</html>`
+	tpotPage = `<!DOCTYPE html><html><head><title>T-Pot</title></head><body>
+        <a href="https://github.com/telekom-security/tpotce/blob/master/README.md" class="link" target="_blank">T-Pot ReadMe</a>
+        <a href="https://github.com/telekom-security/tpotce/" class="link" target="_blank">T-Pot @ Github</a>
+</body></html>`
+	elasticpotBanner    = "{\n  \"cluster_name\" : \"elasticsearch\",\n  \"name\" : \"elasticsearch\",\n  \"status\" : 200,\n  \"tagline\" : \"You Know, for Search\",\n  \"version\" : {\n    \"build_hash\" : \"b88f43fc40b0bcd7f173a1f9ee2e97816de80b19\",\n    \"build_snapshot\" : false,\n    \"build_timestamp\" : \"2015-07-29T09:54:16Z\",\n    \"lucene_version\" : \"4.10.4\",\n    \"number\" : \"1.4.1\"\n  }\n}"
+	elasticsearchBanner = "{\n  \"status\" : 200,\n  \"name\" : \"node-1\",\n  \"cluster_name\" : \"elasticsearch\",\n  \"version\" : {\n    \"number\" : \"1.7.1\",\n    \"build_hash\" : \"b88f43fc40b0bcd7f173a1f9ee2e97816de80b19\",\n    \"build_timestamp\" : \"2015-07-29T09:54:16Z\",\n    \"build_snapshot\" : false,\n    \"lucene_version\" : \"4.10.4\"\n  },\n  \"tagline\" : \"You Know, for Search\"\n}\n"
+	conpotPage          = `<HTML>
+    <HEAD>
+        <TITLE>Overview - Siemens, SIMATIC, S7-200</TITLE>
+    </HEAD>
+    <BODY>
+        <h2>Technodrome</h2>
+        <table border="0">
+            <tr>
+                <td style="width:150px;"><b>System uptime:</b></td>
+                <td>8473 timeticks (deciseconds)</td>
+            </tr>
+        </table>
+    </BODY>
+</HTML>`
+	opencanaryNASPage = `<!DOCTYPE html>
+<html class="  ext-strict synohdpack" id="ext-gen18"><head>
+<meta name="application-name" content="Synology RackStation - DemoSite">
+<title>Synology&nbsp;RackStation</title></head><body>
+<form id="login-form" method="POST"><input type="hidden" size="20" autocomplete="off" id="client_time" name="client_time" class=" x-form-hidden x-form-field" value="1421151203"></form>
+</body></html>`
+	opencanaryBasicPage = `<html>
+    <head>
+        <title>Login</title>
+    </head>
+    <body>
+                <h1>Network Storage v5.13</h1>
+                <form method="POST">
+                        <dd><input type="submit" value="Login" name="btnLogin" /></dd>
+                </form>
+    </body>
+</html>`
+	synologyPage = `<!DOCTYPE html><html><head>
+<meta name="application-name" content="Synology DiskStation">
+<title>Synology&nbsp;DiskStation</title></head><body>
+<input type="hidden" id="client_time" name="client_time" class=" x-form-hidden x-form-field" value="1766300000">
+</body></html>`
+	dionaeaListing  = "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 3.2 Final//EN\"><html>\n<title>Directory listing for /</title>\n<body>\n<h2>Directory listing for /</h2>\n<hr>\n<ul>\n<li><a href=\"../\">../</a>\n</ul>\n<hr>\n</body>\n</html>\n"
+	dionaeaNotFound = "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\"\n         \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\">\n <head>\n  <title>404 - Not Found</title>\n </head>\n <body>\n  <h1>404 - Not Found</h1>\n </body>\n</html>\n"
+)
 
 // 专项样本记录的方法与适用范围。
 const (
@@ -141,6 +223,11 @@ func TestFullCorpusProductSamples(t *testing.T) {
 			return
 		}
 		for key, value := range sample.headers {
+			if value == "" {
+				// 空值表示不发送该响应头（如 Date），用于模拟不返回 Date 的服务。
+				w.Header()[key] = nil
+				continue
+			}
 			w.Header().Set(key, value)
 		}
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
@@ -378,7 +465,7 @@ func TestRuleCatalogCoversEntireCorpusAndSeparatesUnknownMetadata(t *testing.T) 
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(catalog) != len(embedded) || len(catalog) != 2335 {
+	if len(catalog) != len(embedded) || len(catalog) != 2341 {
 		t.Fatalf("目录不完整: %d/%d", len(catalog), len(embedded))
 	}
 	products, err := sdk.ProductCatalog()

@@ -1,0 +1,24 @@
+id: snare
+info:
+  name: SNARE
+  author: kkx600
+  verified: false
+  description: 检测到 SNARE（与 Tanner 配合的 Web 应用蜜罐）：aiohttp 服务下发值为 UUID4 的 sess_uuid 会话 Cookie；页面内容是克隆的其他网站，不作为依据
+  created: 2026/12/21
+  product:
+    id: snare.snare
+    name: SNARE
+    category: security
+    identity: product
+    assurance: verified
+    tags:
+      - honeypot
+    references:
+      - https://github.com/mushorg/snare
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: '"server" in response.headers && response.headers["server"].contains("aiohttp/") && response.raw_header.bmatches(b"(?i)set-cookie: sess_uuid=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}")'
+expression: r0()

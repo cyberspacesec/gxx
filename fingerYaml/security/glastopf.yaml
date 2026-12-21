@@ -1,0 +1,24 @@
+id: glastopf
+info:
+  name: Glastopf
+  author: archer
+  verified: false
+  description: 检测到 Glastopf Web 应用蜜罐的默认页面（Blog Comments 留言区标题、留言提示与提交到 comments 的表单同时出现）
+  created: 2025/04/24
+  product:
+    id: glastopf.glastopf
+    name: Glastopf
+    category: security
+    identity: product
+    assurance: verified
+    tags:
+      - honeypot
+    references:
+      - https://github.com/mushorg/glastopf
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.bcontains(b"<h2>Blog Comments</h2>") && response.body.bcontains(b"Please post your comments for the blog") && response.body.bcontains(b"<form action=\"comments\" method=\"POST\"")
+expression: r0()

@@ -1,0 +1,30 @@
+id: thinkst-opencanary
+info:
+  name: OpenCanary
+  author: kkx600
+  verified: false
+  description: 检测到 OpenCanary 蜜罐 HTTP 模块自带的登录页皮肤：默认的 nasLogin 皮肤仿冒 Synology 登录页，保留固定的 DemoSite 应用名与 client_time 隐藏字段；basicLogin 皮肤为 Network Storage v5.13 登录表单
+  created: 2026/12/21
+  product:
+    id: thinkst.opencanary
+    name: OpenCanary
+    vendor: Thinkst
+    category: security
+    identity: product
+    assurance: verified
+    tags:
+      - honeypot
+    references:
+      - https://github.com/thinkst/opencanary
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.bcontains(b"<meta name=\"application-name\" content=\"Synology RackStation - DemoSite\">") && response.body.bcontains(b"id=\"client_time\" name=\"client_time\" class=\" x-form-hidden x-form-field\" value=\"1421151203\"")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.bcontains(b"<h1>Network Storage v5.13</h1>") && response.body.bcontains(b"<input type=\"submit\" value=\"Login\" name=\"btnLogin\" />")
+expression: r0() || r1()
