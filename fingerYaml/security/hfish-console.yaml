@@ -1,0 +1,26 @@
+id: hfish-console
+info:
+  name: HFish 管理控制台
+  author: kkx600
+  verified: true
+  description: 检测到 HFish 蜜罐管理端的控制台页面（/web/ 的 HFish 标题与 hfish-ui 样式表）；管理端默认端口 4433，根路径只返回 404，所以需要单独请求 /web/
+  created: 2026/12/21
+  product:
+    id: hfish.hfish
+    name: HFish
+    vendor: 微步在线
+    category: security
+    identity: product
+    assurance: verified
+    tags:
+      - honeypot
+    references:
+      - https://hfish.net/
+      - https://github.com/hacklcx/HFish
+rules:
+  r0:
+    request:
+      method: GET
+      path: /web/
+    expression: response.body.bcontains(b"<title>HFish</title>") && response.body.bcontains(b"<link rel=\"stylesheet\" href=\"/assets/hfish-ui.")
+expression: r0()

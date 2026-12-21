@@ -2356,3 +2356,4 @@ web-zzzcms,fingerYaml/jiajiu/zzzcms.yaml,zzzcms,fingerYaml/cms/zzzcms.yaml,zzzcm
 ,,thinkst-opencanary,fingerYaml/security/thinkst-opencanary.yaml,thinkst.opencanary,added
 ,,snare,fingerYaml/security/snare.yaml,snare.snare,added
 ,,dionaea,fingerYaml/security/dionaea.yaml,dionaea.dionaea,added
+,,hfish-console,fingerYaml/security/hfish-console.yaml,hfish.hfish,added

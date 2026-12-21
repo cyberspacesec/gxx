@@ -92,6 +92,8 @@ var productSamples = []productSample{
 	{"dionaea-not-found", "dionaea", map[string]string{"Server": "nginx", "Date": ""}, dionaeaNotFound, 404, true, ""},
 	{"nginx-with-date-listing", "dionaea", map[string]string{"Server": "nginx"}, dionaeaListing, 200, false, ""},
 	{"nginx-with-date-not-found", "dionaea", map[string]string{"Server": "nginx"}, dionaeaNotFound, 404, false, ""},
+	{"hfish-console", "hfish-console", nil, hfishConsolePage, 200, true, ""},
+	{"hfish-title-only", "hfish-console", nil, "<title>HFish</title><p>fish market</p>", 200, false, ""},
 }
 
 // 蜜罐样本正文，取自各项目源码的模板与默认配置。
@@ -152,7 +154,18 @@ const (
 <title>Synology&nbsp;DiskStation</title></head><body>
 <input type="hidden" id="client_time" name="client_time" class=" x-form-hidden x-form-field" value="1766300000">
 </body></html>`
-	dionaeaListing  = "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 3.2 Final//EN\"><html>\n<title>Directory listing for /</title>\n<body>\n<h2>Directory listing for /</h2>\n<hr>\n<ul>\n<li><a href=\"../\">../</a>\n</ul>\n<hr>\n</body>\n</html>\n"
+	dionaeaListing   = "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 3.2 Final//EN\"><html>\n<title>Directory listing for /</title>\n<body>\n<h2>Directory listing for /</h2>\n<hr>\n<ul>\n<li><a href=\"../\">../</a>\n</ul>\n<hr>\n</body>\n</html>\n"
+	hfishConsolePage = `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>HFish</title>
+  <link rel="stylesheet" href="/assets/hfish-ui.1.2.12.css" />
+<link rel="shortcut icon" href="/assets/favicon.ico"></head>
+<body>
+  <div id="app"><div class="main-loading-wrap"><div class="spinner-txt">加载中...</div></div></div>
+</body>
+</html>`
 	dionaeaNotFound = "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\"\n         \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\">\n <head>\n  <title>404 - Not Found</title>\n </head>\n <body>\n  <h1>404 - Not Found</h1>\n </body>\n</html>\n"
 )
 
@@ -465,7 +478,7 @@ func TestRuleCatalogCoversEntireCorpusAndSeparatesUnknownMetadata(t *testing.T) 
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(catalog) != len(embedded) || len(catalog) != 2341 {
+	if len(catalog) != len(embedded) || len(catalog) != 2342 {
 		t.Fatalf("目录不完整: %d/%d", len(catalog), len(embedded))
 	}
 	products, err := sdk.ProductCatalog()
