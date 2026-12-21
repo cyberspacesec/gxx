@@ -1,0 +1,30 @@
+id: mailoney
+info:
+  name: Mailoney
+  author: kkx600
+  verified: false
+  description: '检测到 Mailoney SMTP 蜜罐：横幅与对 HELP 的 502 应答都只以 LF 结尾（SMTP 要求 CRLF），应答文字为 T-Pot 版本的 502 Error: command "HELP" not implemented 或新版的 502 5.5.2 Error: command not recognized；扫描目标须为 SMTP 服务端口'
+  created: 2026/12/21
+  product:
+    id: mailoney.mailoney
+    name: Mailoney
+    category: security
+    identity: product
+    assurance: verified
+    tags:
+      - honeypot
+    references:
+      - https://github.com/phin3has/mailoney
+  services:
+    - protocol: smtp
+      transport: tcp
+      ports: [25]
+rules:
+  r0:
+    request:
+      type: tcp
+      data: "HELP\r\n"
+      read-timeout: 3
+      read-idle: 1000
+    expression: 'response.raw.bmatches(b"^220 [^\r\n]+\n502 (?:Error: command \"HELP\" not implemented|5[.]5[.]2 Error: command not recognized)\n")'
+expression: r0()

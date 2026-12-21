@@ -605,6 +605,22 @@
       ]
     },
     {
+      "id": "adbhoney.adbhoney",
+      "name": "ADBHoney",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "honeypot"
+      ],
+      "references": [
+        "https://github.com/huuck/ADBHoney"
+      ],
+      "rule_ids": [
+        "adbhoney"
+      ]
+    },
+    {
       "id": "adimoney.adimoney",
       "name": "Adimoney",
       "category": "other",
@@ -5783,6 +5799,22 @@
       ]
     },
     {
+      "id": "cowrie.cowrie",
+      "name": "Cowrie",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "honeypot"
+      ],
+      "references": [
+        "https://github.com/cowrie/cowrie"
+      ],
+      "rule_ids": [
+        "cowrie"
+      ]
+    },
+    {
       "id": "cpanel.cpanel",
       "name": "cPanel",
       "vendor": "cPanel",
@@ -6785,7 +6817,9 @@
         "https://github.com/DinoTools/dionaea"
       ],
       "rule_ids": [
-        "dionaea"
+        "dionaea",
+        "dionaea-ftp",
+        "dionaea-smb"
       ]
     },
     {
@@ -9410,6 +9444,22 @@
       ],
       "rule_ids": [
         "gaodu-netzone-webcache"
+      ]
+    },
+    {
+      "id": "gaspot.gaspot",
+      "name": "GasPot",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "honeypot"
+      ],
+      "references": [
+        "https://github.com/sjhilt/GasPot"
+      ],
+      "rule_ids": [
+        "gaspot"
       ]
     },
     {
@@ -14963,6 +15013,22 @@
       ]
     },
     {
+      "id": "kippo.kippo",
+      "name": "Kippo",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "honeypot"
+      ],
+      "references": [
+        "https://github.com/desaster/kippo"
+      ],
+      "rule_ids": [
+        "kippo"
+      ]
+    },
+    {
       "id": "kj65n.coal-mine-monitoring",
       "name": "KJ65N 煤矿远程监控安全预警系统",
       "category": "application",
@@ -16385,6 +16451,22 @@
       ],
       "rule_ids": [
         "mailmax"
+      ]
+    },
+    {
+      "id": "mailoney.mailoney",
+      "name": "Mailoney",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "honeypot"
+      ],
+      "references": [
+        "https://github.com/phin3has/mailoney"
+      ],
+      "rule_ids": [
+        "mailoney"
       ]
     },
     {
@@ -22825,6 +22907,22 @@
       "rule_ids": [
         "redhat-wildfly",
         "redhat-wildfly-favicon"
+      ]
+    },
+    {
+      "id": "redishoneypot.redishoneypot",
+      "name": "RedisHoneyPot",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "honeypot"
+      ],
+      "references": [
+        "https://github.com/cypwnpwnsocute/RedisHoneyPot"
+      ],
+      "rule_ids": [
+        "redishoneypot"
       ]
     },
     {

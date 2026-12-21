@@ -1,0 +1,30 @@
+id: cowrie
+info:
+  name: Cowrie
+  author: kkx600
+  verified: false
+  description: 检测到 Cowrie SSH 蜜罐：收到非法版本标识后，在 SSH 横幅之后返回仿 OpenSSH 的错误提示，但只以 LF 结尾（OpenSSH 以 CRLF 结尾，7.x 及更早版本的提示为 Protocol mismatch.）；扫描目标须为 SSH 服务端口
+  created: 2026/12/21
+  product:
+    id: cowrie.cowrie
+    name: Cowrie
+    category: security
+    identity: product
+    assurance: verified
+    tags:
+      - honeypot
+    references:
+      - https://github.com/cowrie/cowrie
+  services:
+    - protocol: ssh
+      transport: tcp
+      ports: [22, 2222]
+rules:
+  r0:
+    request:
+      type: tcp
+      data: "SSH-1337-OpenSSH_9.0\r\n"
+      read-timeout: 3
+      read-idle: 1000
+    expression: response.raw.bstartsWith(b"SSH-") && (response.raw.bcontains(b"\nInvalid SSH identification string.\n") || response.raw.bcontains(b"\nProtocol major versions differ.\n"))
+expression: r0()

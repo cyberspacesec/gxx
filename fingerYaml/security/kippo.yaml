@@ -1,0 +1,31 @@
+id: kippo
+info:
+  name: Kippo
+  author: kkx600
+  verified: false
+  description: 检测到 Kippo SSH 蜜罐：横幅仿冒 OpenSSH，收到非法版本标识后却按 Twisted Conch 的方式发送带 bad version 的断开报文；同样基于 Twisted Conch 且仿冒横幅的其他蜜罐也可能命中；扫描目标须为 SSH 服务端口
+  created: 2026/12/21
+  product:
+    id: kippo.kippo
+    name: Kippo
+    category: security
+    identity: product
+    assurance: verified
+    tags:
+      - honeypot
+    references:
+      - https://github.com/desaster/kippo
+  services:
+    - protocol: ssh
+      transport: tcp
+      ports: [22, 2222]
+rules:
+  r0:
+    request:
+      type: tcp
+      data: "SSH-1337-OpenSSH_9.0\r\n"
+      read-size: 4096
+      read-timeout: 3
+      read-idle: 1000
+    expression: response.raw.bstartsWith(b"SSH-2.0-") && response.raw.bcontains(b"bad version 1337") && !response.raw.bcontains(b"Twisted")
+expression: r0()

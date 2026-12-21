@@ -123,12 +123,16 @@ func TestRulePolicyViolations(t *testing.T) {
 	if _, err := sdk.NewEngine(context.Background(), sdk.WithRuleFS(library, "."), sdk.WithRulePolicy(sdk.RulePolicy{MaxRules: 1})); !errors.Is(err, sdk.ErrRulePolicy) {
 		t.Fatalf("超过规则数上限应报错: %v", err)
 	}
-	// 内置规则库只有 HTTP 规则，不使用 raw、反连与 sleep。
-	e, err := sdk.NewEngine(context.Background(), sdk.WithRulePolicy(sdk.RulePolicy{AllowTypes: []string{"http"}}))
+	// 内置规则库只有 HTTP 与 TCP 规则，不使用 UDP、raw、反连与 sleep。
+	e, err := sdk.NewEngine(context.Background(), sdk.WithRulePolicy(sdk.RulePolicy{AllowTypes: []string{"http", "tcp"}}))
 	if err != nil {
-		t.Fatalf("内置规则库应满足仅 HTTP 的策略: %v", err)
+		t.Fatalf("内置规则库应满足仅 HTTP 与 TCP 的策略: %v", err)
 	}
 	_ = e.Close()
+	// 内置库含 TCP 规则（蜜罐识别），只允许 HTTP 的策略拒绝加载内置库。
+	if _, err := sdk.NewEngine(context.Background(), sdk.WithRulePolicy(sdk.RulePolicy{AllowTypes: []string{"http"}})); !errors.Is(err, sdk.ErrRulePolicy) {
+		t.Fatalf("仅 HTTP 的策略应拒绝含 TCP 规则的内置库: %v", err)
+	}
 }
 
 // 重新加载同样受规则策略约束，失败时保留原规则集。

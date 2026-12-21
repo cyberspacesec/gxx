@@ -1,0 +1,29 @@
+id: gaspot
+info:
+  name: GasPot
+  author: kkx600
+  verified: false
+  description: 检测到 GasPot 油罐液位仪（Veeder-Root ATG）蜜罐：I20100 库存报表的时间为 MM/DD/YYYY HH:MM 格式，按 LF 分行，站点名前缩进 4 个空格（Conpot 的 guardian_ast 模板沿用同一报表，但站点名不缩进）；扫描目标须为 ATG 服务端口
+  created: 2026/12/21
+  product:
+    id: gaspot.gaspot
+    name: GasPot
+    category: security
+    identity: product
+    assurance: verified
+    tags:
+      - honeypot
+    references:
+      - https://github.com/sjhilt/GasPot
+  services:
+    - protocol: atg
+      transport: tcp
+      ports: [10001]
+rules:
+  r0:
+    request:
+      type: tcp
+      data: "\x01I20100\n"
+      read-timeout: 3
+    expression: 'response.raw.bmatches(b"I20100\n[0-9]{2}/[0-9]{2}/[0-9]{4} [0-9]{2}:[0-9]{2}\n\n {4}") && response.raw.bcontains(b"\nIN-TANK INVENTORY\n\nTANK PRODUCT             VOLUME TC VOLUME   ULLAGE   HEIGHT    WATER     TEMP")'
+expression: r0()

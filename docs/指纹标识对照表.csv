@@ -2357,3 +2357,11 @@ web-zzzcms,fingerYaml/jiajiu/zzzcms.yaml,zzzcms,fingerYaml/cms/zzzcms.yaml,zzzcm
 ,,snare,fingerYaml/security/snare.yaml,snare.snare,added
 ,,dionaea,fingerYaml/security/dionaea.yaml,dionaea.dionaea,added
 ,,hfish-console,fingerYaml/security/hfish-console.yaml,hfish.hfish,added
+,,cowrie,fingerYaml/security/cowrie.yaml,cowrie.cowrie,added
+,,kippo,fingerYaml/security/kippo.yaml,kippo.kippo,added
+,,dionaea-ftp,fingerYaml/security/dionaea-ftp.yaml,dionaea.dionaea,added
+,,dionaea-smb,fingerYaml/security/dionaea-smb.yaml,dionaea.dionaea,added
+,,mailoney,fingerYaml/security/mailoney.yaml,mailoney.mailoney,added
+,,gaspot,fingerYaml/security/gaspot.yaml,gaspot.gaspot,added
+,,adbhoney,fingerYaml/security/adbhoney.yaml,adbhoney.adbhoney,added
+,,redishoneypot,fingerYaml/security/redishoneypot.yaml,redishoneypot.redishoneypot,added

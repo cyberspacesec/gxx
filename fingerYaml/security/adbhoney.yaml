@@ -1,0 +1,30 @@
+id: adbhoney
+info:
+  name: ADBHoney
+  author: kkx600
+  verified: false
+  description: 检测到 ADBHoney（Android 调试桥蜜罐）：对 CNXN 连接报文的应答使用配置中的默认设备标识，其中 device::http://ro.product.name = 的写法与真实设备的 device::ro.product.name= 不同；扫描目标须为 ADB 服务端口
+  created: 2026/12/21
+  product:
+    id: adbhoney.adbhoney
+    name: ADBHoney
+    category: security
+    identity: product
+    assurance: verified
+    tags:
+      - honeypot
+    references:
+      - https://github.com/huuck/ADBHoney
+  services:
+    - protocol: adb
+      transport: tcp
+      ports: [5555]
+rules:
+  r0:
+    request:
+      type: tcp
+      data: 434e584e00000001001000000700000032020000bcb1a7b1686f73743a3a000d0a
+      data-type: hex
+      read-timeout: 3
+    expression: response.raw.bstartsWith(b"CNXN") && response.raw.bcontains(b"device::http://ro.product.name =")
+expression: r0()

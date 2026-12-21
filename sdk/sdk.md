@@ -557,7 +557,7 @@ type Diagnostic struct {
 }
 ```
 
-`RulePolicy` 的零值表示不限制；任一字段非零时策略生效，未允许的能力一律拒绝。只允许 HTTP 写成 `RulePolicy{AllowTypes: []string{"http"}}`；允许全部类型但禁止 Raw、反连与 sleep 写成 `RulePolicy{AllowTypes: []string{"http", "tcp", "udp"}}`。加载与 `LoadFingerOptions` 重新加载时检查，内置规则库同样受检查。
+`RulePolicy` 的零值表示不限制；任一字段非零时策略生效，未允许的能力一律拒绝。只允许 HTTP 写成 `RulePolicy{AllowTypes: []string{"http"}}`；允许全部类型但禁止 Raw、反连与 sleep 写成 `RulePolicy{AllowTypes: []string{"http", "tcp", "udp"}}`。加载与 `LoadFingerOptions` 重新加载时检查，内置规则库同样受检查：内置库含 TCP 规则，只允许 HTTP 的策略会拒绝加载内置库，需要时用 `RulePolicy{AllowTypes: []string{"http", "tcp"}}`。
 
 `ValidateRule` 不发请求。非严格模式下存在 `error` 当且仅当使用同样 `Policy` 的 `NewEngine` 拒绝加载这条规则（YAML 无法解析、不支持的请求类型、违反规则策略）；其余问题为 `warning`。严格模式把未知键（`info.metadata` 内部除外）、缺少 `id` / `info.name` / 子规则 / 总表达式、规则标识不合规、缺少或不合规的产品声明、TCP/UDP 规则缺少服务声明、表达式无法编译也报告为 `error`。规则格式已不包含的 `info.severity`、`affected`、`solutions`、`classification`、根级 `transport` 与 `payloads` 报告为 `unknown-key`。`Code` 取值：`yaml`、`unknown-key`、`missing-id`、`invalid-id`、`missing-name`、`missing-product`、`invalid-product`、`missing-services`、`invalid-service`、`missing-rules`、`missing-expression`、`expression-compile`、`policy-type`、`policy-raw`、`policy-reverse`、`policy-sleep`、`policy-sub-rules`。`Field` 是字段路径，列表项用序号表示，如 `info.product.tags.1`、`info.services.0.ports`。规则集级的检查（规则数上限、同一产品声明一致）不适用于单条规则。
 
@@ -863,7 +863,7 @@ engine, _ := sdk.NewEngine(ctx,
 - **每主机速率**（`WithRateLimit`）按主机名或 IP 计，不区分端口：同一台主机上的 80、443、8080 共用一个令牌桶，限制的是这台主机承受的总速率。
 - 同一主机上各端口是互不相干的服务时，加上 `WithRateLimitPerPort(true)`，每个端口各有一个令牌桶；URL 未写端口时按协议取 80 或 443。
 - 计入的请求包括入口的每一跳、规则请求、TCP/UDP 规则、Raw 请求和图标请求。
-- 内置规则库几乎都匹配入口页，每个目标只有几个请求；自定义规则库包含很多不同路径时，建议设置每主机速率。
+- 内置规则库几乎都匹配入口页，每个目标只有几个请求；另有 8 条 TCP 规则（蜜罐识别）各连接目标一次。自定义规则库包含很多不同路径时，建议设置每主机速率。
 
 ### 5.7 内存监控
 
