@@ -1,0 +1,24 @@
+id: elasticpot
+info:
+  name: ElasticPot
+  author: kkx600
+  verified: false
+  description: 检测到 ElasticPot（Elasticsearch 蜜罐）伪造的根路径应答：Server 响应头为 Apache，JSON 按键名排序（tagline 在 version 之前），沿用 Elasticsearch 1.7.1 的 build_hash；真实的 Elasticsearch 不返回 Server 响应头，tagline 在最后
+  created: 2026/12/21
+  product:
+    id: elasticpot.elasticpot
+    name: ElasticPot
+    category: security
+    identity: product
+    assurance: verified
+    tags:
+      - honeypot
+    references:
+      - https://gitlab.com/bontchev/elasticpot
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: '"server" in response.headers && response.headers["server"] == "Apache" && response.body.bcontains(b"\"build_hash\" : \"b88f43fc40b0bcd7f173a1f9ee2e97816de80b19\"") && response.body.bmatches(b"\"tagline\" : \"You Know, for Search\",\\s*\"version\" : [{]")'
+expression: r0()

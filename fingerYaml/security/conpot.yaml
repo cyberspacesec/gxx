@@ -1,0 +1,24 @@
+id: conpot
+info:
+  name: Conpot
+  author: kkx600
+  verified: false
+  description: 检测到 Conpot 工控蜜罐默认模板的 HTTP 概览页（Overview 标题、System uptime 与 timeticks (deciseconds) 计时文字）；根路径 302 跳转到 /index.html，在跳转后的页面上求值
+  created: 2026/12/21
+  product:
+    id: conpot.conpot
+    name: Conpot
+    category: security
+    identity: product
+    assurance: verified
+    tags:
+      - honeypot
+    references:
+      - https://github.com/mushorg/conpot
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.bcontains(b"<TITLE>Overview - ") && response.body.bcontains(b"<b>System uptime:</b>") && response.body.bcontains(b" timeticks (deciseconds)</td>")
+expression: r0()

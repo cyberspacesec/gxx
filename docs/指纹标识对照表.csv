@@ -824,7 +824,7 @@ web-hivemail,fingerYaml/jiajiu/hivemail.yaml,hivemail,fingerYaml/application/hiv
 web-hjtcloud,fingerYaml/jiajiu/hjtcloud.yaml,hjtcloud,fingerYaml/application/hjtcloud.yaml,hjtcloud.hjtcloud,renamed
 web-hnjycy,fingerYaml/jiajiu/hnjycy.yaml,,,,removed
 web-hollysys-mes,fingerYaml/jiajiu/hollysys-mes.yaml,hollysys-mes,fingerYaml/application/hollysys-mes.yaml,hollysys.mes,renamed
-web-honeypot,fingerYaml/jiajiu/honeypot.yaml,generic-honeypot,fingerYaml/security/generic-honeypot.yaml,generic.honeypot,renamed
+web-honeypot,fingerYaml/jiajiu/honeypot.yaml,glastopf,fingerYaml/security/glastopf.yaml,glastopf.glastopf,renamed
 web-honeywell-intermec-easylan,fingerYaml/jiajiu/honeywell-intermec-easylan.yaml,honeywell-intermec-easylan,fingerYaml/device/honeywell-intermec-easylan.yaml,honeywell.intermec-easylan,renamed
 web-红帆ioffice,fingerYaml/jiajiu/hong-fan-ioffice.yaml,hongfan-ioffice,fingerYaml/application/hongfan-ioffice.yaml,hongfan.ioffice,renamed
 web-红海云OA,fingerYaml/jiajiu/hong-hai-yun-oa.yaml,honghaiyun-redsea-platform,fingerYaml/application/honghaiyun-redsea-platform.yaml,honghaiyun.redsea-platform,renamed
@@ -2350,3 +2350,9 @@ web-zzsmit-public-bicycle-management-system,fingerYaml/jiajiu/zzsmit-public-bicy
 web-zzzcms,fingerYaml/jiajiu/zzzcms.yaml,zzzcms,fingerYaml/cms/zzzcms.yaml,zzzcms.zzzcms,renamed
 ,,panalog,fingerYaml/network-device/panalog.yaml,panabit.panalog,added
 ,,hedgedoc,fingerYaml/application/hedgedoc.yaml,hedgedoc.hedgedoc,added
+,,telekom-security-t-pot,fingerYaml/security/telekom-security-t-pot.yaml,telekom-security.t-pot,added
+,,elasticpot,fingerYaml/security/elasticpot.yaml,elasticpot.elasticpot,added
+,,conpot,fingerYaml/security/conpot.yaml,conpot.conpot,added
+,,thinkst-opencanary,fingerYaml/security/thinkst-opencanary.yaml,thinkst.opencanary,added
+,,snare,fingerYaml/security/snare.yaml,snare.snare,added
+,,dionaea,fingerYaml/security/dionaea.yaml,dionaea.dionaea,added

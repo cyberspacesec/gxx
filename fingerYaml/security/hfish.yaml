@@ -8,12 +8,14 @@ info:
   product:
     id: hfish.hfish
     name: HFish
+    vendor: 微步在线
     category: security
     identity: product
-    assurance: inferred
+    assurance: verified
     tags:
       - honeypot
     references:
+      - https://hfish.net/
       - https://github.com/hacklcx/HFish
 rules:
   r0:
