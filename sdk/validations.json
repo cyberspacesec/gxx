@@ -104,6 +104,19 @@
     "confidence": null
   },
   {
+    "rule_id": "hfish-console",
+    "rule_sha256": "356fc3722e184105fbbbbad1e8041b1efaae7935e17b3b5fbdfcbf0aaaab6155",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-21",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
     "rule_id": "jenkins",
     "rule_sha256": "ad0d178093019aeae9efa53b3832061a58361c3316ae70c512185a45546d24d3",
     "validation": {

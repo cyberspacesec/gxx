@@ -11313,7 +11313,8 @@
         "https://github.com/hacklcx/HFish"
       ],
       "rule_ids": [
-        "hfish"
+        "hfish",
+        "hfish-console"
       ]
     },
     {
