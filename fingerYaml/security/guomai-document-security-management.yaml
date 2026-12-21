@@ -21,4 +21,14 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"国迈安全私有云部 all rights reserved") && response.body.ibcontains(b"</span>国迈安全私有云部. <span>all rights reserved")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"</span>国迈安全私有云部. <span>all rights reserved")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"国迈安全私有云部 all rights reserved")
+expression: r0() || r1() || r2()

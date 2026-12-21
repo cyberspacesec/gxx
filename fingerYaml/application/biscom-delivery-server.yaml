@@ -24,6 +24,16 @@ rules:
       method: GET
       path: /
     expression: response.body.bcontains(b"/bds/stylesheets/fds.css") || response.body.bcontains(b"bds/includes/fdsJavascript.do")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/bds/stylesheets/fds.css")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/bds/includes/fdsjavascript.do")
+expression: r0() || r1() || r2()
 
 ...

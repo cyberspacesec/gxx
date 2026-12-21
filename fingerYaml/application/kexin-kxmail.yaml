@@ -23,4 +23,19 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"科信邮件系统") && response.body.ibcontains(b"powered by <a href=\"http://www.kxmail.net")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"powered by <a href=\"http://www.kxmail.net")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/systemfunction.pack.js")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"lo_computername")
+expression: r0() || r1() || r2() || r3()

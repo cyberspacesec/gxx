@@ -21,4 +21,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"xnstyle.css") && response.body.ibcontains(b"xecure vpn manager")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"xnstyle.css")
+expression: r0() || r1()

@@ -20,4 +20,14 @@ rules:
       method: GET
       path: /
     expression: 'response.body.ibcontains(b"href=\"/resources/rainmailvpninstaller.exe") && response.body.ibcontains(b".: <b>rainmail intranet login </b> :.</div>")'
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: 'response.body.ibcontains(b".: <b>rainmail intranet login </b> :.</div>")'
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"href=\"/resources/rainmailvpninstaller.exe")
+expression: r0() || r1() || r2()

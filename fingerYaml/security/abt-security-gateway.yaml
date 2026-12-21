@@ -24,4 +24,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"安博通应用网关") && response.body.ibcontains(b"安博通深度安全网关")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"安博通应用网关")
+expression: r0() || r1()

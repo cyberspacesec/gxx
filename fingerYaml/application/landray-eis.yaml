@@ -23,4 +23,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"/scripts/jquery.landray.common.js") && response.body.ibcontains(b"蓝凌软件")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/scripts/jquery.landray.common.js")
+expression: r0() || r1()
