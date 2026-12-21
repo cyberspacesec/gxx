@@ -657,7 +657,7 @@ web-flyspray,flyspray,flyspray.flyspray,Flyspray,,application,product,inferred,h
 web-fnord,fnord,fnord.fnord,fnord,,web-server,product,inferred,medium,,Server 头 fnord，小型 HTTP 服务器。
 web-foosun,foosun-foosun-cms,foosun.foosun-cms,风讯CMS,,cms,product,inferred,medium,,页面含 for foosun、dotnetcms 或 foosun.net，开发主体未核实。
 web-forcepoint-websense-email-security-gateway,forcepoint-email-security-gateway,forcepoint.email-security-gateway,Forcepoint Email Security Gateway,Forcepoint,security,product,inferred,high,,页面含 websense email security gateway。
-web-formmail,mattsscriptarchive-formmail,mattsscriptarchive.formmail,FormMail,,application,product,inferred,medium,,链接 worldwidemart.com/scripts/formmail.shtml。
+web-formmail,mattsscriptarchive-formmail,mattsscriptarchive.formmail,FormMail,,application,product,inferred,medium,,链接 worldwidemart.com/scripts/formmail.shtml。〔去重：原子规则 aboutus/magicmail.gif 是 MagicMail 的图片路径，与 magicmail 重复，移到 magicmail〕
 web-forsun-科盾安全网关控制台,kedun-security-gateway,kedun.security-gateway,科盾安全网关,,security,product,inferred,medium,,页面含“科盾网关控制台”，厂商主体未核实。
 web-FortiClient防护软件,fortinet-fortigate-sslvpn,fortinet.fortigate,FortiGate,Fortinet,security,product,inferred,medium,,2026-12 人工核对：并入 fortinet-fortigate-sslvpn；该图标哈希实为 FortiGate SSL VPN 门户的图标，FortiClient 是客户端软件。
 web-fortinet-ensilo,fortinet-fortiedr,fortinet.fortiedr,FortiEDR,Fortinet,security,product,inferred,medium,,页面引用 ensilo_logo.png，enSilo 被 Fortinet 收购后更名 FortiEDR。
@@ -1149,7 +1149,7 @@ web-绿盟UTS综合威胁探针,nsfocus-uts,nsfocus.uts,UTS 综合威胁探针,�
 web-m2soft-rdserver,m2soft-report-designer,m2soft.report-designer,M2Soft Report Designer Server,M2Soft,application,product,inferred,medium,,Server: rdserver 对应 M2Soft RD 报表服务，产品规范名未核实。
 web-maccms,maccms,maccms.maccms,苹果 CMS（MacCMS）,,cms,product,inferred,high,,脚本变量 maccms 为苹果 CMS。
 web-machttp,machttp,machttp.machttp,MacHTTP,,web-server,product,inferred,medium,,Server: MacHTTP，早期 Mac Web 服务器，开发者未核实。
-web-magicmail,magicmail,magicmail.magicmail,MagicMail,,application,product,inferred,low,,仅有 /aboutus/magicmail.gif 图片路径，产品与厂商无法核实。
+web-magicmail,magicmail,magicmail.magicmail,MagicMail,,application,product,inferred,low,,仅有 /aboutus/magicmail.gif 图片路径，产品与厂商无法核实。〔去重：并入 mattsscriptarchive-formmail 中的 aboutus/magicmail.gif 条件，路径不再要求前导斜杠〕
 web-magtech-journalx,magtech-journalx,magtech.journalx,JournalX,玛格泰克,application,product,inferred,high,,journalx/authorlogon.action 为玛格泰克 JournalX 期刊系统。
 web-mahara,mahara,mahara.mahara,Mahara,,application,product,verified,high,,powered by mahara 与 mahara.org 链接。
 web-mail2000-邮件系统,openfind-mail2000,openfind.mail2000,Mail2000,Openfind,application,product,inferred,high,,页面含“mail2000郵件系統”，为网擎资讯 Openfind Mail2000。

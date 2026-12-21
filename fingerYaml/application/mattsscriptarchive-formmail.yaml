@@ -16,15 +16,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"aboutus/magicmail.gif")
+    expression: response.body.ibcontains(b"/formmail.pl")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/formmail.pl")
-  r2:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"href=\"http://www.worldwidemart.com/scripts/formmail.shtml")
-expression: r0() || r1() || r2()
+expression: r0() || r1()
