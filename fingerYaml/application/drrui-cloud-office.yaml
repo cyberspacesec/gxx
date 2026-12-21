@@ -15,6 +15,7 @@ info:
       - oa
     aliases:
       - drrui-cloud-office-system
+      - 睿博士云办公系统
 rules:
   r0:
     request:

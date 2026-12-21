@@ -14,6 +14,8 @@ info:
     assurance: inferred
     tags:
       - mail
+    aliases:
+      - 安邮安全邮件系统
 rules:
   r0:
     request:

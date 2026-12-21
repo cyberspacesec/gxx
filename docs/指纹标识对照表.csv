@@ -6,7 +6,7 @@ aircube-login,fingerYaml/fingerprints/aircube-login.yml,ubiquiti-aircube,fingerY
 apache-detect,fingerYaml/fingerprints/apache-detect.yml,apache-http-server,fingerYaml/web-server/apache-http-server.yaml,apache.http-server,merged
 apache-dubbo,fingerYaml/fingerprints/apache-dubbo.yml,apache-dubbo,fingerYaml/framework/apache-dubbo.yaml,apache.dubbo,merged
 nginx-detect,fingerYaml/fingerprints/nginx-detect.yml,nginx,fingerYaml/web-server/nginx.yaml,nginx.nginx,renamed
-fingeryaml-14,fingerYaml/fingers/fingeryaml-14.yml,femr-smart-outpatient,fingerYaml/application/femr-smart-outpatient.yaml,femr.smart-outpatient,renamed
+fingeryaml-14,fingerYaml/fingers/fingeryaml-14.yml,femr,fingerYaml/application/femr.yaml,femr.femr,merged
 fingeryaml-25,fingerYaml/fingers/fingeryaml-25.yml,zyxel-prestige-660ru,fingerYaml/network-device/zyxel-prestige-660ru.yaml,zyxel.prestige-660ru,renamed
 fingeryaml-7,fingerYaml/fingers/fingeryaml-7.yml,actfax-activefax,fingerYaml/application/actfax-activefax.yaml,actfax.activefax,renamed
 fofayaml-11,fingerYaml/fofa/fofayaml-11.yml,dell-laser-printer,fingerYaml/device/dell-laser-printer.yaml,dell.laser-printer,renamed
@@ -138,7 +138,7 @@ web-安恒信息-明御综合日志审计,fingerYaml/jiajiu/an-heng-xin-xi---min
 web-安恒云堡垒机,fingerYaml/jiajiu/an-heng-yun-bao-lei-ji.yaml,dbappsecurity-cloud-bastion,fingerYaml/security/dbappsecurity-cloud-bastion.yaml,dbappsecurity.cloud-bastion,renamed
 web-暗链博彩,fingerYaml/jiajiu/an-lian-bo-cai.yaml,generic-gambling-spam-link,fingerYaml/other/generic-gambling-spam-link.yaml,generic.gambling-spam-link,renamed
 web-安网科技-智能AC管理系统,fingerYaml/jiajiu/an-wang-ke-ji---zhi-neng-ac-guan-li-xi-tong.yaml,anwang-smart-ac,fingerYaml/network-device/anwang-smart-ac.yaml,anwang.smart-ac,renamed
-web-安邮-安全邮件,fingerYaml/jiajiu/an-you---an-quan-you-jian.yaml,suremail-secure-mail,fingerYaml/application/suremail-secure-mail.yaml,suremail.secure-mail,renamed
+web-安邮-安全邮件,fingerYaml/jiajiu/an-you---an-quan-you-jian.yaml,suremail,fingerYaml/application/suremail.yaml,suremail.suremail,merged
 web-anchiva-下一代防火墙,fingerYaml/jiajiu/anchiva--xia-yi-dai-fang-huo-qiang.yaml,anchiva-ngfw,fingerYaml/security/anchiva-ngfw.yaml,anchiva.ngfw,renamed
 web-anecms,fingerYaml/jiajiu/anecms.yaml,anecms,fingerYaml/cms/anecms.yaml,anecms.anecms,renamed
 web-animati-pacs,fingerYaml/jiajiu/animati-pacs.yaml,animati-pacs,fingerYaml/application/animati-pacs.yaml,animati.pacs,renamed
@@ -726,7 +726,7 @@ web-gree-logistics,fingerYaml/jiajiu/gree-logistics.yaml,gree-logistics,fingerYa
 web-greencms,fingerYaml/jiajiu/greencms.yaml,greencms,fingerYaml/cms/greencms.yaml,greencms.greencms,renamed
 web-gridsite,fingerYaml/jiajiu/gridsite.yaml,gridsite,fingerYaml/web-server/gridsite.yaml,gridsite.gridsite,renamed
 web-group-office,fingerYaml/jiajiu/group-office.yaml,intermesh-group-office,fingerYaml/application/intermesh-group-office.yaml,intermesh.group-office,renamed
-web-growforce-email,fingerYaml/jiajiu/growforce-email.yaml,growforce-email,fingerYaml/application/growforce-email.yaml,growforce.email,renamed
+web-growforce-email,fingerYaml/jiajiu/growforce-email.yaml,ce-cloud-mail,fingerYaml/application/ce-cloud-mail.yaml,ce.cloud-mail,merged
 web-gsoap,fingerYaml/jiajiu/gsoap.yaml,genivia-gsoap,fingerYaml/library/genivia-gsoap.yaml,genivia.gsoap,renamed
 web-guahao-appointmentregistrationsystem,fingerYaml/jiajiu/guahao-appointmentregistrationsystem.yaml,guahao-appointment-registration,fingerYaml/application/guahao-appointment-registration.yaml,guahao.appointment-registration,renamed
 web-冠群金辰-kill邮件安全网关,fingerYaml/jiajiu/guan-qun-jin-chen--kill-you-jian-an-quan-wang-guan.yaml,guanqunjinchen-kill-mail-gateway,fingerYaml/security/guanqunjinchen-kill-mail-gateway.yaml,guanqunjinchen.kill-mail-gateway,renamed
@@ -954,7 +954,7 @@ web-internet-cluster-manager,fingerYaml/jiajiu/internet-cluster-manager.yaml,int
 web-interred,fingerYaml/jiajiu/interred.yaml,interred,fingerYaml/cms/interred.yaml,interred.interred,renamed
 web-invision-ipboard,fingerYaml/jiajiu/invision-ipboard.yaml,invisionpower-ip-board,fingerYaml/cms/invisionpower-ip-board.yaml,invisionpower.ip-board,renamed
 web-invision-powerboard,fingerYaml/jiajiu/invision-powerboard.yaml,invisionpower-ip-board-powered-by,fingerYaml/cms/invisionpower-ip-board-powered-by.yaml,invisionpower.ip-board,renamed
-web-ioa,fingerYaml/jiajiu/ioa.yaml,rongneng-ioa,fingerYaml/application/rongneng-ioa.yaml,rongneng.ioa,renamed
+web-ioa,fingerYaml/jiajiu/ioa.yaml,rongneng-aibangong-oa,fingerYaml/application/rongneng-aibangong-oa.yaml,rongneng.aibangong-oa,merged
 web-ip_com-第二代防火墙,fingerYaml/jiajiu/ipcom--di-er-dai-fang-huo-qiang.yaml,ip-com-firewall,fingerYaml/security/ip-com-firewall.yaml,ip-com.firewall,renamed
 web-ipcop-firewall,fingerYaml/jiajiu/ipcop-firewall.yaml,ipcop,fingerYaml/security/ipcop.yaml,ipcop.ipcop,renamed
 web-ipec-ipms,fingerYaml/jiajiu/ipec-ipms.yaml,ipec-ipms,fingerYaml/application/ipec-ipms.yaml,ipec.ipms,renamed
@@ -1633,7 +1633,7 @@ web-reremouse-exam-system,fingerYaml/jiajiu/reremouse-exam-system.yaml,reremouse
 web-resourcemanager,fingerYaml/jiajiu/resourcemanager.yaml,apache-hadoop-yarn-standby-rm,fingerYaml/middleware/apache-hadoop-yarn-standby-rm.yaml,apache.hadoop-yarn,renamed
 web-reviewboard,fingerYaml/jiajiu/reviewboard.yaml,reviewboard-review-board,fingerYaml/application/reviewboard-review-board.yaml,reviewboard.review-board,renamed
 web-richinfo-richmail,fingerYaml/jiajiu/richinfo-richmail.yaml,richinfo-richmail,fingerYaml/application/richinfo-richmail.yaml,richinfo.richmail,renamed
-web-riicy-睿博士云办公系统,fingerYaml/jiajiu/riicy--rui-bo-shi-yun-ban-gong-xi-tong.yaml,riicy-cloud-office,fingerYaml/application/riicy-cloud-office.yaml,riicy.cloud-office,renamed
+web-riicy-睿博士云办公系统,fingerYaml/jiajiu/riicy--rui-bo-shi-yun-ban-gong-xi-tong.yaml,drrui-cloud-office,fingerYaml/application/drrui-cloud-office.yaml,drrui.cloud-office,merged
 web-rising-网络安全预警系统,fingerYaml/jiajiu/rising--wang-luo-an-quan-yu-jing-xi-tong.yaml,rising-network-security-warning,fingerYaml/security/rising-network-security-warning.yaml,rising.network-security-warning,renamed
 web-rising-antivirus-online,fingerYaml/jiajiu/rising-antivirus-online.yaml,rising-online-antivirus,fingerYaml/security/rising-online-antivirus.yaml,rising.online-antivirus,renamed
 web-rising-antivirus-wall,fingerYaml/jiajiu/rising-antivirus-wall.yaml,rising-antivirus-wall,fingerYaml/security/rising-antivirus-wall.yaml,rising.antivirus-wall,renamed
@@ -1748,7 +1748,7 @@ web-圣博润-lansecs第二代防火墙,fingerYaml/jiajiu/sheng-bo-run--lansecs-
 web-shenguyun-sgc8000,fingerYaml/jiajiu/shenguyun-sgc8000.yaml,shenguyun-sgc8000,fingerYaml/application/shenguyun-sgc8000.yaml,shenguyun.sgc8000,renamed
 web-shenri-elevator,fingerYaml/jiajiu/shenri-elevator.yaml,shenri-elevator-system,fingerYaml/application/shenri-elevator-system.yaml,shenri.elevator-system,renamed
 web-石化盈科-ssl-vpn-远程接入系统,fingerYaml/jiajiu/shi-hua-ying-ke--ssl-vpn--yuan-cheng-jie-ru-xi-tong.yaml,pcitc-ssl-vpn,fingerYaml/security/pcitc-ssl-vpn.yaml,pcitc.ssl-vpn,renamed
-web-世无忧-世安内网安全,fingerYaml/jiajiu/shi-wu-you---shi-an-nei-wang-an-quan.yaml,shiwuyou-intranet-security,fingerYaml/security/shiwuyou-intranet-security.yaml,shiwuyou.intranet-security,renamed
+web-世无忧-世安内网安全,fingerYaml/jiajiu/shi-wu-you---shi-an-nei-wang-an-quan.yaml,gzsa-intranet-security,fingerYaml/security/gzsa-intranet-security.yaml,gzsa.intranet-security,merged
 web-shiji-xms,fingerYaml/jiajiu/shiji-xms.yaml,shiji-xms,fingerYaml/application/shiji-xms.yaml,shiji.xms,renamed
 web-shop7z,fingerYaml/jiajiu/shop7z.yaml,shop7z,fingerYaml/application/shop7z.yaml,shop7z.shop7z,renamed
 web-shop_builder-mallbuilder,fingerYaml/jiajiu/shopbuilder-mallbuilder.yaml,mallbuilder,fingerYaml/application/mallbuilder.yaml,mallbuilder.mallbuilder,merged

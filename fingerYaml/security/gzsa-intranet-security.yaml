@@ -13,6 +13,8 @@ info:
     assurance: inferred
     aliases:
       - gzsa-intranet-security
+      - 世安内网终端安全管理系统
+      - 世无忧
 rules:
   r0:
     request:
