@@ -1,0 +1,32 @@
+id: spip
+info:
+  name: SPIP
+  author: zhizhuo
+  verified: false
+  description: 识别 SPIP 及其版本
+  created: 2026/12/22
+  product:
+    id: spip.spip
+    name: SPIP
+    category: cms
+    identity: product
+    assurance: verified
+    tags:
+      - cms
+    references:
+      - https://www.spip.net/
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Composed-By: SPIP")'
+    output:
+      product_version: >-
+        "(?i)Composed-By: SPIP (?<version>[0-9]+(?:[.][0-9]+){1,3})".bsubmatch(response.raw_header)["version"]
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"name=\"generator\" content=\"SPIP")
+expression: r0() || r1()

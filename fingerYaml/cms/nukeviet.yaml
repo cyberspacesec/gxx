@@ -1,0 +1,32 @@
+id: nukeviet
+info:
+  name: NukeViet
+  author: zhizhuo
+  verified: false
+  description: 识别 NukeViet 及其版本
+  created: 2026/12/22
+  product:
+    id: nukeviet.nukeviet
+    name: NukeViet
+    category: cms
+    identity: product
+    assurance: verified
+    tags:
+      - cms
+    references:
+      - https://github.com/nukeviet/nukeviet
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"name=\"generator\" content=\"NukeViet")
+    output:
+      product_version: >-
+        "(?i)content=\"NukeViet v?(?<version>[0-9]+(?:[.][0-9]+){1,3})".bsubmatch(response.body)["version"]
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"nv_base_siteurl") && response.body.ibcontains(b"nv_lang_data")
+expression: r0() || r1()

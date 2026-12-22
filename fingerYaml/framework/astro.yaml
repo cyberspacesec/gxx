@@ -1,0 +1,32 @@
+id: astro
+info:
+  name: Astro
+  author: zhizhuo
+  verified: false
+  description: 识别由 Astro 构建的网站及其版本
+  created: 2026/12/22
+  product:
+    id: astro.astro
+    name: Astro
+    category: framework
+    identity: product
+    assurance: verified
+    tags:
+      - dev-framework
+    references:
+      - https://astro.build/
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"name=\"generator\" content=\"Astro v")
+    output:
+      product_version: >-
+        "(?i)content=\"Astro v(?<version>[0-9]+(?:[.][0-9]+){1,3})".bsubmatch(response.body)["version"]
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"\"/_astro/")
+expression: r0() || r1()

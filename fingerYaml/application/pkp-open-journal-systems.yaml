@@ -1,0 +1,35 @@
+id: pkp-open-journal-systems
+info:
+  name: Open Journal Systems
+  author: zhizhuo
+  verified: false
+  description: 识别期刊系统 Open Journal Systems 及其版本
+  created: 2026/12/22
+  product:
+    id: pkp.open-journal-systems
+    name: Open Journal Systems
+    vendor: Public Knowledge Project
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - cms
+    aliases:
+      - OJS
+    references:
+      - https://pkp.sfu.ca/software/ojs/
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"name=\"generator\" content=\"Open Journal Systems ")
+    output:
+      product_version: >-
+        "(?i)content=\"Open Journal Systems (?<version>[0-9]+(?:[.][0-9]+){1,3})".bsubmatch(response.body)["version"]
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Set-Cookie: OJSSID=") || response.raw_header.ibcontains(b"Set-Cookie: OJSID=")'
+expression: r0() || r1()

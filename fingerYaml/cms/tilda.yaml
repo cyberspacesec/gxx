@@ -1,0 +1,33 @@
+id: tilda
+info:
+  name: Tilda
+  author: zhizhuo
+  verified: false
+  description: 识别由 Tilda 搭建的网站
+  created: 2026/12/22
+  product:
+    id: tilda.tilda
+    name: Tilda
+    vendor: Tilda
+    category: cms
+    identity: product
+    assurance: verified
+    tags:
+      - cms
+      - cloud
+    aliases:
+      - Tilda Publishing
+    references:
+      - https://tilda.cc/
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<!-- Tilda copyright.")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"static.tildacdn.com/") && response.body.ibcontains(b"tilda-blocks")
+expression: r0() || r1()

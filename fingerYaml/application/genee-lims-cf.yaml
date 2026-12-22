@@ -1,0 +1,30 @@
+id: genee-lims-cf
+info:
+  name: 基理 LIMS-CF
+  author: zhizhuo
+  verified: false
+  description: 识别基理科技的大型仪器共享管理系统
+  created: 2026/12/22
+  product:
+    id: genee.lims-cf
+    name: LIMS-CF 大型仪器共享管理系统
+    vendor: 基理科技
+    category: application
+    identity: product
+    assurance: verified
+    aliases:
+      - 基理 LIMS
+    references:
+      - https://www.geneegroup.com/
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Set-Cookie: session_lims2_")'
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"genee.cn/embed/index.js")
+expression: r0() || r1()

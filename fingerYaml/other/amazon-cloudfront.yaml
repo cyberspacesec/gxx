@@ -1,0 +1,27 @@
+id: amazon-cloudfront
+info:
+  name: Amazon CloudFront
+  author: zhizhuo
+  verified: false
+  description: 识别经 Amazon CloudFront 分发的网站
+  created: 2026/12/22
+  product:
+    id: amazon.cloudfront
+    name: Amazon CloudFront
+    vendor: Amazon
+    category: other
+    identity: product
+    assurance: verified
+    tags:
+      - cloud
+    aliases:
+      - AWS CloudFront
+    references:
+      - https://aws.amazon.com/cloudfront/
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.raw_header.ibcontains(b"X-Amz-Cf-Id:")
+expression: r0()

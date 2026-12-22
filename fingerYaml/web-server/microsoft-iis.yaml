@@ -1,0 +1,32 @@
+id: microsoft-iis
+info:
+  name: Microsoft IIS
+  author: zhizhuo
+  verified: false
+  description: 由 Server 响应头识别 Microsoft IIS 及其版本
+  created: 2026/12/22
+  product:
+    id: microsoft.iis
+    name: Internet Information Services (IIS)
+    vendor: Microsoft
+    category: web-server
+    identity: product
+    assurance: verified
+    tags:
+      - web-server
+      - default-page
+    aliases:
+      - IIS
+      - IIS默认界面
+    references:
+      - https://www.iis.net/
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Server: microsoft-iis") && "server" in response.headers && response.headers["server"].matches("(?i)^microsoft-iis(?:/|$)")'
+    output:
+      product_version: >-
+        "(?i)^microsoft-iis/(?<version>[0-9]+(?:[.][0-9]+){1,3})".submatch(response.headers["server"])["version"]
+expression: r0()

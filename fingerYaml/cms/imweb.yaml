@@ -1,0 +1,28 @@
+id: imweb
+info:
+  name: imweb
+  author: zhizhuo
+  verified: false
+  description: 识别由 imweb（아임웹）搭建的网站
+  created: 2026/12/22
+  product:
+    id: imweb.imweb
+    name: imweb
+    vendor: imweb
+    category: cms
+    identity: product
+    assurance: verified
+    tags:
+      - cms
+      - ecommerce
+    aliases:
+      - 아임웹
+    references:
+      - https://imweb.me/
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Set-Cookie: IMWEBVSSID=")'
+expression: r0()

@@ -13,6 +13,7 @@ info:
     identity: product
     assurance: verified
     tags:
+      - web-server
       - default-page
     aliases:
       - IIS

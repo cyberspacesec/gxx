@@ -1,0 +1,33 @@
+id: huawei-cloud-waf
+info:
+  name: 华为云 WAF
+  author: zhizhuo
+  verified: false
+  description: 识别由华为云 Web 应用防火墙防护的网站
+  created: 2026/12/22
+  product:
+    id: huawei.cloud-waf
+    name: 华为云 Web 应用防火墙
+    vendor: 华为
+    category: security
+    identity: product
+    assurance: verified
+    tags:
+      - waf
+      - cloud
+    aliases:
+      - 华为云 WAF
+    references:
+      - https://www.huaweicloud.com/product/waf.html
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Set-Cookie: HWWAFSESID=")'
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Set-Cookie: HWWAFSESTIME=")'
+expression: r0() || r1()

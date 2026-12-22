@@ -1,0 +1,38 @@
+id: webber-site-group
+info:
+  name: 博达网站群
+  author: zhizhuo
+  verified: false
+  description: 识别由博达网站群平台发布的网站
+  created: 2026/12/22
+  product:
+    id: webber.site-group
+    name: 博达网站群平台
+    vendor: 西安博达软件
+    category: cms
+    identity: product
+    assurance: verified
+    tags:
+      - cms
+    aliases:
+      - 博达站群
+      - VSB
+    references:
+      - https://www.chinawebber.com/
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"_sitegray/_sitegray") && response.body.ibcontains(b".vsb.css")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/system/resource/js/") && (response.body.ibcontains(b"vsbscreen.min.js") || response.body.ibcontains(b"_sitegray/_sitegray") || response.body.ibcontains(b".vsb.css"))
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Server: vwebserver") && "server" in response.headers && response.headers["server"].matches("(?i)^vwebserver(?:/|$)")'
+expression: r0() || r1() || r2()

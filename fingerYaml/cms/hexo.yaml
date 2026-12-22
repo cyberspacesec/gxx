@@ -1,0 +1,27 @@
+id: hexo
+info:
+  name: Hexo
+  author: zhizhuo
+  verified: false
+  description: 识别由 Hexo 生成的静态博客及其版本
+  created: 2026/12/22
+  product:
+    id: hexo.hexo
+    name: Hexo
+    category: cms
+    identity: product
+    assurance: verified
+    tags:
+      - blog
+    references:
+      - https://hexo.io/
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"name=\"generator\" content=\"Hexo ")
+    output:
+      product_version: >-
+        "(?i)content=\"Hexo (?<version>[0-9]+(?:[.][0-9]+){1,3})".bsubmatch(response.body)["version"]
+expression: r0()

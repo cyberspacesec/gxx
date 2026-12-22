@@ -1,0 +1,28 @@
+id: fkw-site-builder
+info:
+  name: 凡科建站
+  author: zhizhuo
+  verified: false
+  description: 识别由凡科建站搭建的网站
+  created: 2026/12/22
+  product:
+    id: fkw.site-builder
+    name: 凡科建站
+    vendor: 凡科
+    category: cms
+    identity: product
+    assurance: verified
+    tags:
+      - cms
+      - cloud
+    aliases:
+      - 凡科
+    references:
+      - https://jz.fkw.com/
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"jzfe.faisys.com/") || response.body.ibcontains(b".ss.faisys.com/")
+expression: r0()

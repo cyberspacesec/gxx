@@ -1,0 +1,32 @@
+id: safedog-website-firewall
+info:
+  name: 网站安全狗
+  author: zhizhuo
+  verified: false
+  description: 识别由网站安全狗防护的网站
+  created: 2026/12/22
+  product:
+    id: safedog.website-firewall
+    name: 网站安全狗
+    vendor: 安全狗
+    category: security
+    identity: product
+    assurance: verified
+    tags:
+      - waf
+    aliases:
+      - SafeDog
+    references:
+      - https://www.safedog.cn/
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Set-Cookie: safedog-flow-item=")'
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Server: Safedog")'
+expression: r0() || r1()

@@ -1,0 +1,30 @@
+id: opencart
+info:
+  name: OpenCart
+  author: zhizhuo
+  verified: false
+  description: 识别 OpenCart 商城（含 ocStore 等衍生版）
+  created: 2026/12/22
+  product:
+    id: opencart.opencart
+    name: OpenCart
+    vendor: OpenCart
+    category: cms
+    identity: product
+    assurance: verified
+    tags:
+      - ecommerce
+    references:
+      - https://github.com/opencart/opencart
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Set-Cookie: OCSESSID=")'
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"catalog/view/theme/") && response.body.ibcontains(b"index.php?route=")
+expression: r0() || r1()

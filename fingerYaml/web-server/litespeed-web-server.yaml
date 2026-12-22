@@ -1,0 +1,33 @@
+id: litespeed-web-server
+info:
+  name: LiteSpeed
+  author: zhizhuo
+  verified: false
+  description: 识别 LiteSpeed Web Server；OpenLiteSpeed 返回相同的 Server 响应头，不作区分
+  created: 2026/12/22
+  product:
+    id: litespeed.web-server
+    name: LiteSpeed Web Server
+    vendor: LiteSpeed Technologies
+    category: web-server
+    identity: product
+    assurance: verified
+    tags:
+      - web-server
+    aliases:
+      - LSWS
+      - OpenLiteSpeed
+    references:
+      - https://www.litespeedtech.com/
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Server: litespeed") && "server" in response.headers && response.headers["server"].matches("(?i)^litespeed(?:/|$)")'
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"X-Turbo-Charged-By: LiteSpeed") || response.raw_header.ibcontains(b"X-LiteSpeed-Cache:")'
+expression: r0() || r1()

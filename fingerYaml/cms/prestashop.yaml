@@ -1,0 +1,35 @@
+id: prestashop
+info:
+  name: PrestaShop
+  author: zhizhuo
+  verified: false
+  description: 识别 PrestaShop 商城
+  created: 2026/12/22
+  product:
+    id: prestashop.prestashop
+    name: PrestaShop
+    vendor: PrestaShop
+    category: cms
+    identity: product
+    assurance: verified
+    tags:
+      - ecommerce
+    references:
+      - https://prestashop.com/
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"name=\"generator\" content=\"PrestaShop")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Set-Cookie: PrestaShop-")'
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"var prestashop = {")
+expression: r0() || r1() || r2()

@@ -1338,6 +1338,27 @@
       ]
     },
     {
+      "id": "alibaba.tengine",
+      "name": "Tengine",
+      "vendor": "Alibaba",
+      "category": "web-server",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "web-server",
+        "proxy"
+      ],
+      "aliases": [
+        "淘宝 Tengine"
+      ],
+      "references": [
+        "https://tengine.taobao.org/"
+      ],
+      "rule_ids": [
+        "alibaba-tengine"
+      ]
+    },
+    {
       "id": "alibaba.tlog",
       "name": "TLog",
       "vendor": "Alibaba",
@@ -1395,6 +1416,27 @@
       ],
       "rule_ids": [
         "aliyun-rds"
+      ]
+    },
+    {
+      "id": "aliyun.site-builder",
+      "name": "阿里云建站",
+      "vendor": "阿里云",
+      "category": "cms",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "cms",
+        "cloud"
+      ],
+      "aliases": [
+        "万网建站"
+      ],
+      "references": [
+        "https://wanwang.aliyun.com/webdesign/webdesign"
+      ],
+      "rule_ids": [
+        "aliyun-site-builder"
       ]
     },
     {
@@ -1460,6 +1502,26 @@
       ],
       "rule_ids": [
         "amazeui"
+      ]
+    },
+    {
+      "id": "amazon.cloudfront",
+      "name": "Amazon CloudFront",
+      "vendor": "Amazon",
+      "category": "other",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "cloud"
+      ],
+      "aliases": [
+        "AWS CloudFront"
+      ],
+      "references": [
+        "https://aws.amazon.com/cloudfront/"
+      ],
+      "rule_ids": [
+        "amazon-cloudfront"
       ]
     },
     {
@@ -2870,6 +2932,22 @@
       ],
       "rule_ids": [
         "asproxy"
+      ]
+    },
+    {
+      "id": "astro.astro",
+      "name": "Astro",
+      "category": "framework",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "dev-framework"
+      ],
+      "references": [
+        "https://astro.build/"
+      ],
+      "rule_ids": [
+        "astro"
       ]
     },
     {
@@ -4475,6 +4553,28 @@
       ]
     },
     {
+      "id": "chaitin.safeline",
+      "name": "雷池 WAF（SafeLine）",
+      "vendor": "长亭科技",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "waf"
+      ],
+      "aliases": [
+        "SafeLine",
+        "雷池"
+      ],
+      "references": [
+        "https://waf-ce.chaitin.cn/",
+        "https://github.com/chaitin/SafeLine"
+      ],
+      "rule_ids": [
+        "chaitin-safeline"
+      ]
+    },
+    {
       "id": "chamilo.chamilo-lms",
       "name": "Chamilo LMS",
       "category": "application",
@@ -5278,6 +5378,26 @@
       ],
       "rule_ids": [
         "cloudera-hue"
+      ]
+    },
+    {
+      "id": "cloudflare.cloudflare",
+      "name": "Cloudflare",
+      "vendor": "Cloudflare",
+      "category": "other",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "cloud"
+      ],
+      "aliases": [
+        "Cloudflare CDN"
+      ],
+      "references": [
+        "https://www.cloudflare.com/"
+      ],
+      "rule_ids": [
+        "cloudflare"
       ]
     },
     {
@@ -8907,6 +9027,27 @@
       ]
     },
     {
+      "id": "fkw.site-builder",
+      "name": "凡科建站",
+      "vendor": "凡科",
+      "category": "cms",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "cms",
+        "cloud"
+      ],
+      "aliases": [
+        "凡科"
+      ],
+      "references": [
+        "https://jz.fkw.com/"
+      ],
+      "rule_ids": [
+        "fkw-site-builder"
+      ]
+    },
+    {
       "id": "flightaware.piaware",
       "name": "PiAware SkyView",
       "vendor": "FlightAware",
@@ -9427,6 +9568,23 @@
       "assurance": "inferred",
       "rule_ids": [
         "geer-guoxin-signature-verification-management-system"
+      ]
+    },
+    {
+      "id": "genee.lims-cf",
+      "name": "LIMS-CF 大型仪器共享管理系统",
+      "vendor": "基理科技",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "aliases": [
+        "基理 LIMS"
+      ],
+      "references": [
+        "https://www.geneegroup.com/"
+      ],
+      "rule_ids": [
+        "genee-lims-cf"
       ]
     },
     {
@@ -11283,6 +11441,22 @@
       ]
     },
     {
+      "id": "hexo.hexo",
+      "name": "Hexo",
+      "category": "cms",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "blog"
+      ],
+      "references": [
+        "https://hexo.io/"
+      ],
+      "rule_ids": [
+        "hexo"
+      ]
+    },
+    {
       "id": "hfish.hfish",
       "name": "HFish",
       "vendor": "微步在线",
@@ -12195,6 +12369,27 @@
       ],
       "rule_ids": [
         "huawei-cloud-enterprise-mail"
+      ]
+    },
+    {
+      "id": "huawei.cloud-waf",
+      "name": "华为云 Web 应用防火墙",
+      "vendor": "华为",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "waf",
+        "cloud"
+      ],
+      "aliases": [
+        "华为云 WAF"
+      ],
+      "references": [
+        "https://www.huaweicloud.com/product/waf.html"
+      ],
+      "rule_ids": [
+        "huawei-cloud-waf"
       ]
     },
     {
@@ -13182,6 +13377,27 @@
       ],
       "rule_ids": [
         "impresspages"
+      ]
+    },
+    {
+      "id": "imweb.imweb",
+      "name": "imweb",
+      "vendor": "imweb",
+      "category": "cms",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "cms",
+        "ecommerce"
+      ],
+      "aliases": [
+        "아임웹"
+      ],
+      "references": [
+        "https://imweb.me/"
+      ],
+      "rule_ids": [
+        "imweb"
       ]
     },
     {
@@ -14985,6 +15201,28 @@
       ]
     },
     {
+      "id": "knownsec.jiasule",
+      "name": "加速乐",
+      "vendor": "知道创宇",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "waf",
+        "cloud"
+      ],
+      "aliases": [
+        "Jiasule",
+        "创宇盾"
+      ],
+      "references": [
+        "https://www.yunaq.com/"
+      ],
+      "rule_ids": [
+        "knownsec-jiasule"
+      ]
+    },
+    {
       "id": "koala.web-server",
       "name": "Koala Web Server",
       "category": "web-server",
@@ -15993,6 +16231,27 @@
       ]
     },
     {
+      "id": "litespeed.web-server",
+      "name": "LiteSpeed Web Server",
+      "vendor": "LiteSpeed Technologies",
+      "category": "web-server",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "web-server"
+      ],
+      "aliases": [
+        "LSWS",
+        "OpenLiteSpeed"
+      ],
+      "references": [
+        "https://www.litespeedtech.com/"
+      ],
+      "rule_ids": [
+        "litespeed-web-server"
+      ]
+    },
+    {
       "id": "livezilla.livezilla",
       "name": "LiveZilla",
       "vendor": "LiveZilla GmbH",
@@ -16789,6 +17048,24 @@
       ]
     },
     {
+      "id": "mediawiki.mediawiki",
+      "name": "MediaWiki",
+      "vendor": "Wikimedia Foundation",
+      "category": "cms",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "wiki"
+      ],
+      "references": [
+        "https://www.mediawiki.org/",
+        "https://github.com/wikimedia/mediawiki"
+      ],
+      "rule_ids": [
+        "mediawiki"
+      ]
+    },
+    {
       "id": "meetingplaza.meetingplaza",
       "name": "MeetingPlaza",
       "category": "application",
@@ -17113,6 +17390,7 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
+        "web-server",
         "default-page"
       ],
       "aliases": [
@@ -17123,6 +17401,7 @@
         "https://www.iis.net/"
       ],
       "rule_ids": [
+        "microsoft-iis",
         "microsoft-iis-default-page"
       ]
     },
@@ -18917,6 +19196,22 @@
       ]
     },
     {
+      "id": "nukeviet.nukeviet",
+      "name": "NukeViet",
+      "category": "cms",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "cms"
+      ],
+      "references": [
+        "https://github.com/nukeviet/nukeviet"
+      ],
+      "rule_ids": [
+        "nukeviet"
+      ]
+    },
+    {
       "id": "nuxt.nuxt",
       "name": "Nuxt",
       "category": "framework",
@@ -19201,6 +19496,23 @@
       ]
     },
     {
+      "id": "opencart.opencart",
+      "name": "OpenCart",
+      "vendor": "OpenCart",
+      "category": "cms",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "ecommerce"
+      ],
+      "references": [
+        "https://github.com/opencart/opencart"
+      ],
+      "rule_ids": [
+        "opencart"
+      ]
+    },
+    {
       "id": "openconf.openconf",
       "name": "OpenConf",
       "category": "application",
@@ -19323,6 +19635,23 @@
       "description": "OpenPrinting 维护的打印服务系统。",
       "rule_ids": [
         "openprinting-cups"
+      ]
+    },
+    {
+      "id": "openresty.openresty",
+      "name": "OpenResty",
+      "category": "web-server",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "web-server",
+        "proxy"
+      ],
+      "references": [
+        "https://openresty.org/"
+      ],
+      "rule_ids": [
+        "openresty"
       ]
     },
     {
@@ -21265,6 +21594,26 @@
       ]
     },
     {
+      "id": "pkp.open-journal-systems",
+      "name": "Open Journal Systems",
+      "vendor": "Public Knowledge Project",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "cms"
+      ],
+      "aliases": [
+        "OJS"
+      ],
+      "references": [
+        "https://pkp.sfu.ca/software/ojs/"
+      ],
+      "rule_ids": [
+        "pkp-open-journal-systems"
+      ]
+    },
+    {
       "id": "pldsec.unified-security-audit",
       "name": "统一安全管理和综合审计系统",
       "category": "security",
@@ -21505,6 +21854,23 @@
       "assurance": "inferred",
       "rule_ids": [
         "preamsolutions-inspection-modification-platform"
+      ]
+    },
+    {
+      "id": "prestashop.prestashop",
+      "name": "PrestaShop",
+      "vendor": "PrestaShop",
+      "category": "cms",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "ecommerce"
+      ],
+      "references": [
+        "https://prestashop.com/"
+      ],
+      "rule_ids": [
+        "prestashop"
       ]
     },
     {
@@ -23608,6 +23974,26 @@
       ]
     },
     {
+      "id": "safedog.website-firewall",
+      "name": "网站安全狗",
+      "vendor": "安全狗",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "waf"
+      ],
+      "aliases": [
+        "SafeDog"
+      ],
+      "references": [
+        "https://www.safedog.cn/"
+      ],
+      "rule_ids": [
+        "safedog-website-firewall"
+      ]
+    },
+    {
       "id": "salesagility.suitecrm",
       "name": "SuiteCRM",
       "vendor": "SalesAgility",
@@ -25537,6 +25923,22 @@
       ]
     },
     {
+      "id": "spip.spip",
+      "name": "SPIP",
+      "category": "cms",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "cms"
+      ],
+      "references": [
+        "https://www.spip.net/"
+      ],
+      "rule_ids": [
+        "spip"
+      ]
+    },
+    {
       "id": "splunk.splunk-enterprise",
       "name": "Splunk Enterprise",
       "vendor": "Splunk",
@@ -26922,6 +27324,27 @@
       ]
     },
     {
+      "id": "tilda.tilda",
+      "name": "Tilda",
+      "vendor": "Tilda",
+      "category": "cms",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "cms",
+        "cloud"
+      ],
+      "aliases": [
+        "Tilda Publishing"
+      ],
+      "references": [
+        "https://tilda.cc/"
+      ],
+      "rule_ids": [
+        "tilda"
+      ]
+    },
+    {
       "id": "timelink.timelink",
       "name": "timelink",
       "category": "application",
@@ -27775,6 +28198,26 @@
       ]
     },
     {
+      "id": "typo3.typo3",
+      "name": "TYPO3 CMS",
+      "vendor": "TYPO3 Association",
+      "category": "cms",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "cms"
+      ],
+      "aliases": [
+        "TYPO3"
+      ],
+      "references": [
+        "https://typo3.org/"
+      ],
+      "rule_ids": [
+        "typo3"
+      ]
+    },
+    {
       "id": "ubb.ultimate-bulletin-board",
       "name": "Ultimate Bulletin Board",
       "category": "cms",
@@ -28289,6 +28732,26 @@
       "assurance": "inferred",
       "rule_ids": [
         "varmour"
+      ]
+    },
+    {
+      "id": "varnish.varnish",
+      "name": "Varnish Cache",
+      "vendor": "Varnish Software",
+      "category": "middleware",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "proxy"
+      ],
+      "aliases": [
+        "Varnish HTTP Cache"
+      ],
+      "references": [
+        "https://www.varnish.org/"
+      ],
+      "rule_ids": [
+        "varnish"
       ]
     },
     {
@@ -29335,6 +29798,27 @@
       ]
     },
     {
+      "id": "webber.site-group",
+      "name": "博达网站群平台",
+      "vendor": "西安博达软件",
+      "category": "cms",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "cms"
+      ],
+      "aliases": [
+        "博达站群",
+        "VSB"
+      ],
+      "references": [
+        "https://www.chinawebber.com/"
+      ],
+      "rule_ids": [
+        "webber-site-group"
+      ]
+    },
+    {
       "id": "webbuilder.webbuilder",
       "name": "WebBuilder",
       "category": "framework",
@@ -29756,6 +30240,26 @@
       ],
       "rule_ids": [
         "wise-education-cloud"
+      ]
+    },
+    {
+      "id": "wisedu.authserver",
+      "name": "金智统一身份认证平台",
+      "vendor": "金智教育",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "sso"
+      ],
+      "aliases": [
+        "金智 authserver"
+      ],
+      "references": [
+        "https://www.wisedu.com/"
+      ],
+      "rule_ids": [
+        "wisedu-authserver"
       ]
     },
     {
@@ -30310,6 +30814,26 @@
       "assurance": "inferred",
       "rule_ids": [
         "xpaper"
+      ]
+    },
+    {
+      "id": "xpressengine.xpressengine",
+      "name": "XpressEngine",
+      "category": "cms",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "cms"
+      ],
+      "aliases": [
+        "XE"
+      ],
+      "references": [
+        "https://www.xpressengine.com/",
+        "https://github.com/xpressengine/xe-core"
+      ],
+      "rule_ids": [
+        "xpressengine"
       ]
     },
     {

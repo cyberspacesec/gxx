@@ -16,7 +16,7 @@ GXX 是一款用 Go 编写的网络资产指纹识别引擎，核心目标是「
 - **多维度信息提取**：标题、Server 头、证书、ICP 备案号、公安联网备案号、Favicon Hash、Wappalyzer 技术栈
 - **多格式输出**：TXT / CSV / JSON 三种文件格式 + Unix Domain Socket 实时流式输出
 - **双形态交付**：CLI 二进制（`cmd/main.go`）+ Go SDK 库（`sdk/`），SDK 所有对外类型自包含、支持 `context.Context`
-- **指纹库可嵌入**：通过 `go:embed` 将 `fingerYaml/` 下 2,239 条规则编入二进制，单文件部署
+- **指纹库可嵌入**：通过 `go:embed` 将 `fingerYaml/` 下 2,267 条规则编入二进制，单文件部署
 
 ---
 
@@ -140,7 +140,7 @@ gxx/
 │   ├── embed.go                      # -tags embed：go:embed 编入二进制
 │   ├── loader.go                     # 默认构建（无 tag）：从磁盘 fingerYaml/ 加载
 │   ├── builtin.go                    # 嵌入库加载，检查同一产品的声明一致
-│   └── <分类>/<规则标识>.yaml         # 2,239 条规则，按 info.product.category 分为 14 个目录
+│   └── <分类>/<规则标识>.yaml         # 2,267 条规则，按 info.product.category 分为 14 个目录
 │
 ├── scripts/perf/                     # 发版前的性能与功能对比（compare.sh、本地模拟站点、结果比较、IDE 接口核对）
 │

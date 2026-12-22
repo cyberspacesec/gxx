@@ -1,0 +1,32 @@
+id: cloudflare
+info:
+  name: Cloudflare
+  author: zhizhuo
+  verified: false
+  description: 识别经 Cloudflare 代理的网站
+  created: 2026/12/22
+  product:
+    id: cloudflare.cloudflare
+    name: Cloudflare
+    vendor: Cloudflare
+    category: other
+    identity: product
+    assurance: verified
+    tags:
+      - cloud
+    aliases:
+      - Cloudflare CDN
+    references:
+      - https://www.cloudflare.com/
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Server: cloudflare") && "server" in response.headers && response.headers["server"].matches("(?i)^cloudflare(?:/|$)")'
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.raw_header.ibcontains(b"CF-RAY:")
+expression: r0() || r1()

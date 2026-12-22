@@ -1,0 +1,31 @@
+id: alibaba-tengine
+info:
+  name: Tengine
+  author: zhizhuo
+  verified: false
+  description: 由 Server 响应头识别 Tengine 及其版本
+  created: 2026/12/22
+  product:
+    id: alibaba.tengine
+    name: Tengine
+    vendor: Alibaba
+    category: web-server
+    identity: product
+    assurance: verified
+    tags:
+      - web-server
+      - proxy
+    aliases:
+      - 淘宝 Tengine
+    references:
+      - https://tengine.taobao.org/
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Server: tengine") && "server" in response.headers && response.headers["server"].matches("(?i)^tengine(?:/|$)")'
+    output:
+      product_version: >-
+        "(?i)^tengine/(?<version>[0-9]+(?:[.][0-9]+){1,3})".submatch(response.headers["server"])["version"]
+expression: r0()

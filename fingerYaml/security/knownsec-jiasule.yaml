@@ -1,0 +1,29 @@
+id: knownsec-jiasule
+info:
+  name: 加速乐
+  author: zhizhuo
+  verified: false
+  description: 识别由知道创宇加速乐（创宇盾）防护的网站
+  created: 2026/12/22
+  product:
+    id: knownsec.jiasule
+    name: 加速乐
+    vendor: 知道创宇
+    category: security
+    identity: product
+    assurance: verified
+    tags:
+      - waf
+      - cloud
+    aliases:
+      - Jiasule
+      - 创宇盾
+    references:
+      - https://www.yunaq.com/
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Set-Cookie: __jsluid")'
+expression: r0()

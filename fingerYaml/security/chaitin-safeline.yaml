@@ -1,0 +1,29 @@
+id: chaitin-safeline
+info:
+  name: 雷池 WAF
+  author: zhizhuo
+  verified: false
+  description: 识别由长亭雷池 WAF 防护的网站
+  created: 2026/12/22
+  product:
+    id: chaitin.safeline
+    name: 雷池 WAF（SafeLine）
+    vendor: 长亭科技
+    category: security
+    identity: product
+    assurance: verified
+    tags:
+      - waf
+    aliases:
+      - SafeLine
+      - 雷池
+    references:
+      - https://waf-ce.chaitin.cn/
+      - https://github.com/chaitin/SafeLine
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Set-Cookie: sl-session=")'
+expression: r0()

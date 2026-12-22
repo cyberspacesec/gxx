@@ -1,0 +1,27 @@
+id: xpressengine
+info:
+  name: XpressEngine
+  author: zhizhuo
+  verified: false
+  description: 识别 XpressEngine
+  created: 2026/12/22
+  product:
+    id: xpressengine.xpressengine
+    name: XpressEngine
+    category: cms
+    identity: product
+    assurance: verified
+    tags:
+      - cms
+    aliases:
+      - XE
+    references:
+      - https://www.xpressengine.com/
+      - https://github.com/xpressengine/xe-core
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"name=\"generator\" content=\"XpressEngine")
+expression: r0()

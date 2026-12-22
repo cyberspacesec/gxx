@@ -2365,7 +2365,35 @@ web-zzzcms,zzzcms,zzzcms.zzzcms,ZZZcms,,cms,product,verified,high,,页面含 pow
 ,gaspot,gaspot.gaspot,GasPot,,security,product,verified,high,,2026-12 新增：GasPot（2015 原版与 2026 重写版）的 I20100 报表为 LF 分行，时间为 MM/DD/YYYY HH:MM，站点名前缩进 4 个空格；Conpot guardian_ast 模板沿用同一报表但站点名不缩进，不会命中。
 ,adbhoney,adbhoney.adbhoney,ADBHoney,,security,product,verified,high,,2026-12 新增：ADBHoney adbhoney/core.py 用 adbhoney.cfg 的 device_id 应答 CNXN，默认值以 device::http://ro.product.name = 开头（T-Pot 未修改），与 nuclei adbhoney-honeypot-cnxn-detect 一致；真实设备为 device::ro.product.name=。
 ,redishoneypot,redishoneypot.redishoneypot,RedisHoneyPot,,security,product,verified,high,,2026-12 新增：RedisHoneyPot server.go 的 INFO 应答逐项输出 redis.conf 的 [info] 段，run_id 41be2f14e917b27b95ab0fe58f90d9521661dcd1 与 redis_build_id 5e44a839a3d17a99 为固定值（T-Pot 的配置相同）；真实 Redis 每次启动生成新的 run_id。
+,alibaba-tengine,alibaba.tengine,Tengine,Alibaba,web-server,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据Server 响应头识别，官方网站可访问。
+,aliyun-site-builder,aliyun.site-builder,阿里云建站,阿里云,cms,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据平台自带的资源域名与页脚声明识别，官方网站可访问。
+,amazon-cloudfront,amazon.cloudfront,Amazon CloudFront,Amazon,other,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据X-Amz-Cf-Id 响应头识别，官方网站可访问。
+,astro,astro.astro,Astro,,framework,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据generator 与构建产物目录识别，官方网站可访问。
 ,axgate-utm,axgate.utm,AXGATE UTM,AXGATE,security,product,inferred,medium,,"登录页带 ng-controller=""loginController"" 的是 AXGATE UTM，与 SSL VPN 是两个产品（依据：Goby、dismap、chunsou）。"
+,chaitin-safeline,chaitin.safeline,雷池 WAF（SafeLine）,长亭科技,security,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据sl-session Cookie（dalfox、WhatWaf 等公开规则收录）识别，官方网站可访问。
+,cloudflare,cloudflare.cloudflare,Cloudflare,Cloudflare,other,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据Server 与 CF-RAY 响应头识别，官方网站可访问。
+,fkw-site-builder,fkw.site-builder,凡科建站,凡科,cms,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据平台自带的脚本与样式域名识别，官方网站可访问。
+,genee-lims-cf,genee.lims-cf,LIMS-CF 大型仪器共享管理系统,基理科技,application,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据会话 Cookie 与自带脚本识别，官方网站可访问。
+,hexo,hexo.hexo,Hexo,,cms,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据generator识别，官方网站可访问。
+,huawei-cloud-waf,huawei.cloud-waf,华为云 Web 应用防火墙,华为,security,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据HWWAFSESID 与 HWWAFSESTIME Cookie（wafw00f 收录）识别，官方网站可访问。
+,imweb,imweb.imweb,imweb,imweb,cms,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据会话 Cookie识别，官方网站可访问。
+,knownsec-jiasule,knownsec.jiasule,加速乐,知道创宇,security,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据__jsluid 系列 Cookie（wafw00f 收录）识别，官方网站可访问。
+,litespeed-web-server,litespeed.web-server,LiteSpeed Web Server,LiteSpeed Technologies,web-server,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据Server 响应头与缓存插件的响应头，经 CDN 转发时仍保留后者识别，官方网站可访问。
+,mediawiki,mediawiki.mediawiki,MediaWiki,Wikimedia Foundation,cms,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据generator 与页脚图标识别，官方网站可访问。
+,microsoft-iis,microsoft.iis,Internet Information Services (IIS),Microsoft,web-server,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据Server 响应头识别，官方网站可访问。
+,nukeviet,nukeviet.nukeviet,NukeViet,,cms,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据generator 与页面脚本变量识别，官方网站可访问。
+,opencart,opencart.opencart,OpenCart,OpenCart,cms,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据会话 Cookie 与模板目录识别，官方网站可访问。
+,openresty,openresty.openresty,OpenResty,,web-server,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据Server 响应头识别，官方网站可访问。
+,pkp-open-journal-systems,pkp.open-journal-systems,Open Journal Systems,Public Knowledge Project,application,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据generator 与会话 Cookie识别，官方网站可访问。
+,prestashop,prestashop.prestashop,PrestaShop,PrestaShop,cms,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据generator、Cookie 与页面脚本变量识别，官方网站可访问。
 ,progress-telerik-ui,progress.telerik-ui,Telerik UI for ASP.NET AJAX,Progress Software,library,signal,inferred,medium,,资源地址 Telerik.Web.UI.WebResource.axd 属于 Telerik UI for ASP.NET AJAX 组件，DotNetNuke 等系统也使用；公开规则把它归为 Sitefinity，真实网页抽样证实会误报，另立本规则（依据：WhatWeb Telerik-UI）。
 ,ruijie-vendor-mark,ruijie.vendor-mark,锐捷网络厂商标识,锐捷网络,network-device,signal,inferred,medium,,响应头 Server: RG/Device 为锐捷交换机、路由器与无线设备共用，只能识别出厂商；原先归入 ruijie-rsr-router。
+,safedog-website-firewall,safedog.website-firewall,网站安全狗,安全狗,security,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据safedog-flow-item Cookie 与 Server 响应头（wafw00f 收录）识别，官方网站可访问。
 ,sangfor-sg,sangfor.sg,深信服上网优化管理 SG,深信服,security,product,inferred,medium,,标题“SANGFOR上网优化管理”为深信服 SG 的登录页（Goby、afrog、Lscan 均按该标题识别）；原先误归入 sangfor-ac。
+,spip,spip.spip,SPIP,,cms,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据Composed-By 响应头与 generator识别，官方网站可访问。
+,tilda,tilda.tilda,Tilda,Tilda,cms,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据页面注释与资源目录识别，官方网站可访问。
+,typo3,typo3.typo3,TYPO3 CMS,TYPO3 Association,cms,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据generator、页面注释、扩展目录与 Cookie识别，官方网站可访问。
+,varnish,varnish.varnish,Varnish Cache,Varnish Software,middleware,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据X-Varnish 与 Via 响应头识别，官方网站可访问。
+,webber-site-group,webber.site-group,博达网站群平台,西安博达软件,cms,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据平台自带的样式、脚本目录与 VWebServer 响应头识别，官方网站可访问。
+,wisedu-authserver,wisedu.authserver,金智统一身份认证平台,金智教育,security,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据登录页自带的版权声明、脚本名与密码加密参数识别，官方网站可访问。
+,xpressengine,xpressengine.xpressengine,XpressEngine,,cms,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据generator识别，官方网站可访问。

@@ -1,0 +1,28 @@
+id: openresty
+info:
+  name: OpenResty
+  author: zhizhuo
+  verified: false
+  description: 由 Server 响应头识别 OpenResty 及其版本
+  created: 2026/12/22
+  product:
+    id: openresty.openresty
+    name: OpenResty
+    category: web-server
+    identity: product
+    assurance: verified
+    tags:
+      - web-server
+      - proxy
+    references:
+      - https://openresty.org/
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Server: openresty") && "server" in response.headers && response.headers["server"].matches("(?i)^openresty(?:/|$)")'
+    output:
+      product_version: >-
+        "(?i)^openresty/(?<version>[0-9]+(?:[.][0-9]+){1,3})".submatch(response.headers["server"])["version"]
+expression: r0()
