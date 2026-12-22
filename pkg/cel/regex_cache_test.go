@@ -2,11 +2,13 @@ package cel
 
 import (
 	"context"
+	"errors"
 	"reflect"
 	"strconv"
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/cyberspacesec/gxx/utils/proto"
 	"github.com/dlclark/regexp2"
@@ -89,5 +91,35 @@ func TestRegexCaptureRuneCachePreservesGroups(t *testing.T) {
 		if err != nil || !reflect.DeepEqual(got, want) {
 			t.Fatalf("命名分组语义改变: got=%v want=%v error=%v", got, want, err)
 		}
+	}
+}
+
+// 机器繁忙时 regexp2 的时钟滞后，刚开始的匹配会被误判为超时：重试一次后按实际结果返回；
+// 回溯爆炸的表达式重试后仍报告超时。
+func TestRegexTimeoutIsRetriedOnce(t *testing.T) {
+	calls := 0
+	matched, err := retryTimeout(func(string) (bool, error) {
+		if calls++; calls == 1 {
+			return false, errors.New("match timeout")
+		}
+		return true, nil
+	}, "input")
+	if err != nil || !matched || calls != 2 {
+		t.Fatalf("误判的超时没有重试: matched=%v err=%v calls=%d", matched, err, calls)
+	}
+	calls = 0
+	if _, err := retryTimeout(func(string) (bool, error) { calls++; return false, errors.New("match timeout") }, "input"); err == nil || calls != 2 {
+		t.Fatalf("应只重试一次并保留超时错误: err=%v calls=%d", err, calls)
+	}
+
+	lib := NewCustomLib()
+	started := time.Now()
+	_, err = lib.Evaluate(`"(a+)+$".bmatches(response.body)`, map[string]any{"response": &proto.Response{Body: []byte(strings.Repeat("a", 64) + "b")}})
+	if err == nil || !lib.RegexTimedOut() {
+		t.Fatalf("回溯爆炸的表达式应报告超时: err=%v", err)
+	}
+	// 两次上限各 250ms，另留时钟精度（100ms）与调度的余量。
+	if elapsed := time.Since(started); elapsed > 5*time.Second {
+		t.Fatalf("超时没有上限: %v", elapsed)
 	}
 }

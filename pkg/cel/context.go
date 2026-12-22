@@ -121,7 +121,7 @@ func responseMatches(context, pattern, value ref.Val) ref.Val {
 	if err != nil {
 		return types.NewErr("正则表达式无效: %v", err)
 	}
-	matched, err := re.MatchRunes(regexResponseRunes(state.ctx, data))
+	matched, err := retryTimeout(re.MatchRunes, regexResponseRunes(state.ctx, data))
 	if err != nil {
 		// regexp2 只在匹配超时时返回错误。
 		state.regexTimeout = true
@@ -169,7 +169,7 @@ func contextEnvOptions() []cel.EnvOption {
 		}
 		// 字符缓冲与匹配函数共用扫描预算，分组字符串独立于完整响应。超时按未命中处理。
 		result := make(map[string]string)
-		match, err := re.FindRunesMatch(regexResponseRunes(state.ctx, value))
+		match, err := retryTimeout(re.FindRunesMatch, regexResponseRunes(state.ctx, value))
 		if err != nil {
 			state.regexTimeout = true
 		}

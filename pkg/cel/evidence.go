@@ -400,7 +400,7 @@ func (c *CustomLib) Evidence(variables map[string]any) ([]Evidence, bool) {
 					}
 				case "bmatches", "__gxx_bmatches":
 					if re, err := getCachedRegexp2(string(literal), 0); err == nil {
-						if match, err := re.FindRunesMatch(regexResponseRunes(c.requests.ctx, data)); err == nil && match != nil {
+						if match, err := retryTimeout(re.FindRunesMatch, regexResponseRunes(c.requests.ctx, data)); err == nil && match != nil {
 							start, end = runeByteOffset(data, match.Index), runeByteOffset(data, match.Index+match.Length)
 						}
 					}

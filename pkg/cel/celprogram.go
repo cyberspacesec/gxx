@@ -60,6 +60,17 @@ func getCachedRegexp2(pattern string, opts regexp2.RegexOptions) (*regexp2.Regex
 	return re, nil
 }
 
+// retryTimeout 用 match 匹配 input，超时后重试一次。regexp2 判断超时用的时钟由后台协程每 100ms 更新，
+// 机器繁忙时会滞后，刚开始的匹配也会被判为超时，识别结果因此随负载变化。真正回溯爆炸的表达式
+// 重试后仍会超时，总耗时不超过两倍上限。
+func retryTimeout[I, T any](match func(I) (T, error), input I) (T, error) {
+	result, err := match(input)
+	if err != nil {
+		result, err = match(input)
+	}
+	return result, err
+}
+
 // functionEnvOptions 将所有函数绑定迁移到 Env 期，避免已弃用 Program 期的 cel.Functions 与 interpreter/functions.Overload
 var functionEnvOptions = []cel.EnvOption{
 	// icontains：s.icontains(sub) 或 icontains(s, sub)，不区分大小写。
@@ -442,7 +453,7 @@ func stringSubmatch(state *evaluationContext, pattern, value ref.Val) ref.Val {
 		return types.NewErr("正则表达式无效: %v", err)
 	}
 	resultMap := make(map[string]string)
-	m, err := re.FindStringMatch(string(v2))
+	m, err := retryTimeout(re.FindStringMatch, string(v2))
 	if err != nil {
 		state.regexTimeout = true
 	}

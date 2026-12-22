@@ -458,7 +458,7 @@ type EvaluationFailure struct {
 | `expression` | 表达式运行错误（如取不存在的键） |
 | `non_bool` | 子规则或总表达式的结果不是布尔值 |
 | `extract` | `output` 提取表达式求值失败 |
-| `regex_timeout` | 正则匹配超过 250ms，按未命中处理 |
+| `regex_timeout` | 正则匹配超过 250ms，重试一次仍超时，按未命中处理 |
 | `panic` | 规则执行中 panic，只影响该规则 |
 | `budget` | 使用了被正文上限截断的响应、表达式超出计算成本上限，或单条规则的失败超过 16 条 |
 
