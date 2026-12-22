@@ -139,6 +139,7 @@ type BaseInfo struct {
 	// earlier 是跳转链上最终页之前的各页（入口 30x、跳转壳），按从后到前排列。
 	earlier  []*scanPage
 	requests singleflight.Group
+	probes   probeCache
 	cache    *CacheManager
 	scan     *scanState
 }

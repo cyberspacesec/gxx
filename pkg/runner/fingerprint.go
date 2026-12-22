@@ -6,6 +6,7 @@ Package runner 指纹规则集（实例化）。
 package runner
 
 import (
+	"bytes"
 	"fmt"
 	fingerYaml "github.com/cyberspacesec/gxx/fingerYaml"
 	"github.com/cyberspacesec/gxx/pkg/cel"
@@ -26,6 +27,7 @@ type FingerStore struct {
 	mu              sync.RWMutex
 	fingers         []*finger.Finger
 	plans           []fingerExecutionPlan
+	webPlans        []fingerExecutionPlan // 目标已确认是 HTTP 服务时执行的规则
 	log             logger.Sink
 	captureEvidence bool
 	// policy 与 check 在每次加载时检查；失败时保留原规则集。
@@ -38,6 +40,11 @@ type fingerExecutionPlan struct {
 	finger    *finger.Finger
 	prepared  *cel.PreparedLibrary
 	cacheOnly bool
+	// required 是总表达式成立时必须成立的子规则，任一条不成立即可结束这条指纹的评估。
+	required []string
+	// service 为 true 表示内置库中只连接扫描目标本身、识别非 HTTP 服务的 TCP 规则：目标是
+	// HTTP 服务，或首段数据表明是其他协议时，不需要再连接。
+	service bool
 }
 
 // NewFingerStore 创建空 store。
@@ -175,9 +182,15 @@ func (fs *FingerStore) commit(next []*finger.Finger) error {
 }
 
 func (fs *FingerStore) executionSnapshot() []fingerExecutionPlan {
+	all, _ := fs.executionSnapshots()
+	return all
+}
+
+// executionSnapshots 返回同一次加载的两份清单：全部规则，以及目标是 HTTP 服务时执行的规则。
+func (fs *FingerStore) executionSnapshots() (all, web []fingerExecutionPlan) {
 	fs.mu.RLock()
 	defer fs.mu.RUnlock()
-	return fs.plans
+	return fs.plans, fs.webPlans
 }
 
 // prepare 只编译无动态声明的规则，动态 set/output 保持执行时的类型推导行为。
@@ -189,6 +202,10 @@ func (fs *FingerStore) prepare() {
 	plans := make([]fingerExecutionPlan, len(fs.fingers))
 	for i, fg := range fs.fingers {
 		plans[i].finger = fg
+		plans[i].service = fg.Source.Builtin && connectsTargetOnly(fg) && !declaresHTTPService(fg)
+		if len(fg.Rules) > 1 {
+			plans[i].required = requiredRules(fg)
+		}
 		if len(fg.Set) > 0 {
 			continue
 		}
@@ -221,6 +238,69 @@ func (fs *FingerStore) prepare() {
 		return 0
 	})
 	fs.plans = plans
+	fs.webPlans = slices.DeleteFunc(slices.Clone(plans), func(plan fingerExecutionPlan) bool { return plan.service })
+}
+
+// requiredRules 返回总表达式成立时必须成立的子规则。
+func requiredRules(fg *finger.Finger) []string {
+	keys := make([]string, 0, len(fg.Rules))
+	for _, rule := range fg.Rules {
+		keys = append(keys, rule.Key)
+	}
+	return cel.RequiredRules(fg.Expression, keys)
+}
+
+// connectsTargetOnly 报告指纹是否只含连接扫描目标本身的 TCP 子规则（没有写 host）。
+func connectsTargetOnly(fg *finger.Finger) bool {
+	for _, rule := range fg.Rules {
+		request := rule.Value.Request
+		if !strings.EqualFold(strings.TrimSpace(request.Type), common.TcpType) || strings.TrimSpace(request.Host) != "" {
+			return false
+		}
+	}
+	return len(fg.Rules) > 0
+}
+
+// declaresHTTPService 报告规则声明的服务是否可能就是 HTTP；没有声明服务时无法判断，按可能处理。
+func declaresHTTPService(fg *finger.Finger) bool {
+	return len(fg.Info.Services) == 0 || slices.ContainsFunc(fg.Info.Services, func(service finger.Service) bool {
+		return strings.Contains(strings.ToLower(service.Protocol), "http")
+	})
+}
+
+// serviceOpenings 是能够确定服务协议的首段数据。
+var serviceOpenings = []struct {
+	prefix    string
+	protocols []string
+}{
+	{"SSH-", []string{"ssh"}},
+	{"220 ", []string{"ftp", "smtp"}},
+	{"220-", []string{"ftp", "smtp"}},
+	{"-ERR", []string{"redis", "pop3"}},
+	{"-NOAUTH", []string{"redis"}},
+	{"-DENIED", []string{"redis"}},
+	{"+OK", []string{"pop3"}},
+	{"* OK", []string{"imap"}},
+	{"RFB ", []string{"vnc"}},
+	{"HTTP/", []string{"http"}},
+	{"\x15\x03", []string{"tls"}}, // TLS 告警：端口只接受 TLS
+}
+
+// openingProtocols 按目标最先发来的数据判断服务协议，无法确定时返回 nil。
+func openingProtocols(opening []byte) []string {
+	for _, known := range serviceOpenings {
+		if bytes.HasPrefix(opening, []byte(known.prefix)) {
+			return known.protocols
+		}
+	}
+	return nil
+}
+
+// identifies 报告规则声明的服务是否属于 protocols；protocols 为 nil 表示协议未知，任何规则都可能适用。
+func (p fingerExecutionPlan) identifies(protocols []string) bool {
+	return protocols == nil || !p.service || slices.ContainsFunc(p.finger.Info.Services, func(service finger.Service) bool {
+		return slices.Contains(protocols, strings.ToLower(strings.TrimSpace(service.Protocol)))
+	})
 }
 
 func hasOnlyRootRequests(fg *finger.Finger) bool {

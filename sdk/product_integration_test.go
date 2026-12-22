@@ -332,7 +332,7 @@ func TestFullCorpusProductSamples(t *testing.T) {
 		writeValidations(t, metadata)
 	}
 	stats := e.PoolStats()
-	if stats.CompletedTasks != int64(len(productSamples)*e.FingerCount()) {
+	if stats.CompletedTasks != int64(len(productSamples)*(e.FingerCount()-builtinServiceRules)) {
 		t.Fatalf("没有执行全量指纹: %+v", stats)
 	}
 	t.Logf("全量规则=%d 样本=%d 执行任务=%d HTTP请求=%d", e.FingerCount(), len(productSamples), stats.CompletedTasks, requests.Load())

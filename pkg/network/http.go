@@ -51,6 +51,8 @@ type OptionsRequest struct {
 	// 原始字节不超过 IconEvidenceData 时一并保存。
 	IconEvidence     bool
 	IconEvidenceData int
+	// SkipIcon 为 true 时不为规则响应提取图标，response.icon_hash 为空。
+	SkipIcon bool
 }
 
 // ReadLimit 返回响应正文的读取上限。

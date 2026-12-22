@@ -2,6 +2,7 @@ package runner
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"net/http"
 	"net/url"
@@ -255,27 +256,51 @@ func IsEntryPageRule(req finger.RuleRequest) bool {
 	return (path == "" || path == "/") && isPageRule(req)
 }
 
+// entryError 是入口请求失败的原因，文本与原错误相同。unreachable 表示每次尝试都没有连上目标；
+// opening 是目标在连接上最先发来的数据，不是 HTTP 服务时可据此判断服务协议。
+type entryError struct {
+	err         error
+	unreachable bool
+	opening     []byte
+}
+
+func (e *entryError) Error() string { return e.err.Error() }
+func (e *entryError) Unwrap() error { return e.err }
+
 // requestEntry 请求入口地址。目标未带协议时先 https 后 http；两者连接同一端口且
 // TCP 连接失败时不再换协议，不可达的目标只等待一次超时。
+//
+// 发出过请求而失败时返回 entryError。经代理时连上的是代理；自定义 Dial 不一定触发连接探针，
+// 网络策略拒绝的请求没有尝试连接，这几种情况都不能判定目标不可达。
 func requestEntry(ctx context.Context, client *network.HTTPClient, target string, options network.OptionsRequest) (string, *http.Response, error) {
 	if i := strings.IndexByte(target, '#'); i >= 0 {
 		target = target[:i]
 	}
 	candidates, samePort := network.TargetCandidates(target)
 	var lastErr error
+	var opening []byte
+	reached := client.PolicyFor(ctx).Dial != nil
 	for _, candidate := range candidates {
 		if u, err := url.Parse(candidate); err != nil || u.Host == "" || u.Scheme != "http" && u.Scheme != "https" {
 			return candidate, nil, fmt.Errorf("无效的目标地址 %q（只支持 http 与 https）", target)
 		}
-		probeCtx, connected := network.WithConnectProbe(ctx)
+		probeCtx, probe := network.TrackConnection(ctx)
 		resp, err := client.SendRequestHttp(probeCtx, http.MethodGet, candidate, "", options)
 		if err == nil {
 			return candidate, resp, nil
 		}
 		lastErr = err
-		if ctx.Err() != nil || samePort && !connected() {
+		if data := probe.Opening(err); len(data) > 0 {
+			opening = data
+		}
+		var denied *network.DeniedError
+		reached = reached || probe.Connected() || errors.As(err, &denied)
+		if ctx.Err() != nil || samePort && !probe.Connected() {
 			break
 		}
+	}
+	if lastErr != nil {
+		lastErr = &entryError{err: lastErr, unreachable: !reached, opening: opening}
 	}
 	return target, nil, lastErr
 }

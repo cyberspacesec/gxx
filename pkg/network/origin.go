@@ -1,7 +1,10 @@
 package network
 
 import (
+	"bytes"
 	"context"
+	"crypto/tls"
+	"errors"
 	"net"
 	"net/http/httptrace"
 	"net/url"
@@ -96,14 +99,48 @@ func TargetCandidates(target string) (candidates []string, samePort bool) {
 // 端口不可达，换协议只会再等一次超时；连接成功而握手或读取失败才值得改用 http。
 // 经代理时连接的是代理，探针恒为已连接，调用方会照常尝试两种协议。
 func WithConnectProbe(ctx context.Context) (context.Context, func() bool) {
-	var connected atomic.Bool
-	trace := &httptrace.ClientTrace{
+	ctx, probe := TrackConnection(ctx)
+	return ctx, probe.Connected
+}
+
+// ConnectionProbe 是一次 HTTP 请求的连接情况。
+type ConnectionProbe struct {
+	connected atomic.Bool
+	conn      atomic.Pointer[trackedConn]
+}
+
+// TrackConnection 跟踪 ctx 下的请求是否建立过 TCP 连接，以及对方在连接上最先发来的数据。
+func TrackConnection(ctx context.Context) (context.Context, *ConnectionProbe) {
+	probe := &ConnectionProbe{}
+	return httptrace.WithClientTrace(ctx, &httptrace.ClientTrace{
 		ConnectDone: func(_, _ string, err error) {
 			if err == nil {
-				connected.Store(true)
+				probe.connected.Store(true)
 			}
 		},
-		GotConn: func(httptrace.GotConnInfo) { connected.Store(true) },
+		GotConn: func(info httptrace.GotConnInfo) {
+			probe.connected.Store(true)
+			if tracked, ok := info.Conn.(*trackedConn); ok {
+				probe.conn.Store(tracked)
+			}
+		},
+	}), probe
+}
+
+// Connected 报告是否建立过 TCP 连接。经代理时连接的是代理，恒为 true。
+func (p *ConnectionProbe) Connected() bool { return p.connected.Load() }
+
+// Opening 返回失败的请求中对方最先发来的数据（最多 32 字节），没有收到数据时为空。
+// 明文请求取自连接本身；对明文服务做 TLS 握手失败时，err 带有收到的前 5 个字节。
+func (p *ConnectionProbe) Opening(err error) []byte {
+	if conn := p.conn.Load(); conn != nil {
+		if data := conn.openingBytes(); len(data) > 0 {
+			return data
+		}
 	}
-	return httptrace.WithClientTrace(ctx, trace), connected.Load
+	var record tls.RecordHeaderError
+	if errors.As(err, &record) {
+		return bytes.Clone(record.RecordHeader[:])
+	}
+	return nil
 }

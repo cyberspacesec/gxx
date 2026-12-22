@@ -24,6 +24,7 @@ rules:
     request:
       type: tcp
       data: "SSH-1337-OpenSSH_9.0\r\n"
+      read-size: 4096
       read-timeout: 3
       read-idle: 1000
     expression: response.raw.bstartsWith(b"SSH-") && (response.raw.bcontains(b"\nInvalid SSH identification string.\n") || response.raw.bcontains(b"\nProtocol major versions differ.\n"))

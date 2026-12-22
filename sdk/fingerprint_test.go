@@ -115,6 +115,10 @@ func BenchmarkRuleConcurrency(b *testing.B) {
 		})
 	}
 }
+
+// builtinServiceRules 是内置库中识别非 HTTP 服务的 TCP 规则数，目标是 Web 服务时不执行。
+const builtinServiceRules = 8
+
 func TestFullFingerprintPositiveParity(t *testing.T) {
 	e, url := fullRuleFixture(t, 0)
 	want := []string{"apache-http-server", "wordpress"}
@@ -140,7 +144,7 @@ func TestFullFingerprintPositiveParity(t *testing.T) {
 			t.Fatalf("产品归并不符: %v", products)
 		}
 	}
-	if e.PoolStats().CompletedTasks != int64(3*e.FingerCount()) {
+	if e.PoolStats().CompletedTasks != int64(3*(e.FingerCount()-builtinServiceRules)) {
 		t.Fatalf("未遍历所有指纹: %+v", e.PoolStats())
 	}
 }

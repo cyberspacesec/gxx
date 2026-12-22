@@ -180,7 +180,7 @@ if errors.Is(err, sdk.ErrEmptyTarget) {
 }
 ```
 
-扫描类方法（`Scan` / `ScanBatch` / `ScanCallback` / `ScanIterator` / `GetBaseInfo` / `WappalyzerScan` / `NormalizeURL`）的目标失败错误统一包装 `ErrScanFailed`，底层原因用 `errors.Join` 附加，可用 `errors.Is(err, sdk.ErrScanFailed)` 统一判定。`ScanIterator` / `ScanCallback` 聚合各目标错误，条数上限 100，超出仅计数并追加一条截断汇总，避免大批量失败时错误链无界增长。引擎在扫描在途时被 `Close`，返回的是 context 取消错误（`context.Canceled`）而非 `ErrEngineClosed`——两者都表示应停止。
+扫描类方法（`Scan` / `ScanBatch` / `ScanCallback` / `ScanIterator` / `GetBaseInfo` / `WappalyzerScan` / `NormalizeURL`）的目标失败错误统一包装 `ErrScanFailed`，底层原因用 `errors.Join` 附加，可用 `errors.Is(err, sdk.ErrScanFailed)` 统一判定。入口的 HTTP 请求失败时，规则库中的 TCP/UDP 规则仍会执行；有规则命中时返回识别结果，都没有命中时返回入口的错误。`ScanIterator` / `ScanCallback` 聚合各目标错误，条数上限 100，超出仅计数并追加一条截断汇总，避免大批量失败时错误链无界增长。引擎在扫描在途时被 `Close`，返回的是 context 取消错误（`context.Canceled`）而非 `ErrEngineClosed`——两者都表示应停止。
 
 ---
 
@@ -454,13 +454,15 @@ type EvaluationFailure struct {
 
 | Stage | 含义 |
 |---|---|
-| `request` | 子规则的请求失败（含被网络策略拒绝）；入口不可达时未执行的 HTTP 规则也记为 `request` |
+| `request` | 子规则的请求失败（含被网络策略拒绝）；入口请求失败时未执行的 HTTP 规则，以及从未连上目标时未执行的、直接连接目标本身的 TCP/UDP 规则也记为 `request` |
 | `expression` | 表达式运行错误（如取不存在的键） |
 | `non_bool` | 子规则或总表达式的结果不是布尔值 |
 | `extract` | `output` 提取表达式求值失败 |
 | `regex_timeout` | 正则匹配超过 250ms，按未命中处理 |
 | `panic` | 规则执行中 panic，只影响该规则 |
 | `budget` | 使用了被正文上限截断的响应、表达式超出计算成本上限，或单条规则的失败超过 16 条 |
+
+`Completed` 为 `true` 表示这条规则的结论完整：执行到的子规则都取得了响应并正常求值，或者不执行也能确定没有命中，即总表达式用 `&&` 要求的子规则已求值为假，或内置库中的 TCP 规则识别的服务与目标不符（目标是 Web 服务，或它最先发来的数据表明是其他协议）。
 
 扫描被取消、入口失败或记录超出上限（每条规则 16 条失败、每次扫描 65,536 条规则）时 `Complete` 为 `false`。
 
@@ -863,7 +865,7 @@ engine, _ := sdk.NewEngine(ctx,
 - **每主机速率**（`WithRateLimit`）按主机名或 IP 计，不区分端口：同一台主机上的 80、443、8080 共用一个令牌桶，限制的是这台主机承受的总速率。
 - 同一主机上各端口是互不相干的服务时，加上 `WithRateLimitPerPort(true)`，每个端口各有一个令牌桶；URL 未写端口时按协议取 80 或 443。
 - 计入的请求包括入口的每一跳、规则请求、TCP/UDP 规则、Raw 请求和图标请求。
-- 内置规则库几乎都匹配入口页，每个目标只有几个请求；另有 8 条 TCP 规则（蜜罐识别）各连接目标一次。自定义规则库包含很多不同路径时，建议设置每主机速率。
+- 内置规则库几乎都匹配入口页，每个 Web 目标约 6 个请求（入口、图标，以及识别 Nacos、etcd 与 Shiro 的 4 个请求）；8 条 TCP 规则（蜜罐识别）只在目标不是 Web 服务时执行，见[指纹数据与验证](../docs/指纹数据与验证.md#数据覆盖)。自定义规则库包含很多不同路径时，建议设置每主机速率。
 
 ### 5.7 内存监控
 

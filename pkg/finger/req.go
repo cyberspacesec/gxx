@@ -108,7 +108,7 @@ func buildProtoResponseBody(ctx context.Context, resp *http.Response, body []byt
 func buildProtoResponsePage(ctx context.Context, resp *http.Response, body []byte, latency int64, client *network.HTTPClient, options network.OptionsRequest, pageURL string, icon bool) *proto.Response {
 	out := newProtoResponse(resp, network.ResponseHeaderOrder(resp), body, latency)
 	// 入口页使用最终重定向地址解析资源；规则响应仅在根路径提取。
-	if icon && resp.Request != nil && resp.Request.URL != nil && resp.Request.Method == http.MethodGet {
+	if icon && !options.SkipIcon && resp.Request != nil && resp.Request.URL != nil && resp.Request.Method == http.MethodGet {
 		path := resp.Request.URL.Path
 		// 30x 响应不是浏览器会渲染的页面，不为它下载图标。
 		if (pageURL != "" || path == "" || path == "/") && (resp.StatusCode < 300 || resp.StatusCode >= 400) && IsHTMLResponse(resp, body) {

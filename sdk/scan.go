@@ -136,8 +136,10 @@ const (
 // EvaluationFailure 是一处使结论不完整的原因。Message 是有界文本（最多 256 字节），不含响应正文。
 type EvaluationFailure = runner.EvaluationFailure
 
-// RuleEvaluation 是一条规则的求值情况：Completed 为 true 表示每个子规则都取得了响应并
-// 正常求值，Matched 与普通扫描的命中结果一致。SourceSHA256 是规则文件内容的摘要。
+// RuleEvaluation 是一条规则的求值情况：Completed 为 true 表示结论完整，即执行到的子规则都
+// 取得了响应并正常求值，或者不执行也能确定没有命中（总表达式必需的子规则已求值为假；内置库
+// 中识别其他服务的 TCP 规则）。Matched 与普通扫描的命中结果一致。SourceSHA256 是规则文件内容
+// 的摘要。
 type RuleEvaluation = runner.RuleEvaluation
 
 // EvaluationReport 报告一次扫描中每条规则是否完整求值。它不改变普通匹配语义，只说明

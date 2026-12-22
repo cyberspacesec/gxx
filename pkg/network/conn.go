@@ -14,6 +14,9 @@ const (
 	maxHeaderBlockBytes = 1 << 20
 )
 
+// maxOpeningBytes 是每个连接保留的首段数据长度，足够区分服务横幅与 HTTP 状态行。
+const maxOpeningBytes = 32
+
 // trackedConn 包装 Transport 使用的连接（HTTPS 时位于 TLS 之上），记录每个响应的
 // 响应头名称顺序，TLS 连接另外保存握手摘要。只观察 Transport 本来就会读写的字节。
 type trackedConn struct {
@@ -22,6 +25,8 @@ type trackedConn struct {
 
 	mu      sync.Mutex
 	sniffer headerSniffer
+	opening [maxOpeningBytes]byte
+	opened  int
 }
 
 type connTLS struct {
@@ -55,10 +60,20 @@ func (c *trackedConn) Read(p []byte) (int, error) {
 	n, err := c.Conn.Read(p)
 	if n > 0 {
 		c.mu.Lock()
+		if c.opened < maxOpeningBytes {
+			c.opened += copy(c.opening[c.opened:], p[:n])
+		}
 		c.sniffer.feed(p[:n])
 		c.mu.Unlock()
 	}
 	return n, err
+}
+
+// openingBytes 返回对方在该连接上最先发来的数据，最多 maxOpeningBytes 字节。
+func (c *trackedConn) openingBytes() []byte {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return bytes.Clone(c.opening[:c.opened])
 }
 
 // takeHeaderOrder 返回最近一个已读完的最终响应头块的名称顺序，并清除记录。

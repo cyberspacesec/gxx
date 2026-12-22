@@ -241,6 +241,7 @@ func (rp *RulePool) IsClosed() bool { return rp == nil || rp.closed.Load() || rp
 type RuleTask struct {
 	pooled     bool
 	prepared   *cel.PreparedLibrary
+	required   []string
 	Ctx        context.Context
 	Target     string
 	Finger     *finger.Finger

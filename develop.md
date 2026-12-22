@@ -16,7 +16,7 @@ GXX 是一款用 Go 编写的网络资产指纹识别引擎，核心目标是「
 - **多维度信息提取**：标题、Server 头、证书、ICP 备案号、公安联网备案号、Favicon Hash、Wappalyzer 技术栈
 - **多格式输出**：TXT / CSV / JSON 三种文件格式 + Unix Domain Socket 实时流式输出
 - **双形态交付**：CLI 二进制（`cmd/main.go`）+ Go SDK 库（`sdk/`），SDK 所有对外类型自包含、支持 `context.Context`
-- **指纹库可嵌入**：通过 `go:embed` 将 `fingerYaml/` 下 2,314 条规则编入二进制，单文件部署
+- **指纹库可嵌入**：通过 `go:embed` 将 `fingerYaml/` 下 2,237 条规则编入二进制，单文件部署
 
 ---
 
@@ -76,7 +76,9 @@ gxx/
 │   │   ├── runner.go                 # *Runner 实例
 │   │   ├── navigate.go               # 扫描入口逐跳导航：资产边界、跳转链、协议确定
 │   │   ├── scan.go                   # ScanTarget / 指纹匹配 / 结果收集
-│   │   ├── fingerprint.go / cache.go / pool.go / monitor.go
+│   │   ├── fingerprint.go            # FingerStore：加载规则并生成执行清单
+│   │   ├── probe.go                  # 同一次扫描内相同 TCP/UDP 探测的合并
+│   │   ├── cache.go / pool.go / monitor.go / report.go
 │   │   ├── internal_pool.go          # sync.Pool 对象复用
 │   │   └── types.go
 │   │
@@ -95,14 +97,16 @@ gxx/
 │   │   └── icon.go                   # Favicon URL 解析 + Mmh3 Hash 计算
 │   │
 │   ├── cel/                          # CEL 表达式引擎封装
-│   │   ├── cel.go                    # 全局 baseEnv 单例 + Program 缓存（sync.Map）
+│   │   ├── cel.go                    # 全局 baseEnv 单例 + Program 缓存（LRU）
 │   │   ├── celcompile.go             # CEL 环境基础选项（类型/变量声明）
+│   │   ├── required.go               # RequiredRules：总表达式成立时必须成立的子规则
 │   │   └── celprogram.go             # 自定义函数库（icontains/bcontains/base64/md5/regex...）
 │   │
 │   ├── network/                      # 网络请求层
 │   │   ├── http.go                   # 请求选项、请求头与页面请求的重定向策略
 │   │   ├── origin.go                 # 资产（协议+主机+端口）判定与目标协议候选
 │   │   ├── cookies.go                # 按扫描隔离的 Cookie 会话
+│   │   ├── conn.go                   # 连接记录：响应头顺序、是否连上、目标最先发来的数据
 │   │   ├── endpoint.go               # ParseEndpoint：TCP/UDP 连接地址唯一解析入口（主机/端口/TLS）
 │   │   ├── network.go                # TCP/UDP Client 实现（含 TLS / 代理 / 重试 / 分段接收）
 │   │   ├── proxy.go                  # HTTP CONNECT、SOCKS5 UDP ASSOCIATE 与代理 TLS 策略
@@ -136,7 +140,7 @@ gxx/
 │   ├── embed.go                      # -tags embed：go:embed 编入二进制
 │   ├── loader.go                     # 默认构建（无 tag）：从磁盘 fingerYaml/ 加载
 │   ├── builtin.go                    # 嵌入库加载，检查同一产品的声明一致
-│   └── <分类>/<规则标识>.yaml         # 2,314 条规则，按 info.product.category 分为 14 个目录
+│   └── <分类>/<规则标识>.yaml         # 2,237 条规则，按 info.product.category 分为 14 个目录
 │
 ├── scripts/perf/                     # 发版前的性能与功能对比（compare.sh、本地模拟站点、结果比较、IDE 接口核对）
 │
@@ -171,9 +175,10 @@ main.go
                       │    │    ├─ requestEntry     // 未带协议时 https → http
                       │    │    └─ nextHop          // 30x Location / Refresh / 跳转壳脚本
                       │    └─ describeLastPage      // 最后一页的标题、证书、Server；图标只为最后一页计算
+                      │    └─ 失败时                // 只执行 TCP/UDP 规则；从未连上或协议已知时进一步省略
                       ├─ warmUpRequestCache()       // 跳转链各页写入缓存
                       └─ executeFingerprintMatching(ctx, ...)
-                           └─ RulePool.Submit(RuleTask{Ctx: ctx, ...})
+                           └─ RulePool（入口响应可求值的规则 8 条一批）
                                 └─ processRuleTask → evaluateFingerprint(ctx, ...)
                                      ├─ 根路径规则依次匹配跳转链各页
                                      ├─ CacheManager.ShouldUseCache
@@ -199,7 +204,7 @@ sdk.NewEngine → *runner.Runner（字段一一对应，无全局共享状态）
           │
           ├─> ② 缓存预热（GET / 的请求/响应写入 Runner 实例缓存）
           │
-          ├─> ③ 规则匹配（2300+ 规则并发执行）
+          ├─> ③ 规则匹配（2200+ 规则并发执行）
           │     ├─> 缓存命中 → 直接 CEL 求值
           │     └─> 缓存未命中 → 发新包 → CEL 求值
           │
@@ -214,7 +219,7 @@ sdk.NewEngine → *runner.Runner（字段一一对应，无全局共享状态）
 
 **职责**：解析参数、初始化日志、加载目标、显示进度与结果行。识别与文件/Socket 输出全部由 SDK 完成。
 
-- `main.go` 的 36~80 行：根据 `--debug` 决定日志级别（INFO=1 / DEBUG=4），根据扩展名或 `--json` 决定输出格式（txt/csv/json）
+- `main.go`：根据 `--debug` 决定日志级别（INFO=1 / DEBUG=4），根据扩展名或 `--json` 决定输出格式（txt/csv/json）
 - `cli/options.go` 的 `verifyOptions`：对 target/output/threads/timeout 做防御性校验，无效值回退默认
 - `cli/cmd.go` 的 `Run`：`sdk.NewEngine` + `sdk.NewFileWriter` / `NewSockWriter`，按目标并发调用 `Engine.Scan`
 - `cli/targets.go` 的 `LoadTargets`：保持输入顺序去重，跳过空行与 `#` 注释
@@ -231,46 +236,50 @@ sdk.NewEngine → *runner.Runner（字段一一对应，无全局共享状态）
 
 ### 5.2 `pkg/runner/` — 扫描调度器（核心）
 
-**最关键的目录**，包含两套并发模型、缓存系统、内存监控。
+**最关键的目录**，包含并发控制、规则执行清单、缓存与内存监控。
 
-#### 5.2.1 两级线程池
+#### 5.2.1 两级并发
 
-- **URL 池**（`executeScan`）：默认 5 协程，每协程处理一个目标的完整流程
-- **规则池**（`*RulePool` 实例）：默认 200 总 worker（MultiPool 分 shard），处理带 `Ctx` 的 RuleTask
-- **回压控制**：每个 URL 协程提交规则任务时通过 `limiter chan struct{}`（容量 = 规则线程数 × 2）做信号量，防止内存爆炸
+- **目标并发**：由调用方控制（`sdk.WithURLConcurrency`，命令行 `-t`，默认 5），每个目标在自己的协程里走完 `ScanTarget`
+- **规则池**（`*RulePool` 实例）：一个 ants 协程池，默认 200 个 worker，由同一 Runner 的全部目标共用。能由入口响应求值的规则按 8 条一批提交（`ruleBatchSize`），需要自己发请求的规则单独提交；批内一条规则异常不影响其他规则
+- **回压控制**：每个目标提交规则任务时通过 `limiter chan struct{}`（容量 = 当前 worker 数 × 2）限制在途任务数；池满时提交方排队等待，不丢弃任务
 
 #### 5.2.2 缓存机制（`cache.go`）
 
-- **底层**：`otter/v2` W-TinyLFU + `ExpiryWriting` TTL；`OnAtomicDeletion` 同步清理二级索引
-- **结构**：`CacheManager` = otter 主缓存 + targetIndex（URL → 缓存 key 集合）+ keyIndex（缓存 key → URL）
-- **键生成**：`MD5(target + ":" + method + ":" + followRedirects)`
-- **容量 / TTL**：默认最多 2048 条、TTL 10 分钟（由 `ScanConfig.CacheMaxSize` / `CacheTTL` 配置，支持亚秒级 `time.Duration`）
-- **缓存条件**：HTTP/HTTPS + GET/POST + 空 headers + 空 body
-- **写入限流**：缓存的 Body/Raw/RawHeader 最大 1 MB（`maxCacheBodySize`），防止大响应撑爆内存
+- **底层**：`otter/v2` W-TinyLFU + `ExpiryWriting` TTL，按条目权重（请求与响应的字节数）限制总量
+- **键**：结构体 `{scope, URL, method, followRedirects}`。`newScope` 为每次扫描分配作用域，同一目标的并发扫描互不可见；扫描结束时 `clearScope` 只删除本次写入的键
+- **容量 / TTL**：默认总量 64 MiB、最多 2048 条、TTL 10 分钟（`ScanConfig.CacheMaxBytes` / `CacheMaxSize` / `CacheTTL`）。单条超过总量上限时不缓存，不截断已读取的内容
+- **缓存条件**：HTTP/HTTPS + GET/POST + 空 headers + 空 body + 非 Raw
+- **合并请求**：同一次扫描中多条规则同时请求同一地址时只发出一个（`BaseInfo.requests`，singleflight）；相同的 TCP/UDP 探测同样只发送一次（`probe.go`）
 
 #### 5.2.3 对象池（`internal_pool.go`）
 
 | 对象池 | 作用 |
 |--------|------|
-| `ruleTaskPool` | 复用 RuleTask 结构 |
+| `ruleTaskPool` | 复用 RuleTask |
+| `batchPool` | 复用一批规则任务（`ruleBatch`） |
 | `varMapPool` | 复用 `map[string]any`（每条规则一份变量表） |
-| `fingerMatchPool` | 复用 FingerMatch |
+| `libPool` | 复用 `cel.CustomLib` |
+| `matchPool` | 复用 FingerMatch |
 
-每次 Get 时手动清零字段，Put 时再次清零，确保不泄漏旧引用。
+放回时清零，确保不泄漏旧引用。
 
-#### 5.2.4 指纹快照缓存（`fingerprint.go`）
+#### 5.2.4 执行清单（`fingerprint.go`）
 
-- 使用 `fingerVersion` 版本号 + `cachedSnapshot` 缓存：扫描期间指纹列表不变，无需每次都 `make + copy`
-- `FingerStore.Load` 改写指纹时递增 `version`，使快照失效
-- `FingerStore.Snapshot` 在版本未变时直接返回惰性缓存切片
+`FingerStore.Load` 解析并编译全部规则后，生成只读的执行清单（`fingerExecutionPlan`）与规则快照一起发布；加载失败时保留原来的规则。扫描期间直接引用清单，不复制。每一项除规则与编译好的程序外还记录：
+
+- `cacheOnly`：全部子规则都能由入口响应求值。需要自己发请求的规则排在前面派发，扫描耗时不随规则文件的排列而变
+- `required`：总表达式成立时必须成立的子规则（`cel.RequiredRules`）。任一条求值为假即结束这条规则，不再发送其余子规则的请求
+- `service`：内置库中识别非 HTTP 服务的 TCP 规则。目标确认是 HTTP 服务时使用不含它们的清单；目标最先发来的数据已能确定协议时，只执行识别该协议的规则（`openingProtocols`）
+
+各类目标执行哪些 TCP 规则见[指纹数据与验证](docs/指纹数据与验证.md#数据覆盖)。
 
 #### 5.2.5 内存监控（`monitor.go`）
 
-- 15 秒采样一次（早期为 5 秒，已调优降频）
-- 高阈值 2 GB → 触发 `runtime.GC()`
-- 临界阈值 4 GB → 触发 `debug.FreeOSMemory()` 归还 OS
-- 内存使用率 > 85% 同样触发 GC
-- Goroutine 数量超过 15000 时输出告警
+- 每 15 秒采样一次
+- 堆超过高阈值（默认 2 GB）或占用率超过 85% 时，规则池 worker 数减半，最低 200；开启主动 GC（`ScanConfig.EnableProactive`）时再执行 `runtime.GC()`，超过临界阈值（默认 4 GB）时调用 `debug.FreeOSMemory()`
+- 连续 4 次采样都处于低压（低于高阈值且占用率不超过 60%）时，worker 数按 1.5 倍逐步恢复，不超过初始配置
+- 协程数超过 15,000 时记录日志
 
 ### 5.3 `pkg/finger/` — 指纹规则模型
 
@@ -306,7 +315,7 @@ Finger {
 - **`charset.go`**：`decodeHTMLBody(body, contentType)` 统一字符集解码。按显式声明（Content-Type 头或正文前部 `<meta charset>`）用 `golang.org/x/text/encoding/htmlindex` 解码，支持 UTF-8/GBK/GB18030/Big5/Shift_JIS/ISO-8859-1 等；无声明时合法（含末尾截断）UTF-8 原样保留，其余按 GB18030 兜底。基础响应（`req.go`）与标题提取（`title.go`）共用
 - **`title.go`**：3 层兜底（HTML `<title>` → JS `document.title` → i18n JS 文件中的 `top.login.title`），正文经 `decodeHTMLBody` 解码后再提取
 - **`icp.go`**：扫描可见文本中的短候选，处理实体、行内标签、全角和 GB18030；排除脚本、注释、模板与属性样例，备案官网锚文本优先
-- **`icon_extract.go` / `icon.go` / `icon_stream.go`**：依次验证声明图标、根路径和图片线索，按固定块计算完整资源的 Mmh3 Hash；资源缓存属于当前 HTTP 客户端。入口页和根路径 GET HTML 提取图标，其他规则路径不重复提取
+- **`icon_extract.go` / `icon.go` / `icon_stream.go`**：依次验证声明图标、根路径和图片线索，按固定块计算完整资源的 Mmh3 Hash；资源缓存属于当前 HTTP 客户端。入口页和根路径 GET 的 HTML 响应提取图标，其他规则路径不提取；带自定义请求头的规则只在表达式或输出用到 `icon_hash` 时提取
 - **`cert.go`**：提取 Subject/Issuer 全字段、NotBefore/NotAfter、SAN（DNS/IP/URI/Email）、CRL/OCSP/CA 链 URL、SPKI 的 SHA1 公钥指纹
 
 ### 5.4 `pkg/cel/` — 表达式引擎（高性能关键）
@@ -326,12 +335,12 @@ Finger {
 
 这一改造解决了「每条规则都 `cel.NewEnv()`」带来的重量级初始化开销。
 
-#### 5.4.2 Program 缓存（`cel.go` L93~97）
+#### 5.4.2 Program 缓存（`cel.go`）
 
 CEL 编译结果 `cel.Program` 是 stateless / thread-safe / cacheable 的，所以：
 
-- 用 `sync.Map`（key = 表达式字符串，value = `cel.Program`）缓存基础环境编译的 Program
-- 相同表达式（如 `response.status == 200`）零重复编译
+- `programCache` 是有界 LRU（8,192 条），键为环境、表达式文本、是否精简环境与是否记录证据；派生环境缓存在 `environmentCache`（128 条）
+- 相同环境下的相同表达式（如 `response.status == 200`）只编译一次
 
 #### 5.4.3 自定义函数库（`celprogram.go`）
 
@@ -346,7 +355,7 @@ CEL 编译结果 `cel.Program` 是 stateless / thread-safe / cacheable 的，所
 
 ### 5.5 `pkg/network/` — 网络层
 
-#### 5.5.1 客户端复用（`http.go`）
+#### 5.5.1 客户端复用（`client.go`）
 
 - **Transport 缓存**（`transportCache sync.Map`）：按（代理，是否扫描级 `Dial`）缓存 `*http.Transport`；Keep-Alive 连接池每个主机最多 30 条并发、10 条空闲，全部主机合计 100 条空闲，空闲 90 秒关闭（常量见 `http.go`）
 - **Client 缓存**（`clientCache sync.Map`）：按 `(proxy, timeout, followRedirects, scoped)` 缓存 `*http.Client`，避免每次请求新建
@@ -378,7 +387,7 @@ CEL 编译结果 `cel.Program` 是 stateless / thread-safe / cacheable 的，所
 
 #### 5.5.3 重定向策略
 
-- 页面请求（`createRedirectPolicy`）：跟随 30x，最多 5 跳，可以指向其他主机；达到上限时返回 30x 响应本身。请求体由 net/http 处理：307/308 重放，301/302/303 改为不带请求体的 GET
+- 页面请求（`(*HTTPClient).redirectPolicy`）：跟随 30x，最多 5 跳，可以指向其他主机；达到上限时返回 30x 响应本身。请求体由 net/http 处理：307/308 重放，301/302/303 改为不带请求体的 GET
 - 扫描入口不使用自动跟随，由 `pkg/runner/navigate.go` 逐跳请求并保留每一页，详见 [资产与跳转](docs/资产与跳转.md)
 - 图标请求（`GetResource`）：按浏览器的方式跟随，可以跨主机，最多 5 跳，离开原主机后不带自定义请求头
 - Raw 请求（`raw_context.go`）：同样跟随 30x，离开原来的源后只带通用请求头
@@ -419,23 +428,26 @@ CEL 编译结果 `cel.Program` 是 stateless / thread-safe / cacheable 的，所
 
 | 优化项 | 实现位置 | 收益 |
 |--------|---------|------|
+| 入口响应由全部规则共用 | `pkg/runner/scan.go`、`cache.go` | 2,200 多条规则只产生一次入口请求 |
+| TCP 规则按目标类型取舍 | `pkg/runner/fingerprint.go`、`scan.go` | Web 目标不再为识别其他服务的规则建立连接；不可达目标不重复等待 |
+| 必需子规则不成立时提前结束 | `pkg/cel/required.go`、`pkg/runner/scan.go` | `r0() && r1()` 的 `r1` 请求只发给入口页符合的目标 |
+| 相同 TCP/UDP 探测合并 | `pkg/runner/probe.go` | 多条规则共用同一次应答 |
 | CEL 基础环境单例 + `Extend()` 派生 | `pkg/cel/cel.go` | 消除每条规则 `cel.NewEnv()` 的重量级开销 |
-| CEL Program 缓存（sync.Map） | `pkg/cel/cel.go` L93 | 相同表达式零重复编译 |
-| 延迟格式化日志 | `utils/logger/logger.go` L227 | 非 Debug 模式下零字符串分配 |
-| `SetVariableMap` 跳过 proto 对象 | `pkg/finger/eval.go` L66 | 消除 64% protobuf 文本序列化开销（9.3GB → 0） |
-| HTTP 客户端池化（按配置 key） | `pkg/network/http.go` L305 | 相同配置复用客户端实例 |
-| Transport 缓存（按代理 URL） | `pkg/network/http.go` L252 | 复用 TCP 连接池 |
-| Wappalyzer 全局单例 | `pkg/wappalyzer/wappalyzer.go` L46 | 启动时加载一次，全程共享 |
-| 指纹快照版本号缓存 | `pkg/runner/fingerprint.go` L25 | 扫描期间只复制一次指纹列表 |
-| 内存监控降频（5s → 15s） | `pkg/runner/monitor.go` L65 | 减少 ReadMemStats 引起的 STW |
-| 缓存 Body/Raw 上限 1MB | `pkg/runner/cache.go` | 防止大响应撑爆缓存 |
-| 响应体读取上限 512KB | `pkg/network/http.go` L76 | `io.LimitReader` 防止超大响应 |
-| 对象池（RuleTask/varMap/FingerMatch） | `pkg/runner/internal_pool.go` | 减少高频小对象分配 |
-| URL 池 + 规则管道 limiter 回压 | `pkg/runner/scan.go` | 防止内存爆炸，平滑调度 |
-| Favicon 按需抓取 | `pkg/finger/req.go` L99 | 仅首页 GET + HTML 时抓取，避免高并发下重复网络请求 |
-| 流式读取目标文件 | `cmd/cli/targets.go` LoadTargets | 1 MB 行缓存，保序去重 |
+| CEL Program 缓存（LRU） | `pkg/cel/cel.go` | 相同表达式只编译一次 |
+| 执行清单随加载一次生成 | `pkg/runner/fingerprint.go` | 扫描期间不复制规则列表 |
+| 延迟格式化日志 | `utils/logger/logger.go` | 非 Debug 模式下零字符串分配 |
+| `SetVariableMap` 跳过 proto 对象 | `pkg/finger/eval.go` | 避免对请求与响应做文本序列化 |
+| HTTP 客户端与 Transport 缓存 | `pkg/network/client.go`、`http.go` | 相同配置复用客户端与连接池 |
+| Wappalyzer 全局单例 | `pkg/wappalyzer/wappalyzer.go` | 启动时加载一次，全程共享 |
+| 内存监控低频采样（15 秒） | `pkg/runner/monitor.go` | 减少采样开销 |
+| 按字节限制缓存总量（默认 64 MiB） | `pkg/runner/cache.go` | 大响应不会撑爆缓存 |
+| 响应体读取上限 512 KiB | `pkg/network/http.go` | 限制超大响应 |
+| 对象池（任务、批次、变量表、CEL 实例、结果） | `pkg/runner/internal_pool.go` | 减少高频小对象分配 |
+| 规则任务分批提交 + limiter 回压 | `pkg/runner/scan.go` | 限制在途任务数，平滑调度 |
+| 图标按需抓取 | `pkg/finger/req.go` | 只为入口最后一页与用到 `icon_hash` 的根路径响应下载 |
+| 流式读取目标文件 | `cmd/cli/targets.go` | 1 MB 行缓存，保序去重 |
 
-**实测数据**（README 提供）：16 目标 × 2348 规则 → 总分配 11.8 GB / 峰值堆 539 MB / 最终残留 147 MB / GC CPU 3% / 耗时 20s，race detector 验证零 goroutine 泄漏。
+与上一版本的实测对比见 [scripts/perf/README.md](scripts/perf/README.md)。
 
 ---
 
@@ -525,7 +537,7 @@ SDK 使用 `sdk.WithReverseConfig(sdk.ReverseConfig{...})` 配置当前实例的
 
 ```
                           ┌──────────────────────────────────────────┐
-                          │ executeScan(URL 池, 默认 5 并发)         │
+                          │ 目标并发（ScanTarget, 默认 5）           │
                           │  ┌────────────────┐  ┌────────────────┐ │
                           │  │ URL worker 1   │  │ URL worker N   │ │
                           │  │ ┌────────────┐ │  │ ┌────────────┐ │ │
@@ -556,10 +568,10 @@ SDK 使用 `sdk.WithReverseConfig(sdk.ReverseConfig{...})` 配置当前实例的
 
 **关键设计**：
 
-1. **规则池按 Runner 实例隔离**：同一 Runner 内所有 URL 共享一个 RulePool，避免「每 URL 独占 200 协程」造成的线程爆炸
-2. **信号量回压**：URL 协程提交规则时通过 `limiter chan struct{}` 限制在途任务数（容量 = 规则线程数 × 2），保护内存
+1. **规则池按 Runner 实例隔离**：同一 Runner 内所有目标共享一个 RulePool，避免「每个目标独占 200 协程」造成的线程爆炸
+2. **信号量回压**：目标协程提交规则时通过 `limiter chan struct{}` 限制在途任务数（容量 = 当前 worker 数 × 2），保护内存
 3. **结果通道收集**：使用 `chan *FingerMatch` 异步收集结果，由独立 collector goroutine 写入 slice，避免锁竞争
-4. **WaitGroup 同步**：每个 URL 的规则任务完成后通过 `wg.Wait()` 同步，再处理下一目标
+4. **WaitGroup 同步**：每个目标的规则任务完成后通过 `wg.Wait()` 同步，再返回结果
 
 ---
 
@@ -649,7 +661,7 @@ make release-embed     # 同 make release
 | `go test ./test/...` | 默认回归（本地 `httptest`，不依赖外网） |
 | `go test -tags=integration ./test/...` | 外网集成（`engine_integration_test.go`，需网络可达） |
 | `go test -tags=bench ./test/...` | 性能压测（`ants_test.go`，耗时长） |
-| `scripts/perf/compare.sh` | 发版前与上一个版本对比：Go 基准、本地站点扫描（耗时、内存、连接数、识别结果一致性）、端口压力，`--ide` 另外核对 IDE 后端接口，见 [scripts/perf/README.md](scripts/perf/README.md) |
+| `scripts/perf/compare.sh` | 发版前与上一个版本对比：Go 基准、本地站点扫描（耗时、CPU 时间、内存、连接数、识别结果一致性）、端口压力，`--ide` 另外核对 IDE 后端接口，见 [scripts/perf/README.md](scripts/perf/README.md) |
 
 ---
 
@@ -666,7 +678,7 @@ make release-embed     # 同 make release
 - [ ] 跑 `go test ./test/...` 确认本地回归通过
 - [ ] 读 `cmd/main.go` → `cli/cmd.go` → `pkg/runner/runner.go` 串通主流程
 - [ ] 读 `pkg/runner/scan.go` 理解单目标扫描的完整步骤
-- [ ] 读 `pkg/runner/fingerprint.go` 的 `evaluateFingerprint` 理解指纹评估机制
+- [ ] 读 `pkg/runner/scan.go` 的 `evaluateFingerprint` 与 `pkg/runner/fingerprint.go` 的执行清单，理解指纹评估机制
 - [ ] 读 `pkg/cel/cel.go` + `celprogram.go` 理解表达式引擎
 - [ ] 读 `pkg/runner/cache.go` 理解缓存策略
 - [ ] 读 `pkg/runner/pool.go` 理解规则池抽象

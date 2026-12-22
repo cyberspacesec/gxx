@@ -8,6 +8,7 @@ package runner
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"github.com/cyberspacesec/gxx/pkg/cel"
 	"github.com/cyberspacesec/gxx/pkg/finger"
@@ -49,6 +50,18 @@ type scanState struct {
 	labeled bool
 }
 
+// skipped 在求值报告中记录没有执行的规则。failure 为空表示不执行也能确定没有命中。
+func (s *scanState) skipped(fg *finger.Finger, failure string) {
+	if s == nil || s.report == nil {
+		return
+	}
+	trace := &ruleTrace{ruleID: fg.Id}
+	if failure != "" {
+		trace.fail("", StageRequest, failure)
+	}
+	s.report.add(trace, fg, false)
+}
+
 // tracing 报告是否需要逐条规则记录求值过程。
 func (s *scanState) tracing() bool { return s != nil && (s.report != nil || s.debug != nil) }
 
@@ -69,9 +82,10 @@ func (r *Runner) scanTarget(ctx context.Context, target string, opts ScanOptions
 	}
 	timeout := r.requestTimeout()
 
-	snap := plans
+	// 调试单条规则时 plans 就是要执行的规则，不按目标类型省略。
+	snap, web := plans, plans
 	if snap == nil {
-		snap = r.store.executionSnapshot()
+		snap, web = r.store.executionSnapshots()
 	}
 	state := &scanState{debug: debug}
 	if opts.Report != nil {
@@ -101,6 +115,7 @@ func (r *Runner) scanTarget(ctx context.Context, target string, opts ScanOptions
 	// 一次扫描一个会话（Cookie 与 User-Agent）：入口、规则请求、图标与页面资源共用，扫描结束即释放。
 	ctx = network.WithSession(ctx)
 	var earlier []*scanPage
+	var entryErr error
 	hasHTTP := false
 	for _, entry := range snap {
 		if entry.finger.IsHTTPType() {
@@ -114,27 +129,47 @@ func (r *Runner) scanTarget(ctx context.Context, target string, opts ScanOptions
 			return nil, ctx.Err()
 		}
 		if err != nil {
-			// 独立 TCP/UDP 规则不依赖 HTTP 探活，混合库中的 HTTP 失败不能将其排除。
+			// 独立 TCP/UDP 规则不依赖 HTTP 探活，混合库中的 HTTP 失败不能将其排除。入口从未连上时，
+			// 直接连接目标本身的 TCP 规则同样连不上，不再逐条等待连接失败；目标最先发来的数据已经
+			// 表明服务协议时，内置库只执行识别该协议的规则。
+			var entry *entryError
+			var protocols []string
+			closed := false
+			if errors.As(err, &entry) {
+				closed, protocols = entry.unreachable, openingProtocols(entry.opening)
+			}
 			var transportRules []fingerExecutionPlan
-			for _, entry := range snap {
-				if !entry.finger.IsHTTPType() {
-					transportRules = append(transportRules, entry)
-				} else if state != nil && state.report != nil {
-					trace := &ruleTrace{ruleID: entry.finger.Id}
-					trace.fail("", StageRequest, "入口请求失败，规则未执行: "+err.Error())
-					state.report.add(trace, entry.finger, false)
+			for _, plan := range snap {
+				switch {
+				case plan.finger.IsHTTPType() || closed && connectsTargetOnly(plan.finger):
+					state.skipped(plan.finger, "入口请求失败，规则未执行: "+err.Error())
+				case !plan.identifies(protocols):
+					state.skipped(plan.finger, "")
+				default:
+					transportRules = append(transportRules, plan)
 				}
 			}
 			if len(transportRules) == 0 {
 				return nil, err
 			}
-			snap = transportRules
+			snap, entryErr = transportRules, err
 			r.log.Debug("目标 %s HTTP 探测失败，继续执行独立传输协议规则: %v", target, err)
 		} else {
 			r.applyBaseInfo(result, base)
 			earlier = r.warmUpRequestCache(result, base, cache)
 			if base.TLS != nil {
 				ctx = network.WithJARM(ctx, base.TLS.JARM)
+			}
+			// 目标是 HTTP 服务：内置库中识别其他服务的 TCP 规则不会命中，不再连接目标。
+			if len(web) != len(snap) {
+				if state != nil && state.report != nil {
+					for _, plan := range snap {
+						if plan.service {
+							state.skipped(plan.finger, "")
+						}
+					}
+				}
+				snap = web
 			}
 		}
 	}
@@ -160,6 +195,10 @@ func (r *Runner) scanTarget(ctx context.Context, target string, opts ScanOptions
 		baseInfo.request = finger.TargetRequest(result.URL)
 	}
 	result.Matches = r.executeFingerprintMatching(ctx, result.URL, baseInfo, timeout, snap)
+	if entryErr != nil && len(result.Matches) == 0 && ctx.Err() == nil {
+		// 入口请求失败且没有规则命中：没有可返回的识别结果，返回入口的错误，与只有 HTTP 规则时相同。
+		return nil, entryErr
+	}
 	return result, ctx.Err()
 }
 
@@ -286,6 +325,7 @@ loop:
 		task.Target = target
 		task.Finger = fg
 		task.prepared = entry.prepared
+		task.required = entry.required
 		task.BaseInfo = baseInfo
 		task.Proxy = r.cfg.Proxy
 		task.Timeout = timeout
@@ -368,7 +408,7 @@ func (r *Runner) processRuleTask(task *RuleTask) {
 	if state.tracing() {
 		trace = &ruleTrace{ruleID: task.Finger.Id}
 	}
-	result, err := r.evaluateFingerprint(task.Ctx, task.Finger, task.Target, task.BaseInfo, task.Proxy, task.Timeout, task.prepared, trace)
+	result, err := r.evaluateFingerprint(task.Ctx, task.Finger, task.Target, task.BaseInfo, task.Proxy, task.Timeout, task.prepared, task.required, trace)
 	if trace != nil && task.Ctx.Err() == nil && state.report != nil {
 		state.report.add(trace, task.Finger, err == nil && result != nil && result.Result)
 	}
@@ -389,16 +429,16 @@ func (r *Runner) processRuleTask(task *RuleTask) {
 // 根路径规则默认匹配入口跳转链的最后一页。未命中且链上还有更早的页面（入口的
 // 30x 响应、跳转壳）时，依次把它们当作根路径响应重新评估，任一页满足即命中：
 // 跳转链上的每个响应都是该资产的指纹素材。
-func (r *Runner) evaluateFingerprint(ctx context.Context, fg *finger.Finger, target string, baseInfo *BaseInfo, proxy string, timeout time.Duration, plan *cel.PreparedLibrary, trace *ruleTrace) (*FingerMatch, error) {
+func (r *Runner) evaluateFingerprint(ctx context.Context, fg *finger.Finger, target string, baseInfo *BaseInfo, proxy string, timeout time.Duration, plan *cel.PreparedLibrary, required []string, trace *ruleTrace) (*FingerMatch, error) {
 	debug := baseInfo.scan != nil && baseInfo.scan.debug != nil
 	evaluate := func(page *scanPage) (*FingerMatch, error) {
 		if !debug {
-			return r.evaluateFingerprintOn(ctx, fg, target, baseInfo, timeout, plan, page, trace)
+			return r.evaluateFingerprintOn(ctx, fg, target, baseInfo, timeout, plan, required, page, trace)
 		}
 		// 单规则调试：每一页的子规则记录独立保存，最后留下决定结果的那一页。
 		collector := baseInfo.scan.debug
 		trace.debug = &ruleDebug{from: collector.mark()}
-		match, err := r.evaluateFingerprintOn(ctx, fg, target, baseInfo, timeout, plan, page, trace)
+		match, err := r.evaluateFingerprintOn(ctx, fg, target, baseInfo, timeout, plan, nil, page, trace)
 		trace.debug.to = collector.mark()
 		if collector.chosen == nil || match != nil {
 			collector.chosen = trace.debug
@@ -423,6 +463,19 @@ func isPageRule(req finger.RuleRequest) bool {
 	return req.Method == "GET" && (req.Type == "" || req.Type == common.HttpType) && len(req.Headers) == 0 && req.Body == "" && req.Raw == "" && req.ShouldFollowRedirects()
 }
 
+// usesIconHash 报告子规则的表达式或输出是否读取 response.icon_hash。
+func usesIconHash(rule finger.Rule) bool {
+	if strings.Contains(rule.Expression, "icon_hash") {
+		return true
+	}
+	for _, output := range rule.Output {
+		if text, ok := output.Value.(string); !ok || strings.Contains(text, "icon_hash") {
+			return true
+		}
+	}
+	return false
+}
+
 // matchesEntryPage 判断指纹是否含有匹配入口页的规则；没有时换页重评结果不变。
 func matchesEntryPage(fg *finger.Finger) bool {
 	for _, rule := range fg.Rules {
@@ -434,8 +487,10 @@ func matchesEntryPage(fg *finger.Finger) bool {
 }
 
 // evaluateFingerprintOn 评估单条指纹：CEL 求值 + 缓存命中 / 写入。
-// page 非 nil 时，匹配入口页的规则改用该页的响应。
-func (r *Runner) evaluateFingerprintOn(ctx context.Context, fg *finger.Finger, target string, baseInfo *BaseInfo, timeout time.Duration, plan *cel.PreparedLibrary, page *scanPage, trace *ruleTrace) (*FingerMatch, error) {
+// page 非 nil 时，匹配入口页的规则改用该页的响应。required 中任一子规则求值为假时总表达式
+// 不可能成立，立即返回未命中，不再发送其余子规则的请求；求值或请求失败时照常处理其余子规则，
+// 使求值报告记录全部失败。调试时不传 required，以便得到每条子规则的结果。
+func (r *Runner) evaluateFingerprintOn(ctx context.Context, fg *finger.Finger, target string, baseInfo *BaseInfo, timeout time.Duration, plan *cel.PreparedLibrary, required []string, page *scanPage, trace *ruleTrace) (*FingerMatch, error) {
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
@@ -481,6 +536,7 @@ func (r *Runner) evaluateFingerprintOn(ctx context.Context, fg *finger.Finger, t
 	var versions []string
 	versionConflict := false
 	detailsTruncated := false
+	var probes probeCounts
 	for _, rule := range fg.Rules {
 		reqCopy := rule.Value.Request
 		reqCopy.Path = finger.SetVariableMap(strings.TrimSpace(reqCopy.Path), varMap)
@@ -549,7 +605,33 @@ func (r *Runner) evaluateFingerprintOn(ctx context.Context, fg *finger.Finger, t
 						state.recorder.Cached(reqCtx, shared.Response, cachedExchange(shared.Request, shared.Response))
 					}
 				}
+			} else if kind := transportKind(reqCopy.Type); kind != "" {
+				// 同一次扫描中连接地址、数据与读取参数都相同的探测只发送一次，各规则共用应答。
+				key := probeKey(kind, reqCopy, varMap)
+				if probes == nil {
+					probes = make(probeCounts)
+				}
+				probes[key]++
+				var sent bool
+				var probe *CacheRequest
+				probe, sent, err = baseInfo.probes.do(ctx, key+"#"+strconv.Itoa(probes[key]), func() (*CacheRequest, error) {
+					variables, err := finger.SendRequest(reqCtx, r.httpClient, target, reqCopy, ruleCopy.Value, varMap, ruleOpts)
+					if err != nil {
+						return nil, err
+					}
+					req, _ := variables["request"].(*proto.Request)
+					resp, _ := variables["response"].(*proto.Response)
+					return &CacheRequest{Request: req, Response: resp}, nil
+				})
+				if err == nil {
+					varMap["request"], varMap["response"] = probe.Request, probe.Response
+					if !sent && state != nil && state.recorder != nil {
+						state.recorder.Cached(network.WithRequestKind(reqCtx, kind), probe.Response, network.Exchange{Kind: kind, URL: probeURL(kind, reqCopy, target, varMap)})
+					}
+				}
 			} else {
+				// 带请求头的响应不与其他规则共用，表达式没有用到图标时不下载。
+				ruleOpts.SkipIcon = !debug && len(reqCopy.Headers) > 0 && !usesIconHash(ruleCopy.Value)
 				var newVarMap map[string]any
 				newVarMap, err = finger.SendRequest(reqCtx, r.httpClient, target, reqCopy, ruleCopy.Value, varMap, ruleOpts)
 				if err == nil && len(newVarMap) > 0 {
@@ -572,7 +654,7 @@ func (r *Runner) evaluateFingerprintOn(ctx context.Context, fg *finger.Finger, t
 
 		customLib.SetEvidenceEnabled(captureEvidence)
 		result, err := customLib.Evaluate(ruleCopy.Value.Expression, varMap)
-		ruleMatched := false
+		ruleMatched, evaluated := false, false
 		if err != nil {
 			r.log.Debug("规则 %s CEL解析错误：%v", ruleCopy.Key, err)
 			trace.failure(ctx, ruleCopy.Key, customLib, err)
@@ -580,7 +662,7 @@ func (r *Runner) evaluateFingerprintOn(ctx context.Context, fg *finger.Finger, t
 		} else {
 			trace.regexTimeout(ruleCopy.Key, customLib)
 			if rb, ok := result.Value().(bool); ok {
-				ruleMatched = rb
+				ruleMatched, evaluated = rb, true
 				customLib.WriteRuleFunctionsROptions(ruleCopy.Key, rb)
 				if sub != nil {
 					// 只在调试时分配结果副本，普通扫描中 rb 不逃逸到堆上。
@@ -595,6 +677,9 @@ func (r *Runner) evaluateFingerprintOn(ctx context.Context, fg *finger.Finger, t
 		}
 		if sub != nil {
 			sub.Evidence, _ = customLib.Evidence(varMap)
+		}
+		if evaluated && !ruleMatched && slices.Contains(required, ruleCopy.Key) {
+			return nil, nil
 		}
 
 		if ruleMatched {

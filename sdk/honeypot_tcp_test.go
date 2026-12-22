@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/binary"
 	"encoding/hex"
+	"errors"
 	"fmt"
 	"io"
 	"net"
@@ -214,6 +215,13 @@ func TestHoneypotTCPReplay(t *testing.T) {
 		t.Run(sample.name, func(t *testing.T) {
 			address := replayServer(t, sample.banner, sample.reply)
 			result, err := e.Scan(context.Background(), address)
+			if sample.rule == "" {
+				// 不是 HTTP 服务，也没有规则命中：返回入口请求的错误。
+				if result != nil || !errors.Is(err, sdk.ErrScanFailed) {
+					t.Fatalf("不应命中任何规则: %+v %v", result, err)
+				}
+				return
+			}
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -221,12 +229,8 @@ func TestHoneypotTCPReplay(t *testing.T) {
 			for _, match := range result.Matches {
 				matched = append(matched, match.Info.ID)
 			}
-			var want []string
-			if sample.rule != "" {
-				want = []string{sample.rule}
-			}
-			if !slices.Equal(matched, want) {
-				t.Fatalf("命中 %v，期望 %v", matched, want)
+			if !slices.Equal(matched, []string{sample.rule}) {
+				t.Fatalf("命中 %v，期望 %s", matched, sample.rule)
 			}
 		})
 	}

@@ -34,8 +34,9 @@ type EvaluationFailure struct {
 	Message string       `json:"message"`
 }
 
-// RuleEvaluation 是一条规则的求值情况。Completed 为 true 表示每个子规则都取得了响应
-// 并正常求值；Matched 与普通扫描的命中结果一致。
+// RuleEvaluation 是一条规则的求值情况。Completed 为 true 表示结论完整：执行到的子规则都取得了
+// 响应并正常求值，或者不执行也能确定没有命中（总表达式必需的子规则已求值为假；内置库中识别
+// 其他服务的 TCP 规则）。Matched 与普通扫描的命中结果一致。
 type RuleEvaluation struct {
 	RuleID       string              `json:"rule_id"`
 	SourceSHA256 string              `json:"source_sha256"`
