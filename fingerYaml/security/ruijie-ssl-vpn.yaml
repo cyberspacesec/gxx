@@ -24,4 +24,14 @@ rules:
       method: GET
       path: /
     expression: 'response.raw_header.ibcontains(b"Set-Cookie: rjsslvpn")'
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"document.cookie = \"rjsslvpn_encookie=yes;\"")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"SSLVPN") && response.body.ibcontains(b"login") && response.body.ibcontains(b"rjsslvpn_encookie")
+expression: r0() || r1() || r2()

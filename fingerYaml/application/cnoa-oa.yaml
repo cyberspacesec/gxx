@@ -20,10 +20,20 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"admin@cnoa.cn") && response.body.ibcontains(b"powered by 协众oa")
+    expression: response.body.ibcontains(b"Powered by 协众OA")
   r1:
     request:
       method: GET
       path: /
+    expression: response.body.ibcontains(b"admin@cnoa.cn")
+  r2:
+    request:
+      method: GET
+      path: /
     expression: response.body.ibcontains(b"powered by cnoa.cn")
-expression: r0() || r1()
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: 'response.status == 302 && response.raw_header.ibcontains(b"Location: index.php?app=main&func=passport&action=login") && response.raw_header.ibcontains(b"Set-Cookie: CNOAOASESSID=")'
+expression: r0() || r1() || r2() || r3()

@@ -19,10 +19,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"lastrow_right")
+    expression: response.body.ibcontains(b"Smart Protection Server") && response.body.ibcontains(b"Trend Micro")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"redirect_reason")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"lastrow_right") && response.body.ibcontains(b"redirect_reason")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"趋势科技云安全智能防护服务器")
+expression: r0() || r1() || r2()

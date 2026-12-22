@@ -18,7 +18,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"simbix framework v")
+    expression: response.body.ibcontains(b"content=\"Simbix Framework")
   r1:
     request:
       method: GET

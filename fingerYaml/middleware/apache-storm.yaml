@@ -29,4 +29,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"<title>Storm UI</title>")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"stormtimestr")
+expression: r0() || r1()

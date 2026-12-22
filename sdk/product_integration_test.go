@@ -94,7 +94,12 @@ var productSamples = []productSample{
 	{"nginx-with-date-not-found", "dionaea", map[string]string{"Server": "nginx"}, dionaeaNotFound, 404, false, ""},
 	{"hfish-console", "hfish-console", nil, hfishConsolePage, 200, true, ""},
 	{"hfish-title-only", "hfish-console", nil, "<title>HFish</title><p>fish market</p>", 200, false, ""},
+	{"hfish-console-entry", "hfish", nil, hfishConsolePage, 200, true, ""},
+	{"hfish-entry-title-only", "hfish", nil, "<title>HFish</title><p>fish market</p>", 200, false, ""},
 }
+
+// 正文只在指定路径返回的样本，其余路径返回 Go 服务默认的 404（HFish 管理端的根路径即如此）。
+var samplePaths = map[string]string{"hfish-console": "/web/", "hfish-title-only": "/web/"}
 
 // 蜜罐样本正文，取自各项目源码的模板与默认配置。
 const (
@@ -231,7 +236,7 @@ func TestFullCorpusProductSamples(t *testing.T) {
 			return
 		}
 		sample := current.Load()
-		if sample == nil {
+		if sample == nil || samplePaths[sample.name] != "" && samplePaths[sample.name] != r.URL.Path {
 			http.NotFound(w, r)
 			return
 		}
@@ -478,7 +483,7 @@ func TestRuleCatalogCoversEntireCorpusAndSeparatesUnknownMetadata(t *testing.T) 
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(catalog) != len(embedded) || len(catalog) != 2314 {
+	if len(catalog) != len(embedded) || len(catalog) != 2237 {
 		t.Fatalf("目录不完整: %d/%d", len(catalog), len(embedded))
 	}
 	products, err := sdk.ProductCatalog()

@@ -23,5 +23,20 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"网康科技互联网控制网关") && response.body.ibcontains(b"网康互联网控制网关")
-expression: r0()
+    expression: response.body.ibcontains(b"网康互联网控制网关")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"网康科技·互联网控制网关")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"互联网控制网关") && (response.body.ibcontains(b"北京网康科技有限公司") || response.body.ibcontains(b"function getSlotSerialNumber(slotID)"))
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.icon_hash == "171566578"
+expression: r0() || r1() || r2() || r3()

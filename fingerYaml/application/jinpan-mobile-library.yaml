@@ -3,7 +3,7 @@ info:
   name: 金盘移动图书馆管理系统
   author: archer
   verified: false
-  description: 检测到金盘移动图书馆管理系统系统或组件的特征
+  description: 检测到金盘移动图书馆管理系统或组件的特征
   created: 2025/04/24
   product:
     id: jinpan.mobile-library
@@ -17,7 +17,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"onclick=\"change('book');")
+    expression: response.body.ibcontains(b"onclick=\"change('book');") && (response.body.ibcontains(b"金盘") || response.body.ibcontains(b"/opac/") || response.body.ibcontains(b"jp-"))
   r1:
     request:
       method: GET

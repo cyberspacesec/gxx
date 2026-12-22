@@ -33,5 +33,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"szfeatures")
-expression: r0() || r1() || r2()
+    expression: response.body.ibcontains(b"szfeatures") && response.body.ibcontains(b"eoffice")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Server: eOffice")'
+expression: r0() || r1() || r2() || r3()

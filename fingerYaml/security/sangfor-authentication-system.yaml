@@ -3,7 +3,7 @@ info:
   name: 深信服身份认证系统
   author: archer
   verified: false
-  description: 检测到深信服身份认证系统系统或组件的特征
+  description: 检测到深信服身份认证系统或组件的特征
   created: 2025/04/24
   product:
     id: sangfor.authentication-system
@@ -21,15 +21,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<a href=\"/webauth/\">")
+    expression: response.body.ibcontains(b"<a href=\"/webauth/\">") && (response.body.ibcontains(b"上网认证系统") || response.raw_header.ibcontains(b"SinforHttpd") || response.body.ibcontains(b"身份认证系统"))
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"身份认证系统")
-  r2:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"class=\"info-inner\"")
-expression: r0() || r1() || r2()
+    expression: response.body.ibcontains(b"身份认证系统") && response.body.ibcontains(b"class=\"info-inner\"")
+expression: r0() || r1()

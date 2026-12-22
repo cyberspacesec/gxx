@@ -23,5 +23,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<select id=\"selprovince\"   onchange=\"getcity(this.options[this.selectedindex].value)\">")
+    expression: response.body.ibcontains(b"<select id=\"selprovince\"   onchange=\"getcity(this.options[this.selectedindex].value)\">") && response.body.ibcontains(b"ilas")
 expression: r0() || r1()

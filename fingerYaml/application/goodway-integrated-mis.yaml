@@ -18,10 +18,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"option value=\"enterprise\"")
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"是否域账户登录")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"option value=\"enterprise\"") && response.body.ibcontains(b"是否域账户登录")
+expression: r0()

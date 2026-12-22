@@ -32,4 +32,19 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"<TITLE>Web User Login</TITLE>") && response.body.ibcontains(b"loginCheck")
-expression: r0() || r1() || r2()
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"TOPSEC TOS Web User")
+  r4:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Server: TopWebServer") && response.body.ibcontains(b"WEB User Interface")'
+  r5:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"TOPSEC") && response.body.ibcontains(b"image/aaa.png") && response.body.ibcontains(b"username")
+expression: r0() || r1() || r2() || r3() || r4() || r5()

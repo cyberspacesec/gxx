@@ -18,5 +18,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"china utrust infortech co,.ltd")
-expression: r0()
+    expression: response.body.ibcontains(b"UTRUST统一身份认证")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"china utrust infortech co,.ltd") && (response.body.ibcontains(b"身份认证") || response.body.ibcontains(b"身份管理"))
+expression: r0() || r1()

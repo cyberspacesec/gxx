@@ -21,4 +21,9 @@ rules:
       method: GET
       path: /
     expression: 'response.raw_header.ibcontains(b"X-Powered-By: jsf")'
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<input type=\"hidden\" name=\"javax.faces.ViewState")
+expression: r0() || r1()

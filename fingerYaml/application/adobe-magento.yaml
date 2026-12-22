@@ -22,10 +22,25 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/skin/frontend/")
+    expression: response.body.ibcontains(b"/skin/frontend/") && response.body.ibcontains(b"BLANK_IMG")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"blank_img")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"/skin/frontend/") && response.body.ibcontains(b"/js/mage/")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"Magento, Varien, E-commerce")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<script type=\"text/x-magento-init\">")
+  r4:
+    request:
+      method: GET
+      path: /
+    expression: response.raw_header.ibcontains(b"X-Magento-")
+expression: r0() || r1() || r2() || r3() || r4()

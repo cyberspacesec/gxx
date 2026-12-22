@@ -22,4 +22,14 @@ rules:
       method: GET
       path: /
     expression: response.icon_hash == "-884776764"
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"HUAWEI Inner Web")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<frame name=\"hidden_frame\" id=\"hidden_frame\" src=\"hidden_frame.html\"")
+expression: r0() || r1() || r2()

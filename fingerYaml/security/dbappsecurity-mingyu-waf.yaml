@@ -19,5 +19,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"scripts/app.waf.system.login.js") && response.body.ibcontains(b"明御web应用防火墙")
+    expression: response.body.ibcontains(b"明御WEB应用防火墙")
 expression: r0()

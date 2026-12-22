@@ -20,4 +20,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"iam") && response.body.ibcontains(b"src=\"/page/assets/javascripts/adt.js\"")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"content=\"tpn,vpn,内网安全,内网控制,主机防护\"")
+expression: r0() || r1()

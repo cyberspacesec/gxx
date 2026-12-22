@@ -16,20 +16,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"fgetquery")
+    expression: response.body.ibcontains(b"fgetquery") && response.body.ibcontains(b"VIEWGOOD") && response.body.ibcontains(b"location.href")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"viewgood")
+    expression: response.body.ibcontains(b"var webvirtualdiretory = 'VIEWGOOD';")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"location.href") && response.body.ibcontains(b"var webvirtualdiretory = 'viewgood';")
-  r3:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"src='/viewgood/pc/")
-expression: r0() || r1() || r2() || r3()
+expression: r0() || r1() || r2()

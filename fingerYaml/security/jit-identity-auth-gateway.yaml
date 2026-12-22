@@ -22,5 +22,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/jit_pnx_portal/") && response.body.ibcontains(b"吉大正元身份认证网关")
-expression: r0()
+    expression: response.body.ibcontains(b"/jit_pnx_portal/")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"吉大正元身份认证网关")
+expression: r0() || r1()

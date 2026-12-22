@@ -16,10 +16,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"data-errormessage-value-missing=\"* 请录入用户名")
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"style/default/frui.css")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"data-errormessage-value-missing=\"* 请录入用户名") && response.body.ibcontains(b"style/default/frui.css")
+expression: r0()

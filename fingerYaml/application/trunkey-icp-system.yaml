@@ -16,5 +16,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"http://www.trunkey.com/\"")
+    expression: (response.body.ibcontains(b"href=\"http://www.trunkey.com/\"") || response.body.ibcontains(b"Powered by Trunkey")) && !response.body.ibcontains(b" IDC/ISP ")
 expression: r0()

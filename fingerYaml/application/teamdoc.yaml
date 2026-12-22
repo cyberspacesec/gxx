@@ -16,5 +16,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"id=\"labellink\"")
-expression: r0()
+    expression: response.body.ibcontains(b"TeamDoc 文档管理系统")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"id=\"labellink\"") && response.body.ibcontains(b"id=\"Table_01\"")
+expression: r0() || r1()

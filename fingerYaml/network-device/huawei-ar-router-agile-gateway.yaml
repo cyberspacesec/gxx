@@ -23,5 +23,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/verifycode.cgi?vrfcodeid=") && response.body.ibcontains(b"document.title = 'ar web登录")
-expression: r0()
+    expression: response.body.ibcontains(b"document.title = 'AR Web登录")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/verifycode.cgi?vrfcodeid=")
+expression: r0() || r1()

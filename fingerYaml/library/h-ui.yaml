@@ -21,15 +21,25 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"h-ui.js") && response.body.ibcontains(b"h-ui.min.js")
+    expression: response.body.ibcontains(b"/H-ui.min.js")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/css/h-ui.min.css") && response.body.ibcontains(b"html5shi.js")
+    expression: response.body.ibcontains(b"/H-ui.js")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/css/h-ui.login.css") && response.body.ibcontains(b"/h-ui.admin/")
-expression: r0() || r1() || r2()
+    expression: response.body.ibcontains(b"/css/H-ui.min.css")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/css/H-ui.login.css")
+  r4:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/h-ui.admin/")
+expression: r0() || r1() || r2() || r3() || r4()

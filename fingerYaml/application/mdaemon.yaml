@@ -27,10 +27,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"mdaemon ")
-  r2:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"<strong>mdaemon/worldclient")
-expression: r0() || r1() || r2()
+    expression: response.body.ibcontains(b"WorldClient") && response.body.ibcontains(b"MDaemon")
+expression: r0() || r1()

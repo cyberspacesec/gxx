@@ -18,5 +18,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"@click.prevent=\"login\" :loading=\"loginpending\"")
-expression: r0()
+    expression: response.body.ibcontains(b"<title>DOClever")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"@click.prevent=\"login\" :loading=\"loginpending\"") && response.body.ibcontains(b"doclever")
+expression: r0() || r1()

@@ -16,5 +16,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"action=\"i.cgi")
+    expression: 'response.raw_header.ibcontains(b"Server: MS-MFC-HttpSvr")'
 expression: r0()

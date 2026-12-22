@@ -22,4 +22,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"action=\"/logincheck\"") && response.body.ibcontains(b"class=\"login-head clearfix\"")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"apw_form_token")
+expression: r0() || r1()

@@ -26,10 +26,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/jkingo.js") && response.body.ibcontains(b"kingosoft")
+    expression: response.body.ibcontains(b"/jkingo.js")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"青果")
-expression: r0() || r1() || r2()
+    expression: response.body.ibcontains(b"<title>KINGOSOFT")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"青果") && (response.body.ibcontains(b"kingosoft") || response.body.ibcontains(b"教务"))
+expression: r0() || r1() || r2() || r3()

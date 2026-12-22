@@ -724,9 +724,7 @@
       ],
       "description": "Adobe 提供的内容、站点与数字资产管理平台。",
       "rule_ids": [
-        "adobe-aem",
-        "adobe-aem-cq5",
-        "adobe-aem-login"
+        "adobe-aem"
       ]
     },
     {
@@ -825,8 +823,7 @@
         "gateway"
       ],
       "rule_ids": [
-        "adt-iam-gateway",
-        "adt-iam-gateway-meta-keywords"
+        "adt-iam-gateway"
       ]
     },
     {
@@ -842,8 +839,7 @@
         "login"
       ],
       "rule_ids": [
-        "adt-sjw74-vpn-gateway",
-        "adt-sjw74-vpn-gateway-admin-login"
+        "adt-sjw74-vpn-gateway"
       ]
     },
     {
@@ -858,8 +854,7 @@
         "login"
       ],
       "rule_ids": [
-        "adt-tpn-2g-gateway",
-        "adt-tpn-2g-gateway-admin-login"
+        "adt-tpn-2g-gateway"
       ]
     },
     {
@@ -1812,8 +1807,7 @@
       ],
       "description": "SOAP 和 Web 服务的实现框架。",
       "rule_ids": [
-        "apache-axis2",
-        "apache-axis2-axis2-web"
+        "apache-axis2"
       ]
     },
     {
@@ -1915,7 +1909,6 @@
       ],
       "aliases": [
         "apache-dubbo",
-        "Apache dubbo",
         "Dubbo"
       ],
       "references": [
@@ -2012,8 +2005,7 @@
       "description": "面向大规模数据的分布式存储与处理框架。",
       "rule_ids": [
         "apache-hadoop",
-        "apache-hadoop-httpfs",
-        "apache-hadoop-web-ui"
+        "apache-hadoop-httpfs"
       ]
     },
     {
@@ -2358,8 +2350,7 @@
       ],
       "description": "用于实时数据流处理的分布式计算系统。",
       "rule_ids": [
-        "apache-storm",
-        "apache-storm-timestr"
+        "apache-storm"
       ]
     },
     {
@@ -2522,8 +2513,7 @@
         "https://www.apereo.org/projects/cas"
       ],
       "rule_ids": [
-        "apereo-cas",
-        "apereo-cas-jasig"
+        "apereo-cas"
       ]
     },
     {
@@ -2614,9 +2604,6 @@
       "assurance": "verified",
       "tags": [
         "operating-system"
-      ],
-      "aliases": [
-        "MacOS"
       ],
       "references": [
         "https://www.apple.com/macos/"
@@ -2748,8 +2735,7 @@
       ],
       "aliases": [
         "arl",
-        "资产灯塔系统",
-        "ARL"
+        "资产灯塔系统"
       ],
       "references": [
         "https://github.com/tophant-ai/ARL-doc"
@@ -5387,8 +5373,7 @@
         "CNOA"
       ],
       "rule_ids": [
-        "cnoa-oa",
-        "cnoa-oa-session-cookie"
+        "cnoa-oa"
       ]
     },
     {
@@ -5616,8 +5601,7 @@
         "U-Mail"
       ],
       "rule_ids": [
-        "comingchina-u-mail",
-        "comingchina-u-mail-favicon"
+        "comingchina-u-mail"
       ]
     },
     {
@@ -6359,10 +6343,6 @@
         "operating-system",
         "default-page"
       ],
-      "aliases": [
-        "Debian",
-        "debian"
-      ],
       "references": [
         "https://www.debian.org/"
       ],
@@ -6520,8 +6500,7 @@
         "OpenManage"
       ],
       "rule_ids": [
-        "dell-openmanage",
-        "dell-openmanage-logo"
+        "dell-openmanage"
       ]
     },
     {
@@ -7132,19 +7111,6 @@
       ]
     },
     {
-      "id": "drm.document-security-management",
-      "name": "文档安全管理系统",
-      "category": "security",
-      "identity": "product",
-      "assurance": "inferred",
-      "aliases": [
-        "document-security-management-system"
-      ],
-      "rule_ids": [
-        "drm-document-security-management"
-      ]
-    },
-    {
       "id": "drrui.cloud-office",
       "name": "Drrui 云办公系统",
       "category": "application",
@@ -7180,9 +7146,6 @@
       "tags": [
         "cms"
       ],
-      "aliases": [
-        "drupal"
-      ],
       "references": [
         "https://www.drupal.org/"
       ],
@@ -7199,7 +7162,6 @@
       "identity": "product",
       "assurance": "inferred",
       "aliases": [
-        "Dr.Web Server",
         "Dr.Web Enterprise Security Suite",
         "drwebantivirus"
       ],
@@ -7722,16 +7684,12 @@
         "application",
         "monitoring"
       ],
-      "aliases": [
-        "kibana"
-      ],
       "references": [
         "https://www.elastic.co/kibana"
       ],
       "description": "用于查询、分析和可视化 Elasticsearch 数据的应用。",
       "rule_ids": [
-        "elastic-kibana",
-        "elastic-kibana-login"
+        "elastic-kibana"
       ]
     },
     {
@@ -7823,8 +7781,7 @@
         "https://www.embedthis.com/"
       ],
       "rule_ids": [
-        "embedthis-appweb",
-        "embedthis-appweb-mbedthis"
+        "embedthis-appweb"
       ]
     },
     {
@@ -9083,7 +9040,6 @@
         "sso"
       ],
       "aliases": [
-        "OpenAM",
         "Open Identity Platform OpenAM"
       ],
       "rule_ids": [
@@ -9136,8 +9092,7 @@
       ],
       "rule_ids": [
         "fortinet-fortigate",
-        "fortinet-fortigate-sslvpn",
-        "fortinet-fortigate-sslvpn-lang"
+        "fortinet-fortigate-sslvpn"
       ]
     },
     {
@@ -9261,9 +9216,6 @@
       "assurance": "verified",
       "tags": [
         "operating-system"
-      ],
-      "aliases": [
-        "FreeBSD"
       ],
       "references": [
         "https://www.freebsd.org/"
@@ -10106,9 +10058,6 @@
         "application",
         "devops"
       ],
-      "aliases": [
-        "gitlab"
-      ],
       "references": [
         "https://about.gitlab.com/"
       ],
@@ -10466,9 +10415,6 @@
       "tags": [
         "application",
         "monitoring"
-      ],
-      "aliases": [
-        "grafana"
       ],
       "references": [
         "https://grafana.com/oss/grafana/"
@@ -10886,8 +10832,7 @@
         "h3c-web网管"
       ],
       "rule_ids": [
-        "h3c-vendor-mark",
-        "h3c-vendor-mark-ssl"
+        "h3c-vendor-mark"
       ]
     },
     {
@@ -11194,8 +11139,7 @@
       ],
       "rule_ids": [
         "hcl-domino",
-        "hcl-domino-inotes",
-        "hcl-domino-login"
+        "hcl-domino-inotes"
       ]
     },
     {
@@ -11441,8 +11385,7 @@
         "综合安防管理平台"
       ],
       "rule_ids": [
-        "hikvision-isecure-center",
-        "hikvision-isecure-center-favicon"
+        "hikvision-isecure-center"
       ]
     },
     {
@@ -11530,8 +11473,7 @@
         "hikvision-v23-control"
       ],
       "rule_ids": [
-        "hikvision-vendor-mark",
-        "hikvision-vendor-mark-web-plugin-demo"
+        "hikvision-vendor-mark"
       ]
     },
     {
@@ -12439,8 +12381,7 @@
         "Huawei USG防火墙"
       ],
       "rule_ids": [
-        "huawei-usg",
-        "huawei-usg-xtheme"
+        "huawei-usg"
       ]
     },
     {
@@ -12456,8 +12397,7 @@
         "huawei-inner-web"
       ],
       "rule_ids": [
-        "huawei-vendor-mark",
-        "huawei-vendor-mark-inner-web"
+        "huawei-vendor-mark"
       ]
     },
     {
@@ -13071,8 +13011,7 @@
         "igenus邮件系统"
       ],
       "rule_ids": [
-        "igenus-webmail",
-        "igenus-webmail-login"
+        "igenus-webmail"
       ]
     },
     {
@@ -13557,8 +13496,7 @@
         "Invision Community"
       ],
       "rule_ids": [
-        "invisionpower-ip-board",
-        "invisionpower-ip-board-powered-by"
+        "invisionpower-ip-board"
       ]
     },
     {
@@ -13787,8 +13725,7 @@
       ],
       "rule_ids": [
         "ivanti-connect-secure",
-        "ivanti-connect-secure-juniper-sa",
-        "ivanti-connect-secure-welcome-cgi"
+        "ivanti-connect-secure-juniper-sa"
       ]
     },
     {
@@ -13857,8 +13794,7 @@
         "jsf"
       ],
       "rule_ids": [
-        "jakarta-faces",
-        "jakarta-faces-viewstate"
+        "jakarta-faces"
       ]
     },
     {
@@ -13990,9 +13926,6 @@
         "application",
         "ci",
         "devops"
-      ],
-      "aliases": [
-        "jenkins"
       ],
       "references": [
         "https://www.jenkins.io/"
@@ -14337,8 +14270,7 @@
         "久其通用财务系统"
       ],
       "rule_ids": [
-        "join-cheer-netrep",
-        "join-cheer-netrep-financial"
+        "join-cheer-netrep"
       ]
     },
     {
@@ -14367,9 +14299,6 @@
       "assurance": "verified",
       "tags": [
         "cms"
-      ],
-      "aliases": [
-        "joomla"
       ],
       "references": [
         "https://www.joomla.org/"
@@ -14821,8 +14750,7 @@
         "Kerio MailServer"
       ],
       "rule_ids": [
-        "kerio-connect",
-        "kerio-connect-mailserver"
+        "kerio-connect"
       ]
     },
     {
@@ -14968,7 +14896,6 @@
       ],
       "rule_ids": [
         "kingsoft-endpoint-security",
-        "kingsoft-endpoint-security-db-error",
         "kingsoft-endpoint-security-v8"
       ]
     },
@@ -15604,8 +15531,7 @@
         "leadsec-ssl-vpn"
       ],
       "rule_ids": [
-        "leadsec-ssl-vpn",
-        "leadsec-ssl-vpn-webauthd"
+        "leadsec-ssl-vpn"
       ]
     },
     {
@@ -16456,8 +16382,7 @@
         "mailsiteexpress"
       ],
       "rule_ids": [
-        "mailsite-mailsite-express",
-        "mailsite-mailsite-express-rockliffe"
+        "mailsite-mailsite-express"
       ]
     },
     {
@@ -16546,8 +16471,7 @@
         "manageengine-admanager-plus"
       ],
       "rule_ids": [
-        "manageengine-admanager-plus",
-        "manageengine-admanager-plus-title-attr"
+        "manageengine-admanager-plus"
       ]
     },
     {
@@ -17333,8 +17257,7 @@
       "identity": "product",
       "assurance": "inferred",
       "aliases": [
-        "SBS",
-        "Remote Web Workplace"
+        "SBS"
       ],
       "rule_ids": [
         "microsoft-windows-small-business-server"
@@ -17995,8 +17918,7 @@
       ],
       "rule_ids": [
         "neo4j",
-        "neo4j-browser",
-        "neo4j-browser-title"
+        "neo4j-browser"
       ]
     },
     {
@@ -18101,8 +18023,7 @@
         "mail"
       ],
       "rule_ids": [
-        "netease-qiye-mail",
-        "netease-qiye-mail-login-page"
+        "netease-qiye-mail"
       ]
     },
     {
@@ -18519,9 +18440,6 @@
         "web-server",
         "proxy",
         "default-page"
-      ],
-      "aliases": [
-        "NGINX"
       ],
       "references": [
         "https://nginx.org/en/"
@@ -19384,9 +19302,6 @@
         "application",
         "printer"
       ],
-      "aliases": [
-        "CUPS"
-      ],
       "references": [
         "https://openprinting.github.io/cups/"
       ],
@@ -19403,9 +19318,6 @@
       "assurance": "verified",
       "tags": [
         "operating-system"
-      ],
-      "aliases": [
-        "openSUSE"
       ],
       "references": [
         "https://www.opensuse.org/"
@@ -19463,8 +19375,7 @@
         "Novell OES"
       ],
       "rule_ids": [
-        "opentext-open-enterprise-server",
-        "opentext-open-enterprise-server-micro-focus"
+        "opentext-open-enterprise-server"
       ]
     },
     {
@@ -19610,8 +19521,7 @@
         "华御-安全网关"
       ],
       "rule_ids": [
-        "opzoon-security-gateway",
-        "opzoon-security-gateway-opzoon-version"
+        "opzoon-security-gateway"
       ]
     },
     {
@@ -19777,9 +19687,6 @@
       "assurance": "verified",
       "tags": [
         "operating-system"
-      ],
-      "aliases": [
-        "Oracle Solaris"
       ],
       "references": [
         "https://www.oracle.com/solaris/"
@@ -20498,8 +20405,7 @@
         "PEAR Web Frontend"
       ],
       "rule_ids": [
-        "pear-pear-frontend-web",
-        "pear-pear-frontend-web-package-list"
+        "pear-pear-frontend-web"
       ]
     },
     {
@@ -20912,9 +20818,6 @@
       "tags": [
         "application",
         "db-admin"
-      ],
-      "aliases": [
-        "phpmyadmin"
       ],
       "references": [
         "https://www.phpmyadmin.net/"
@@ -21372,8 +21275,7 @@
         "https://www.plesk.com/"
       ],
       "rule_ids": [
-        "plesk",
-        "plesk-parallels"
+        "plesk"
       ]
     },
     {
@@ -21700,9 +21602,6 @@
         "application",
         "monitoring"
       ],
-      "aliases": [
-        "prometheus"
-      ],
       "references": [
         "https://prometheus.io/"
       ],
@@ -21869,8 +21768,7 @@
         "360代码卫士"
       ],
       "rule_ids": [
-        "qianxin-codesafe",
-        "qianxin-codesafe-config-comment"
+        "qianxin-codesafe"
       ]
     },
     {
@@ -21951,8 +21849,7 @@
         "网康科技互联网控制网关"
       ],
       "rule_ids": [
-        "qianxin-netentsec-icg",
-        "qianxin-netentsec-icg-favicon"
+        "qianxin-netentsec-icg"
       ]
     },
     {
@@ -21969,8 +21866,7 @@
         "网康 NGFW"
       ],
       "rule_ids": [
-        "qianxin-netentsec-ngfw",
-        "qianxin-netentsec-ngfw-login-page"
+        "qianxin-netentsec-ngfw"
       ]
     },
     {
@@ -22107,9 +22003,7 @@
       ],
       "rule_ids": [
         "qianxin-tianqing",
-        "qianxin-tianqing-legacy-360",
-        "qianxin-tianqing-license-page",
-        "qianxin-tianqing-skylar-cookie"
+        "qianxin-tianqing-legacy-360"
       ]
     },
     {
@@ -22162,8 +22056,7 @@
         "qianxing-oa"
       ],
       "rule_ids": [
-        "qianxing-oa",
-        "qianxing-oa-mystat"
+        "qianxing-oa"
       ]
     },
     {
@@ -22172,6 +22065,10 @@
       "category": "security",
       "identity": "product",
       "assurance": "inferred",
+      "aliases": [
+        "文档安全管理系统",
+        "document-security-management-system"
+      ],
       "rule_ids": [
         "qianyan-document-security"
       ]
@@ -22412,26 +22309,16 @@
       ]
     },
     {
-      "id": "quanxi-ruohai.system",
-      "name": "全息若海信息系统",
-      "vendor": "广州全息若海信息科技有限公司",
-      "category": "application",
-      "identity": "product",
-      "assurance": "inferred",
-      "aliases": [
-        "gzqxrh-system"
-      ],
-      "rule_ids": [
-        "quanxi-ruohai-system"
-      ]
-    },
-    {
       "id": "quanxi-ruohai.warehouse-office-system",
       "name": "全息若海仓储办公辅助管理系统",
       "vendor": "广州全息若海信息科技有限公司",
       "category": "application",
       "identity": "product",
       "assurance": "inferred",
+      "aliases": [
+        "全息若海信息系统",
+        "gzqxrh-system"
+      ],
       "rule_ids": [
         "quanxi-ruohai-warehouse-office-system"
       ]
@@ -22538,9 +22425,6 @@
       "assurance": "verified",
       "tags": [
         "middleware"
-      ],
-      "aliases": [
-        "rabbitmq"
       ],
       "references": [
         "https://www.rabbitmq.com/"
@@ -22683,8 +22567,7 @@
         "InsightVM"
       ],
       "rule_ids": [
-        "rapid7-nexpose",
-        "rapid7-nexpose-login-icon"
+        "rapid7-nexpose"
       ]
     },
     {
@@ -22825,8 +22708,7 @@
         "JBoss AS"
       ],
       "rule_ids": [
-        "redhat-jboss-as",
-        "redhat-jboss-as-generic"
+        "redhat-jboss-as"
       ]
     },
     {
@@ -22869,8 +22751,7 @@
         "https://www.wildfly.org/"
       ],
       "rule_ids": [
-        "redhat-wildfly",
-        "redhat-wildfly-favicon"
+        "redhat-wildfly"
       ]
     },
     {
@@ -23016,8 +22897,7 @@
         "renwoxing-crm"
       ],
       "rule_ids": [
-        "renwoxing-crm",
-        "renwoxing-crm-login-page"
+        "renwoxing-crm"
       ]
     },
     {
@@ -23358,8 +23238,7 @@
         "https://www.ruijie.com.cn/"
       ],
       "rule_ids": [
-        "ruijie-eweb",
-        "ruijie-eweb-copyright"
+        "ruijie-eweb"
       ]
     },
     {
@@ -23410,8 +23289,7 @@
         "https://www.ruijie.com.cn/"
       ],
       "rule_ids": [
-        "ruijie-ngfw",
-        "ruijie-ngfw-webui"
+        "ruijie-ngfw"
       ]
     },
     {
@@ -23530,8 +23408,7 @@
         "https://www.ruijie.com.cn/"
       ],
       "rule_ids": [
-        "ruijie-ssl-vpn",
-        "ruijie-ssl-vpn-encookie"
+        "ruijie-ssl-vpn"
       ]
     },
     {
@@ -23552,6 +23429,20 @@
       ],
       "rule_ids": [
         "ruijie-switch"
+      ]
+    },
+    {
+      "id": "ruijie.vendor-mark",
+      "name": "锐捷网络厂商标识",
+      "vendor": "锐捷网络",
+      "category": "network-device",
+      "identity": "signal",
+      "assurance": "inferred",
+      "references": [
+        "https://www.ruijie.com.cn/"
+      ],
+      "rule_ids": [
+        "ruijie-vendor-mark"
       ]
     },
     {
@@ -23773,8 +23664,7 @@
         "https://www.sangfor.com.cn/"
       ],
       "rule_ids": [
-        "sangfor-ac",
-        "sangfor-ac-login"
+        "sangfor-ac"
       ]
     },
     {
@@ -23794,8 +23684,7 @@
         "https://www.sangfor.com.cn/"
       ],
       "rule_ids": [
-        "sangfor-ad",
-        "sangfor-ad-report"
+        "sangfor-ad"
       ]
     },
     {
@@ -23920,8 +23809,7 @@
         "https://www.sangfor.com.cn/"
       ],
       "rule_ids": [
-        "sangfor-edr",
-        "sangfor-edr-console"
+        "sangfor-edr"
       ]
     },
     {
@@ -23995,8 +23883,7 @@
         "https://www.sangfor.com.cn/"
       ],
       "rule_ids": [
-        "sangfor-ngaf",
-        "sangfor-ngaf-firewall"
+        "sangfor-ngaf"
       ]
     },
     {
@@ -24034,6 +23921,20 @@
       ]
     },
     {
+      "id": "sangfor.sg",
+      "name": "深信服上网优化管理 SG",
+      "vendor": "深信服",
+      "category": "security",
+      "identity": "product",
+      "assurance": "inferred",
+      "references": [
+        "https://www.sangfor.com.cn/"
+      ],
+      "rule_ids": [
+        "sangfor-sg"
+      ]
+    },
+    {
       "id": "sangfor.sip",
       "name": "深信服安全感知平台 SIP",
       "vendor": "深信服",
@@ -24050,8 +23951,7 @@
         "https://www.sangfor.com.cn/"
       ],
       "rule_ids": [
-        "sangfor-sip",
-        "sangfor-sip-title"
+        "sangfor-sip"
       ]
     },
     {
@@ -24068,8 +23968,7 @@
         "https://www.sangfor.com.cn/"
       ],
       "rule_ids": [
-        "sangfor-ssl-vpn",
-        "sangfor-ssl-vpn-error-page"
+        "sangfor-ssl-vpn"
       ]
     },
     {
@@ -24108,8 +24007,7 @@
         "https://www.sangfor.com.cn/"
       ],
       "rule_ids": [
-        "sangfor-virtualization-management",
-        "sangfor-virtualization-management-seajs"
+        "sangfor-virtualization-management"
       ]
     },
     {
@@ -24123,8 +24021,7 @@
         "https://www.sangfor.com.cn/"
       ],
       "rule_ids": [
-        "sangfor-web-tamper-protection",
-        "sangfor-web-tamper-protection-style"
+        "sangfor-web-tamper-protection"
       ]
     },
     {
@@ -24267,9 +24164,6 @@
       "assurance": "verified",
       "tags": [
         "operating-system"
-      ],
-      "aliases": [
-        "Scientific Linux"
       ],
       "references": [
         "https://scientificlinux.org/"
@@ -25021,8 +24915,7 @@
         "https://www.smartertools.com/"
       ],
       "rule_ids": [
-        "smartertools-smartermail",
-        "smartertools-smartermail-login"
+        "smartertools-smartermail"
       ]
     },
     {
@@ -25398,8 +25291,7 @@
         "vpn"
       ],
       "rule_ids": [
-        "sophos-cyberoam-ssl-vpn",
-        "sophos-cyberoam-ssl-vpn-logo"
+        "sophos-cyberoam-ssl-vpn"
       ]
     },
     {
@@ -25563,8 +25455,7 @@
         "SpamMark"
       ],
       "rule_ids": [
-        "spammark",
-        "spammark-cgi-frame"
+        "spammark"
       ]
     },
     {
@@ -26271,8 +26162,7 @@
         "https://www.synology.com/"
       ],
       "rule_ids": [
-        "synology-dsm",
-        "synology-dsm-logo"
+        "synology-dsm"
       ]
     },
     {
@@ -26838,9 +26728,6 @@
         "framework",
         "dev-framework"
       ],
-      "aliases": [
-        "thinkphp"
-      ],
       "references": [
         "https://www.thinkphp.cn/"
       ],
@@ -27003,8 +26890,7 @@
         "https://tiki.org/"
       ],
       "rule_ids": [
-        "tiki-tiki-wiki-cms-groupware",
-        "tiki-tiki-wiki-cms-groupware-favicon"
+        "tiki-tiki-wiki-cms-groupware"
       ]
     },
     {
@@ -27109,8 +26995,7 @@
         "tmailer_suite"
       ],
       "rule_ids": [
-        "tmailer",
-        "tmailer-meta"
+        "tmailer"
       ]
     },
     {
@@ -27257,8 +27142,7 @@
         "https://www.topsec.com.cn/"
       ],
       "rule_ids": [
-        "topsec-dlp",
-        "topsec-dlp-loading-page"
+        "topsec-dlp"
       ]
     },
     {
@@ -27292,8 +27176,7 @@
         "https://www.topsec.com.cn/"
       ],
       "rule_ids": [
-        "topsec-firewall",
-        "topsec-firewall-login-page"
+        "topsec-firewall"
       ]
     },
     {
@@ -27374,8 +27257,7 @@
         "https://www.topsec.com.cn/"
       ],
       "rule_ids": [
-        "topsec-topapp-lb",
-        "topsec-topapp-lb-title"
+        "topsec-topapp-lb"
       ]
     },
     {
@@ -27459,17 +27341,6 @@
       ]
     },
     {
-      "id": "topwalk.mtp",
-      "name": "天行网安 MTP",
-      "vendor": "天行网安",
-      "category": "security",
-      "identity": "product",
-      "assurance": "inferred",
-      "rule_ids": [
-        "topwalk-mtp"
-      ]
-    },
-    {
       "id": "topwalk.one-way-import",
       "name": "天行安全单向导入系统",
       "vendor": "天行网安",
@@ -27493,6 +27364,9 @@
       "tags": [
         "camera",
         "gateway"
+      ],
+      "aliases": [
+        "天行网安 MTP"
       ],
       "rule_ids": [
         "topwalk-video-access"
@@ -27901,9 +27775,6 @@
         "router",
         "login"
       ],
-      "aliases": [
-        "AirCube"
-      ],
       "references": [
         "https://techspecs.ui.com/uisp/wired/acb-ac"
       ],
@@ -28094,19 +27965,6 @@
       ]
     },
     {
-      "id": "unimas.camera-audit",
-      "name": "UniMAS 摄像头审计系统",
-      "category": "security",
-      "identity": "product",
-      "assurance": "inferred",
-      "tags": [
-        "camera"
-      ],
-      "rule_ids": [
-        "unimas-camera-audit"
-      ]
-    },
-    {
       "id": "unimas.data-exchange",
       "name": "外网安全数据交换系统",
       "vendor": "合众数据",
@@ -28131,6 +27989,9 @@
       "tags": [
         "camera",
         "gateway"
+      ],
+      "aliases": [
+        "UniMAS 摄像头审计系统"
       ],
       "rule_ids": [
         "unimas-video-access-auth"
@@ -28279,8 +28140,7 @@
         "艾泰安全网络管理系统"
       ],
       "rule_ids": [
-        "utt-web-management",
-        "utt-web-management-login-logo"
+        "utt-web-management"
       ]
     },
     {
@@ -28779,8 +28639,7 @@
         "vRealize Operations Manager"
       ],
       "rule_ids": [
-        "vmware-aria-operations",
-        "vmware-aria-operations-identity-manager"
+        "vmware-aria-operations"
       ]
     },
     {
@@ -28814,8 +28673,7 @@
         "VMware ESX"
       ],
       "rule_ids": [
-        "vmware-esxi",
-        "vmware-esxi-welcome-page"
+        "vmware-esxi"
       ]
     },
     {
@@ -28835,6 +28693,20 @@
       "rule_ids": [
         "vmware-horizon",
         "vmware-horizon-view-portal"
+      ]
+    },
+    {
+      "id": "vmware.identity-manager",
+      "name": "VMware Identity Manager",
+      "vendor": "VMware",
+      "category": "application",
+      "identity": "product",
+      "assurance": "inferred",
+      "aliases": [
+        "Workspace ONE Access"
+      ],
+      "rule_ids": [
+        "vmware-identity-manager"
       ]
     },
     {
@@ -28901,8 +28773,7 @@
         "vSphere Client"
       ],
       "rule_ids": [
-        "vmware-vcenter-server",
-        "vmware-vcenter-server-login"
+        "vmware-vcenter-server"
       ]
     },
     {
@@ -29158,8 +29029,7 @@
         "万户OA"
       ],
       "rule_ids": [
-        "wanhu-ezoffice",
-        "wanhu-ezoffice-portal-redirect"
+        "wanhu-ezoffice"
       ]
     },
     {
@@ -29286,8 +29156,7 @@
         "w7"
       ],
       "rule_ids": [
-        "we7",
-        "we7-title"
+        "we7"
       ]
     },
     {
@@ -29935,9 +29804,6 @@
       "tags": [
         "cms",
         "blog"
-      ],
-      "aliases": [
-        "wordpress"
       ],
       "cpe": [
         "cpe:2.3:a:wordpress:wordpress:*:*:*:*:*:*:*:*"
@@ -30901,8 +30767,7 @@
         "UFIDA NC"
       ],
       "rule_ids": [
-        "yonyou-nc",
-        "yonyou-nc-ufida-logo"
+        "yonyou-nc"
       ]
     },
     {
@@ -31013,8 +30878,7 @@
         "用友产品（未细分）"
       ],
       "rule_ids": [
-        "yonyou-vendor-mark",
-        "yonyou-vendor-mark-asp-login"
+        "yonyou-vendor-mark"
       ]
     },
     {
@@ -31278,9 +31142,6 @@
       "tags": [
         "application",
         "monitoring"
-      ],
-      "aliases": [
-        "zabbix"
       ],
       "references": [
         "https://www.zabbix.com/"
@@ -31824,8 +31685,7 @@
         "entrance-guard-system"
       ],
       "rule_ids": [
-        "zkteco-zkeco",
-        "zkteco-zkeco-favicon"
+        "zkteco-zkeco"
       ]
     },
     {

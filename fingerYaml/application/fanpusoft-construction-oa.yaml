@@ -20,5 +20,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/dwr/interface/loginservice.js")
+    expression: response.body.ibcontains(b"/dwr/interface/loginservice.js") && response.body.ibcontains(b"泛普")
 expression: r0()

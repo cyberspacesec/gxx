@@ -16,5 +16,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"vcode.aspx")
-expression: r0()
+    expression: response.body.ibcontains(b"奥蓝学生管理信息系统")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"vcode.aspx") && response.body.ibcontains(b"奥蓝")
+expression: r0() || r1()

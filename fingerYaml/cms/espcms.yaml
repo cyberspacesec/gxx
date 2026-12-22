@@ -23,10 +23,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"infolist_fff")
-  r2:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"/templates/default/style/tempates_div.css")
-expression: r0() || r1() || r2()
+    expression: response.body.ibcontains(b"infolist_fff") && response.body.ibcontains(b"/templates/default/style/tempates_div.css")
+expression: r0() || r1()

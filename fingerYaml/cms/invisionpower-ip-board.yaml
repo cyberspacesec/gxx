@@ -25,4 +25,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"ipb.vars")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"powered by <a href=\"http://www.invisionboard.com")
+expression: r0() || r1()

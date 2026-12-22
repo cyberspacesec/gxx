@@ -16,10 +16,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"http://www.888072.com") && response.body.ibcontains(b"content=\"qq 7000719")
+    expression: response.body.ibcontains(b"content=\"http://www.888072.com")
   r1:
     request:
       method: GET
       path: /
+    expression: response.body.ibcontains(b"content=\"QQ 7000719")
+  r2:
+    request:
+      method: GET
+      path: /
     expression: response.body.ibcontains(b"content=\"http://www.vote123.cn")
-expression: r0() || r1()
+expression: r0() || r1() || r2()

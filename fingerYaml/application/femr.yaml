@@ -20,15 +20,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/res/vendor/bootstrap-3.3.5/css/bootstrap.min.css")
+    expression: response.body.ibcontains(b"/res/vendor/bootstrap-3.3.5/css/bootstrap.min.css") && response.body.ibcontains(b"/res/images/login-bg-1.png")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/res/images/login-bg-1.png")
-  r2:
-    request:
-      method: GET
-      path: /
-    expression: response.body.bcontains(b"/res/vendor/bootstrap-3.3.5/css/bootstrap.min.css") || response.body.bcontains(b"res/images/login-bg-1.png")
-expression: r0() || r1() || r2()
+    expression: (response.body.ibcontains(b"/res/vendor/bootstrap-3.3.5/css/bootstrap.min.css") || response.body.ibcontains(b"/res/images/login-bg-1.png")) && (response.body.ibcontains(b"门诊") || response.body.ibcontains(b"FEMR"))
+expression: r0() || r1()

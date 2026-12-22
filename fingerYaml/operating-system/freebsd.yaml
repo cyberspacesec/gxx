@@ -17,8 +17,6 @@ info:
     assurance: verified
     tags:
       - operating-system
-    aliases:
-      - FreeBSD
     references:
       - https://www.freebsd.org/
     description: 开源类 Unix 操作系统；响应标记不等同于主机系统已核实。

@@ -18,5 +18,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"src=\"/static/images/login/btn-login.gif\"")
-expression: r0()
+    expression: response.body.ibcontains(b"E6文档管理系统")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"src=\"/static/images/login/btn-login.gif\"") && (response.body.ibcontains(b"E6") || response.body.ibcontains(b"致得"))
+expression: r0() || r1()

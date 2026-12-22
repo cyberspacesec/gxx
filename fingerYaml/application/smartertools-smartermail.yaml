@@ -21,5 +21,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<a href='http://www.smartertools.com/smartermail/mail-server-software.aspx' target='_blank>smartermail")
-expression: r0()
+    expression: response.body.ibcontains(b"/mail-server-software.aspx' target='_blank'>SmarterMail")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Login - SmarterMail</title>")
+expression: r0() || r1()

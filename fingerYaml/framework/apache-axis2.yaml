@@ -28,4 +28,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"axis2-admin") && response.body.ibcontains(b"axis2-web")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"axis2-web/css/axis-style.css")
+expression: r0() || r1()

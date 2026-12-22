@@ -24,20 +24,20 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"document.cookie = 'sangfor_session_hash=0'")
+    expression: response.body.ibcontains(b"document.cookie = 'sangfor_session_hash=0'") && !response.body.ibcontains(b"上网优化管理")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"上网优化管理")
+    expression: response.body.ibcontains(b"href=\"http://sec.sangfor.com.cn/events/89.html\"") && response.body.ibcontains(b"上网行为管理")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"http://sec.sangfor.com.cn/events/89.html\"")
+    expression: response.body.ibcontains(b"internet authentication system") && response.body.ibcontains(b"上网认证系统")
   r3:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"internet authentication system")
+    expression: response.body.ibcontains(b" = function(str, key)") && response.body.ibcontains(b"content=\"must-revalidate\"") && response.body.ibcontains(b"content=\"no-cache\"") && response.body.ibcontains(b"content=\"text/html; charset=utf-8\" />")
 expression: r0() || r1() || r2() || r3()

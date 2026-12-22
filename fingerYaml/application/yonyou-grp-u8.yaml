@@ -19,7 +19,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"key2 = \"grp\", key3 = \"u8\"") && response.body.ibcontains(b"用友grp-u8")
+    expression: response.body.ibcontains(b"用友GRP-U8")
   r1:
     request:
       method: GET

@@ -33,7 +33,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"user_blur();")
+    expression: response.body.ibcontains(b"user_blur();") && response.body.ibcontains(b"AD Report")
   r3:
     request:
       method: GET

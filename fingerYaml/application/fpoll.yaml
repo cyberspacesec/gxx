@@ -16,5 +16,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"admincp/css.css")
-expression: r0()
+    expression: response.body.ibcontains(b"<title>Fpoll v")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"admincp/css.css") && response.body.ibcontains(b"fpoll")
+expression: r0() || r1()

@@ -26,5 +26,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"autoindex.sourceforge.net/")
+    expression: response.body.ibcontains(b"autoindex.sourceforge.net/") && response.body.ibcontains(b"Powered by")
 expression: r0() || r1() || r2()

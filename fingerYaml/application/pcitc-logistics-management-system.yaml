@@ -16,5 +16,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b" href=\"/newimages/login/logo_icon.ico")
+    expression: response.body.ibcontains(b"href=\"/newimages/login/logo_icon.ico")
 expression: r0()

@@ -28,5 +28,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"silverstripe/")
+    expression: response.body.ibcontains(b"content=\"SilverStripe")
 expression: r0() || r1()

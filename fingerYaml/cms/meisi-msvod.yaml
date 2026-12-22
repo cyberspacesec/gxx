@@ -22,7 +22,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"$('.sign-btn').addclass(\"completion\");")
+    expression: response.body.ibcontains(b"$('.sign-btn').addclass(\"completion\");") && (response.body.ibcontains(b"魅思") || response.body.ibcontains(b"meisi") || response.body.ibcontains(b"msvod"))
   r1:
     request:
       method: GET

@@ -18,5 +18,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"r=e&&e.__esmodule?function")
+    expression: response.body.ibcontains(b"r=e&&e.__esmodule?function") && response.body.ibcontains(b"联通智慧安全")
 expression: r0()

@@ -23,5 +23,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"cool-admin")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"cool-admin") && response.body.ibcontains(b"preload__")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"preload__wrap") && response.body.ibcontains(b"cool-js.com")
+expression: r0() || r1() || r2()

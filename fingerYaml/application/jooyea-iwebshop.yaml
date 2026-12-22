@@ -18,15 +18,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"_skinpath")
+    expression: response.body.ibcontains(b"_skinpath") && response.body.ibcontains(b"_themepath") && response.body.ibcontains(b"_webUrl")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"_themepath")
+    expression: response.body.ibcontains(b"class=\"pro_title\">iWebShop支付测试")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"_weburl") && response.body.ibcontains(b"class=\"pro_title\">iwebshop支付测试")
+    expression: response.body.ibcontains(b"/runtime/default/systemjs")
 expression: r0() || r1() || r2()

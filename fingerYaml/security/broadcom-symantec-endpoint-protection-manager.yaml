@@ -26,10 +26,20 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/portal/about.jsp") && response.body.ibcontains(b"<!-- now, if it is ie on windows platform, we check to see which version of jws is installed -->")
+    expression: response.body.ibcontains(b"<!-- Now, if it is IE on Windows platform, we check to see which version of JWS is installed -->")
   r2:
     request:
       method: GET
       path: /
+    expression: response.body.ibcontains(b"/portal/About.jsp") && response.body.ibcontains(b"Symantec")
+  r3:
+    request:
+      method: GET
+      path: /
     expression: response.body.ibcontains(b"<tr><td align=\"left\" style=\"font-family:arial; font-size:18pt\"><b>symantec endpoint protection manager<br>web access</b></td></tr>")
-expression: r0() || r1() || r2()
+  r4:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Server: SEPM")'
+expression: r0() || r1() || r2() || r3() || r4()

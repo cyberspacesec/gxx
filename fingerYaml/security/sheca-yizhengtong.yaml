@@ -22,5 +22,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<li class=\"in\" id=\"cert_li\">")
+    expression: response.body.ibcontains(b"<li class=\"in\" id=\"cert_li\">") && response.body.ibcontains(b"一证通")
 expression: r0() || r1()

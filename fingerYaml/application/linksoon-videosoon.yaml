@@ -21,5 +21,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"skin/anysoondefault/anystyles.css")
+    expression: response.body.ibcontains(b"skin/AnySoonDefault/ANYstyles.css")
 expression: r0() || r1()

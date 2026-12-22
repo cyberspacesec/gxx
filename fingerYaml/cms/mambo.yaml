@@ -23,5 +23,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<div id=\"mambo")
+    expression: response.body.ibcontains(b"<div id=\"mambo") && response.body.ibcontains(b"alt=\"Mambo Logo\"")
 expression: r0() || r1()

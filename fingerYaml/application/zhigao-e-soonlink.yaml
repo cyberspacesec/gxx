@@ -18,10 +18,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"document.writeln(companymail)")
-  r1:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"志高易联")
-expression: r0() || r1()
+expression: r0()

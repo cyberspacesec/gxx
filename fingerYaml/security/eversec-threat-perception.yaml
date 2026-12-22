@@ -3,7 +3,7 @@ info:
   name: eversec-企业安全威胁感知系统
   author: archer
   verified: false
-  description: 检测到eversec-企业安全威胁感知系统系统或组件的特征
+  description: 检测到eversec-企业安全威胁感知系统或组件的特征
   created: 2025/04/24
   product:
     id: eversec.threat-perception
@@ -19,5 +19,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"action=\"/j_spring_security_check")
+    expression: response.body.ibcontains(b"action=\"/j_spring_security_check") && response.body.ibcontains(b"企业安全威胁感知系统")
 expression: r0()

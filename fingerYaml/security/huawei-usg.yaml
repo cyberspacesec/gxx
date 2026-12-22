@@ -28,4 +28,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"fw-lib/ctrl/Field.js")
-expression: r0() || r1()
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"ui_component/css/xtheme-black.css")
+expression: r0() || r1() || r2()

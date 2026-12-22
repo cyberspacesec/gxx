@@ -23,4 +23,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"<title>hfish") && response.body.ibcontains(b"src=\"/static/images/hfish.png\"") && response.body.ibcontains(b"href=\"https://github.com/hacklcx/hfish\"")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.bcontains(b"<title>HFish</title>") && response.body.bcontains(b"<link rel=\"stylesheet\" href=\"/assets/hfish-ui.")
+expression: r0() || r1()

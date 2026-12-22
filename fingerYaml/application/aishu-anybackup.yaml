@@ -22,5 +22,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"id=\"topmask\"")
-expression: r0()
+    expression: response.body.ibcontains(b"id=\"topmask\"") && response.body.ibcontains(b"AnyBackup")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"svr ('local/common/init_flag')")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>AnyBackup")
+expression: r0() || r1() || r2()

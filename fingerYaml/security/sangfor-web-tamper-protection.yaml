@@ -3,7 +3,7 @@ info:
   name: 深信服web防篡改管理系统
   author: archer
   verified: false
-  description: 检测到深信服web防篡改管理系统系统或组件的特征
+  description: 检测到深信服web防篡改管理系统或组件的特征
   created: 2025/04/24
   product:
     id: sangfor.web-tamper-protection
@@ -25,4 +25,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"WEB防篡改") && response.body.ibcontains(b"cgi-bin/tamper_admin.cgi")
-expression: r0() || r1()
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"href=\"tamper/style/control.css\"")
+expression: r0() || r1() || r2()

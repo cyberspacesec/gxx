@@ -27,5 +27,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/mrtg-l.png") && response.body.ibcontains(b"command line is easier to read using \"view page properties\" of your browser")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"/mrtg-l.png")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"Command line is easier to read using \"View Page Properties\" of your browser")
+expression: r0() || r1() || r2()

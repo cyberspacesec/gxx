@@ -18,15 +18,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"subsonic")
+    expression: response.body.ibcontains(b"parent.frames.upper.keyboardshortcut(\"showindex\", index.touppercase());")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"onload=\"document.getelementbyid('j_username').focus()\"")
-  r2:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"parent.frames.upper.keyboardshortcut(\"showindex\", index.touppercase());")
-expression: r0() || r1() || r2()
+    expression: response.body.ibcontains(b"subsonic") && response.body.ibcontains(b"onload=\"document.getelementbyid('j_username').focus()\"")
+expression: r0() || r1()

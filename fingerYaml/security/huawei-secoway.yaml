@@ -21,5 +21,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"sweb-lib/plat/login/login_new.js") && response.body.ibcontains(b"sweb-lib/resource/")
-expression: r0()
+    expression: response.body.ibcontains(b"sweb-lib/plat/login/Login_New.js")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"sweb-lib/resource/")
+expression: r0() || r1()

@@ -23,7 +23,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.raw_header.ibcontains(b"HP HTTP Server")
+    expression: response.raw_header.ibcontains(b"HP HTTP Server") && !response.raw_header.ibcontains(b"; Samsung")
 expression: r0()
 
 ...

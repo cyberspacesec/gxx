@@ -21,7 +21,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"adobe flex")
+    expression: response.body.ibcontains(b"This application was built using Adobe Flex")
   r1:
     request:
       method: GET

@@ -23,4 +23,9 @@ rules:
       method: GET
       path: /
     expression: 'response.raw_header.ibcontains(b"Server: kerio connect")'
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Server: kerio mailserver")'
+expression: r0() || r1()

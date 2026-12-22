@@ -21,10 +21,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"emc-favicon.ico")
+    expression: response.body.ibcontains(b"dd system manager")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"dd system manager")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"DataDomain Enterprise Manager")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"emc-favicon.ico") && response.body.ibcontains(b"Data Domain")
+expression: r0() || r1() || r2()

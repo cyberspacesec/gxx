@@ -20,5 +20,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<h5><a href=\"config.htm?file=config.htm\">start page</a></h5>\"???*#e?<?q") && response.body.ibcontains(b"sippuaccessserverctx")
-expression: r0()
+    expression: response.body.ibcontains(b"SipPuAccessServerCtx")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<h5><a href=\"config.htm?file=config.htm\">start page</a></h5>")
+expression: r0() || r1()

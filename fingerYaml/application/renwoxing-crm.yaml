@@ -22,4 +22,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"CRM_LASTLOGINUSERKEY")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/resources/imgs/defaultannex/loginpictures/")
+expression: r0() || r1()

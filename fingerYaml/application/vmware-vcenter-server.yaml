@@ -23,5 +23,13 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"vmware virtualcenter") && response.body.ibcontains(b"id_vc_welcome")
-expression: r0()
+    expression: response.body.ibcontains(b"content=\"VMware VirtualCenter")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"ID_VC_Welcome")
+  r2:
+    request: {method: GET, path: /}
+    expression: response.body.ibcontains(b"<meta name=\"description\" content=\"VMware vSphere")
+expression: r0() || r1() || r2()

@@ -18,5 +18,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b" <span>平台采用最新图像化展现技术")
+    expression: response.body.ibcontains(b"<span>平台采用最新图像化展现技术")
 expression: r0()

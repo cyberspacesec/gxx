@@ -22,4 +22,9 @@ rules:
       method: GET
       path: /
     expression: response.status == 200 && response.body.ibcontains(b"net.ejinshan.avclient.apk") && response.body.ibcontains(b"金山终端安全系统")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"数据库连接异常，您可")
+expression: r0() || r1()

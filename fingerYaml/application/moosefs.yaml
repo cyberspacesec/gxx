@@ -18,5 +18,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"mfs.cgi") && response.body.ibcontains(b"under-goal files")
-expression: r0()
+    expression: response.body.ibcontains(b"mfs.cgi")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"under-goal files")
+expression: r0() || r1()

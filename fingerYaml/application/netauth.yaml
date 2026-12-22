@@ -18,10 +18,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"src=\"image/loginauthorize.png\"")
+    expression: response.body.ibcontains(b"src=\"image/loginauthorize.png\"") && response.body.ibcontains(b"onmouseover=\"mm_swapimage('image1','','image/loginok_after.gif',1)\"")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"onmouseover=\"mm_swapimage('image1','','image/loginok_after.gif',1)\"")
+    expression: response.body.ibcontains(b"NetAuth统一身份认证管理系统")
 expression: r0() || r1()

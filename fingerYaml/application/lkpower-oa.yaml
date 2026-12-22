@@ -35,10 +35,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"identityvalidator")
-  r4:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"hhctrlmax")
-expression: r0() || r1() || r2() || r3() || r4()
+    expression: response.body.ibcontains(b"identityvalidator") && response.body.ibcontains(b"hhctrlmax")
+expression: r0() || r1() || r2() || r3()

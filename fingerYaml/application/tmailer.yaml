@@ -21,4 +21,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"href=\"/tmailer/img/logo/favicon.ico")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"content=\"tmailer") && response.body.ibcontains(b"tmailer")
+expression: r0() || r1()

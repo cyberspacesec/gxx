@@ -22,4 +22,24 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"/nc/servlet/nc.ui.iufo.login.index")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"ufida_iufo_over.png") && response.body.ibcontains(b"ufida_nc.png")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"logo/images/") && response.body.ibcontains(b"ufida")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<div id=\"nc_text\">")
+  r4:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<div id=\"nc_img\" onmouseover=\"overimage('nc');")
+expression: r0() || r1() || r2() || r3() || r4()

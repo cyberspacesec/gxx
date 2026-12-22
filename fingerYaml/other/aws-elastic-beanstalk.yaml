@@ -20,10 +20,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<h2>what's next?</h2>")
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"aws.amazon.com/elasticbeanstalk")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"<h2>what's next?</h2>") && (response.body.ibcontains(b"aws.amazon.com/elasticbeanstalk") || response.body.ibcontains(b"AWS Elastic Beanstalk"))
+expression: r0()

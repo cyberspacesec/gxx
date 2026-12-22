@@ -21,5 +21,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"vm5.0")
-expression: r0()
+    expression: response.body.ibcontains(b"<title>VM5.0")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"vm5.0") && (response.body.ibcontains(b"uniview") || response.body.ibcontains(b"宇视") || response.body.ibcontains(b"H3C"))
+expression: r0() || r1()

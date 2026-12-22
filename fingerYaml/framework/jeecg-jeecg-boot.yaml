@@ -28,20 +28,30 @@ rules:
     request:
       method: GET
       path: /
-    expression: 'response.body.ibcontains(b"color: #222222;") && response.body.ibcontains(b"lang=zh-cmn-Hans") && response.body.ibcontains(b"loader-")'
+    expression: 'response.body.ibcontains(b"color: #222222;") && response.body.ibcontains(b"lang=zh-cmn-Hans") && response.body.ibcontains(b"loader-") && response.body.ibcontains(b"jeecg")'
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"JeecgBoot") && response.body.ibcontains(b"polyfill_")
+    expression: response.body.ibcontains(b"cdn/babel-polyfill/polyfill_7_2_5.js")
   r3:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"http://fileview.jeecg.com/onlinePreview")
+    expression: response.body.ibcontains(b"JeecgBoot") && response.body.ibcontains(b"polyfill_")
   r4:
     request:
       method: GET
       path: /
+    expression: response.body.ibcontains(b"http://fileview.jeecg.com/onlinePreview")
+  r5:
+    request:
+      method: GET
+      path: /
     expression: response.icon_hash == "1380908726"
-expression: r0() || r1() || r2() || r3() || r4()
+  r6:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Jeecg")
+expression: r0() || r1() || r2() || r3() || r4() || r5() || r6()

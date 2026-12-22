@@ -18,15 +18,25 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"http://www.wdlinux.cn/bbs/index.php")
+    expression: response.body.ibcontains(b"linux云主机") && (response.body.ibcontains(b"wdcp") || response.body.ibcontains(b"wdlinux"))
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"linux云主机")
+    expression: 'response.raw_header.ibcontains(b"Set-Cookie: wdcpsessionid")'
   r2:
     request:
       method: GET
       path: /
-    expression: 'response.raw_header.ibcontains(b"Set-Cookie: wdcpsessionid")'
-expression: r0() || r1() || r2()
+    expression: response.body.ibcontains(b"wdCP云主机管理系统")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"wdcp服务器")
+  r4:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"lanmp_wdcp 安装成功")
+expression: r0() || r1() || r2() || r3() || r4()

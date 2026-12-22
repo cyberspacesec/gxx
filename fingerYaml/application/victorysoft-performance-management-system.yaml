@@ -18,10 +18,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"class=\"row fl-controls-left")
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"casui/themes/siam/login.css")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"class=\"row fl-controls-left") && response.body.ibcontains(b"casui/themes/siam/login.css")
+expression: r0()

@@ -21,7 +21,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.raw_header.ibcontains(b"AIROS_SESSIONID") || response.raw_header.ibcontains(b"bcookiechecker?uri=")
+    expression: response.raw_header.ibcontains(b"AIROS_SESSIONID") || response.raw_header.ibcontains(b"cookiechecker?uri=")
 expression: r0()
 
 ...

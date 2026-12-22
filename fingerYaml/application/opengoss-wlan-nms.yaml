@@ -23,5 +23,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"wlan综合网管系统\"")
+    expression: response.body.ibcontains(b"content=\"wlan综合网管系统\"") && response.body.ibcontains(b"opengoss")
 expression: r0() || r1()

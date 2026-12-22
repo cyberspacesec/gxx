@@ -27,15 +27,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"mod_ssl web site")
-  r2:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"oracle jsp documentation")
-  r3:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"mod_ose documentation")
-expression: r0() || r1() || r2() || r3()
+    expression: response.body.ibcontains(b"mod_ssl web site") && response.body.ibcontains(b"oracle jsp documentation") && response.body.ibcontains(b"mod_ose documentation")
+expression: r0() || r1()

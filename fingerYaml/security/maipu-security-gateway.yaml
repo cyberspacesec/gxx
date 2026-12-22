@@ -21,5 +21,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/webui/images/maipu/login/login_adminbg_a.gif\"?")
+    expression: response.body.ibcontains(b"/webui/images/maipu/login/login_adminbg_a.gif")
 expression: r0()

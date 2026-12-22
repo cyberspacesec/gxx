@@ -19,5 +19,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"campsite")
+    expression: response.body.ibcontains(b"name=\"generator\" content=\"Campsite")
 expression: r0()

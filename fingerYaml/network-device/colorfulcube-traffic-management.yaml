@@ -18,5 +18,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"checkcode.aspx")
+    expression: response.body.ibcontains(b"checkcode.aspx") && response.body.ibcontains(b"流量管理后台")
 expression: r0()

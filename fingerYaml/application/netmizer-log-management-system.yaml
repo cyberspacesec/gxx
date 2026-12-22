@@ -18,10 +18,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"var mywindows = ext.create")
+    expression: response.body.ibcontains(b"var mywindows = ext.create") && response.body.ibcontains(b"window.location.href=\"main.html\";")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"window.location.href=\"main.html\";")
+    expression: response.body.ibcontains(b"NetMizer 日志管理系统")
 expression: r0() || r1()

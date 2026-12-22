@@ -33,15 +33,20 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"jumpserver")
+    expression: response.body.ibcontains(b"css/jumpserver.css")
   r3:
     request:
       method: GET
       path: /
-    expression: response.icon_hash == "-1162630024"
+    expression: response.body.ibcontains(b"<title>JumpServer")
   r4:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<input type=\"password\" class=\"form-control\" name=\"password\" placeholder=\"密码\" required=\"\">") && response.body.ibcontains(b"csrfmiddlewaretoken")
-expression: r0() || r1() || r2() || r3() || r4()
+    expression: response.body.ibcontains(b"JumpServer 开源堡垒机")
+  r5:
+    request:
+      method: GET
+      path: /
+    expression: response.icon_hash == "-1162630024"
+expression: r0() || r1() || r2() || r3() || r4() || r5()

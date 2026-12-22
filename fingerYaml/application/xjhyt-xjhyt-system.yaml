@@ -21,10 +21,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"class=\"wrap login_wrap\"")
-  r2:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"url(images/yh.jpg)")
-expression: r0() || r1() || r2()
+    expression: response.body.ibcontains(b"class=\"wrap login_wrap\"") && response.body.ibcontains(b"url(images/yh.jpg)")
+expression: r0() || r1()

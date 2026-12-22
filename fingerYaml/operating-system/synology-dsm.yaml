@@ -36,4 +36,14 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"webman/modules")
-expression: r0() || r1() || r2()
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"class=\"logo-synology\"")
+  r4:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"class=\"logo-dsm\"")
+expression: r0() || r1() || r2() || r3() || r4()

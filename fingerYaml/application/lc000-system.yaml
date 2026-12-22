@@ -18,5 +18,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>secondary_nodes</title>")
+    expression: response.body.ibcontains(b"<title>secondary_nodes</title>") && response.body.ibcontains(b"cdn.jsdelivr.net/npm/vue")
 expression: r0()

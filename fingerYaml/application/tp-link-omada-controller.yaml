@@ -17,5 +17,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"width=1300,initial-scale=1,minimal-ui\"")
+    expression: response.body.ibcontains(b"content=\"width=1300,initial-scale=1,minimal-ui\"") && (response.body.ibcontains(b"omada") || response.body.ibcontains(b"EAP Controller") || response.body.ibcontains(b"TP-LINK"))
 expression: r0()

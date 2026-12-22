@@ -16,10 +16,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"function toggle(targetid)")
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"class=\"video_00\"")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"function toggle(targetid)") && response.body.ibcontains(b"class=\"video_00\"")
+expression: r0()

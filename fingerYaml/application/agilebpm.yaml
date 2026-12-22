@@ -23,5 +23,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"class=\"logo-element\">bpm")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"class=\"logo-element\">bpm") && (response.body.ibcontains(b"agilebpm") || response.body.ibcontains(b"agile-bpm") || response.body.ibcontains(b"ngEdit.js"))
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/agilebpm-ui/")
+expression: r0() || r1() || r2()

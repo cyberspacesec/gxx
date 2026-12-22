@@ -3,7 +3,7 @@ info:
   name: 天融信数据防泄漏系统
   author: archer
   verified: false
-  description: 检测到天融信数据防泄漏系统系统或组件的特征
+  description: 检测到天融信数据防泄漏系统或组件的特征
   created: 2025/04/24
   product:
     id: topsec.dlp
@@ -24,4 +24,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"topdlp_show") && response.body.ibcontains(b"天融信数据防泄漏系统")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<img src=\"static/images/login/loading.gif\" /><span id=\"message\">loading......</span>")
+expression: r0() || r1()

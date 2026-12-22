@@ -19,5 +19,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<param name=\"environment\" value=")
-expression: r0()
+    expression: response.body.ibcontains(b"TotvsSmartClientax.cab")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<param name=\"environment\" value=") && (response.body.ibcontains(b"<<= Ambiente") || response.body.ibcontains(b"totvs"))
+expression: r0() || r1()

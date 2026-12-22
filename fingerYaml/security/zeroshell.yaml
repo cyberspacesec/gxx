@@ -19,5 +19,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"zeroshell")
+    expression: response.body.ibcontains(b"<title>ZeroShell")
 expression: r0()

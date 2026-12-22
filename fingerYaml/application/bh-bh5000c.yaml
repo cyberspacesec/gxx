@@ -16,5 +16,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"bhclientcer:\"/modules/web/common/data/bhclient.cer")
+    expression: response.body.ibcontains(b"/Modules/Web/Common/data/BHClient.cer")
 expression: r0()

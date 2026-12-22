@@ -17,5 +17,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"function loadmunchkinkey()")
+    expression: response.body.ibcontains(b"function loadmunchkinkey()") && response.body.ibcontains(b"varmour")
 expression: r0()

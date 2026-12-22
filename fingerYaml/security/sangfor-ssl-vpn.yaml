@@ -52,4 +52,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"SSL VPN") && response.body.ibcontains(b"IE=EmulateIE7") && response.body.ibcontains(b"security_check.csp")
-expression: r0() || r1() || r2() || r3() || r4() || r5() || r6()
+  r7:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"Please contact the server administrator at") && response.body.ibcontains(b"sangforsvpn@sangfor.com.cn")
+expression: r0() || r1() || r2() || r3() || r4() || r5() || r6() || r7()

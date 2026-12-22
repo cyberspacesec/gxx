@@ -18,5 +18,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"网络舆情监控系统")
-expression: r0()
+    expression: response.body.ibcontains(b"网络舆情监控系统") && response.body.ibcontains(b"alert(\"菜单层数量和内容层数量不一样!\")")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"网络舆情监控系统") && (response.body.ibcontains(b"谷尼") || response.body.ibcontains(b"goonie"))
+expression: r0() || r1()

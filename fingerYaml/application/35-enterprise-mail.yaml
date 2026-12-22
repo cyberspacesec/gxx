@@ -19,15 +19,20 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"35") && response.body.ibcontains(b"images/mail/35pushmail.app.png") && response.body.ibcontains(b"switchingserverpopup")
+    expression: response.body.ibcontains(b"images/mail/35pushmail.app.png")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"class=\"user_define_img_btn6\" href=\"http://help.mail.35.com/mailman/81.html")
+    expression: response.body.ibcontains(b"switchingServerPopup") && response.body.ibcontains(b"mail.35.com")
   r2:
     request:
       method: GET
       path: /
+    expression: response.body.ibcontains(b"class=\"user_define_img_btn6\" href=\"http://help.mail.35.com/mailman/81.html")
+  r3:
+    request:
+      method: GET
+      path: /
     expression: response.icon_hash == "1676919780"
-expression: r0() || r1() || r2()
+expression: r0() || r1() || r2() || r3()

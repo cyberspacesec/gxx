@@ -26,15 +26,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"consulhost")
+    expression: response.body.ibcontains(b"consulhost") && response.body.ibcontains(b"consul instance") && response.body.ibcontains(b"www.consul.io")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"consul instance")
-  r3:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"www.consul.io")
-expression: r0() || r1() || r2() || r3()
+    expression: response.body.ibcontains(b"Consul by HashiCorp")
+expression: r0() || r1() || r2()

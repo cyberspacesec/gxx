@@ -33,20 +33,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: 'response.body.ibcontains(b"{\"error_msg\":\"404 Route Not Found\"}") && response.raw_header.ibcontains(b"server: apisix")'
+    expression: 'response.status == 404 && response.body.ibcontains(b"{\"error_msg\":\"404 Route Not Found\"}") && response.raw_header.ibcontains(b"server: nginx") && response.raw_header.ibcontains(b"content-type: text/plain")'
   r2:
     request:
       method: GET
       path: /
-    expression: 'response.status == 404 && response.body.ibcontains(b"{\"error_msg\":\"404 Route Not Found\"}") && response.raw_header.ibcontains(b"server: nginx") && response.raw_header.ibcontains(b"content-type: text/plain")'
+    expression: 'response.status == 404 && response.body.ibcontains(b"{\"error_msg\":\"404 Route Not Found\"}") && response.raw_header.ibcontains(b"server: openresty") && response.raw_header.ibcontains(b"content-type: text/plain")'
   r3:
     request:
       method: GET
       path: /
-    expression: 'response.status == 404 && response.body.ibcontains(b"{\"error_msg\":\"404 Route Not Found\"}") && response.raw_header.ibcontains(b"server: openresty") && response.raw_header.ibcontains(b"content-type: text/plain")'
-  r4:
-    request:
-      method: GET
-      path: /
     expression: 'response.status == 404 && response.body.ibcontains(b"{\"error_msg\":\"404 Route Not Found\"}") && response.raw_header.ibcontains(b"server: tengine") && response.raw_header.ibcontains(b"content-type: text/plain")'
-expression: r0() || r1() || r2() || r3() || r4()
+expression: r0() || r1() || r2() || r3()

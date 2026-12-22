@@ -20,7 +20,6 @@ info:
       - dev-framework
     aliases:
       - apache-dubbo
-      - Apache dubbo
       - Dubbo
     references:
       - https://dubbo.apache.org/
@@ -30,10 +29,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: 'response.raw_header.ibcontains(b"www-authenticate: Basic realm=\"dubbo\"")'
-  r1:
-    request:
-      method: GET
-      path: /
     expression: response.raw_header.ibcontains(b"Basic realm=\"dubbo")
-expression: r0() || r1()
+expression: r0()

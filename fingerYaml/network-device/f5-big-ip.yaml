@@ -21,10 +21,40 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"F5 Networks, Inc.\"")
+    expression: response.body.ibcontains(b"content=\"F5 Networks, Inc.") && response.body.ibcontains(b"BIG-IP")
   r1:
     request:
       method: GET
       path: /
-    expression: 'response.raw_header.ibcontains(b"set-cookie: BIGipServerpool")'
-expression: r0() || r1()
+    expression: 'response.raw_header.ibcontains(b"Set-Cookie: BIGipServer")'
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Set-Cookie: MRHSession")'
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Set-Cookie: LastMRH_Session")'
+  r4:
+    request:
+      method: GET
+      path: /
+    expression: response.raw_header.ibcontains(b"realm=\"BIG-IP")
+  r5:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Server: BigIP")'
+  r6:
+    request:
+      method: GET
+      path: /
+    expression: response.raw_header.ibcontains(b"X-WA-Info:")
+  r7:
+    request:
+      method: GET
+      path: /
+    expression: response.raw_header.ibcontains(b"X-PvInfo:")
+expression: r0() || r1() || r2() || r3() || r4() || r5() || r6() || r7()

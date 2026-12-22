@@ -18,9 +18,6 @@ info:
     tags:
       - operating-system
       - default-page
-    aliases:
-      - Debian
-      - debian
     references:
       - https://www.debian.org/
     description: 开源操作系统发行版；响应标记不等同于主机系统已核实。

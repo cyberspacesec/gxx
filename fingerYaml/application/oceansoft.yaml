@@ -32,10 +32,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"aspx/casecenter/acasecenter.aspx?pagetype=sxcx&casetype=sscs&casename=") && response.body.ibcontains(b"href=\"/e/action/listinfo/?")
+    expression: response.body.ibcontains(b"aspx/casecenter/acasecenter.aspx?pagetype=sxcx&casetype=sscs&casename=")
   r4:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"江苏欧索")
+    expression: response.body.ibcontains(b"href=\"/e/action/ListInfo/?") && response.body.ibcontains(b"江苏欧索")
 expression: r0() || r1() || r2() || r3() || r4()

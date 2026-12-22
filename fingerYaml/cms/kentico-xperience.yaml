@@ -20,10 +20,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/cmspages/getresource.ashx") && response.body.ibcontains(b"content=\"kentico cms")
+    expression: response.body.ibcontains(b"content=\"Kentico CMS")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"kentico")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"/CMSPages/GetResource.ashx")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.raw_header.ibcontains(b"CMSPreferredCulture")
+expression: r0() || r1() || r2()

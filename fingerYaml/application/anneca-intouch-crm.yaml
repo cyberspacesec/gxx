@@ -21,5 +21,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"http://www.anneca.cz\"")
+    expression: response.body.ibcontains(b"href=\"http://www.anneca.cz\"") && (response.body.ibcontains(b"InTouch") || response.body.ibcontains(b"app.name"))
 expression: r0()

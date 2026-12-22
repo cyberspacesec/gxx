@@ -19,5 +19,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"北京新网数码信息技术有限公司 版权所有</span>")
+    expression: response.body.ibcontains(b"北京新网数码信息技术有限公司 版权所有</span>") && (response.body.ibcontains(b"mail") || response.body.ibcontains(b"邮箱"))
 expression: r0()

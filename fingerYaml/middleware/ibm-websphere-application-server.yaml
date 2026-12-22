@@ -19,15 +19,20 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"websphere")
+    expression: 'response.raw_header.ibcontains(b"Server: WebSphere")'
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"com.ibm.websphere.ihs.doc")
+    expression: response.body.ibcontains(b"IBM WebSphere Application Server")
   r2:
     request:
       method: GET
       path: /
     expression: response.body.ibcontains(b"content=\"websphere application server")
-expression: r0() || r1() || r2()
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"WebSphere Integrated Solutions Console")
+expression: r0() || r1() || r2() || r3()

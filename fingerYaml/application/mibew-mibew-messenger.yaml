@@ -20,7 +20,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"class=\"empty_inner")
+    expression: response.body.ibcontains(b"<div class=\"empty_inner\" style=\"\">&#160;</div>")
   r1:
     request:
       method: GET

@@ -23,15 +23,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.status == 200 && response.body.ibcontains(b"Venusense") && response.body.ibcontains(b"天清汉马USG防火墙")
+    expression: response.body.ibcontains(b"天清汉马USG")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"天清汉马USG")
-  r2:
-    request:
-      method: GET
-      path: /
     expression: response.status == 200 && response.body.ibcontains(b"/cgi-bin/webui?op=get_product_model")
-expression: r0() || r1() || r2()
+expression: r0() || r1()

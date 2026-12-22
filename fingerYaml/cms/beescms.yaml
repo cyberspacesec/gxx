@@ -23,20 +23,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/default/images/xslider.js")
+    expression: response.body.ibcontains(b"/default/images/xslider.js") && response.body.ibcontains(b"/default/images/search_btn.gif")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/default/images/search_btn.gif")
+    expression: response.body.ibcontains(b"powerd by beescms")
   r3:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"powerd by beescms")
-  r4:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"mx_form/mx_form.php")
-expression: r0() || r1() || r2() || r3() || r4()
+expression: r0() || r1() || r2() || r3()

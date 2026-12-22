@@ -16,5 +16,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/modules/core/client/views/sidemenu.client.view.html")
+    expression: response.body.ibcontains(b"/modules/core/client/views/sidemenu.client.view.html") && (response.body.ibcontains(b"用友") || response.body.ibcontains(b"yonyou") || response.body.ibcontains(b"智能工厂"))
 expression: r0()

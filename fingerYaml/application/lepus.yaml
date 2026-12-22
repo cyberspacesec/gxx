@@ -22,4 +22,14 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"language/switchover\"+'/'+current_language") && response.body.ibcontains(b"登录")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"天兔 数据库监控系统")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<a href=\"http://www.lepus.cc\" target=\"blank\">")
+expression: r0() || r1() || r2()

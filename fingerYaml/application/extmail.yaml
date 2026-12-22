@@ -18,5 +18,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"setcookie('extmail_username") && response.body.ibcontains(b"欢迎使用extmail")
-expression: r0()
+    expression: response.body.ibcontains(b"setCookie('extmail_username")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"欢迎使用ExtMail")
+expression: r0() || r1()

@@ -18,10 +18,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"zend engine version:</b>")
-  r1:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"<b>qcodo version:")
-expression: r0() || r1()
+expression: r0()

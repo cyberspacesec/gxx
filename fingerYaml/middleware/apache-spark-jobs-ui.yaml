@@ -21,10 +21,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"/jobs/job?id=")
+    expression: response.body.ibcontains(b"href=\"/jobs/job?id=") && response.body.ibcontains(b"spark jobs")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"spark jobs")
+    expression: response.body.ibcontains(b" - Spark Jobs</title>")
 expression: r0() || r1()

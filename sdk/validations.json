@@ -1,5 +1,44 @@
 [
   {
+    "rule_id": "42gears-suremdm",
+    "rule_sha256": "458c4697ffe563f6e3ddaecd3a21deea132e4f47e49df901d9a15746f90b0567",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "adobe-magento",
+    "rule_sha256": "30cf3aeefe8b43fad0f90c301452174f7d826bb6eef32b7670249647b9aa8d3d",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "alibaba-canal-admin",
+    "rule_sha256": "3950c6aee61185f6a788cc3eaceee222939cd0cea4ec596f064bbcd7d018cccf",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
     "rule_id": "alibaba-fastjson",
     "rule_sha256": "07d015864df7ae037d9f2ce3ae02a34718da3c21c8291d84ef83316c7809e279",
     "validation": {
@@ -7,7 +46,33 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 4,
       "negative_samples": 8,
-      "reviewed_at": "2026-12-21",
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "aolansoft-student-system",
+    "rule_sha256": "fdfcf9d12d0b941131f97711201a3c2b1456d14da520160218b5e2c4a44a28bc",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "apache-airflow",
+    "rule_sha256": "9e0bc777b4271926959236810e0f3bfb4a06ad2f60fadc522b308078e5c14a77",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -20,7 +85,20 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-21",
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "apache-spark-jobs-ui",
+    "rule_sha256": "409ff6b70ce8b221ce47770928168cbd039069ef7bf83c72c442367e0f3bdf83",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -33,20 +111,58 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-21",
+      "reviewed_at": "2026-12-22",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
   },
   {
     "rule_id": "arl",
-    "rule_sha256": "b3c065c8c2c192987850a6c8f8cee370bd9e1c47c1f3c49ce91bad7836aebd37",
+    "rule_sha256": "00e539f4055c2ca837a842c77a1d86e788fab3ada09f5ce5c534d269f430ebaa",
     "validation": {
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-21",
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "bh-bh5000c",
+    "rule_sha256": "8f162dc4aededeab2e625dc213866aa1d6d40767caea83215e84b7d14589b340",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "bjca-timestamp-server",
+    "rule_sha256": "0250066082eb0fe33125bf243a4004472ee6f7b3da3edff2fcfec48bb8eb38ee",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "comsenz-discuz",
+    "rule_sha256": "e8f9623a878fc4972a3c5a2b7800e8bf56ef6375193cf24c87668f32e4cc56f4",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -59,7 +175,20 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-21",
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "cool-admin",
+    "rule_sha256": "ec09f2f67bcab96edbce1bb26272d943576a077833eb1f1b65a765bcd62283ea",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -72,7 +201,32 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-21",
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "easydarwin",
+    "rule_sha256": "149e56ae9ccc96f0eb26b7a7a488fb238c099a963e50000a369e0e57d35ccd7e",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "eclipse-glassfish",
+    "rule_sha256": "60ffa0856493f0fe31910f3c86ec1f220c5f1688472825838a6b22d1d71bc55a",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -85,7 +239,59 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-21",
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "eversec-threat-perception",
+    "rule_sha256": "829f56929e45d461e2d251961a926db67b32f24e2a293ad31d48d1dc3f7eb15c",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "f5-big-ip",
+    "rule_sha256": "e9a587ecc69a6ed31a301fe11fc212d211dcba755e446c3d116ab224c058d54d",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "fit2cloud-jumpserver",
+    "rule_sha256": "ddf183d5586d91733b95927d4799891bb2d51fcaab10255c8d2e81caab50da3e",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "gitbook",
+    "rule_sha256": "e063d014c0e4f48eafff598650be5f115ce8889220c5b6a79b0d0acaa3cacf45",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -98,46 +304,559 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-21",
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "goharbor-harbor",
+    "rule_sha256": "6d56c1eaec4fd620bc7466d4414fe2f1f48a888cdd19faa1fe170bbda29ccdce",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "grasp-distribution-erp",
+    "rule_sha256": "081ccd36b7625365792f1f6ef438f04b86ac5bb60040f5ac258323ae2fac7314",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "guobiao-sip-platform-gateway",
+    "rule_sha256": "36f9585d716a6eccb51ccde2bfbff87ac9ae48923ad442eb04f6b37f8987fd3b",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "h-ui",
+    "rule_sha256": "71deb8d3fa7b9913594aefd42f59762e8d5bfcb853582d8ef994ca3998e95526",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "h2database-h2",
+    "rule_sha256": "d2be7c82f4e0c08a4d565dde85a6d307b04e2e885b0296ed7d3a858a9a7eb9ac",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 2,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "hfish",
+    "rule_sha256": "91c17d3a4a3629825a71d8a9b721b528f25461a363c874e7ede726fa7b0ce670",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
   },
   {
     "rule_id": "hfish-console",
-    "rule_sha256": "356fc3722e184105fbbbbad1e8041b1efaae7935e17b3b5fbdfcbf0aaaab6155",
+    "rule_sha256": "03f6a658ed573d8f1f62b22461e67aa46bae3f9b1161e44eb02ac3e90b3f8751",
     "validation": {
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-21",
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "ibm-http-server",
+    "rule_sha256": "a8a913c157ee0e8bd6b102d08fbe4444dc8d7bca68eb8909098c694316881ede",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "ibm-websphere-application-server",
+    "rule_sha256": "54ae6ae2a5dbf2d40d31182f48e933a0cfdfd07b2551baa42a8af2864fff5fd7",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "igniterealtime-openfire",
+    "rule_sha256": "40ed4fb357246376587a5eda3f4792a36c5c7ffb40714904d2303deb7d03f7f9",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "influxdata-influxdb",
+    "rule_sha256": "65ea71f6d3d52ebcf0e0c6f9058a30c5136943a35719f251d8c9b57422eb1703",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 2,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "ip-com-firewall",
+    "rule_sha256": "8ce1cff5e8c8239f54192b14958b3570db81d6efdb9c33f1d628797057ddb457",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "jeecg-jeecg-boot",
+    "rule_sha256": "e30dff77acdc39fed7cece269fcac657352799098e6b7a1a70b62cb0c8e196da",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "jeecms",
+    "rule_sha256": "696e75d4724a3bc13690d58faab6c94f6326f51a9839022e74e1cf31395345d3",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
   },
   {
     "rule_id": "jenkins",
-    "rule_sha256": "ad0d178093019aeae9efa53b3832061a58361c3316ae70c512185a45546d24d3",
+    "rule_sha256": "bccf03ef2f6e831f294c5916acd6e79f5ec33acaa07bc1ae1c954a982c135db8",
     "validation": {
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-21",
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "kentico-xperience",
+    "rule_sha256": "40139a90b3c178d948c011aadf26486fc555437a251d8b2d77b0f840ead14428",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "kingsoft-endpoint-security",
+    "rule_sha256": "ad892daeef9331db25b2bfcd60a92ff4c93e3dbcc66810217451ff572b018b12",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "kingsoft-endpoint-security-v8",
+    "rule_sha256": "e887eadf40753840ff1f3eae74a46bd269bcfb56b0a052cda95e50c3224dc0da",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "kubernetes",
+    "rule_sha256": "9c5962d862fe86f7b0730108cb3e142839a537936ebb68d2afbbfe8bfc80b5b8",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "langgenius-dify",
+    "rule_sha256": "ec0ba9cbbd51bd79145625ebfd118d5a5b706036fac0ed2cda2eafcf672d7321",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "linksoon-videosoon",
+    "rule_sha256": "1f0da980fcc99e5a76026c486fbc5ba9f4ec086e9840747d5850dfed3721bece",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "linuxmint",
+    "rule_sha256": "1aec878065b84037971e4d72359f823d6533fd444312e459005244e1d7de684c",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "maipu-isg1000",
+    "rule_sha256": "5849ecc4b1b34f652be36b653fa2f1248bf6640217d9936d644898908ebe1783",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "maipu-security-gateway",
+    "rule_sha256": "f267e3805a7f2f2308c6212fa702b9ba3e40240619b6dbfc2f2e0391588e6db8",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
   },
   {
     "rule_id": "nginx",
-    "rule_sha256": "acfdcc3d4c798d59b0b529206cd3861eec3f339758548c589638751dd3f84004",
+    "rule_sha256": "923b1971a747bd5a9115bb490189ed0bb0a62310dc270d62cea4a234535c24cd",
     "validation": {
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-21",
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "oceansoft",
+    "rule_sha256": "9896315d41694f5314c6a7ac3a80c693bd0384a667f598139490dee0b4a8a0cf",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "openprinting-cups",
+    "rule_sha256": "ee283bde4a5cdb56d4c40f069f29af9bc4664dc14dd7704e055407109eb08096",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "oracle-weblogic",
+    "rule_sha256": "d91aca477ea5aeee90fcd8317889bd786507a2d83c794210afbfb6607b28d513",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "phonix-phonix-pacs",
+    "rule_sha256": "01af6ff97852f10acc73649f7360072a05ac8d20c8e43dc95fb1f9ad45adffc0",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "power-powerpms",
+    "rule_sha256": "19ea5eb48765f15003c596c2417e2eb83ce8d9138096d4eb69709d5e03f87f6f",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "qianxin-netentsec-icg",
+    "rule_sha256": "7ee01d8a8d2b7f48888f85386d7c72fa64797e81c15e8d5a7ff0ec2b3c8be65c",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "qianxin-ngsoc",
+    "rule_sha256": "78ed59d471fa4bb208bf29c193244755e62bfd703d2061ab95be2f94d9db579e",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "rainier-vendor-mark",
+    "rule_sha256": "4100d191298ccae6f0eaaeeda109717c711ebcb9fe4936c2e0d70bd5a062a126",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "ruoyi",
+    "rule_sha256": "633fdcecf1fcc4067f521c4f0e25815a67113c801766ace60bb8e0b335361575",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "sangfor-ac",
+    "rule_sha256": "e2f97583af416461f37d235bca6b5ab4cb1688321c1a24ed4150eae6a6d4a049",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "sangfor-ad",
+    "rule_sha256": "b2255cede6c32bd40cd29b68a86c63c3e2da8a0f49b4c5c86b56de541ee35c61",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "sangfor-sg",
+    "rule_sha256": "696d6da5acf00bd0e0006ca1fea849e6bc891f17385a8625e618385ee476773e",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "sangfor-ssl-vpn",
+    "rule_sha256": "677450c188ab6c59e8c4ce05e7cf03eb00ae9615ee690d95757cd69755371de4",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "seeyon-oa",
+    "rule_sha256": "f84377d38f271b6f23ce0fa10c0a029c851a14bf0caa29d51d44ed2bef24e618",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 2,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "sentora",
+    "rule_sha256": "09ae7978a2cd61e2585e847ec457a67011921e13cf3248ac707f500fc347ab97",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "seopanel-seo-panel",
+    "rule_sha256": "b35e47a518dc95aa3899091ce162ddbff3498bb46d727a91da34e8da6d10dc6c",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "silverstripe",
+    "rule_sha256": "820af65bc9a434ea8bdf6dfb7b13149e9e98a51c2de42504556b5f8866bc52b5",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "smart-scripts-smart-thumbs",
+    "rule_sha256": "eca6024fe6fbc12ebb5bb1cad3e680af28080de7f66d71a1361126b1b0c9c370",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "smartertools-smartermail",
+    "rule_sha256": "c52bfe379c224080a4ef2f95741c1c1e8f92a441e4fb0991e7c597f9b316fbf6",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -150,7 +869,46 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-21",
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "sonatype-nexus-repository-manager",
+    "rule_sha256": "a6685116613f1aef60aa09c5f52ff6e350a67b6d8cc581e4b6b51f3c7b38e09f",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "synology-photo-station",
+    "rule_sha256": "4e63f2aef6f6ee1395a1d57d7254a09da8b7f8140f95f27468f55cb3f179e01b",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "teamviewer",
+    "rule_sha256": "236b4f95520ae1d65d45fe8afe1553290f136f802a2f32ac0c07631c9bb35ffe",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 2,
+      "reviewed_at": "2026-12-22",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -163,7 +921,19 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-21",
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "thehostingtool",
+    "rule_sha256": "6973da437339e5f778abf69189b2103cb6bdf39546bfa6180f8bec25407f151b",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -176,20 +946,170 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-21",
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "topsec-firewall",
+    "rule_sha256": "40ccd2f57091bd64e48ab4ac558fc956064f7b9155dcec0c897fad441a98d195",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "topsec-vpn",
+    "rule_sha256": "06a356ca5a797f2ca7299d95f3fe22119d3f51cba039dd70cda277937a619d99",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "trunkey-icp-system",
+    "rule_sha256": "64f11e9df5cb150cfec18638de095fb5d145c438431064575d36ad1584fb3ed6",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "ubiquiti-airos",
+    "rule_sha256": "0de7518204108b35fc658e466d88c92e9e4e1bc52b10d4377aef7843b76cec76",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "valleycms",
+    "rule_sha256": "21448b48a8ebfc392c913d9677106d77b829d420f948a3337b05629829b3e559",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "viewgood-streaming-media",
+    "rule_sha256": "272777b8ce07027052b0ed57d44ecee803568691721f522fd84c2e43b2901889",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "voidtools-everything",
+    "rule_sha256": "cf9ef2e15d39ae091ca21481b5704daf86be3b5b8dcbd2c7f4ae146864619a3c",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "weaver-e-bridge",
+    "rule_sha256": "90106e976f88f59cf410589794ce2a07594df4b908abd1f04db85722b291b991",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
   },
   {
     "rule_id": "wordpress",
-    "rule_sha256": "88c5f139a9b80cd5884de674478d210452cd69aa5ba8241280b0680145ce9f59",
+    "rule_sha256": "a8abb4cbacf82e879add37ad7fbf83a86e0e5c1b6dda48ad0614779370aaf107",
     "validation": {
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 4,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-21",
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "wuzhicms",
+    "rule_sha256": "7aa98bb6c667e7a299369f755fc4465d29e7cedbad8059885a1a5605d2ce87f8",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "zhongtiexinan-kebo-isolation-gateway",
+    "rule_sha256": "7519bc090522346f11f88f45439579d4afebf07b82fc781b7aa3c84b30686e38",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 2,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "zkteco-smart-park",
+    "rule_sha256": "d20cb02c17614a58a243486e9bc9881068de147108bbbc5955116318ef27b84a",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "zte-iad",
+    "rule_sha256": "e1cb44e1e0e3b014cfaac711961bb6bda2f962095a5634b71df66bca220a3e54",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null

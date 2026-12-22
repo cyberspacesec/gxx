@@ -20,4 +20,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"<title>ManageEngine - ADManager Plus</title>")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"title=\"manageengine admanager plus")
+expression: r0() || r1()

@@ -37,4 +37,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"/portal/ui/static/favicon.ico")
-expression: r0() || r1() || r2()
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.icon_hash == "136203464"
+expression: r0() || r1() || r2() || r3()

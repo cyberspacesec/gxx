@@ -22,10 +22,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"login_main_bg")
+    expression: response.body.ibcontains(b"login_main_bg") && response.body.ibcontains(b"login_owner")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"login_owner")
+    expression: response.body.ibcontains(b"/system/login/login.asp?appid=")
 expression: r0() || r1()

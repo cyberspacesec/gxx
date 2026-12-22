@@ -16,15 +16,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<a href=\"http://thehostingtool.com\" target=\"_blank\">thehostingtool</a>")
+    expression: response.body.ibcontains(b"thehostingtool.com") && response.body.ibcontains(b"target=\"_blank\">TheHostingTool</a>")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<td width=\"20%\"><strong>server os:</strong></td>")
-  r2:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"page=status&sub=phpinfo\">phpinfo</a>)</td>")
-expression: r0() || r1() || r2()
+    expression: response.body.ibcontains(b"<td width=\"20%\"><strong>server os:</strong></td>") && response.body.ibcontains(b"page=status&sub=phpinfo\">phpinfo</a>)</td>")
+expression: r0() || r1()

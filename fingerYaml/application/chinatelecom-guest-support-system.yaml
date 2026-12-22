@@ -16,10 +16,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"nhmis.css\"")
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"var requiredfieldvalidator2 = document.all ")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"href=\"nhmis.css\"") && response.body.ibcontains(b"var requiredfieldvalidator2 = document.all ")
+expression: r0()

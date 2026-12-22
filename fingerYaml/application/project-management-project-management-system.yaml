@@ -16,10 +16,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"var right = regexp.rightcontext")
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"window.top.location = \"login.aspx?url=\" + right\"")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"var right = regexp.rightcontext") && response.body.ibcontains(b"window.top.location = \"login.aspx?url=\" + right\"")
+expression: r0()

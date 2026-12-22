@@ -19,5 +19,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"astrocontacts") && response.body.ibcontains(b"suremdm")
+    expression: response.body.ibcontains(b"SureMDM") && !response.body.ibcontains(b"AstroContacts")
 expression: r0()

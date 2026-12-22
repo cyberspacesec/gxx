@@ -41,15 +41,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"src=\"custom/themes/default/images/company_logo.png")
+    expression: response.body.ibcontains(b"alt=\"suitecrm\"")
   r5:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"alt=\"suitecrm\"")
-  r6:
-    request:
-      method: GET
-      path: /
     expression: 'response.raw_header.ibcontains(b"Set-Cookie: sugar_user_theme=suitep")'
-expression: r0() || r1() || r2() || r3() || r4() || r5() || r6()
+expression: r0() || r1() || r2() || r3() || r4() || r5()

@@ -21,30 +21,25 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"Discuz!") && response.body.ibcontains(b"discuz_uid")
+    expression: response.body.ibcontains(b"content=\"Discuz")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"discuz")
+    expression: response.body.ibcontains(b"discuz_uid") && (response.body.ibcontains(b"portal.php?mod=") || response.body.ibcontains(b"href=\"/forum.php?"))
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"discuz_uid") && response.body.ibcontains(b"portal.php?mod=")
+    expression: response.body.ibcontains(b"id=\"discuz_tips")
   r3:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"/forum.php?")
+    expression: response.body.ibcontains(b"Powered by Discuz")
   r4:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"id=\"discuz_tips")
-  r5:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"powered by <strong><a href=\"http://www.discuz.net")
-expression: r0() || r1() || r2() || r3() || r4() || r5()
+    expression: response.body.ibcontains(b"Powered by <strong><a href=\"http://www.discuz.net") || response.body.ibcontains(b"Powered by <strong><a href=\"https://www.discuz.net")
+expression: r0() || r1() || r2() || r3() || r4()

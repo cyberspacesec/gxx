@@ -18,5 +18,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"emlsoft")
-expression: r0()
+    expression: response.body.ibcontains(b"TradeRenCRM")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"emlsoft") && response.body.ibcontains(b"CRM")
+expression: r0() || r1()

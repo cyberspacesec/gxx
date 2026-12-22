@@ -19,5 +19,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"北京华夏创新科技有限公司")
-expression: r0()
+    expression: response.body.ibcontains(b"LotWan 广域网加速")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"北京华夏创新科技有限公司") && response.body.ibcontains(b"LotWan")
+expression: r0() || r1()

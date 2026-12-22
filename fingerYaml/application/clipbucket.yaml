@@ -20,15 +20,20 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<!-- clipbucket") && response.body.ibcontains(b"content=\"clipbucket")
+    expression: response.body.ibcontains(b"<!-- ClipBucket")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<!-- forged by clipbucket")
+    expression: response.body.ibcontains(b"content=\"ClipBucket")
   r2:
     request:
       method: GET
       path: /
+    expression: response.body.ibcontains(b"<!-- forged by clipbucket")
+  r3:
+    request:
+      method: GET
+      path: /
     expression: response.body.ibcontains(b"href=\"http://clip-bucket.com/\">clipbucket")
-expression: r0() || r1() || r2()
+expression: r0() || r1() || r2() || r3()

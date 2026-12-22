@@ -17,5 +17,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"window.location.href = '/monitor';")
+    expression: response.body.ibcontains(b"window.location.href = '/monitor';") && response.body.ibcontains(b"j_security_check")
 expression: r0()

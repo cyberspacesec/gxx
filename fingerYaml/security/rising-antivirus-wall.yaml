@@ -19,5 +19,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"action=\"/index.php\" onsubmit=\"return checkfrm(this);")
-expression: r0()
+    expression: response.body.ibcontains(b"瑞星防毒墙")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"action=\"/index.php\" onsubmit=\"return checkfrm(this);") && (response.body.ibcontains(b"瑞星") || response.body.ibcontains(b"rising"))
+expression: r0() || r1()

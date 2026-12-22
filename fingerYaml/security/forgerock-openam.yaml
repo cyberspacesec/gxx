@@ -15,7 +15,6 @@ info:
     tags:
       - sso
     aliases:
-      - OpenAM
       - Open Identity Platform OpenAM
 rules:
   r0:

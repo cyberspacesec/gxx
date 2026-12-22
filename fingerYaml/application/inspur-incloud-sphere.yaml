@@ -22,5 +22,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"class=\"easyui-layout")
-expression: r0()
+    expression: response.body.ibcontains(b"InCloudSphere")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"class=\"easyui-layout") && response.body.ibcontains(b"License Tool")
+expression: r0() || r1()

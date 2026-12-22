@@ -19,10 +19,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"深圳市深海捷科技有限公司")
+    expression: response.body.ibcontains(b"Mixcall座席管理中心")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/admin/modules/admin/statics/images/")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"/admin/modules/admin/statics/images/") && response.body.ibcontains(b"深海捷")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"深圳市深海捷科技有限公司") && (response.body.ibcontains(b"MixCall") || response.body.ibcontains(b"座席") || response.body.ibcontains(b"坐席") || response.body.ibcontains(b"呼叫"))
+expression: r0() || r1() || r2()

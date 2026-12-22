@@ -3,7 +3,7 @@ id: apple-macos
 info:
   reference:
     - https://www.apple.com/macos/
-  name: 'MacOS '
+  name: MacOS
   author: zhizhuo
   verified: true
   description: Apple 的桌面操作系统；响应标记不等同于主机系统已核实。
@@ -18,8 +18,6 @@ info:
     assurance: verified
     tags:
       - operating-system
-    aliases:
-      - MacOS
     references:
       - https://www.apple.com/macos/
     description: Apple 的桌面操作系统；响应标记不等同于主机系统已核实。

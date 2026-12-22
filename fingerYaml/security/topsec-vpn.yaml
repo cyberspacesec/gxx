@@ -24,10 +24,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: 'response.raw_header.ibcontains(b"Server: TopWebServer")'
+    expression: 'response.raw_header.ibcontains(b"Server: TopWebServer") && !response.body.ibcontains(b"WEB User Interface")'
   r1:
     request:
       method: GET
       path: /
+    expression: response.raw_header.ibcontains(b"topsecsvportalname=")
+  r2:
+    request:
+      method: GET
+      path: /
     expression: response.body.ibcontains(b"window.location.href=\"/vone/pub/pda.html\";") && response.body.ibcontains(b"window.location=\"/portal_default/index.html\";</script>")
-expression: r0() || r1()
+expression: r0() || r1() || r2()

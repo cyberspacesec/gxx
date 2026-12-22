@@ -26,4 +26,19 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"GetMovePlaybackTime(szGetTime)") && response.body.ibcontains(b"ZoomInfoCallback")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"hikvision v2.3控件网页demo")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"杭州海康威视数字技术股份有限公司")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"if(m_bdvrcontrol.stoptalk())")
+expression: r0() || r1() || r2() || r3()

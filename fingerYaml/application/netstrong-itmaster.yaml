@@ -18,10 +18,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"var base_path = '/stormweb';")
+    expression: response.body.ibcontains(b"网强IT综合管理系统")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"netstrong")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"var base_path = '/stormweb';")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"netstrong") && (response.body.ibcontains(b"网强") || response.body.ibcontains(b"ITMaster") || response.body.ibcontains(b"StormWeb"))
+expression: r0() || r1() || r2()

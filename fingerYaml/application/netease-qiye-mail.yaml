@@ -20,4 +20,24 @@ rules:
       method: GET
       path: /
     expression: response.icon_hash == "554783085"
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"frmvalidator") && response.body.ibcontains(b"邮箱用户登录")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<span class=\"warn\">请您从网易企业邮箱用户登录页登录</span>")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"content=\"网易企业邮箱")
+  r4:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"src=\"http://mimg.qiye.163.com/")
+expression: r0() || r1() || r2() || r3() || r4()

@@ -18,8 +18,6 @@ info:
     tags:
       - application
       - monitoring
-    aliases:
-      - zabbix
     references:
       - https://www.zabbix.com/
     description: 用于监控网络、服务器与应用状态的系统。

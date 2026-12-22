@@ -27,7 +27,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b" 2015 palo alto networks, inc. ")
+    expression: response.body.ibcontains(b"2015 palo alto networks, inc.")
   r2:
     request:
       method: GET

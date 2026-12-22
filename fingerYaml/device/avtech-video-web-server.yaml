@@ -31,9 +31,4 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"/av732e/setup.exe")
-  r3:
-    request:
-      method: GET
-      path: /
-    expression: response.icon_hash == "-2069844696"
-expression: r0() || r1() || r2() || r3()
+expression: r0() || r1() || r2()

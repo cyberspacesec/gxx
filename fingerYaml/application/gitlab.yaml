@@ -18,8 +18,6 @@ info:
     tags:
       - application
       - devops
-    aliases:
-      - gitlab
     references:
       - https://about.gitlab.com/
     description: 提供代码托管、协作与持续集成能力的开发平台。
@@ -33,30 +31,25 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"gitlab community edition\"")
+    expression: response.body.ibcontains(b"content=\"gitlab ")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"gitlab ")
+    expression: response.body.ibcontains(b"<a href=\"https://about.gitlab.com/\">about gitlab")
   r3:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<a href=\"https://about.gitlab.com/\">about gitlab")
+    expression: response.body.ibcontains(b"class=\"col-sm-7 brand-holder pull-left\"")
   r4:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"class=\"col-sm-7 brand-holder pull-left\"")
+    expression: response.body.ibcontains(b"search gitlab") && response.body.ibcontains(b"navbar-gitlab")
   r5:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"search gitlab") && response.body.ibcontains(b"navbar-gitlab")
-  r6:
-    request:
-      method: GET
-      path: /
     expression: 'response.raw_header.ibcontains(b"set-cookie: _gitlab_session=")'
-expression: r0() || r1() || r2() || r3() || r4() || r5() || r6()
+expression: r0() || r1() || r2() || r3() || r4() || r5()

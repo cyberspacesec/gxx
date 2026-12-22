@@ -3,7 +3,7 @@ info:
   name: huawei-rbt网关管理系统
   author: archer
   verified: false
-  description: 检测到huawei-rbt网关管理系统系统或组件的特征
+  description: 检测到huawei-rbt网关管理系统或组件的特征
   created: 2025/04/24
   product:
     id: huawei.rbt-gateway

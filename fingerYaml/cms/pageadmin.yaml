@@ -23,5 +23,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/e/images/favicon.ico")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"/e/images/favicon.ico") && response.body.ibcontains(b"pageadmin")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"Powered By PageAdmin")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"PageAdmin企业网站管理系统")
+expression: r0() || r1() || r2() || r3()

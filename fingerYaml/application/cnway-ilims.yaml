@@ -18,10 +18,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"src=\"/extjs/adapter/ext/ext-base-js")
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"/js/allpagefunction.js")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"src=\"/extjs/adapter/ext/ext-base-js") && response.body.ibcontains(b"/js/allpagefunction.js")
+expression: r0()

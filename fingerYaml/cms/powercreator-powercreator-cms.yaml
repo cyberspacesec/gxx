@@ -23,10 +23,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<span class=\"bottom_versionno\">")
+    expression: response.body.ibcontains(b"<span class=\"bottom_versionno\">") && response.body.ibcontains(b"powercreator ")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"powercreator ")
+    expression: response.body.ibcontains(b"PowerCreator CMS")
 expression: r0() || r1() || r2()

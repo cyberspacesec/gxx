@@ -20,10 +20,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"3kits</a>")
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"href=\"http://www.3kits.com\"")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"href=\"http://www.3kits.com\"") && (response.body.ibcontains(b"3kits</a>") || response.body.ibcontains(b"Powered by"))
+expression: r0()

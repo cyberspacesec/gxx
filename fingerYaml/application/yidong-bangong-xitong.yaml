@@ -3,7 +3,7 @@ info:
   name: 移动办公系统
   author: archer
   verified: false
-  description: 检测到移动办公系统系统或组件的特征
+  description: 检测到移动办公系统或组件的特征
   created: 2025/04/24
   product:
     id: generic.yidong-bangong-xitong
@@ -18,10 +18,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"移动办公系统") && response.body.ibcontains(b"window.location.href = '/ui/html/login.html';")
-  r1:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"window.location.href = '/ui/html/login.html';")
-expression: r0() || r1()
+expression: r0()

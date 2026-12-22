@@ -17,8 +17,6 @@ info:
     tags:
       - application
       - db-admin
-    aliases:
-      - phpmyadmin
     references:
       - https://www.phpmyadmin.net/
     description: 通过 Web 界面管理 MySQL 与 MariaDB 数据库的工具。

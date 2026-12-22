@@ -30,4 +30,14 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"/static/hadoop-st.png") && response.body.ibcontains(b"parseHadoopProgress")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/static/hadoop.css")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"class=\"navbar-brand\">hadoop</div>")
+expression: r0() || r1() || r2()

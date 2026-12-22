@@ -22,5 +22,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"src=\"images/pag-logo.png\"")
+    expression: response.body.ibcontains(b"src=\"images/pag-logo.png\"") && (response.body.ibcontains(b"ezcloud") || response.body.ibcontains(b"uniview") || response.body.ibcontains(b"宇视"))
 expression: r0()

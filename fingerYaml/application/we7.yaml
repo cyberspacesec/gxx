@@ -25,10 +25,20 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"微擎,微信") && response.body.ibcontains(b"onsubmit=\"return formcheck();\" class=\"we7-form\">")
+    expression: response.body.ibcontains(b"content=\"微擎,微信")
   r2:
     request:
       method: GET
       path: /
+    expression: response.body.ibcontains(b"onsubmit=\"return formcheck();\" class=\"we7-form\">")
+  r3:
+    request:
+      method: GET
+      path: /
     expression: response.body.ibcontains(b"powered by we7.cc")
-expression: r0() || r1() || r2()
+  r4:
+    request:
+      method: GET
+      path: /
+    expression: response.status == 200 && response.body.ibcontains(b"<title>微擎") && response.body.ibcontains(b"w7.cc")
+expression: r0() || r1() || r2() || r3() || r4()

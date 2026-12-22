@@ -19,10 +19,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<font size=2>username ( contatto email )</font>")
+    expression: response.body.ibcontains(b"<font size=2>username ( contatto email )</font>") && response.body.ibcontains(b"Mail Server WebMail")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<input type=checkbox name=\"saveuserpass")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"<input type=checkbox name=\"saveuserpass") && response.body.ibcontains(b"images/webmail.gif")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"CMailServer")
+expression: r0() || r1() || r2()

@@ -21,5 +21,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/clipboard/zeroclipboard.min")
-expression: r0()
+    expression: response.body.ibcontains(b"cloudboot")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/clipboard/zeroclipboard.min") && response.body.ibcontains(b"idcos")
+expression: r0() || r1()

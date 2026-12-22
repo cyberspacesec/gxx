@@ -18,10 +18,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"index.php?ac=link_more")
+    expression: response.body.ibcontains(b"index.php?ac=link_more") && response.body.ibcontains(b"index.php?ac=news_list")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"index.php?ac=news_list")
+    expression: response.body.ibcontains(b"Power By TCCMS")
 expression: r0() || r1()

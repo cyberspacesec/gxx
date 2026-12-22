@@ -21,10 +21,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<script src=\"/public/static/layer/layer.js\">")
-  r2:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"href=\"/template/home/default_web/css/style.css\"")
-expression: r0() || r1() || r2()
+    expression: response.body.ibcontains(b"<script src=\"/public/static/layer/layer.js\">") && response.body.ibcontains(b"href=\"/template/home/default_web/css/style.css\"")
+expression: r0() || r1()

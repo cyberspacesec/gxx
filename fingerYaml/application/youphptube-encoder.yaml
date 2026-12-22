@@ -18,5 +18,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"youphptube")
-expression: r0()
+    expression: response.body.ibcontains(b"YouPHPTube Encoder")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"youphptube") && response.body.ibcontains(b"view/js/seetalert")
+expression: r0() || r1()

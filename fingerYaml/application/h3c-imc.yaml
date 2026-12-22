@@ -46,17 +46,17 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"src=\"/imc/javax.faces.resource/images/login_logo_h3c.png.jsf?ln=primefaces-imc-new-webui")
+    expression: response.body.ibcontains(b"<span class=\"cmn_mn_normalfont\">h3c 智能管理中心")
   r6:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<span class=\"cmn_mn_normalfont\">h3c 智能管理中心")
+    expression: response.body.ibcontains(b"H3C &#26234;&#33021;&#31649;&#29702;&#20013;&#24515;</span>")
   r7:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"h3c &#26234;&#33021;&#31649;&#29702;&#20013;&#24515;</span>") && response.body.ibcontains(b"src=\"/imc/faces/extensionresource/com.h3c.imc.component.util.extensionresourceloader/")
+    expression: response.body.ibcontains(b"src=\"/imc/faces/extensionResource/com.h3c.imc.component.util.ExtensionResourceLoader/")
   r8:
     request:
       method: GET

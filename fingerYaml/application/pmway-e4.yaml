@@ -18,10 +18,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: 'response.body.ibcontains(b"风<span style=\"padding-left: 12px;\"></span>格")'
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"热情似火</option>")
-expression: r0() || r1()
+    expression: 'response.body.ibcontains(b"风<span style=\"padding-left: 12px;\"></span>格") && response.body.ibcontains(b"热情似火</option>")'
+expression: r0()

@@ -16,5 +16,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"index.php?cmd=11")
-expression: r0()
+    expression: response.body.ibcontains(b"<form method=\"post\" name=\"myform2\" action=\"index.php?cmd=11\">")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"Leader Of The Pack (Top 10 Pets)")
+expression: r0() || r1()

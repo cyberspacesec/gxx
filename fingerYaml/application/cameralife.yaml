@@ -16,5 +16,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"camera life") && response.body.ibcontains(b"this site is powered by camera life")
-expression: r0()
+    expression: response.body.ibcontains(b"content=\"Camera Life")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"This site is powered by Camera Life")
+expression: r0() || r1()

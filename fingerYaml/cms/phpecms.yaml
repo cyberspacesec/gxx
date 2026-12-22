@@ -18,5 +18,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/plus/laydate/laydate.js")
-expression: r0()
+    expression: response.body.ibcontains(b"www.pcfinal.cn")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/plus/laydate/laydate.js") && response.body.ibcontains(b"凡诺")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"凡诺企业网站管理系统")
+expression: r0() || r1() || r2()

@@ -27,5 +27,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"netscape/firefox/opera")
+    expression: response.body.ibcontains(b"netscape/firefox/opera") && response.body.ibcontains(b"Citrix Login")
 expression: r0() || r1()

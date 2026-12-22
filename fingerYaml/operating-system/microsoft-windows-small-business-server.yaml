@@ -14,7 +14,6 @@ info:
     assurance: inferred
     aliases:
       - SBS
-      - Remote Web Workplace
 rules:
   r0:
     request:

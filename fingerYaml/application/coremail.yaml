@@ -38,15 +38,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/coremail/common/")
+    expression: response.body.ibcontains(b"action=\"/coremail/index.jsp")
   r4:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"action=\"/coremail/index.jsp")
-  r5:
-    request:
-      method: GET
-      path: /
     expression: 'response.body.ibcontains(b"fmt_logoalt: \"coremail 电子邮件系统")'
-expression: r0() || r1() || r2() || r3() || r4() || r5()
+expression: r0() || r1() || r2() || r3() || r4()

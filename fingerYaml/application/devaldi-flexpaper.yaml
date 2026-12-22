@@ -18,9 +18,4 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"login to the flexpaper console")
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"href=\"http://flexpaper.devaldi.com/plugins.htm\"")
-expression: r0() || r1()
+expression: r0()

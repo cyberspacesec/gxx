@@ -22,5 +22,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/ssl/down/usbkey.exe") && response.body.ibcontains(b"欢迎使用leadsec网御ssl vpn")
-expression: r0()
+    expression: response.body.ibcontains(b"欢迎使用LeadSec网御SSL VPN")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/SSL/down/UsbKey.exe") && (response.body.ibcontains(b"leadsec") || response.body.ibcontains(b"网御"))
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"webauthd?op=sslvpn")
+expression: r0() || r1() || r2()

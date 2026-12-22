@@ -33,10 +33,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"type=\"hidden\" name=\"secex\"")
-  r4:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"href=\"images\\hwem.css\"")
-expression: r0() || r1() || r2() || r3() || r4()
+    expression: response.body.ibcontains(b"type=\"hidden\" name=\"secex\"") && response.body.ibcontains(b"href=\"images\\hwem.css\"")
+expression: r0() || r1() || r2() || r3()

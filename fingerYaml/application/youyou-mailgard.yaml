@@ -21,10 +21,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"mailgard webmail") && response.body.ibcontains(b"window.open('http://www.hechen.com')")
-  r1:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"window.open('http://www.hechen.com')")
-expression: r0() || r1()
+expression: r0()

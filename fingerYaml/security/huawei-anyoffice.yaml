@@ -21,20 +21,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"mdmserver")
+    expression: response.body.ibcontains(b"mdmserver") && response.body.ibcontains(b"cancelchangepwbtn")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"cancelchangepwbtn")
+    expression: response.body.ibcontains(b"<form id=\"jvform\" action=\"admin/business/login")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<form id=\"jvform\" action=\"admin/business/login")
-  r3:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"src=\"assets/conn-service/admin/")
-expression: r0() || r1() || r2() || r3()
+expression: r0() || r1() || r2()

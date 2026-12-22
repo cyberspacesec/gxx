@@ -34,4 +34,14 @@ rules:
       method: GET
       path: /
     expression: 'response.body.ibcontains(b"url: ''../auth_manage/auth_manage/on_login''")'
-expression: r0() || r1() || r2()
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.icon_hash == "-1389145411"
+  r4:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"apps") && response.body.ibcontains(b"login.js") && response.body.ibcontains(b"安全感知平台")
+expression: r0() || r1() || r2() || r3() || r4()

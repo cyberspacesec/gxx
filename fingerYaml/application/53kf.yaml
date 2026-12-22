@@ -18,10 +18,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"chat.53kf.com/company.php") && response.body.ibcontains(b"chat.53kf.com/kf.php")
+    expression: response.body.ibcontains(b"chat.53kf.com/company.php")
   r1:
     request:
       method: GET
       path: /
+    expression: response.body.ibcontains(b"chat.53kf.com/kf.php")
+  r2:
+    request:
+      method: GET
+      path: /
     expression: response.body.ibcontains(b"powered by 53kf")
-expression: r0() || r1()
+expression: r0() || r1() || r2()

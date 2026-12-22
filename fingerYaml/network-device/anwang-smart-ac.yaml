@@ -3,7 +3,7 @@ info:
   name: 安网科技-智能AC管理系统
   author: archer
   verified: false
-  description: 检测到安网科技-智能AC管理系统系统或组件的特征
+  description: 检测到安网科技-智能AC管理系统或组件的特征
   created: 2025/04/24
   product:
     id: anwang.smart-ac
@@ -22,10 +22,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/web/codeLogin")
+    expression: response.body.ibcontains(b"<title>安网科技-智能路由系统</title>")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>安网科技-智能路由系统</title>") && response.body.ibcontains(b"var save_time=72;//小时数")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"<title>安网-智能路由系统</title>")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/web/codeLogin") && (response.body.ibcontains(b"安网") || response.body.ibcontains(b"智能路由系统"))
+expression: r0() || r1() || r2()

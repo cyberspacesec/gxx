@@ -3,7 +3,7 @@ info:
   name: 微三云管理系统
   author: archer
   verified: false
-  description: 检测到微三云管理系统系统或组件的特征
+  description: 检测到微三云管理系统或组件的特征
   created: 2025/04/24
   product:
     id: weisanyun.management-system
@@ -16,5 +16,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<dd>管理系统 MANAGEMENT SYSTEM</dd>")
-expression: r0()
+    expression: response.body.ibcontains(b"<dd>管理系统 MANAGEMENT SYSTEM</dd>") && response.body.ibcontains(b"WSY_")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"WSY_copyright")
+expression: r0() || r1()

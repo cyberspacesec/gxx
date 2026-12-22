@@ -26,5 +26,30 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title ng-bind=\"$root.title\">")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"<title ng-bind=\"$root.title\">") && response.body.ibcontains(b"VMware")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"content=\"vmware esxi")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"document.write(\"<title>\" + id_eesx_welcome + \"</title>\");")
+  r4:
+    request:
+      method: GET
+      path: /
+    expression: 'response.body.ibcontains(b"<meta http-equiv=\"refresh\" content=\"0;url=''/ui''\"/>") && (response.body.ibcontains(b"charset=utf8\"") || response.raw_header.ibcontains(b"Content-Length: 258"))'
+  r5:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"content=\"vmware esx ")
+  r6:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"document.write(id_esx_viclientdesc);")
+expression: r0() || r1() || r2() || r3() || r4() || r5() || r6()

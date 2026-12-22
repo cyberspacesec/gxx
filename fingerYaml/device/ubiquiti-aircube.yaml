@@ -19,8 +19,6 @@ info:
       - device
       - router
       - login
-    aliases:
-      - AirCube
     references:
       - https://techspecs.ui.com/uisp/wired/acb-ac
     description: Ubiquiti 提供的无线网络接入设备。

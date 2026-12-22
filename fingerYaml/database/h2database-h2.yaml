@@ -22,10 +22,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"login.jsp?jsessionid=")
+    expression: response.body.ibcontains(b"login.jsp?jsessionid=") && response.body.ibcontains(b"welcome to h2")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"welcome to h2")
+    expression: response.body.ibcontains(b"<title>H2 Console</title>")
 expression: r0() || r1()

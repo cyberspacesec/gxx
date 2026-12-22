@@ -21,5 +21,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"canal admin")
-expression: r0()
+    expression: response.body.ibcontains(b"<title>Canal Admin</title>")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"Canal Admin") && response.body.ibcontains(b"js/app")
+expression: r0() || r1()

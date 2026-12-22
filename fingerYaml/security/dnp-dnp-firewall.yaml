@@ -18,15 +18,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"name=\"dnp_firewall_redirect")
+    expression: response.body.ibcontains(b"<form name=dnp_firewall")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<form name=dnp_firewall")
-  r2:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"dnp_firewall_redirect")
-expression: r0() || r1() || r2()
+expression: r0() || r1()

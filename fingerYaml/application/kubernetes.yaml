@@ -25,7 +25,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<article class=\"post kubernetes")
+    expression: response.body.ibcontains(b"<title>Kubernetes Dashboard")
   r2:
     request:
       method: GET
@@ -35,10 +35,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"value=\"kubernetes")
+    expression: 'response.raw_header.ibcontains(b"Www-Authenticate: realm=\"kubernetes")'
   r4:
     request:
       method: GET
       path: /
-    expression: 'response.raw_header.ibcontains(b"Www-Authenticate: realm=\"kubernetes")'
+    expression: response.body.ibcontains(b"\"paths\"") && (response.body.ibcontains(b"/healthz") || response.body.ibcontains(b"/metrics")) && response.raw_header.ibcontains(b"application/json")
 expression: r0() || r1() || r2() || r3() || r4()

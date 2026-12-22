@@ -27,15 +27,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"powered by turbomail") && response.body.ibcontains(b"wzcon1 clearfix")
+    expression: response.body.ibcontains(b"Powered by TurboMail")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<a href=\"http://www.turbomail.org\">powered by turbomail</a>")
-  r3:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"alt=\"turbomail 电子邮件系统\"/>")
-expression: r0() || r1() || r2() || r3()
+expression: r0() || r1() || r2()

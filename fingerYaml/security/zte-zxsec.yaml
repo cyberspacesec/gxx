@@ -20,5 +20,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"welcome to login gateway system") && response.body.ibcontains(b"安全网关")
+    expression: response.body.ibcontains(b"welcome to login gateway system") && response.body.ibcontains(b"安全网关") && response.body.ibcontains(b"ZTE")
 expression: r0()

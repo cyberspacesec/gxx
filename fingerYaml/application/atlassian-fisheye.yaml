@@ -26,7 +26,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"fisheye ")
+    expression: response.body.ibcontains(b"fisheye ") && response.body.ibcontains(b"atlassian")
   r2:
     request:
       method: GET

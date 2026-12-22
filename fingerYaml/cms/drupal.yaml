@@ -16,8 +16,6 @@ info:
     assurance: verified
     tags:
       - cms
-    aliases:
-      - drupal
     references:
       - https://www.drupal.org/
     description: 用于内容管理和站点发布的开源平台。

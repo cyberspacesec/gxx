@@ -29,4 +29,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"href=\"http://www.novell.com/products/openenterpriseserver")
-expression: r0() || r1()
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<h3>micro focus open enterprise server 提供市场中的最佳网络、文件和打印服务。</h3>")
+expression: r0() || r1() || r2()

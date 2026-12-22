@@ -18,5 +18,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"EasyDarwin") && response.body.ibcontains(b"viewport")
+    expression: response.body.ibcontains(b"<title>EasyDarwin")
 expression: r0()

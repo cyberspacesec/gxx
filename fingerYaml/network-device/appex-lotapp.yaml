@@ -24,5 +24,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/change_lan.php?lanid=en")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"/change_lan.php?lanid=en") && response.body.ibcontains(b"LotApp")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"LotApp 应用交付系统")
+expression: r0() || r1() || r2()

@@ -26,5 +26,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"http://www.dotnetblogengine.net")
+    expression: response.body.ibcontains(b"http://www.dotnetblogengine.net") && response.body.ibcontains(b"Powered by")
 expression: r0() || r1()

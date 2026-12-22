@@ -20,9 +20,4 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"<a href=\"http://www.shop-script.com")
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: 'response.body.ibcontains(b"powered by webasyst shop-script <a href=\"http://www.shop-script.com/\" style=\"font-weight: normal\">shopping cart software</a>")'
-expression: r0() || r1()
+expression: r0()

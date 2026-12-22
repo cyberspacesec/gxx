@@ -19,10 +19,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"视翰公司")
+    expression: response.body.ibcontains(b"background=\"images/cbackground.jpg\"") && response.body.ibcontains(b"视频点播系统")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"background=\"images/cbackground.jpg\"")
+    expression: response.body.ibcontains(b"视翰公司") && response.body.ibcontains(b"视频点播")
 expression: r0() || r1()

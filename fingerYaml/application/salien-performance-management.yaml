@@ -22,5 +22,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"copyright 2010 www.salien.com.cn\"")
+    expression: response.body.ibcontains(b"content=\"copyright 2010 www.salien.com.cn\"") && response.body.ibcontains(b"绩效")
 expression: r0() || r1()

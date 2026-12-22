@@ -18,8 +18,6 @@ info:
     tags:
       - application
       - monitoring
-    aliases:
-      - grafana
     references:
       - https://grafana.com/oss/grafana/
     description: 用于查询、可视化与监控指标和日志的应用。

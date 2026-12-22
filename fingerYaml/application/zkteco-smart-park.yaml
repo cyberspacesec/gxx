@@ -22,5 +22,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"智慧园区综合管理平台")
+    expression: response.body.ibcontains(b"智慧园区综合管理平台") && (response.body.ibcontains(b"zkteco") || response.body.ibcontains(b"中控") || response.body.ibcontains(b"熵基"))
 expression: r0() || r1()

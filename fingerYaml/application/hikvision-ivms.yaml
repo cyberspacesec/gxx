@@ -27,15 +27,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<h1 class=\"logo\">安防综合管理平台</h1>")
+    expression: response.body.ibcontains(b"安防综合管理平台") && (response.body.ibcontains(b"杭州海康威视系统技术有限公司 版权所有") || response.body.ibcontains(b"serviceip"))
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"杭州海康威视系统技术有限公司 版权所有")
-  r3:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"serviceip")
-expression: r0() || r1() || r2() || r3()
+    expression: response.body.ibcontains(b"g_szCacheTime") && response.body.ibcontains(b"iVMS")
+expression: r0() || r1() || r2()

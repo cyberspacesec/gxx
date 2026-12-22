@@ -21,5 +21,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"75718c9a-f029-11d1-a1ac-00c04fb6c223")
-expression: r0()
+    expression: 'response.raw_header.ibcontains(b"Server: Huawei Auth-Http Server")'
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"75718c9a-f029-11d1-a1ac-00c04fb6c223") && response.raw_header.ibcontains(b"Auth-Http Server")
+expression: r0() || r1()

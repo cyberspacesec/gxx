@@ -17,7 +17,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b" id=\"lblname\">版权所有：上海安脉计算机科技有限公司")
+    expression: response.body.ibcontains(b"id=\"lblname\">版权所有：上海安脉计算机科技有限公司")
   r1:
     request:
       method: GET

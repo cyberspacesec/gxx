@@ -19,10 +19,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"科来 版权所有 保留所有权利")
+    expression: response.body.ibcontains(b"科来元数据分析系统")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<div id=\"processtime\" time=\"0.000033\" >#processtime</div>")
+    expression: response.body.ibcontains(b"科来 版权所有 保留所有权利") && response.body.ibcontains(b"元数据分析系统")
 expression: r0() || r1()

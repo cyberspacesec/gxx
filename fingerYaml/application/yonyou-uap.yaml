@@ -17,5 +17,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"http-equiv=refresh content=0;url=index.jsp")
+    expression: 'response.body.ibcontains(b"http-equiv=refresh content=0;url=index.jsp") && (response.raw_header.ibcontains(b"Content-Length: 102") || size(response.body) == 102)'
 expression: r0()

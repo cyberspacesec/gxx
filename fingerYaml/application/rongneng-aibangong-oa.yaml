@@ -24,15 +24,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"id=\"foot_version\">厦门容能科技有限公司") && response.body.ibcontains(b"<a href=\"https://www.ioa.cn/official/download.html\" target=\"_blank\">爱办公app</a>")
+    expression: response.body.ibcontains(b"<a href=\"https://www.ioa.cn/official/download.html\" target=\"_blank\">爱办公app</a>")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<a href=\"https://www.ioa.cn/official/download.html\" target=\"_blank\">爱办公app</a>")
-  r2:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"id=\"foot_version\">厦门容能科技有限公司")
-expression: r0() || r1() || r2()
+expression: r0() || r1()

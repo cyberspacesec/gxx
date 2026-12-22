@@ -20,25 +20,30 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<p class=\"alignright\">powered by s:cms - copyright ©") && response.body.ibcontains(b"class=\"scms_container w1200\"")
+    expression: response.body.ibcontains(b"class=\"scms_container w1200\"")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/media/20151019095214828.png")
+    expression: response.body.ibcontains(b"Powered by S:CMS - Copyright ©")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<h2>闪灵cms建站系统</h2>")
+    expression: response.body.ibcontains(b"/media/20151019095214828.png")
   r3:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"type=news&s_id=")
+    expression: response.body.ibcontains(b"<h2>闪灵cms建站系统</h2>")
   r4:
     request:
       method: GET
       path: /
+    expression: response.body.ibcontains(b"type=news&s_id=")
+  r5:
+    request:
+      method: GET
+      path: /
     expression: response.body.ibcontains(b"type=newsinfo&s_id=")
-expression: r0() || r1() || r2() || r3() || r4()
+expression: r0() || r1() || r2() || r3() || r4() || r5()

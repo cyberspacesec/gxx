@@ -17,5 +17,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"panasonic_logo.gif")
+    expression: response.body.ibcontains(b"panasonic_logo.gif") && response.body.ibcontains(b"Maintenance Utility")
 expression: r0()

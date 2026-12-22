@@ -21,25 +21,35 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"eYouWS") && response.body.ibcontains(b"eYouMail")
+    expression: 'response.raw_header.ibcontains(b"Server: eYouWS")'
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"eyou 邮件系统")
+    expression: response.body.ibcontains(b"eYouWS")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"亿邮电子邮件系统")
+    expression: response.body.ibcontains(b"cr\">eYouMail")
   r3:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/tpl/login/user/images/dbg.png")
+    expression: response.body.ibcontains(b"eyou 邮件系统")
   r4:
     request:
       method: GET
       path: /
+    expression: response.body.ibcontains(b"content=\"亿邮电子邮件系统")
+  r5:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/tpl/login/user/images/dbg.png")
+  r6:
+    request:
+      method: GET
+      path: /
     expression: response.body.ibcontains(b"var loginssl = document.form_login.login_ssl.value;")
-expression: r0() || r1() || r2() || r3() || r4()
+expression: r0() || r1() || r2() || r3() || r4() || r5() || r6()

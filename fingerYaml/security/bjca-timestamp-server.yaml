@@ -17,5 +17,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"北京数字认证股份有限公司")
+    expression: response.body.ibcontains(b"北京数字认证股份有限公司") && response.body.ibcontains(b"时间戳")
 expression: r0()

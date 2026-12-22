@@ -22,5 +22,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"var vver = $('#hidverify').val();")
+    expression: response.body.ibcontains(b"var vver = $('#hidverify').val();") && response.body.ibcontains(b"vrv")
 expression: r0() || r1()

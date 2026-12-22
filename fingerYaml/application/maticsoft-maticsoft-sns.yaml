@@ -24,10 +24,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"maticsoft")
-  r2:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"/areas/sns/")
-expression: r0() || r1() || r2()
+    expression: response.body.ibcontains(b"maticsoft") && response.body.ibcontains(b"/areas/sns/")
+expression: r0() || r1()

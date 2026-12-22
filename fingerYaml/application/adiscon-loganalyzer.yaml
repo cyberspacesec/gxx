@@ -23,5 +23,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"adiscon gmbh")
-expression: r0()
+    expression: response.body.ibcontains(b"<title>Adiscon LogAnalyzer")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"adiscon gmbh") && response.body.ibcontains(b"LogAnalyzer")
+expression: r0() || r1()

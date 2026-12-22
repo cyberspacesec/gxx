@@ -20,5 +20,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"cas.css")
-expression: r0()
+    expression: response.body.ibcontains(b"H3C CAS")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"href=\"cas.css") && (response.raw_header.ibcontains(b"Path=/cas") || response.body.ibcontains(b"__gwt_historyFrame"))
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Server: H3C-CVM")'
+expression: r0() || r1() || r2()

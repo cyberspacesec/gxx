@@ -23,5 +23,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"cgijson/getloginimg.php?img=logo")
+    expression: response.body.ibcontains(b"cgijson/getloginimg.php?img=logo") && (response.body.ibcontains(b"机智云") || response.body.ibcontains(b"jizhiyun"))
 expression: r0() || r1()

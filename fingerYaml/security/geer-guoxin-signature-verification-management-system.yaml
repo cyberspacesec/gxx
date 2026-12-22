@@ -17,5 +17,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"版权所有：北京格尔国信科技有限公司")
+    expression: response.body.ibcontains(b"版权所有：北京格尔国信科技有限公司") && (response.body.ibcontains(b"签名验证") || response.body.ibcontains(b"签名验签"))
 expression: r0()

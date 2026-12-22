@@ -16,5 +16,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/lims/dist/css/font-awesome.min.css")
+    expression: response.body.ibcontains(b"/lims/dist/css/font-awesome.min.css") && response.body.ibcontains(b"/lims/js/login.js")
 expression: r0()

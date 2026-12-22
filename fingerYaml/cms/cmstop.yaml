@@ -31,5 +31,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<a class=\"poweredby\" href=\"http://www.cmstop.com\"") && response.body.ibcontains(b"cmstop-list-text.css")
-expression: r0() || r1() || r2()
+    expression: response.body.ibcontains(b"<a class=\"poweredby\" href=\"http://www.cmstop.com\"")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"cmstop-list-text.css")
+expression: r0() || r1() || r2() || r3()

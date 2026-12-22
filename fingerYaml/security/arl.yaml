@@ -19,7 +19,6 @@ info:
     aliases:
       - arl
       - 资产灯塔系统
-      - ARL
     references:
       - https://github.com/tophant-ai/ARL-doc
     description: 资产发现、指纹识别与安全监测系统。

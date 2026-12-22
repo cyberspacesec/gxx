@@ -19,10 +19,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"浙江迪安诊断技术股份有限公司")
+    expression: response.body.ibcontains(b"src=\"/resources/pages/img/logo.svg\"") && response.body.ibcontains(b"迪安")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"src=\"/resources/pages/img/logo.svg\"")
+    expression: response.body.ibcontains(b"浙江迪安诊断技术股份有限公司") && response.body.ibcontains(b"报告")
 expression: r0() || r1()

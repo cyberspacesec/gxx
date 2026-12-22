@@ -18,8 +18,6 @@ info:
       - application
       - ci
       - devops
-    aliases:
-      - jenkins
     references:
       - https://www.jenkins.io/
     description: 用于构建、测试和交付流程自动化的服务器。

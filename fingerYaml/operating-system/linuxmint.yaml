@@ -27,7 +27,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.raw_header.ibcontains(b"mint")
+    expression: response.raw_header.ibcontains(b"LinuxMint") || response.raw_header.ibcontains(b"Linux Mint")
 expression: r0()
 
 ...

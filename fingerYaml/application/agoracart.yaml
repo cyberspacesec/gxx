@@ -20,5 +20,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/agora.cgi?product=") && response.body.ibcontains(b"/store/agora.cgi")
-expression: r0()
+    expression: response.body.ibcontains(b"/agora.cgi?product=")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/store/agora.cgi")
+expression: r0() || r1()

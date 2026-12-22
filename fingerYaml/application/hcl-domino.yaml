@@ -30,4 +30,9 @@ rules:
       method: GET
       path: /
     expression: response.raw_header.ibcontains(b"DomAuthSessId")
-expression: r0() || r1()
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"names.nsf?login") && response.body.ibcontains(b"_dominoform")
+expression: r0() || r1() || r2()

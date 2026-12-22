@@ -21,5 +21,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: 'response.body.ibcontains(b"<div id=\"gateone\"></div>") && response.body.ibcontains(b"gateone.css") && response.body.ibcontains(b"gateone.js") && response.raw_header.ibcontains(b"Server: GateOne")'
-expression: r0()
+    expression: 'response.raw_header.ibcontains(b"Server: GateOne")'
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<div id=\"gateone\"></div>") && response.body.ibcontains(b"gateone.js")
+expression: r0() || r1()

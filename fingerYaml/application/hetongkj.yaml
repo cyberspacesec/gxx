@@ -16,5 +16,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"/web/mainmenu/images/favicon.ico\">")
-expression: r0()
+    expression: response.body.ibcontains(b"和通智能")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"href=\"/web/mainmenu/images/favicon.ico\">") && response.body.ibcontains(b"和通")
+expression: r0() || r1()

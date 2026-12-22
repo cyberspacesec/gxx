@@ -3,7 +3,7 @@ info:
   name: 蓝海卓越计费管理系统
   author: archer
   verified: false
-  description: 检测到蓝海卓越计费管理系统系统或组件的特征
+  description: 检测到蓝海卓越计费管理系统或组件的特征
   created: 2025/04/24
   product:
     id: lanhaizhuoyue.billing
@@ -19,5 +19,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.status == 200 && response.body.ibcontains(b"<script language='javascript'>window.parent.location.href='login.php';</script>")
-expression: r0()
+    expression: response.body.ibcontains(b"蓝海卓越计费管理系统")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.status == 200 && response.body.ibcontains(b"<script language='javascript'>window.parent.location.href='login.php';</script>") && response.body.ibcontains(b"蓝海卓越")
+expression: r0() || r1()

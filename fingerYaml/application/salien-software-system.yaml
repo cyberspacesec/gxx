@@ -17,10 +17,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"images/login/msn/favicon.ico\"")
+    expression: response.body.ibcontains(b"时林软件系统")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"北京市时林电脑公司")
+    expression: response.body.ibcontains(b"href=\"images/login/msn/favicon.ico\"") && response.body.ibcontains(b"北京市时林电脑公司")
 expression: r0() || r1()

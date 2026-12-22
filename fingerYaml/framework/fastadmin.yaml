@@ -20,25 +20,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"copyright © fastadmin.net")
+    expression: response.icon_hash == "-1036943727"
   r1:
     request:
       method: GET
       path: /
-    expression: response.icon_hash == "-1036943727"
+    expression: response.body.ibcontains(b"<a href=\"/\" class=\"navbar-brand\">fastadmin</a>")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<a href=\"/\" class=\"navbar-brand\">fastadmin</a>")
-  r3:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"fastadmin.net")
-  r4:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"FastAdmin") && response.body.ibcontains(b"fastadmin.net")
-expression: r0() || r1() || r2() || r3() || r4()
+expression: r0() || r1() || r2()

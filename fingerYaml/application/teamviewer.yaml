@@ -22,14 +22,4 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"teamviewer") && response.body.ibcontains(b"this site is running")
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"<a href='http://www.teamviewer.com'>teamviewer</a>")
-  r2:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"this site is running")
-expression: r0() || r1() || r2()
+expression: r0()

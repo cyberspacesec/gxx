@@ -23,8 +23,4 @@ rules:
   r2:
     request: { method: GET, path: / }
     expression: response.body.ibcontains(b"id=Subnet") && response.body.ibcontains(b"chunk-vendors")
-  r3:
-    request: { method: GET, path: / }
-    expression: response.body.ibcontains(b"id=\"app\"") && response.body.ibcontains(b"/front/assets/index.")
-
-expression: r0() || r1() || r2() || r3()
+expression: r0() || r1() || r2()

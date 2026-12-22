@@ -18,10 +18,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<img src=\"images/zshlogo.jpg\" />")
+    expression: response.body.ibcontains(b"信任汉威的开发证书")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"信任汉威的开发证书")
+    expression: response.body.ibcontains(b"<img src=\"images/zshlogo.jpg\" />") && response.body.ibcontains(b"汉威")
 expression: r0() || r1()

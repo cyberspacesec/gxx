@@ -21,10 +21,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/login_logo_espc_zh_cn.png") && response.body.ibcontains(b"绿盟科技企业安全中心")
-  r1:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"/login_logo_espc_zh_cn.png")
-expression: r0() || r1()
+expression: r0()

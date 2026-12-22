@@ -21,5 +21,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"九思软件")
-expression: r0()
+    expression: response.body.ibcontains(b"/jsoa/login.jsp")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"九思软件") && (response.body.ibcontains(b"办公") || response.body.ibcontains(b"协同") || response.body.bcontains(b"OA"))
+expression: r0() || r1()

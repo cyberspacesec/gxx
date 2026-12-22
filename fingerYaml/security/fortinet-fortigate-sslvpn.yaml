@@ -35,4 +35,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"launchforticlient")
-expression: r0() || r1() || r2()
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/sslvpn/portal.html") && response.body.ibcontains(b"fgt_lang")
+expression: r0() || r1() || r2() || r3()

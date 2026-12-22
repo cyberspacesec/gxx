@@ -23,4 +23,14 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"name=\"plesk-build\"")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"parallels ip holdings gmbh")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<img src=\"./img/panel-logo.png\" alt=\"parallels plesk panel\"></a>")
+expression: r0() || r1() || r2()

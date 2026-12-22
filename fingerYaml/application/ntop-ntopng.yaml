@@ -3,7 +3,7 @@ info:
   name: ntopng
   author: Moyu_Friday
   verified: false
-  description: 检测到ntopng 流量监控系统系统或组件的特征
+  description: 检测到ntopng 流量监控系统或组件的特征
   created: 2025/04/24
   product:
     id: ntop.ntopng

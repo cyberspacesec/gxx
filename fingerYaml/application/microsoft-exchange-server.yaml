@@ -37,45 +37,35 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/exchweb/bin/auth/owalogon.asp?url=")
+    expression: response.body.ibcontains(b"href=\"/owa/auth/")
   r4:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"/owa/auth/")
+    expression: response.body.ibcontains(b"window.location.replace(\"/owa/\" + window.location.hash);</script></head><body></body>")
   r5:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"window.location.replace(\"/owa/\" + window.location.hash);</script></head><body></body>")
+    expression: response.body.ibcontains(b"<meta http-equiv=\"refresh\" content=\"0;url=/owa\">")
   r6:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<meta http-equiv=\"refresh\" content=\"0;url=/owa\">")
+    expression: response.body.ibcontains(b"themes/resources/segoeui-semibold.ttf")
   r7:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"themes/resources/segoeui-semibold.ttf")
+    expression: response.body.ibcontains(b"/owa/") && response.body.ibcontains(b"owapage = asp.auth_logon_aspx")
   r8:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<div class=\"signinheader\">outlook</div>") && response.body.ibcontains(b"owalogocontainer")
+    expression: response.body.ibcontains(b"/owa/") && response.body.ibcontains(b"showpasswordcheck")
   r9:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/owa/") && response.body.ibcontains(b"owapage = asp.auth_logon_aspx")
-  r10:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"/owa/") && response.body.ibcontains(b"showpasswordcheck")
-  r11:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"<div class=\"signInHeader\">Outlook</div>")
-expression: r0() || r1() || r2() || r3() || r4() || r5() || r6() || r7() || r8() || r9() || r10() || r11()
+expression: r0() || r1() || r2() || r3() || r4() || r5() || r6() || r7() || r8() || r9()

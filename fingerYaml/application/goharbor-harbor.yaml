@@ -21,5 +21,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.status == 200 && response.body.ibcontains(b"<title>Harbor</title>")
-expression: r0()
+    expression: response.body.ibcontains(b"<title>Harbor</title>") && (response.body.ibcontains(b"harbor-app") || response.body.ibcontains(b"harbor.app"))
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<harbor-app")
+expression: r0() || r1()

@@ -18,5 +18,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<div class=\"count-down\">页面在<em>5</em>秒后自动跳转至您有权限的页面</div>")
+    expression: response.body.ibcontains(b"<div class=\"count-down\">页面在<em>5</em>秒后自动跳转至您有权限的页面</div>") && response.body.ibcontains(b"客服运营管理后台")
 expression: r0()

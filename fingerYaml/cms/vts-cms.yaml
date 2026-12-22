@@ -18,5 +18,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"errmag")
+    expression: response.body.ibcontains(b"VTS后台管理系统")
 expression: r0()

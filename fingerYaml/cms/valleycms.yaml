@@ -18,5 +18,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"/viewcmscac.do") && response.body.ibcontains(b"href=\"viewcmscac.do")
-expression: r0()
+    expression: response.body.ibcontains(b"href=\"/viewCmsCac.do")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"href=\"viewCmsCac.do")
+expression: r0() || r1()

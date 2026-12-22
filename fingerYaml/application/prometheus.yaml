@@ -17,8 +17,6 @@ info:
     tags:
       - application
       - monitoring
-    aliases:
-      - prometheus
     references:
       - https://prometheus.io/
     description: 用于指标采集、时序数据查询与告警的监控系统。

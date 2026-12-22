@@ -17,8 +17,6 @@ info:
     tags:
       - framework
       - dev-framework
-    aliases:
-      - thinkphp
     references:
       - https://www.thinkphp.cn/
     description: 用于构建 Web 应用的 PHP 开发框架。

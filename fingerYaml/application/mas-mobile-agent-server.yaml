@@ -25,5 +25,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"if(!isnotnull(document.forms[0].filepath.value, \"证书文件\"))")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"mas移动代理服务器")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"if(!isnotnull(document.forms[0].filepath.value, \"证书文件\"))") && response.body.ibcontains(b"移动代理服务器")
+expression: r0() || r1() || r2()

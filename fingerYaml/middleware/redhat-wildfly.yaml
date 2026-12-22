@@ -20,4 +20,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"wildfly project")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.icon_hash == "-1666561833"
+expression: r0() || r1()

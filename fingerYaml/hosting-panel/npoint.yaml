@@ -23,10 +23,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"js/ajax_x.js")
+    expression: response.body.ibcontains(b"/inc/usercode.asp?npoint=")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/inc/usercode.asp?npoint=")
+    expression: response.body.ibcontains(b"Powered by Npoint")
 expression: r0() || r1() || r2()

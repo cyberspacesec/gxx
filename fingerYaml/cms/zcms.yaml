@@ -18,12 +18,12 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"_ZCMS_ShowNewMessage") && response.body.ibcontains(b"zcms_skin")
+    expression: response.body.ibcontains(b"_ZCMS_ShowNewMessage")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"_zcms_shownewmessage") && response.body.ibcontains(b"zcms_skin")
+    expression: response.body.ibcontains(b"zcms_skin")
   r2:
     request:
       method: GET

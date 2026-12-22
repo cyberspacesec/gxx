@@ -18,5 +18,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"gitbook")
-expression: r0()
+    expression: response.body.ibcontains(b"content=\"GitBook")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"gitbook.page.hasChanged")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"__GITBOOK_INITIAL_")
+expression: r0() || r1() || r2()

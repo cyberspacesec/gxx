@@ -21,5 +21,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"intrushield") && response.body.ibcontains(b"intruvert")
-expression: r0()
+    expression: response.body.ibcontains(b"IntruShield")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"intruvert")
+expression: r0() || r1()

@@ -19,5 +19,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<form name=\"webform1\" method=\"post\" action=\"default.aspx\" onsubmit=\"javascript:return webform_onsubmit();\" id=\"webform1")
-expression: r0()
+    expression: response.body.ibcontains(b"Web Data Administrator - Login")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<form name=\"webform1\" method=\"post\" action=\"default.aspx\" onsubmit=\"javascript:return webform_onsubmit();\" id=\"webform1") && response.body.ibcontains(b"Web Data Administrator")
+expression: r0() || r1()

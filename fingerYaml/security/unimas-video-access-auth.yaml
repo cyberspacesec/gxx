@@ -3,7 +3,7 @@ info:
   name: 合众数据-视频安全接入用户认证系统
   author: archer
   verified: false
-  description: 检测到合众数据-视频安全接入用户认证系统系统或组件的特征
+  description: 检测到合众数据-视频安全接入用户认证系统或组件的特征
   created: 2025/04/24
   product:
     id: unimas.video-access-auth
@@ -15,10 +15,17 @@ info:
     tags:
       - camera
       - gateway
+    aliases:
+      - UniMAS 摄像头审计系统
 rules:
   r0:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"txtpasswordcssclass") && response.body.ibcontains(b"视频安全接入用户认证系统")
-expression: r0()
+    expression: response.body.ibcontains(b"视频安全接入用户认证系统")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"txtpasswordcssclass") && response.body.ibcontains(b"视频安全")
+expression: r0() || r1()

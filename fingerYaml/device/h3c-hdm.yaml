@@ -19,10 +19,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/video_record.jnlp")
+    expression: response.body.ibcontains(b"/video_record.jnlp") && response.body.ibcontains(b"<iframe frameborder=\"0\" class=\"framelayout\" src=\"./page/blank.html\" name=\"mainframe\" id=\"mainframe")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<iframe frameborder=\"0\" class=\"framelayout\" src=\"./page/blank.html\" name=\"mainframe\" id=\"mainframe")
+    expression: 'response.raw_header.ibcontains(b"Server: H3C-HDM")'
 expression: r0() || r1()

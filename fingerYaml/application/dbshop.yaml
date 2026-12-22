@@ -19,9 +19,4 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"content=\"DBShop")
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"content=\"dbshop")
-expression: r0() || r1()
+expression: r0()

@@ -21,5 +21,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/cgi-bin/cognos.cgi") && response.body.ibcontains(b"cognos &#26159; international business machines corp")
-expression: r0()
+    expression: response.body.ibcontains(b"/cgi-bin/cognos.cgi")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"Cognos &#26159; International Business Machines Corp")
+expression: r0() || r1()

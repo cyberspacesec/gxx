@@ -18,5 +18,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<div id=\"passwordwrapper\" class=\"fieldwrapper\">")
+    expression: response.body.ibcontains(b"<div id=\"passwordwrapper\" class=\"fieldwrapper\">") && (response.body.ibcontains(b"GXD5") || response.body.ibcontains(b"PACS"))
 expression: r0()

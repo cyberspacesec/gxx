@@ -20,10 +20,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"default value is bootstrapdialog.type_primary")
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"var objheight = document.documentelement.clientheight")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"default value is bootstrapdialog.type_primary") && response.body.ibcontains(b"var objheight = document.documentelement.clientheight")
+expression: r0()

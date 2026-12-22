@@ -18,10 +18,20 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"id=\"www_zzjs_net_loding\"")
+    expression: response.body.ibcontains(b"Shop7z购物系统")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"function www_zzjs_net_change")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"http://www.Shop7z.com")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"productlist.asp") && response.body.ibcontains(b"headlist")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"id=\"www_zzjs_net_loding\"") && response.body.ibcontains(b"function www_zzjs_net_change") && response.body.ibcontains(b".asp")
+expression: r0() || r1() || r2() || r3()

@@ -16,5 +16,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/css/easyscp.login.css") && response.body.ibcontains(b"content='easyscp")
-expression: r0()
+    expression: response.body.ibcontains(b"/css/easyscp.login.css")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"content='EasySCP")
+expression: r0() || r1()

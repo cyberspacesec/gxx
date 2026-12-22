@@ -20,25 +20,20 @@ rules:
     request:
       method: GET
       path: /
-    expression: 'response.status == 200 && response.raw_header.ibcontains(b"X-Powered-By: ThinkCMF")'
+    expression: response.body.ibcontains(b"content=\"thinkcmf")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"thinkcmf")
+    expression: 'response.raw_header.ibcontains(b"X-Powered-By: thinkcmf")'
   r2:
     request:
       method: GET
       path: /
-    expression: 'response.raw_header.ibcontains(b"X-Powered-By: thinkcmf")'
+    expression: response.body.ibcontains(b"made by <a href=\"http://www.thinkcmf.com\" target=\"_blank\">thinkcmf</a>")
   r3:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"made by <a href=\"http://www.thinkcmf.com\" target=\"_blank\">thinkcmf</a>")
-  r4:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"<a title=\"官方网站\" href=\"http://www.thinkcmf.com\">ThinkCMF</a>")
-expression: r0() || r1() || r2() || r3() || r4()
+expression: r0() || r1() || r2() || r3()

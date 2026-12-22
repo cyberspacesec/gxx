@@ -3,7 +3,7 @@ info:
   name: 国迈电子安全文档管理系统
   author: archer
   verified: false
-  description: 检测到国迈电子安全文档管理系统系统或组件的特征
+  description: 检测到国迈电子安全文档管理系统或组件的特征
   created: 2025/04/24
   product:
     id: guomai.document-security-management
@@ -20,15 +20,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"国迈安全私有云部 all rights reserved") && response.body.ibcontains(b"</span>国迈安全私有云部. <span>all rights reserved")
+    expression: response.body.ibcontains(b"</span>国迈安全私有云部. <span>all rights reserved")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"</span>国迈安全私有云部. <span>all rights reserved")
-  r2:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"国迈安全私有云部 all rights reserved")
-expression: r0() || r1() || r2()
+expression: r0() || r1()

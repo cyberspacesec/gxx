@@ -19,9 +19,4 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"powered by kaibb")
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"content=\"forum powered by kaibb")
-expression: r0() || r1()
+expression: r0()

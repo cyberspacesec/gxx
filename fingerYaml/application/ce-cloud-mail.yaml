@@ -23,15 +23,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"/page/help/mailconfig/config/index.html") && response.body.ibcontains(b"href=\"http://webmail.zmail300.cn")
+    expression: response.body.ibcontains(b"href=\"http://webmail.zmail300.cn")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"http://webmail.zmail300.cn")
-  r2:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"href=\"/page/help/mailconfig/config/index.html")
-expression: r0() || r1() || r2()
+expression: r0() || r1()

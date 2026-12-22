@@ -18,5 +18,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/statics/admin/global/plugins/font-awesome/css/font-awesome.min.css")
-expression: r0()
+    expression: 'response.raw_header.ibcontains(b"Set-Cookie: poscms_ci_session=")'
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"POSCMS - PHP开源CMS网站管理系统")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/statics/admin/global/plugins/font-awesome/css/font-awesome.min.css") && (response.body.ibcontains(b"poscms") || response.body.ibcontains(b"dayrui"))
+expression: r0() || r1() || r2()

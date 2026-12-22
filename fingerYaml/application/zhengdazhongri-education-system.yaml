@@ -16,10 +16,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"images/lgline.gif")
+    expression: response.body.ibcontains(b"images/lgline.gif") && response.body.ibcontains(b"LB_Hint")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"lb_hint") && response.body.ibcontains(b"onclick=\"safecodeclick\" src=\"safecode.aspx")
+    expression: response.body.ibcontains(b"onclick=\"SafeCodeClick\" src=\"SafeCode.aspx")
 expression: r0() || r1()

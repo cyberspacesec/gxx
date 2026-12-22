@@ -18,10 +18,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"action=\"login.aspx\" id=\"ctl00\"")
+    expression: 'response.body.ibcontains(b"action=\"login.aspx\" id=\"ctl00\"") && response.body.ibcontains(b"background-color: #4a93be;")'
   r1:
     request:
       method: GET
       path: /
-    expression: 'response.body.ibcontains(b"background-color: #4a93be;")'
+    expression: response.body.ibcontains(b"聚合统一认证管理系统")
 expression: r0() || r1()

@@ -16,10 +16,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"src=\"polyfills.js")
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"assets/css/fdb.css")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"src=\"polyfills.js") && response.body.ibcontains(b"assets/css/fdb.css")
+expression: r0()

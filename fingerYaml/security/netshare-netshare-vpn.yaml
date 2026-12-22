@@ -18,5 +18,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"vpn") && response.body.ibcontains(b"netshare")
-expression: r0()
+    expression: response.body.ibcontains(b"NetShare-VPN")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"NetShare VPN")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>NetShare") && response.body.ibcontains(b"VPN")
+expression: r0() || r1() || r2()

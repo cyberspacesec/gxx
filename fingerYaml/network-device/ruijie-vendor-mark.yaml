@@ -1,0 +1,23 @@
+id: ruijie-vendor-mark
+info:
+  name: 锐捷设备响应头
+  author: zhizhuo
+  verified: false
+  description: 检测到锐捷网络设备共用的 Server 响应头，只能识别出厂商
+  created: 2026/12/22
+  product:
+    id: ruijie.vendor-mark
+    name: 锐捷网络厂商标识
+    vendor: 锐捷网络
+    category: network-device
+    identity: signal
+    assurance: inferred
+    references:
+      - https://www.ruijie.com.cn/
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Server: RG/Device")'
+expression: r0()

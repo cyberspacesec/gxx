@@ -19,10 +19,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"版权所有:郑州蓝视科技有限公司")
+    expression: response.body.ibcontains(b"var app_smp_type_name = '门店';var app_grp_type_name = '集团'")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"var app_smp_type_name = '门店';var app_grp_type_name = '集团'")
+    expression: response.body.ibcontains(b"版权所有:郑州蓝视科技有限公司") && (response.body.ibcontains(b"物联网") || response.body.ibcontains(b"云平台"))
 expression: r0() || r1()

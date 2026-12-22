@@ -23,4 +23,9 @@ rules:
       method: GET
       path: /
     expression: 'response.body.ibcontains(b"var opzoon_ver") && response.body.ibcontains(b"copy_right = {cn : \"\", en ")'
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"var opzoon_ver = document.getelementbyid(\"opzoon_version\"")
+expression: r0() || r1()

@@ -3,7 +3,7 @@ info:
   name: 点晴mis管理信息系统
   author: archer
   verified: true
-  description: 检测到点晴mis管理信息系统系统或组件的特征
+  description: 检测到点晴mis管理信息系统或组件的特征
   created: 2025/04/24
   product:
     id: dianqing.mis

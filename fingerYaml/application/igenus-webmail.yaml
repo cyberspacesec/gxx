@@ -21,5 +21,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"http://www.igenus.org/\" target=\"_blank\">") && response.body.ibcontains(b"igenus webmail system")
-expression: r0()
+    expression: response.body.ibcontains(b"iGENUS WEBMAIL SYSTEM")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"href=\"http://www.igenus.org/\" target=\"_blank\">") && response.body.ibcontains(b"webmail")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"form.action = \"login.php?Cmd=login\";") && response.body.ibcontains(b"iGENUS")
+expression: r0() || r1() || r2()

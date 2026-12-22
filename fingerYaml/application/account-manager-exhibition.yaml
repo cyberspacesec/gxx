@@ -18,5 +18,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"action=\"/system/login/login.shtml")
-expression: r0()
+    expression: response.body.ibcontains(b"中国联通集团客户经理展业系统")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"action=\"/system/login/login.shtml") && response.body.ibcontains(b"展业")
+expression: r0() || r1()

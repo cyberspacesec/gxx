@@ -22,5 +22,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"var system = 'cms")
+    expression: response.body.ibcontains(b"var system = 'cms") && (response.body.ibcontains(b"php168") || response.body.ibcontains(b"qibo") || response.body.ibcontains(b"齐博") || response.body.ibcontains(b"国微"))
 expression: r0()

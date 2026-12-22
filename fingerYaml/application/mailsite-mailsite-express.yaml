@@ -23,4 +23,14 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"<b>mailsite <em>express")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"onsubmit=\"openexpress(document.expresslogin)")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"rockliffe systems, inc.")
+expression: r0() || r1() || r2()

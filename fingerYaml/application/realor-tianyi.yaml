@@ -3,7 +3,7 @@ info:
   name: 瑞友天翼应用虚拟化系统
   author: archer
   verified: false
-  description: 检测到瑞友天翼应用虚拟化系统系统或组件的特征
+  description: 检测到瑞友天翼应用虚拟化系统或组件的特征
   created: 2025/04/24
   product:
     id: realor.tianyi
@@ -22,5 +22,20 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"id=\"dvlogo\"")
-expression: r0()
+    expression: response.body.ibcontains(b"瑞友天翼")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"瑞友应用虚拟化系统")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"id=\"dvlogo\"") && (response.body.ibcontains(b"瑞友") || response.body.ibcontains(b"realor"))
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"action=\"/CasMain.XGI")
+expression: r0() || r1() || r2() || r3()

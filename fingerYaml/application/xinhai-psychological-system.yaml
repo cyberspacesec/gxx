@@ -24,5 +24,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"../regist.asp?school=")
+    expression: response.body.ibcontains(b"../regist.asp?school=") && response.body.ibcontains(b"心海")
 expression: r0() || r1()

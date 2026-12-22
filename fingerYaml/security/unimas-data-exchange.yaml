@@ -3,7 +3,7 @@ info:
   name: 合众数据-外网安全数据交换系统
   author: archer
   verified: false
-  description: 检测到合众数据-外网安全数据交换系统系统或组件的特征
+  description: 检测到合众数据-外网安全数据交换系统或组件的特征
   created: 2025/04/24
   product:
     id: unimas.data-exchange

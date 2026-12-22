@@ -24,4 +24,24 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"../netrep") && response.body.ibcontains(b"jqci")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"北京久其软件股份有限公司 版权所有")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/netrep/intf")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/netrep/message2/")
+  r4:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<meta http-equiv=\"refresh\" content=\"0\";url=\"../netrep\">")
+expression: r0() || r1() || r2() || r3() || r4()

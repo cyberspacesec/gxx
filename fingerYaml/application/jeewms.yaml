@@ -18,5 +18,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"jeewms")
-expression: r0()
+    expression: response.body.ibcontains(b"/jeewms/")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.raw_header.ibcontains(b"/jeewms/")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>JeeWMS")
+expression: r0() || r1() || r2()

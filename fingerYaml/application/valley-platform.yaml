@@ -20,6 +20,11 @@ rules:
   r1:
     request:
       method: GET
-      path: /demo/form.jsp
+      path: /
     expression: response.body.ibcontains(b"ValleyPlatform")
-expression: r0() || r1()
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"山谷统一开发平台")
+expression: r0() || r1() || r2()

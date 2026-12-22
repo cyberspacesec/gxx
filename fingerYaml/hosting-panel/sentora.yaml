@@ -18,10 +18,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b" sentora_logo.png ")
+    expression: response.body.ibcontains(b"sentora_logo.png")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b" href=\"http://www.sentora.org/\"")
+    expression: response.body.ibcontains(b"href=\"http://www.sentora.org/\"") && response.body.ibcontains(b"Hosting Control Panel")
 expression: r0() || r1()

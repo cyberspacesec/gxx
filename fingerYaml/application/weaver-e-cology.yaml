@@ -34,7 +34,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"typeof poppedwindow")
+    expression: response.body.ibcontains(b"typeof poppedwindow") && (response.body.ibcontains(b"weaver") || response.body.ibcontains(b"ecology") || response.body.ibcontains(b"_wev8"))
   r3:
     request:
       method: GET

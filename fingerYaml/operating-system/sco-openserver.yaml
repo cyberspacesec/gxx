@@ -18,9 +18,4 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"sco corporate web site")
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"gif/rlogo1.gif")
-expression: r0() || r1()
+expression: r0()

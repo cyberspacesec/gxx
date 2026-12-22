@@ -16,5 +16,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"list.asp?caseid=")
+    expression: response.body.ibcontains(b"list.asp?caseid=") && (response.body.ibcontains(b"校园") || response.body.ibcontains(b"schoolweb") || response.body.ibcontains(b"力维"))
 expression: r0()

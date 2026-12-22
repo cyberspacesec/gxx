@@ -3,7 +3,7 @@ info:
   name: 猎鹰安全-金山v8终端安全系统
   author: archer
   verified: false
-  description: 检测到猎鹰安全-金山v8终端安全系统系统或组件的特征
+  description: 检测到猎鹰安全-金山v8终端安全系统或组件的特征
   created: 2025/04/24
   product:
     id: kingsoft.endpoint-security
@@ -21,5 +21,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"class=\"anouncetext\">为了更好的保障企业内网的安全公司决定从即日起全面部署金山企业安全终端防护优化系统") && response.body.ibcontains(b"在线安装-v8+终端安全系统web控制台")
-expression: r0()
+    expression: response.body.ibcontains(b"为了更好的保障企业内网的安全，公司决定从即日起全面部署金山企业安全终端防护优化系统")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"在线安装-V8+终端安全系统Web控制台")
+expression: r0() || r1()

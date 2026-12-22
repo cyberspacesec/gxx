@@ -16,15 +16,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"apphub.server.registertohub(qrcodeid)")
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"/app_themes/default/assets/css/style.min.css")
-  r2:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"/scripts/boot.js")
-expression: r0() || r1() || r2()
+    expression: response.body.ibcontains(b"apphub.server.registertohub(qrcodeid)") && response.body.ibcontains(b"/app_themes/default/assets/css/style.min.css") && !response.body.ibcontains(b"/scripts/boot.js")
+expression: r0()

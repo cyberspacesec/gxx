@@ -23,5 +23,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"refreshcaptchaimgfun")
+    expression: response.body.ibcontains(b"refreshcaptchaimgfun") && response.body.ibcontains(b"在沃")
 expression: r0() || r1()

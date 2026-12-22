@@ -16,5 +16,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"class=\"pythonselect") && response.body.ibcontains(b"for=\"dealer_radiuss_dealer_zip")
+    expression: response.body.ibcontains(b"for=\"Dealer_Radiuss_Dealer_Zip")
 expression: r0()

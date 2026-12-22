@@ -26,10 +26,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b" nexus repository manager")
+    expression: response.body.ibcontains(b"content=\"Nexus Repository Manager\"")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"progressmessage('initializing ...')")
-expression: r0() || r1() || r2()
+    expression: response.body.ibcontains(b"progressmessage('initializing ...')") && response.body.ibcontains(b"nexus")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Server: Nexus/")'
+expression: r0() || r1() || r2() || r3()

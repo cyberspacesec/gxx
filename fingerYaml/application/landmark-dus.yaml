@@ -18,10 +18,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"landmark")
+    expression: response.body.ibcontains(b"href=\"/landmark.admin.web_deploy/")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"/landmark.admin.web_deploy/")
+    expression: response.body.ibcontains(b"landmark") && response.body.ibcontains(b"Royalties Admin Application")
 expression: r0() || r1()

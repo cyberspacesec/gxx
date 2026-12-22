@@ -17,10 +17,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"id=\"modal_delay\"")
+    expression: response.body.ibcontains(b"id=\"modal_delay\"") && (response.body.ibcontains(b"北信源") || response.body.ibcontains(b"vrv"))
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"localstorage.setitem('doctitle','北信源网络接入控制系统')") && response.body.ibcontains(b"欢迎登录北信源网络接入控制系统")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"欢迎登录北信源网络接入控制系统")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"localStorage.setItem('docTitle','北信源网络接入控制系统')")
+expression: r0() || r1() || r2()

@@ -23,4 +23,9 @@ rules:
       method: GET
       path: /
     expression: 'response.raw_header.ibcontains(b"Server: embedthis-appweb")'
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Server: mbedthis-appweb")'
+expression: r0() || r1()

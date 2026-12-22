@@ -21,15 +21,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"netflow analyzer")
+    expression: response.body.ibcontains(b"netflow analyzer") && (response.body.ibcontains(b"zoho") || response.body.ibcontains(b"ManageEngine"))
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"zoho")
+    expression: response.body.ibcontains(b"href=\"/netflow/css/netflow.css")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"/netflow/css/netflow.css")
+    expression: response.body.ibcontains(b"Login - Netflow Analyzer")
 expression: r0() || r1() || r2()

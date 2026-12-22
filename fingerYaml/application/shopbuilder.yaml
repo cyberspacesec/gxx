@@ -18,10 +18,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"shopbuilder") && response.body.ibcontains(b"powered by shopbuilder")
+    expression: response.body.ibcontains(b"content=\"ShopBuilder")
   r1:
     request:
       method: GET
       path: /
+    expression: response.body.ibcontains(b"Powered by ShopBuilder")
+  r2:
+    request:
+      method: GET
+      path: /
     expression: response.body.ibcontains(b"shopbuilder版权所有")
-expression: r0() || r1()
+expression: r0() || r1() || r2()

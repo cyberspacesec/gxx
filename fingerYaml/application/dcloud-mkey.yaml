@@ -17,5 +17,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"北京数字天堂信息科技有限责任公司")
-expression: r0()
+    expression: response.body.ibcontains(b"MKey5云平台")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"MKey®无线中间件")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"北京数字天堂信息科技有限责任公司") && response.body.ibcontains(b"MKey")
+expression: r0() || r1() || r2()

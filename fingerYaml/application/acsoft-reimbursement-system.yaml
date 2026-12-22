@@ -16,5 +16,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<div id=\"dsitetitle\"") && response.body.ibcontains(b"by:lin.zhibin")
-expression: r0()
+    expression: response.body.ibcontains(b"by:lin.zhibin") && (response.body.ibcontains(b"<div id=\"dSiteTitle\"") || response.body.ibcontains(b"window.external.AddFavorite(location.href,document.title);") || response.body.ibcontains(b"安财"))
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<div id=\"dSiteTitle\"") && response.body.ibcontains(b"安财")
+expression: r0() || r1()

@@ -23,19 +23,18 @@ type builtinEntryCase struct {
 // 30x 响应本身也必须参与匹配。跳转目标统一返回不含任何特征的页面，
 // 因此命中只能来自 30x 响应。
 var builtinRedirectCases = []builtinEntryCase{
-	{"cnoa-oa-session-cookie", "r0", 302, [][2]string{{"Location", "index.php?app=main&func=passport&action=login"}, {"Set-Cookie", "CNOAOASESSID=0f3k2; path=/"}}, ""},
+	{"cnoa-oa", "r3", 302, [][2]string{{"Location", "index.php?app=main&func=passport&action=login"}, {"Set-Cookie", "CNOAOASESSID=0f3k2; path=/"}}, ""},
 	{"bt-panel", "r0", 302, [][2]string{{"Location", "/login"}, {"Set-Cookie", "BT_PANEL_6=3d5f1c; Path=/; HttpOnly"}}, ""},
 	{"apache-struts", "r0", 302, [][2]string{{"Location", "/index.action"}}, ""},
 	{"apache-struts", "r1", 302, [][2]string{{"Location", "/login.action"}}, ""},
 	{"atlassian-jira", "r0", 302, [][2]string{{"Location", "/secure/SetupMode!default.jspa"}}, ""},
 	{"sangfor-data-center", "r1", 302, [][2]string{{"Location", "./src/acloglogin.php"}}, ""},
 	{"weaver-e-office", "r0", 302, [][2]string{{"Location", "/login/Login.jsp"}}, `<script>var dynamiCode="";var iSignaturePortal="";</script>`},
-	{"qianxin-tianqing-skylar-cookie", "r0", 302, [][2]string{{"Location", "/login?refer=%2F"}, {"Set-Cookie", "SKYLARa0aede9e785feabae789c6e03d=k3; path=/"}}, ""},
+	{"qianxin-tianqing", "r1", 302, [][2]string{{"Location", "/login?refer=%2F"}, {"Set-Cookie", "SKYLARa0aede9e785feabae789c6e03d=k3; path=/"}}, ""},
 	{"microsoft-exchange-server", "r0", 302, [][2]string{{"Location", "/owa/"}, {"Server", "Microsoft-IIS/10.0"}, {"X-Powered-By", "ASP.NET"}}, ""},
 	{"splunk-splunk-enterprise", "r1", 303, [][2]string{{"Location", "/en-US/"}, {"Server", "Splunkd"}, {"Set-Cookie", "ROUTEID=.1; path=/"}}, "<html><head><title>303 See Other</title></head></html>"},
-	{"wanhu-ezoffice-portal-redirect", "r0", 302, [][2]string{{"Location", "/defaultroot/portal.jsp?access=oa"}}, ""},
+	{"wanhu-ezoffice", "r3", 302, [][2]string{{"Location", "/defaultroot/portal.jsp?access=oa"}}, ""},
 	{"sangfor-atrust", "r2", 302, [][2]string{{"Location", "/portal/"}}, "<html><head><title>aTrust</title></head></html>"},
-	{"langgenius-dify", "r0", 307, [][2]string{{"Location", "/apps"}}, "/apps"},
 	{"jfrog-artifactory", "r2", 302, [][2]string{{"Location", "/artifactory/"}}, ""},
 	{"apache-solr", "r0", 302, [][2]string{{"Location", "/solr/"}}, ""},
 	{"atlassian-confluence", "r0", 302, [][2]string{{"Location", "/login.action?os_destination=%2Findex.action&permissionViolation=true"}, {"X-Confluence-Request-Time", "1700000000000"}}, ""},
@@ -49,8 +48,8 @@ var builtinHeaderPresenceCases = []builtinEntryCase{
 	{"kong-kong-gateway", "r2", 200, [][2]string{{"X-Kong-Response-Latency", "1"}}, "ok"},
 	{"spring-framework", "r3", 200, [][2]string{{"X-Application-Context", "application:8080"}}, "ok"},
 	{"apache-cocoon", "r0", 200, [][2]string{{"X-Cocoon-Version", "2.1.11"}}, "ok"},
-	{"elastic-kibana-login", "r0", 200, [][2]string{{"kbn-license-sig", "ab12"}}, "<html><head><title>Elastic</title></head></html>"},
-	{"sangfor-edr-console", "r0", 200, [][2]string{{"Etag", `"5f1c-2d"`}}, `<html><head><title>Loading...</title><script>location.href = "./ui/";</script></head></html>`},
+	{"elastic-kibana", "r1", 200, [][2]string{{"kbn-license-sig", "ab12"}}, "<html><head><title>Elastic</title></head></html>"},
+	{"sangfor-edr", "r2", 200, [][2]string{{"Etag", `"5f1c-2d"`}}, `<html><head><title>Loading...</title><script>location.href = "./ui/";</script></head></html>`},
 }
 
 func TestBuiltinRulesMatchEntryRedirectResponses(t *testing.T) {

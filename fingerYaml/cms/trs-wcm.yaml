@@ -36,7 +36,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"forum.trs.com.cn")
+    expression: response.body.ibcontains(b"forum.trs.com.cn") && response.body.ibcontains(b"wcm")
   r4:
     request:
       method: GET

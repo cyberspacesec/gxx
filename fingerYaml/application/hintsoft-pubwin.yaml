@@ -19,5 +19,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"images/newlogin_01.jpg")
+    expression: response.body.ibcontains(b"images/newlogin_01.jpg") && response.body.ibcontains(b"Pubwin")
 expression: r0()

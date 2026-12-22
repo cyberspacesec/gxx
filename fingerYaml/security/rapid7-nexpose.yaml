@@ -33,4 +33,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"/nexpose-features.js")
-expression: r0() || r1() || r2()
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<label for=\"nexposeccusername\">Username</label>") && response.icon_hash == "-516760689"
+expression: r0() || r1() || r2() || r3()

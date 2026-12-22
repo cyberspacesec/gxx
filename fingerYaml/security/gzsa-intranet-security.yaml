@@ -20,5 +20,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"gzsa. all rights reserved</span>")
+    expression: response.body.ibcontains(b"gzsa. all rights reserved</span>") && response.body.ibcontains(b"内网")
 expression: r0()

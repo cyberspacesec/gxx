@@ -19,7 +19,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"北京天源迪科信息技术有限公司")
+    expression: response.body.ibcontains(b"北京天源迪科信息技术有限公司") && (response.body.ibcontains(b"casLoginView") || response.body.ibcontains(b"i-verfiy"))
   r1:
     request:
       method: GET

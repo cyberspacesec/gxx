@@ -26,10 +26,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"ibm.stg.inlinemessage.messagetypes.msg_critical")
-  r2:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"/ibmdojo/")
-expression: r0() || r1() || r2()
+    expression: response.body.ibcontains(b"/designs/imm/") && (response.body.ibcontains(b"ibm.stg.inlinemessage.messagetypes.msg_critical") || response.body.ibcontains(b"/ibmdojo/"))
+expression: r0() || r1()

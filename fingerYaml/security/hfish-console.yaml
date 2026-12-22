@@ -3,7 +3,7 @@ info:
   name: HFish 管理控制台
   author: kkx600
   verified: true
-  description: 检测到 HFish 蜜罐管理端的控制台页面（/web/ 的 HFish 标题与 hfish-ui 样式表）；管理端默认端口 4433，根路径只返回 404，所以需要单独请求 /web/
+  description: 检测到 HFish 蜜罐管理端的控制台页面（/web/ 的 HFish 标题与 hfish-ui 样式表）；管理端默认端口 4433，根路径只返回 404 page not found，符合时才请求 /web/
   created: 2026/12/21
   product:
     id: hfish.hfish
@@ -21,6 +21,11 @@ rules:
   r0:
     request:
       method: GET
+      path: /
+    expression: response.status == 404 && response.body.bcontains(b"404 page not found")
+  r1:
+    request:
+      method: GET
       path: /web/
     expression: response.body.bcontains(b"<title>HFish</title>") && response.body.bcontains(b"<link rel=\"stylesheet\" href=\"/assets/hfish-ui.")
-expression: r0()
+expression: r0() && r1()

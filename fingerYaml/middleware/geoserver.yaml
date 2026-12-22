@@ -33,10 +33,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"window.location.replace(\"web/\");")
+    expression: response.body.ibcontains(b"window.location.replace(\"web/\");") && response.body.ibcontains(b"geoserver")
   r4:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"geoserver")
-expression: r0() || r1() || r2() || r3() || r4()
+    expression: response.body.ibcontains(b"/geoserver/")
+  r5:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>GeoServer")
+expression: r0() || r1() || r2() || r3() || r4() || r5()

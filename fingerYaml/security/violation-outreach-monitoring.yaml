@@ -16,15 +16,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<body onload=\"forward_to_logon()\">")
+    expression: response.body.ibcontains(b"<body onload=\"forward_to_logon()\">") && response.body.ibcontains(b"window.location='login.action';")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"window.location='login.action';")
-  r2:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"欢迎登录违规外联平台")
-expression: r0() || r1() || r2()
+expression: r0() || r1()

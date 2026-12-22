@@ -3,7 +3,7 @@ info:
   name: ruijie-eweb网管系统
   author: archer
   verified: false
-  description: 检测到ruijie-eweb网管系统系统或组件的特征
+  description: 检测到ruijie-eweb网管系统或组件的特征
   created: 2025/04/24
   product:
     id: ruijie.eweb
@@ -22,4 +22,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"<title>锐捷网络-EWEB网管系统</title>")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<span class=\"resource\" mark=\"login.copyright\">锐捷网络</span>")
+expression: r0() || r1()

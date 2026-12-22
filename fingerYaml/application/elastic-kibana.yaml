@@ -18,8 +18,6 @@ info:
     tags:
       - application
       - monitoring
-    aliases:
-      - kibana
     references:
       - https://www.elastic.co/kibana
     description: 用于查询、分析和可视化 Elasticsearch 数据的应用。
@@ -29,4 +27,19 @@ rules:
       method: GET
       path: /
     expression: 'response.raw_header.ibcontains(b"kbn-name: kibana")'
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"kbn-license-sig:")'
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: 'response.body.ibcontains(b"kbn-injected-metadata")'
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: 'response.body.ibcontains(b"<title>elastic</title>") && response.body.ibcontains(b"kbn")'
+expression: r0() || r1() || r2() || r3()

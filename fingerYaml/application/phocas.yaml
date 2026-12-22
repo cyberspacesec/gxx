@@ -19,5 +19,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"https://www.phocassoftware.com\"")
+    expression: 'response.body.ibcontains(b"href=\"https://www.phocassoftware.com\"") && !response.body.ibcontains(b"Phocas: Business Intelligence Software and Data Analytics") && !response.body.ibcontains(b"Phocas user group")'
 expression: r0()

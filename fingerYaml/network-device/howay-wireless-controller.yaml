@@ -24,25 +24,20 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<select id = \"selclangswitch\" class=\"langswitch\" onchange = \"switchpagelanguage()\">")
+    expression: response.body.ibcontains(b"<select id = \"selclangswitch\" class=\"langswitch\" onchange = \"switchpagelanguage()\">") && response.body.ibcontains(b"苏州汉明科技有限公司")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"苏州汉明科技有限公司")
+    expression: response.body.ibcontains(b"var oemproductname = \"mvc_howay6100\"")
   r3:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"var oemproductname = \"mvc_howay6100\")")
+    expression: response.body.ibcontains(b"src=\"images/acchtext.png\"") && response.body.ibcontains(b"版权所有 &copy 2009-2017</div>")
   r4:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"src=\"images/acchtext.png\"")
-  r5:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"版权所有 &copy 2009-2017</div>")
-expression: r0() || r1() || r2() || r3() || r4() || r5()
+    expression: response.body.ibcontains(b"苏州汉明科技有限公司") && response.body.ibcontains(b"无线")
+expression: r0() || r1() || r2() || r3() || r4()

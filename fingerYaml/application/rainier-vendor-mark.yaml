@@ -19,5 +19,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<a href=\"http://www.rainier.net.cn\">北京润尼尔网络科技有限公司")
+    expression: response.body.ibcontains(b"http://www.rainier.net.cn") && response.body.ibcontains(b"北京润尼尔网络科技有限公司")
 expression: r0()

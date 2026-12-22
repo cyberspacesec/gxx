@@ -23,5 +23,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"ngsoc日志采集探针") && response.body.ibcontains(b"ngsoc关联规则引擎")
-expression: r0()
+    expression: response.body.ibcontains(b"NGSOC日志采集探针")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"NGSOC关联规则引擎")
+expression: r0() || r1()

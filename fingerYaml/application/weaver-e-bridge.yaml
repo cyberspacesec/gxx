@@ -23,20 +23,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<meta name=\"searchtitle\" content=\"泛微云桥e-Bridge\"> ")
+    expression: response.body.ibcontains(b"e-Bridge") && (response.body.ibcontains(b"weaver") || response.body.ibcontains(b"泛微"))
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"e-Bridge")
-  r2:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"wx.weaver")
-  r3:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"content=\"泛微云桥e-bridge\"")
-expression: r0() || r1() || r2() || r3()
+expression: r0() || r1()

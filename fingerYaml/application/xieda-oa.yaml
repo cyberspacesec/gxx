@@ -19,4 +19,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"img.style.height=(bodyH-84-100)")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.icon_hash == "-1850889691"
+expression: r0() || r1()

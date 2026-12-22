@@ -18,8 +18,6 @@ info:
     assurance: verified
     tags:
       - operating-system
-    aliases:
-      - Oracle Solaris
     references:
       - https://www.oracle.com/solaris/
     description: Oracle 的 Unix 操作系统；响应标记不等同于主机系统已核实。

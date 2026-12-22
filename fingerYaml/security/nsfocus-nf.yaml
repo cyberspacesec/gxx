@@ -21,5 +21,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/login_logo_nf_zh_cn.png") && response.body.ibcontains(b"nsfocus nf")
-expression: r0()
+    expression: response.body.ibcontains(b"/login_logo_nf_zh_CN.png")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"NSFOCUS NF")
+expression: r0() || r1()

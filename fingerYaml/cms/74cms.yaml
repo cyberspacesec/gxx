@@ -23,30 +23,20 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.status == 200 && response.body.ibcontains(b"content=\"74cms.com\"")
+    expression: response.body.ibcontains(b"content=\"74cms.com")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"74cms.com")
+    expression: response.body.ibcontains(b"content=\"骑士cms")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"骑士cms")
+    expression: response.body.ibcontains(b"powered by <a href=\"http://www.74cms.com/\"")
   r3:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"powered by <a href=\"http://www.74cms.com/\"")
-  r4:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"/templates/default/css/common.css")
-  r5:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"selectjobscategory")
-expression: r0() || r1() || r2() || r3() || r4() || r5()
+    expression: response.body.ibcontains(b"/templates/default/css/common.css") && response.body.ibcontains(b"selectjobscategory")
+expression: r0() || r1() || r2() || r3()

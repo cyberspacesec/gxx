@@ -28,4 +28,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"cas &#8211; central authentication service")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"powered by <a href=\"http://www.jasig.org/cas")
+expression: r0() || r1()

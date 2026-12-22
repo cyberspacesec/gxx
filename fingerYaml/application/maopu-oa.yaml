@@ -19,15 +19,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"pwd yahei16")
+    expression: response.body.ibcontains(b"www.oooa.cn") && (response.body.ibcontains(b"pwd yahei16") || response.body.ibcontains(b"猫扑"))
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"www.oooa.cn")
+    expression: response.body.ibcontains(b"pwd yahei16") && response.body.ibcontains(b"猫扑")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"http://www.oooa.cn\">重庆猫扑网络科技有限公司</a>")
+    expression: response.body.ibcontains(b"For 猫扑OA")
 expression: r0() || r1() || r2()

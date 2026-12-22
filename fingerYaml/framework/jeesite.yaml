@@ -28,7 +28,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"jeesite.com")
+    expression: response.body.ibcontains(b"jeesite.com") && response.body.ibcontains(b"Powered By")
   r3:
     request:
       method: GET

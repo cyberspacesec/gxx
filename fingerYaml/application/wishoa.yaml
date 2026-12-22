@@ -19,9 +19,4 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"WishOA_WebPlugin.js")
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"wishoa_webplugin.js")
-expression: r0() || r1()
+expression: r0()

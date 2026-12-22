@@ -3,7 +3,7 @@ info:
   name: 3C环境自动监测监控系统
   author: archer
   verified: true
-  description: 检测到3C环境自动监测监控系统系统或组件的特征
+  description: 检测到3C环境自动监测监控系统或组件的特征
   created: 2025/04/16
   product:
     id: 3c.huanjing-jiance

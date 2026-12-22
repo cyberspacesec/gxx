@@ -24,5 +24,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"src=\"/login/img/loading.gif\"")
+    expression: response.body.ibcontains(b"src=\"/login/img/loading.gif\"") && response.body.ibcontains(b"pansoft")
 expression: r0() || r1()

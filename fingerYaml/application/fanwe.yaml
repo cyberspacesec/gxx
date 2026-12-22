@@ -26,5 +26,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"index.php?ctl=article_cate")
+    expression: response.body.ibcontains(b"index.php?ctl=article_cate") && response.body.ibcontains(b"fanwe")
 expression: r0() || r1()

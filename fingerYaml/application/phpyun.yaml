@@ -35,10 +35,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"$(this).removeclass('dn'")
+    expression: response.body.ibcontains(b"Powered by PHPYun")
   r4:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"phpyun")
+    expression: response.body.ibcontains(b"$(this).removeclass('dn'") && response.body.ibcontains(b"phpyun")
 expression: r0() || r1() || r2() || r3() || r4()

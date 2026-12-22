@@ -3,7 +3,7 @@ info:
   name: 全息若海-仓储办公辅助管理系统
   author: archer
   verified: false
-  description: 检测到全息若海-仓储办公辅助管理系统系统或组件的特征
+  description: 检测到全息若海-仓储办公辅助管理系统或组件的特征
   created: 2025/04/24
   product:
     id: quanxi-ruohai.warehouse-office-system
@@ -12,10 +12,18 @@ info:
     category: application
     identity: product
     assurance: inferred
+    aliases:
+      - 全息若海信息系统
+      - gzqxrh-system
 rules:
   r0:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"src=\"/scripts/easyui/jquery.easyui.min.js\"") && response.body.ibcontains(b"广州全息若海信息科技有限公司")
-expression: r0()
+    expression: response.body.ibcontains(b"广州全息若海信息科技有限公司") && (response.body.ibcontains(b"src=\"/scripts/easyui/jquery.easyui.min.js\"") || response.body.ibcontains(b"仓储"))
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: 'response.body.ibcontains(b"style=\"vertical-align: middle; cursor: pointer") && response.body.ibcontains(b"响应键盘的回车事件")'
+expression: r0() || r1()

@@ -21,10 +21,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"copyright (c) microsoft corporation")
+    expression: response.body.ibcontains(b"content=\"copyright (c) microsoft corporation") && response.body.ibcontains(b"action=\"logon.aspx?")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"action=\"logon.aspx?")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"</title><link href=\"signinStyle.css\" rel=\"stylesheet\" type=\"text/css\" />")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"action=\"logon.aspx?") && response.body.ibcontains(b"OnUserNameFocus();")
+expression: r0() || r1() || r2()

@@ -19,10 +19,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"http://www.remotecall.com")
+    expression: response.body.ibcontains(b"http://www.remotecall.com") && response.body.ibcontains(b"msg_abortservice")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"msg_abortservice")
+    expression: response.body.ibcontains(b"RemoteCall 用户管理员")
 expression: r0() || r1()

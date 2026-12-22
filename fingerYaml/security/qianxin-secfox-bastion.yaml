@@ -27,5 +27,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"application/x-xtx-axhost")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"网神SecFox安全审计系统")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"SecFox-LAS-BH")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"application/x-xtx-axhost") && (response.body.ibcontains(b"secfox") || response.body.ibcontains(b"网神"))
+expression: r0() || r1() || r2() || r3()

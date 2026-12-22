@@ -24,50 +24,35 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"/static/images/tongda.ico\"")
+    expression: response.status == 200 && response.body.ibcontains(b"<a href='http://www.tongda2000.com/' target='_black'>通达官网</a>")
   r1:
     request:
       method: GET
       path: /
-    expression: response.status == 200 && response.body.ibcontains(b"<a href='http://www.tongda2000.com/' target='_black'>通达官网</a>")
+    expression: response.body.ibcontains(b"/images/tongda.ico")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/images/tongda.ico")
+    expression: response.body.ibcontains(b"Office Anywhere")
   r3:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"Office Anywhere")
+    expression: response.body.ibcontains(b"login") && response.body.ibcontains(b"tongda2000")
   r4:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"login") && response.body.ibcontains(b"tongda2000")
+    expression: response.body.ibcontains(b"/static/templates/2013_01/index.css/")
   r5:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/static/templates/2013_01/index.css/")
+    expression: response.body.ibcontains(b"javascript:document.form1.uname.focus()")
   r6:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"javascript:document.form1.uname.focus()")
-  r7:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"<link rel=\"shortcut icon\" href=\"/images/tongda.ico\" />")
-  r8:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"oa提示：不能登录oa")
-  r9:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"紧急通知：今日10点停电")
-expression: r0() || r1() || r2() || r3() || r4() || r5() || r6() || r7() || r8() || r9()
+expression: r0() || r1() || r2() || r3() || r4() || r5() || r6()

@@ -21,10 +21,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"everything.gif")
+    expression: (response.body.ibcontains(b"everything.gif") || response.body.ibcontains(b"everything.png")) && response.body.ibcontains(b"<title>Everything")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"everything.png")
+    expression: response.raw_header.ibcontains(b"Everything HTTP Server")
 expression: r0() || r1()

@@ -18,5 +18,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"action=\"/ajenti:auth\"") && response.body.ibcontains(b"src=\"/ajenti:static/")
-expression: r0()
+    expression: response.body.ibcontains(b"action=\"/ajenti:auth\"")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"src=\"/ajenti:static/")
+expression: r0() || r1()

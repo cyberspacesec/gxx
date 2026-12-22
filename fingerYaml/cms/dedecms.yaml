@@ -22,40 +22,35 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<a href=http://www.dedecms.com target='_blank'>Power by DedeCms</a>")
+    expression: response.body.ibcontains(b"power by dedecms")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"power by dedecms")
+    expression: response.body.ibcontains(b"http://www.dedecms.com/") && (response.body.ibcontains(b"Powered by") || response.body.ibcontains(b"Power by")) && response.body.ibcontains(b"DedeCMS")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"http://www.dedecms.com/")
+    expression: response.body.ibcontains(b"/templets/default/style/dedecms.css") && response.body.ibcontains(b"dedecms")
   r3:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/templets/default/style/dedecms.css") && response.body.ibcontains(b"dedecms")
+    expression: response.body.ibcontains(b"<div><h3>dedecms error warning!</h3>")
   r4:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<div><h3>dedecms error warning!</h3>")
+    expression: response.body.ibcontains(b"name=\"dede_fields") && response.body.ibcontains(b"name=\"dede_fieldshash")
   r5:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"name=\"dede_fields") && response.body.ibcontains(b"name=\"dede_fieldshash")
+    expression: response.body.ibcontains(b"content=\"order by dede58.com\" />")
   r6:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"order by dede58.com\" />")
-  r7:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"<form  name=\"formsearch\" action=\"/plus/search.php\">") && response.body.ibcontains(b"name=\"q\"")
-expression: r0() || r1() || r2() || r3() || r4() || r5() || r6() || r7()
+expression: r0() || r1() || r2() || r3() || r4() || r5() || r6()

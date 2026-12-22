@@ -31,10 +31,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"'/admin/launch?script=")
-  r3:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"url=/admin/launch?script=")
-expression: r0() || r1() || r2() || r3()
+expression: r0() || r1() || r2()

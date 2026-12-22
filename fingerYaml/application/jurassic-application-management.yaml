@@ -23,5 +23,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"jurassic")
+    expression: response.body.ibcontains(b"jurassic") && response.body.ibcontains(b"/AppCenter/")
 expression: r0() || r1()

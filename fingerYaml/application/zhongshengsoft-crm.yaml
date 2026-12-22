@@ -18,10 +18,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"clientutil.isff=!clientutil.isie")
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"alert(\"餐厅编号不能为空\")")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"clientutil.isff=!clientutil.isie") && response.body.ibcontains(b"alert(\"餐厅编号不能为空\")")
+expression: r0()

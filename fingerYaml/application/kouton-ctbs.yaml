@@ -20,5 +20,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"欢迎使用 kouton ctbs advanced web client 系统!")
+    expression: response.body.ibcontains(b"Kouton CTBS Advanced Web Client")
 expression: r0()

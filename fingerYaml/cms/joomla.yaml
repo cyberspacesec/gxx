@@ -16,8 +16,6 @@ info:
     assurance: verified
     tags:
       - cms
-    aliases:
-      - joomla
     references:
       - https://www.joomla.org/
     description: 用于内容管理和站点发布的开源平台。
@@ -26,20 +24,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<meta name=\"keywords\" content=\"joomla, Joomla\" />")
+    expression: response.body.ibcontains(b"content=\"joomla")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"joomla")
+    expression: response.body.ibcontains(b"/media/system/js/core.js")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/media/system/js/core.js")
-  r3:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"/media/system/js/mootools-core.js")
-expression: r0() || r1() || r2() || r3()
+expression: r0() || r1() || r2()

@@ -18,10 +18,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/monitor/css/monitor.css")
+    expression: response.body.ibcontains(b"阿里集团监控系统")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"/monitor/monitoritem/monitoritemlist.htm")
+    expression: response.body.ibcontains(b"/monitor/css/monitor.css") && response.body.ibcontains(b"href=\"/monitor/monitoritem/monitoritemlist.htm")
 expression: r0() || r1()

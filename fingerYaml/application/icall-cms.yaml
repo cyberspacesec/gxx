@@ -18,5 +18,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"var img_obj = document.getelementbyid('showing');")
-expression: r0()
+    expression: response.body.ibcontains(b"ICALL后台管理中心")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"var img_obj = document.getelementbyid('showing');") && response.body.ibcontains(b"icall")
+expression: r0() || r1()

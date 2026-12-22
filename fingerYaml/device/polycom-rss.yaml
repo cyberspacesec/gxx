@@ -19,5 +19,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"window.location.replace(\"/rss/\")")
-expression: r0()
+    expression: response.body.ibcontains(b"Polycom RSS")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"window.location.replace(\"/rss/\")") && response.body.ibcontains(b"polycom")
+expression: r0() || r1()

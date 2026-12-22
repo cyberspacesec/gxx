@@ -21,7 +21,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"onclick=\"showstate(gettext('forgotten password')) ")
+    expression: response.body.ibcontains(b"onclick=\"showState(gettext('Forgotten password'))")
   r1:
     request:
       method: GET
@@ -32,4 +32,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"web考勤管理系统")
-expression: r0() || r1() || r2()
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"ZKNet考勤管理系统")
+expression: r0() || r1() || r2() || r3()

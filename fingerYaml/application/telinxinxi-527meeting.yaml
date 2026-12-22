@@ -23,5 +23,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b" content=\"轻会议\"")
+    expression: response.body.ibcontains(b"content=\"轻会议\"") && response.body.ibcontains(b"527")
 expression: r0() || r1()

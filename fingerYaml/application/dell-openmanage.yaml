@@ -27,4 +27,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"src=\"/oem//data/images/logo.gif\"") && response.body.ibcontains(b"url=/servlet/omsalogin?msgstatus='")
-expression: r0() || r1()
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<img title=\"open manage\" alt=\"open manage")
+expression: r0() || r1() || r2()

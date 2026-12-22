@@ -43,7 +43,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"cloud.ottoworkfroce.eu/vpn/index.html")
+    expression: response.body.ibcontains(b"/vpn/index.html") && (response.body.ibcontains(b"citrix") || response.body.ibcontains(b"netscaler"))
   r5:
     request:
       method: GET

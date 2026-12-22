@@ -20,4 +20,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"sslvpnuserportalloginform") && response.body.ibcontains(b"cyberoam ssl vpn portal")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"src=\"/images/customizeimages/uploadedlogo.jpg\"") && response.body.ibcontains(b"cyberoam")
+expression: r0() || r1()

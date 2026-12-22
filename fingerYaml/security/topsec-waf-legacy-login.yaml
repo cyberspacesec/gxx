@@ -25,4 +25,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"evpng.fix('div, ul, img, li, input'); //evpng.fix('pngid1, pngid2')") && response.body.ibcontains(b"web user login")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"天融信WEB应用防火墙")
+expression: r0() || r1()

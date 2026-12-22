@@ -3,7 +3,7 @@ info:
   name: nsfocus-网站安全监测系统
   author: archer
   verified: false
-  description: 检测到nsfocus-网站安全监测系统系统或组件的特征
+  description: 检测到nsfocus-网站安全监测系统或组件的特征
   created: 2025/04/24
   product:
     id: nsfocus.website-security-monitoring
@@ -19,5 +19,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"nsfocus.png") && response.body.ibcontains(b"stylesheet/nsfocus")
-expression: r0()
+    expression: (response.body.ibcontains(b"stylesheet/nsfocus") || response.body.ibcontains(b"nsfocus.png")) && (response.body.ibcontains(b"网站安全监测系统") || response.body.ibcontains(b"/login_logo_wsm_zh_CN.png") || response.body.ibcontains(b"WSM"))
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Server: WSM")'
+expression: r0() || r1()

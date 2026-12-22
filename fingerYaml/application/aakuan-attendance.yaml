@@ -18,10 +18,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"scripts/popmodal.css\"")
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"aakuan.cn")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"aakuan.cn") && (response.body.ibcontains(b"href=\"scripts/popmodal.css\"") || response.body.ibcontains(b"考勤") || response.body.ibcontains(b"attendance"))
+expression: r0()

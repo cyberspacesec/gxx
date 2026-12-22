@@ -18,5 +18,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"var data = formatparams(params.data)")
-expression: r0()
+    expression: response.body.ibcontains(b"var data = formatparams(params.data)") && (response.body.ibcontains(b"newrock") || response.body.ibcontains(b"迅时") || response.body.ibcontains(b"IP-PBX") || response.body.ibcontains(b"IPPBX"))
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"dl.newrocktech.com")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"location.href =\"login_web.htm\";") && response.body.ibcontains(b"<!-- PUBLIC MODULE END -->")
+expression: r0() || r1() || r2()

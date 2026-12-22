@@ -24,50 +24,35 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/seeyon/USER-DATA/IMAGES/LOGIN/login.gif")
+    expression: response.body.ibcontains(b"/seeyon/")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/seeyon/common/")
+    expression: response.body.ibcontains(b"var _ctxpath = '/seeyon'")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"M3 Server")
+    expression: response.body.ibcontains(b"<title>M3 Server")
   r3:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"M1-Server")
+    expression: response.body.ibcontains(b"<title>M1-Server") || response.body.ibcontains(b"<span>M1-Server") || response.body.ibcontains(b"M1-Server 已启动")
   r4:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/seeyon/user-data/images/login/login.gif")
+    expression: response.body.ibcontains(b"seeyon") && response.body.ibcontains(b"seeyonproductid")
   r5:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"seeyon") && response.body.ibcontains(b"seeyonproductid")
+    expression: 'response.raw_header.ibcontains(b"Server: SY8045")'
   r6:
     request:
       method: GET
       path: /
-    expression: 'response.raw_header.ibcontains(b"Server: SY8045")'
-  r7:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"var _ctxpath = '/seeyon'")
-  r8:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"a8-v5企业版")
-  r9:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"/seeyon/")
-expression: r0() || r1() || r2() || r3() || r4() || r5() || r6() || r7() || r8() || r9()
+expression: r0() || r1() || r2() || r3() || r4() || r5() || r6()

@@ -19,5 +19,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"class=\"inputsize2\"") && response.body.ibcontains(b"src=\"./js/jquery.validate.js\"")
-expression: r0()
+    expression: response.body.ibcontains(b"佑友防火墙")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"class=\"inputsize2\"") && response.body.ibcontains(b"src=\"./js/jquery.validate.js\"") && !response.body.ibcontains(b"防火墙")
+expression: r0() || r1()

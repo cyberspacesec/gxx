@@ -22,4 +22,14 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"src=\"images/login_logo.gif\"") && response.body.ibcontains(b"admin/js/virtual_keyboard.js")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/images/sslvpnportallogo.jpg") && response.body.ibcontains(b"网关")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"host_for_cookie") && response.body.ibcontains(b"证书认证") && response.body.ibcontains(b"SECWORLD")
+expression: r0() || r1() || r2()

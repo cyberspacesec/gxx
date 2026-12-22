@@ -24,4 +24,24 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"NGAF") && response.body.ibcontains(b"SANGFOR") && response.body.ibcontains(b"login")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.icon_hash == "-885859535"
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.icon_hash == "123821839"
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b" = function(str, key)") && response.body.ibcontains(b"content=\"must-revalidate\"") && response.body.ibcontains(b"content=\"text/html; charset=utf-8\"/>")
+  r4:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b" = function(str, key)") && response.body.ibcontains(b"content=\"webkit")
+expression: r0() || r1() || r2() || r3() || r4()

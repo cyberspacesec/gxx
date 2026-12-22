@@ -19,5 +19,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"resources/login-all.css\"")
+    expression: response.body.ibcontains(b"href=\"resources/login-all.css\"") && response.body.ibcontains(b"loading")
 expression: r0()

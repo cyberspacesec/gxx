@@ -19,8 +19,6 @@ info:
     tags:
       - application
       - printer
-    aliases:
-      - CUPS
     references:
       - https://openprinting.github.io/cups/
     description: OpenPrinting 维护的打印服务系统。
@@ -29,7 +27,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.raw_header.ibcontains(b"CUPS")
+    expression: 'response.raw_header.ibcontains(b"Server: CUPS")'
 expression: r0()
 
 ...

@@ -33,5 +33,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<span>airflow</span>")
+    expression: response.body.ibcontains(b"<span>airflow</span>") && response.body.ibcontains(b"/static/")
 expression: r0() || r1()

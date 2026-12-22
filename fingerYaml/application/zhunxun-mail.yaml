@@ -3,7 +3,7 @@ info:
   name: 新网互联-准讯邮件系统
   author: archer
   verified: false
-  description: 检测到新网互联-准讯邮件系统系统或组件的特征
+  description: 检测到新网互联-准讯邮件系统或组件的特征
   created: 2025/04/24
   product:
     id: zhunxun.mail
@@ -18,15 +18,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/webmail//cssv2/tamail.css\"") && response.body.ibcontains(b"src=\"cgijson/getloginimg.php?img=logo")
+    expression: response.body.ibcontains(b"src=\"cgijson/getloginimg.php?img=logo")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"src=\"cgijson/getloginimg.php?img=logo")
-  r2:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"/webmail//cssv2/tamail.css")
-expression: r0() || r1() || r2()
+expression: r0() || r1()

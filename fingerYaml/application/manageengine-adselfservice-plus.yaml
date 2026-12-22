@@ -26,15 +26,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"small_status_box")
+    expression: (response.body.ibcontains(b"small_status_box") || response.body.ibcontains(b"src=\"adsf/js/")) && (response.body.ibcontains(b"adssp") || response.body.ibcontains(b"ADSelfService"))
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"src=\"adsf/js/")
+    expression: response.body.ibcontains(b"manageengine") && response.body.ibcontains(b"ADSelfService")
   r3:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"manageengine")
+    expression: response.body.ibcontains(b"<title>ADSelfService Plus</title>")
 expression: r0() || r1() || r2() || r3()

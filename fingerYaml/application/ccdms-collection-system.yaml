@@ -17,9 +17,4 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"upgrade/ocx/ccdmsshell.cab#version")
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"class=\"s_container_left\"")
-expression: r0() || r1()
+expression: r0()

@@ -21,10 +21,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"res/libs/webuploader/webuploader.css")
+    expression: response.body.ibcontains(b"res/libs/webuploader/webuploader.css") && response.body.ibcontains(b"src=\"/res/libs/base64.min.js\"")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"src=\"/res/libs/base64.min.js\"")
+    expression: response.body.ibcontains(b"PDFJS.cMapUrl = '/res/libs/pdfjs-dist/cmaps/'")
 expression: r0() || r1()

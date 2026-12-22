@@ -17,5 +17,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"rmsie = /(msie\\s|trident.*rv:)([\\w.]+)/")
+    expression: response.body.ibcontains(b"rmsie = /(msie\\s|trident.*rv:)([\\w.]+)/") && response.body.ibcontains(b"VerCheck")
 expression: r0()

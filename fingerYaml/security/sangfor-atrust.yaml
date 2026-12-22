@@ -34,10 +34,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.status == 302 && response.body.ibcontains(b"<title>aTrust")
-  r3:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"<title>aTrust")
-expression: r0() || r1() || r2() || r3()
+expression: r0() || r1() || r2()

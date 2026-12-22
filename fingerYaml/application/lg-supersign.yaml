@@ -19,5 +19,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"src=\"/ssw/js/user/index.js\"")
+    expression: response.body.ibcontains(b"src=\"/ssw/js/user/index.js")
 expression: r0()

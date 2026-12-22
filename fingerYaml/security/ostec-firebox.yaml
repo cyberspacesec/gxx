@@ -23,5 +23,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"http://colorzilla.com/")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"http://colorzilla.com/") && response.body.ibcontains(b"firebox")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"OSTEC FireBox")
+expression: r0() || r1() || r2()

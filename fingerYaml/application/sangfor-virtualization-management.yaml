@@ -22,4 +22,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"content=\"webkit|ie-stand\"") && response.body.ibcontains(b"id=\"privacytipwin\"")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"webkit|ie-stand") && response.body.ibcontains(b"sea.conf.js")
+expression: r0() || r1()

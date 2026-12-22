@@ -21,5 +21,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"onsubmit=\"return sys_submit(this)")
-expression: r0()
+    expression: 'response.raw_header.ibcontains(b"Server: Dptech UMC Server")'
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"onsubmit=\"return sys_submit(this)") && (response.body.ibcontains(b"UMC") || response.body.ibcontains(b"dptech"))
+expression: r0() || r1()

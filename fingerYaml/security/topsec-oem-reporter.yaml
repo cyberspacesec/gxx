@@ -26,5 +26,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/images/reporter.ico")
+    expression: response.body.ibcontains(b"/images/reporter.ico") && (response.body.ibcontains(b"中科网威") || response.body.ibcontains(b"天融信") || response.body.ibcontains(b"topsec"))
 expression: r0() || r1()

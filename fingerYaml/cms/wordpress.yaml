@@ -18,8 +18,6 @@ info:
     tags:
       - cms
       - blog
-    aliases:
-      - wordpress
     cpe:
       - cpe:2.3:a:wordpress:wordpress:*:*:*:*:*:*:*:*
     references:

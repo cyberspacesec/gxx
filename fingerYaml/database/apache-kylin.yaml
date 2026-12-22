@@ -33,5 +33,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"/kylin/\"")
+    expression: response.body.ibcontains(b"href=\"/kylin/\"") && response.body.ibcontains(b"to you under the Apache License")
 expression: r0() || r1()

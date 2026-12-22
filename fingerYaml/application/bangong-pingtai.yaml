@@ -18,5 +18,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b" href=\"xbsj/css/login.css\"")
+    expression: response.body.ibcontains(b"href=\"xbsj/css/login.css\"")
 expression: r0()

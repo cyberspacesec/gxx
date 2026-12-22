@@ -26,5 +26,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"id=\"browserchecktext_id")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"class=\"browserchecktextnormal\" id=\"browserchecktext_id\"")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/ox6/ox.html")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.raw_header.ibcontains(b"/ox6/ox.html")
+expression: r0() || r1() || r2() || r3()

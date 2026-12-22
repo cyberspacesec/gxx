@@ -21,10 +21,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"copyrightpt12")
+    expression: response.body.ibcontains(b"copyrightpt12") && response.body.ibcontains(b"积成电子")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"青岛积成电子有限公司")
+    expression: response.body.ibcontains(b"青岛积成电子有限公司") && (response.body.ibcontains(b"SCADA") || response.body.ibcontains(b"监控"))
 expression: r0() || r1()

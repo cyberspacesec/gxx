@@ -18,5 +18,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"window.location=\"/vmonitor\";")
+    expression: response.body.ibcontains(b"window.location=\"/vmonitor\";") && !response.body.ibcontains(b"<a ")
 expression: r0()

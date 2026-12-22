@@ -17,10 +17,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: 'response.body.ibcontains(b"font-family: \"ciscosansthin\"")'
+    expression: response.body.ibcontains(b"cisco imc supervisor")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"cisco imc supervisor")
+    expression: 'response.body.ibcontains(b"font-family: \"ciscosansthin\"") && response.body.ibcontains(b"IMC Supervisor")'
 expression: r0() || r1()

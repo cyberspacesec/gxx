@@ -18,5 +18,15 @@ rules:
     request:
       method: GET
       path: /
+    expression: response.body.ibcontains(b"Login - BlueQuartz")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"Thank you for using the BlueQuartz")
+  r2:
+    request:
+      method: GET
+      path: /
     expression: response.body.ibcontains(b"value=\"copyright (c) 2000, cobalt networks")
-expression: r0()
+expression: r0() || r1() || r2()

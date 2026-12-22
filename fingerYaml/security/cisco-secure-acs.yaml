@@ -19,7 +19,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<meta http-equiv=\"refresh\" content=\"0;url=/acsadmin\" />") && response.body.ibcontains(b"cisco")
+    expression: response.body.ibcontains(b"content=\"0;url=/acsadmin\"")
   r1:
     request:
       method: GET

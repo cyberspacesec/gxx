@@ -21,4 +21,19 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"IBM HTTP Server") && response.body.ibcontains(b"Support")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Server: IBM_HTTP_Server")'
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Server: IBM HTTP Server")'
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Server: IBM-HTTP-Server")'
+expression: r0() || r1() || r2() || r3()

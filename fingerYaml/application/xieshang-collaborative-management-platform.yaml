@@ -21,7 +21,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"广州协商科技有限公司")
+    expression: response.body.ibcontains(b"广州协商科技有限公司") && response.body.ibcontains(b"协同")
   r1:
     request:
       method: GET
@@ -37,9 +37,4 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"/activex/sinoccshell.cab")
-  r4:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"/web/submitlogon2.do ")
-expression: r0() || r1() || r2() || r3() || r4()
+expression: r0() || r1() || r2() || r3()

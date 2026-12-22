@@ -3,7 +3,7 @@ info:
   name: 护卫神-网站安全系统
   author: archer
   verified: false
-  description: 检测到护卫神-网站安全系统系统或组件的特征
+  description: 检测到护卫神-网站安全系统或组件的特征
   created: 2025/04/24
   product:
     id: huweishen.website-security

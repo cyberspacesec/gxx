@@ -21,15 +21,20 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"created by dotnetcms") && response.body.ibcontains(b"for foosun")
+    expression: response.body.ibcontains(b"Created by DotNetCMS")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"powered by www.foosun.net,products:foosun content manage system")
+    expression: response.body.ibcontains(b"For Foosun")
   r2:
     request:
       method: GET
       path: /
+    expression: response.body.ibcontains(b"powered by www.foosun.net,products:foosun content manage system")
+  r3:
+    request:
+      method: GET
+      path: /
     expression: response.body.ibcontains(b"encodeURIComponent(obj") && response.body.ibcontains(b"Search.html?type") && response.body.ibcontains(b"function SearchGo")
-expression: r0() || r1() || r2()
+expression: r0() || r1() || r2() || r3()

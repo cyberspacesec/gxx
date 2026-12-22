@@ -3,7 +3,7 @@ info:
   name: 中卫信-体验档案查询系统
   author: archer
   verified: false
-  description: 检测到中卫信-体验档案查询系统系统或组件的特征
+  description: 检测到中卫信-体验档案查询系统或组件的特征
   created: 2025/04/24
   product:
     id: zhongweixin.physical-exam-records

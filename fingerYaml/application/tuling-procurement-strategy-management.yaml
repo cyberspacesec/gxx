@@ -17,10 +17,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"长沙图灵科技有限公司")
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"src=\"/login/main_body_bg.jpg\"")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"长沙图灵科技有限公司") && response.body.ibcontains(b"src=\"/login/main_body_bg.jpg\"")
+expression: r0()

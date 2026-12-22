@@ -26,20 +26,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"photo station 6\"")
+    expression: response.body.ibcontains(b"content=\"photo station")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"service_not_available\"")
-  r3:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"content=\"photo station")
-  r4:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"content=\"album")
-expression: r0() || r1() || r2() || r3() || r4()
+    expression: response.body.ibcontains(b"Photo Station 6") && !response.body.ibcontains(b"content=\"service_not_available\"")
+expression: r0() || r1() || r2()

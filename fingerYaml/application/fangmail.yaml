@@ -18,5 +18,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/fangmail/cgi/index.cgi") && response.body.ibcontains(b"/fangmail/default/css/em_css.css")
-expression: r0()
+    expression: response.body.ibcontains(b"/fangmail/cgi/index.cgi")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/fangmail/default/css/em_css.css")
+expression: r0() || r1()

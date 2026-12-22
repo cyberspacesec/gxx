@@ -33,4 +33,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"/defaultroot/js/cookie.js")
-expression: r0() || r1() || r2()
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: 'response.status == 302 && response.raw_header.ibcontains(b"Location: /defaultroot/portal.jsp?access=oa")'
+expression: r0() || r1() || r2() || r3()

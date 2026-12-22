@@ -18,5 +18,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: 'response.body.ibcontains(b"powered by: arab")'
-expression: r0()
+    expression: 'response.body.ibcontains(b"Powered by: Arab Portal")'
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: 'response.body.ibcontains(b"Powered by: ArabPortal")'
+expression: r0() || r1()

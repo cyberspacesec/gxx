@@ -18,10 +18,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<img id=\"createcheckcode\" src=\"login/picturecheckcode\" name=\"check_code\" ng-click=\"reloadcheckcode()")
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"ng-disabled=\"!loginform.$valid\"")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"<img id=\"createcheckcode\" src=\"login/picturecheckcode\" name=\"check_code\" ng-click=\"reloadcheckcode()") && response.body.ibcontains(b"ng-disabled=\"!loginform.$valid\"")
+expression: r0()

@@ -19,5 +19,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<a href=\"http://www.gleamtech.com/products/filevista/web-file-manager") && response.body.ibcontains(b"welcome to filevista")
-expression: r0()
+    expression: response.body.ibcontains(b"Welcome to FileVista")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<a href=\"http://www.gleamtech.com/products/filevista/web-file-manager")
+expression: r0() || r1()

@@ -20,10 +20,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/js/_variables_from_backend.js?")
+    expression: response.body.ibcontains(b"/js/_variables_from_backend.js?") && response.body.ibcontains(b"commandcenter")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"commandcenter")
+    expression: response.body.ibcontains(b"/acc_aggregated_reporting.js")
 expression: r0() || r1()

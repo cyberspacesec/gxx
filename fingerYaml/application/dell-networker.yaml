@@ -21,5 +21,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"emc corporation")
-expression: r0()
+    expression: response.body.ibcontains(b"Welcome to NetWorker Management Console")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"emc corporation") && response.body.ibcontains(b"NetWorker")
+expression: r0() || r1()

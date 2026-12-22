@@ -25,5 +25,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"juniper networks vpn") && response.body.ibcontains(b"junos pulse secure access service")
-expression: r0()
+    expression: response.body.ibcontains(b"Juniper Networks VPN")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"Junos Pulse Secure Access Service")
+expression: r0() || r1()

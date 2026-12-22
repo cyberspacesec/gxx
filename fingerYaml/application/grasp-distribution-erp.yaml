@@ -19,5 +19,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b" alert(\"欢迎使用 【管家婆分销erp)")
-expression: r0()
+    expression: response.body.ibcontains(b"alert(\"欢迎使用 【管家婆分销ERP")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>管家婆分销ERP")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"分销ERP") && response.body.ibcontains(b"txt_DbName")
+expression: r0() || r1() || r2()

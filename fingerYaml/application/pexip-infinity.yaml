@@ -19,20 +19,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<h2>pexip infinity</h2>")
+    expression: response.body.ibcontains(b"pexip infinity")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<h2>会议平台</h2>")
+    expression: (response.body.ibcontains(b"<h2>会议平台</h2>") || response.body.ibcontains(b"pex-app")) && response.body.ibcontains(b"pexip")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"pexip infinity")
-  r3:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"pex-app")
-expression: r0() || r1() || r2() || r3()
+    expression: response.body.ibcontains(b"<title>Pexip Connect for Web")
+expression: r0() || r1() || r2()

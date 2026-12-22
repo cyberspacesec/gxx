@@ -30,9 +30,4 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"avaya aura&reg;&nbsp;utility services")
-  r3:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"avaya inc. all rights reserved")
-expression: r0() || r1() || r2() || r3()
+expression: r0() || r1() || r2()

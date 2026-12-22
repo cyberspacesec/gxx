@@ -26,5 +26,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"hue and the hue logo are trademarks of cloudera, inc.") && response.body.ibcontains(b"id=\"jhuenotify")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"id=\"jHueNotify")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"Hue and the Hue logo are trademarks of Cloudera, Inc.")
+expression: r0() || r1() || r2()

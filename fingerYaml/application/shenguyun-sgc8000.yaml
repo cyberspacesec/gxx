@@ -18,5 +18,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"var granttype=\"authorization_code")
+    expression: response.body.ibcontains(b"var granttype=\"authorization_code") && (response.body.ibcontains(b"SGC8000") || response.body.ibcontains(b"沈鼓"))
 expression: r0()

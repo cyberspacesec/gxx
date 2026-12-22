@@ -17,5 +17,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"class=\"btn btn-default\" onclick=\"updateconnect();\">")
-expression: r0()
+    expression: response.body.ibcontains(b"<title>SequoiaDB")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"onclick='toggle_tb_data(\"createcs\")")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"class=\"btn btn-default\" onclick=\"updateconnect();\">") && response.body.ibcontains(b"sequoiadb")
+expression: r0() || r1() || r2()

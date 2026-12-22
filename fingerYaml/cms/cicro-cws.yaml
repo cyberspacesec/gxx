@@ -18,10 +18,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"cicro") && response.body.ibcontains(b"content=\"cicro") && response.body.ibcontains(b"cws")
+    expression: response.body.ibcontains(b"content=\"Cicro")
   r1:
     request:
       method: GET
       path: /
     expression: response.body.ibcontains(b"index.files/cicro_userdefine.css")
-expression: r0() || r1()
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"Cicro") && response.body.ibcontains(b"CWS")
+expression: r0() || r1() || r2()

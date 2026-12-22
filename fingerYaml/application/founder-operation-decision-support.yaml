@@ -19,10 +19,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"src=\"/portal/img/logo.png\"")
-  r1:
-    request:
-      method: GET
-      path: /
-    expression: response.body.ibcontains(b"src=\"/desktop/ui/custom/getimage?img=iphoneview.png\"")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"src=\"/portal/img/logo.png\"") && response.body.ibcontains(b"src=\"/desktop/ui/custom/getimage?img=iphoneview.png\"")
+expression: r0()

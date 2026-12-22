@@ -20,5 +20,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<h2 class=\"media-heading\">fw下一代防火墙</h2>")
+    expression: response.body.ibcontains(b"<h2 class=\"media-heading\">FW") && response.body.ibcontains(b"下一代防火墙") && (response.body.ibcontains(b"iceflow") || response.body.ibcontains(b"冰峰"))
 expression: r0()

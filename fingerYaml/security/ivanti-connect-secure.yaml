@@ -31,4 +31,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"<b>pulse connect secure</b>")
-expression: r0() || r1()
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"welcome.cgi?p=logo&signinid=url_default")
+expression: r0() || r1() || r2()

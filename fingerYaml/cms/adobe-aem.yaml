@@ -31,4 +31,14 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"Welcome to Adobe Experience Manager")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"_jcr_content")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"tag{background:url(login/clientlib/resources/adobe-logo.png)")
+expression: r0() || r1() || r2()

@@ -27,4 +27,14 @@ rules:
       method: GET
       path: /
     expression: response.status == 200 && response.body.ibcontains(b"href=\"spammark16.ico\"")
-expression: r0() || r1()
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/cgi-bin/spammark?empty=1")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"Spammark邮件信息安全网关")
+expression: r0() || r1() || r2() || r3()

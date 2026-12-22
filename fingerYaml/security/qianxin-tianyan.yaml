@@ -21,5 +21,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"360天眼")
-expression: r0()
+    expression: response.body.ibcontains(b"<title>360天眼")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"src=\"/static/img/skyeye-logo-big.png\"")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"360天眼") && response.body.ibcontains(b"login")
+expression: r0() || r1() || r2()

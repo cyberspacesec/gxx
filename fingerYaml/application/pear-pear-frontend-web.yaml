@@ -28,4 +28,14 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"<img src=\"?img=pear\" width=\"104\" height=\"50\" vspace=\"2\" hspace=\"5\" alt=\"pear\">")
-expression: r0() || r1()
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"installed packages, channel pear")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"content=\"webbased pear package manager")
+expression: r0() || r1() || r2() || r3()

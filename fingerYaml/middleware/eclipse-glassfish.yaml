@@ -21,5 +21,20 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"glassfish community") && response.body.ibcontains(b"webui/jsf")
-expression: r0()
+    expression: response.raw_header.ibcontains(b"GlassFish Server")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Server: Sun GlassFish")'
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"GlassFish Community")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"webui/jsf") && response.body.ibcontains(b"GlassFish")
+expression: r0() || r1() || r2() || r3()

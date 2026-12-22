@@ -28,7 +28,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"e-mobile&nbsp;")
+    expression: response.body.ibcontains(b"e-mobile&nbsp;") && response.body.ibcontains(b"action=\"/verifyLogin.do")
   r2:
     request:
       method: GET

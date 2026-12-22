@@ -22,4 +22,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"lib/templates/ruijie/css/override.css")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"锐捷") && response.body.ibcontains(b"webui/images/ruijie")
+expression: r0() || r1()

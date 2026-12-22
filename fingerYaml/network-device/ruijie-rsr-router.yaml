@@ -21,5 +21,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: 'response.raw_header.ibcontains(b"Server: RG/Device")'
-expression: r0()
+    expression: response.body.ibcontains(b"Ruijie Networks RSR Router")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Server: RG/Device 10.x")'
+expression: r0() || r1()

@@ -16,7 +16,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"function hiddenpass(e)")
+    expression: response.body.ibcontains(b"onsubmit=\"return checksubmit()") && response.body.ibcontains(b"function hiddenpass(e)")
   r1:
     request:
       method: GET
@@ -26,15 +26,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"function omiga_window(url)")
+    expression: response.body.ibcontains(b"function omiga_window(url)") && response.body.ibcontains(b"images/login_d.png")
   r3:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"images/login_d.png")
-  r4:
-    request:
-      method: GET
-      path: /
     expression: response.body.ibcontains(b"function updatapipeline(pipelinename)")
-expression: r0() || r1() || r2() || r3() || r4()
+expression: r0() || r1() || r2() || r3()

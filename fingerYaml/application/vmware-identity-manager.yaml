@@ -1,0 +1,28 @@
+id: vmware-identity-manager
+info:
+  name: vmware-identity-manager
+  author: archer
+  verified: false
+  description: 检测到VMware Identity Manager系统或组件的特征
+  created: 2025/04/24
+  product:
+    id: vmware.identity-manager
+    name: VMware Identity Manager
+    vendor: VMware
+    category: application
+    identity: product
+    assurance: inferred
+    aliases:
+      - Workspace ONE Access
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"VMware Identity Manager")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/cfg/help/getHelpLink") && response.body.ibcontains(b"VMware")
+expression: r0() || r1()

@@ -20,5 +20,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"placeholder=\"请输入凭据\"")
+    expression: response.body.ibcontains(b"placeholder=\"请输入凭据\"") && response.body.ibcontains(b"考试")
 expression: r0()

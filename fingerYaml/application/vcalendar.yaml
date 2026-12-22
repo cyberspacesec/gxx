@@ -21,5 +21,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<link href=\"styles/basic/style.css\"")
+    expression: response.body.ibcontains(b"<link href=\"Styles/Basic/Style.css\" type=\"text/css\" rel=\"stylesheet\"></head>")
 expression: r0() || r1()

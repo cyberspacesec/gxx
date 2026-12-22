@@ -24,10 +24,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"http://www.poweredbynetsweeper.com\"><img ")
+    expression: response.body.ibcontains(b"href=\"http://www.poweredbynetsweeper.com\"><img")
   r2:
     request:
       method: GET
       path: /
-    expression: 'response.raw_header.ibcontains(b"Set-Cookie: webadmin=")'
+    expression: 'response.raw_header.ibcontains(b"Set-Cookie: webadmin=") && response.body.ibcontains(b"netsweeper")'
 expression: r0() || r1() || r2()

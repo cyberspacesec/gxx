@@ -31,5 +31,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"www.jeecms.com")
-expression: r0() || r1() || r2() || r3()
+    expression: response.body.ibcontains(b"Powered by JEECMS")
+  r4:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"http://www.jeecms.com") && response.body.ibcontains(b"Powered by") && response.body.ibcontains(b"JEECMS")
+expression: r0() || r1() || r2() || r3() || r4()

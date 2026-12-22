@@ -38,20 +38,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"初次加载资源可能需要较多时间 请耐心等待")
+    expression: response.body.ibcontains(b"初次加载资源可能需要较多时间 请耐心等待") && (response.body.ibcontains(b"ruoyi") || response.body.ibcontains(b"若依"))
   r4:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"href=\"/ruoyi/css/ry-ui.css") && response.body.ibcontains(b"src=\"/ruoyi/js/ry-ui.js")
+    expression: response.body.ibcontains(b"js/ry-ui.js")
   r5:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"js/ry-ui.js")
-  r6:
-    request:
-      method: GET
-      path: /
     expression: response.icon_hash == "-1231872293"
-expression: r0() || r1() || r2() || r3() || r4() || r5() || r6()
+expression: r0() || r1() || r2() || r3() || r4() || r5()

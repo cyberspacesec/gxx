@@ -3,7 +3,7 @@ info:
   name: 易邮-智能反垃圾邮件系统
   author: archer
   verified: false
-  description: 检测到易邮-智能反垃圾邮件系统系统或组件的特征
+  description: 检测到易邮-智能反垃圾邮件系统或组件的特征
   created: 2025/04/24
   product:
     id: ymail.anti-spam

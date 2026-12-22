@@ -21,5 +21,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"src=\"images/ccsg logo.gif") && response.body.ibcontains(b"raritan cc-sg")
-expression: r0()
+    expression: response.body.ibcontains(b"Raritan CC-SG")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"src=\"images/CCSG logo.gif")
+expression: r0() || r1()

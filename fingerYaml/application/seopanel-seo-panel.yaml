@@ -21,5 +21,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"var wantproceed = 'do you really want to proceed?';") && response.body.ibcontains(b"var wantproceed = 'wollen sie wirklich fortfahren?';")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"var wantproceed = 'Do you really want to proceed?';")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"var wantproceed = 'Wollen Sie wirklich fortfahren?';")
+expression: r0() || r1() || r2()

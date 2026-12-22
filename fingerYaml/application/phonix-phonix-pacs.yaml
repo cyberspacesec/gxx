@@ -18,5 +18,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<a href=\"/pacs/\"><img src=\"pacs/images/logo.svg\">")
+    expression: response.body.ibcontains(b"Ph&ouml;nix PACS Merlin")
 expression: r0()

@@ -22,5 +22,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/images/mailman") && response.body.ibcontains(b"delivered by mailman")
-expression: r0()
+    expression: response.body.ibcontains(b"Delivered by Mailman")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/images/mailman")
+expression: r0() || r1()

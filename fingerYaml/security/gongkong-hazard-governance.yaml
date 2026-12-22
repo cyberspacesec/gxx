@@ -3,7 +3,7 @@ info:
   name: 工控安全隐患治理项目系统
   author: archer
   verified: false
-  description: 检测到工控安全隐患治理项目系统系统或组件的特征
+  description: 检测到工控安全隐患治理项目系统或组件的特征
   created: 2025/04/24
   product:
     id: gongkong.hazard-governance

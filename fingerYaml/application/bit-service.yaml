@@ -16,5 +16,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"bit-xxzs") && response.body.ibcontains(b"xmlpzs/webissue.asp")
-expression: r0()
+    expression: response.body.ibcontains(b"bit-xxzs")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"xmlpzs/webissue.asp")
+expression: r0() || r1()

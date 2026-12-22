@@ -11,10 +11,28 @@ info:
     category: security
     identity: product
     assurance: inferred
+    aliases:
+      - 文档安全管理系统
+      - document-security-management-system
 rules:
   r0:
     request:
       method: GET
       path: /
     expression: response.body.ibcontains(b"前沿文档安全管理软件")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"href=\"/drm/template/css/login.css\"") && response.body.ibcontains(b"action=\"/drm/login.do\"")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"src=\"/drm/encjs/barrett.js\"")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"前沿风雷电子文档安全管理系统")
+expression: r0() || r1() || r2() || r3()

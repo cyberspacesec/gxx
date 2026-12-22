@@ -19,5 +19,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"站点介绍\"") && response.body.ibcontains(b"style/base/jw.css")
+    expression: response.body.ibcontains(b"style/base/jw.css")
 expression: r0()
