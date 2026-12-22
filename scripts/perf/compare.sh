@@ -120,24 +120,27 @@ time_wait() { netstat -an 2>/dev/null | grep -c TIME_WAIT || true; }
 drain() { for _ in $(seq 1 90); do (( $(time_wait) < 300 )) && return; sleep 1; done; }
 now() { perl -MTime::HiRes=time -e 'printf "%.3f", time'; }
 
-# run_scan 名称 二进制 目标文件 输出文件：打印一行 "秒 峰值内存MiB 请求数 连接数"
+# run_scan 名称 二进制 目标文件 输出文件：打印一行 "秒 CPU秒 峰值内存MiB 请求数 连接数"
+# CPU 秒是用户态与内核态时间之和，机器上有其他负载时耗时会成倍波动，它基本不变。
 run_scan() {
-  local bin="$2" targets="$3" out="$4" t0 t1 rss
+  local bin="$2" targets="$3" out="$4" t0 t1 rss cpu
   rm -f "$out"
   counter reset >/dev/null
   t0=$(now)
   if [[ "$(uname)" == Darwin ]]; then
     /usr/bin/time -l "$bin" -f "$targets" -t "$THREADS" -no-file-log -json -o "$out" > /dev/null 2> "$out.time" || true
     rss=$(awk '/maximum resident set size/ {printf "%.0f", $1/1048576}' "$out.time")
+    cpu=$(awk '/ real .* user .* sys/ {for (i=2; i<=NF; i++) if ($i=="user" || $i=="sys") s+=$(i-1)} END {printf "%.2f", s}' "$out.time")
   elif /usr/bin/time -v true >/dev/null 2>&1; then
     /usr/bin/time -v "$bin" -f "$targets" -t "$THREADS" -no-file-log -json -o "$out" > /dev/null 2> "$out.time" || true
     rss=$(awk -F: '/Maximum resident set size/ {printf "%.0f", $2/1024}' "$out.time")
+    cpu=$(awk -F: '/(User|System) time \(seconds\)/ {s+=$2} END {printf "%.2f", s}' "$out.time")
   else
     "$bin" -f "$targets" -t "$THREADS" -no-file-log -json -o "$out" > /dev/null 2>&1 || true
     rss="?"
   fi
   t1=$(now)
-  echo "$(perl -e "printf '%.2f', $t1 - $t0") ${rss:-?} $(counter count) $(counter conns)"
+  echo "$(perl -e "printf '%.2f', $t1 - $t0") ${cpu:-?} ${rss:-?} $(counter count) $(counter conns)"
 }
 
 median() { sort -n | awk '{a[NR]=$1} END {if (NR==0) print "-"; else if (NR%2) print a[(NR+1)/2]; else printf "%.2f\n", (a[NR/2]+a[NR/2+1])/2}'; }
@@ -152,7 +155,7 @@ if [[ "$SCAN" == 1 ]]; then
     for i in $(seq 0 $((n - 1))); do echo "http://127.0.0.1:$((PORT_BASE + i))"; done > "$WORK/targets-$name.txt"
     start_fixture "$delay"
     echo; echo "== 扫描对比：$n 个站点，响应延迟 ${delay}，$ROUNDS 轮（交替先跑）"
-    printf "  %-5s %-4s %8s %10s %8s %8s\n" 版本 轮次 耗时秒 峰值内存MiB 请求数 连接数
+    printf "  %-5s %-4s %8s %8s %10s %8s %8s\n" 版本 轮次 耗时秒 CPU秒 峰值内存MiB 请求数 连接数
     : > "$WORK/scan-$name.txt"
     for i in $(seq 1 "$ROUNDS"); do
       order="base head"; (( i % 2 == 0 )) && order="head base"
@@ -160,15 +163,16 @@ if [[ "$SCAN" == 1 ]]; then
         drain
         line=$(run_scan "$t" "$WORK/gxx-$t" "$WORK/targets-$name.txt" "$WORK/out-$name-$t-$i.json")
         echo "$t $line" >> "$WORK/scan-$name.txt"
-        read -r sec rss req conn <<< "$line"
-        printf "  %-5s %-4s %8s %10s %8s %8s\n" "$t" "$i" "$sec" "$rss" "$req" "$conn"
+        read -r sec cpu rss req conn <<< "$line"
+        printf "  %-5s %-4s %8s %8s %10s %8s %8s\n" "$t" "$i" "$sec" "$cpu" "$rss" "$req" "$conn"
       done
     done
     for t in base head; do
-      printf "  %-5s 中位数: 耗时 %s 秒，峰值内存 %s MiB，连接 %s\n" "$t" \
+      printf "  %-5s 中位数: 耗时 %s 秒，CPU %s 秒，峰值内存 %s MiB，连接 %s\n" "$t" \
         "$(awk -v t=$t '$1==t {print $2}' "$WORK/scan-$name.txt" | median)" \
         "$(awk -v t=$t '$1==t {print $3}' "$WORK/scan-$name.txt" | median)" \
-        "$(awk -v t=$t '$1==t {print $5}' "$WORK/scan-$name.txt" | median)"
+        "$(awk -v t=$t '$1==t {print $4}' "$WORK/scan-$name.txt" | median)" \
+        "$(awk -v t=$t '$1==t {print $6}' "$WORK/scan-$name.txt" | median)"
     done
     echo "  识别结果（每一轮都与基线第 1 轮比较）:"
     for i in $(seq 1 "$ROUNDS"); do
@@ -189,7 +193,7 @@ if [[ "$SCAN" == 1 ]]; then
   drain
   for i in 1 2 3; do
     line=$(run_scan head "$WORK/gxx-head" "$WORK/targets-cpu.txt" "$WORK/stress-$i.json")
-    read -r sec rss req conn <<< "$line"
+    read -r sec cpu rss req conn <<< "$line"
     failed=$(grep -c "can't assign requested address" "$WORK/stress-$i.json" || true)
     printf "  第 %s 轮: 耗时 %s 秒，请求 %s，连接 %s，端口耗尽错误 %s，本机 TIME_WAIT %s\n" "$i" "$sec" "$req" "$conn" "$failed" "$(time_wait)"
     (( failed == 0 )) || SCAN_FAIL=1
