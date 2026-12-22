@@ -21,4 +21,14 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"setHtmlFontSize") && response.body.ibcontains(b"static/css/app") && response.body.ibcontains(b"1366")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/login/sls/auth?RequestedPage")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"onclick=\"location.href='trustcert.cgi'")
+expression: r0() || r1() || r2()

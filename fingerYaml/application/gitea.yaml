@@ -21,4 +21,9 @@ rules:
       method: GET
       path: /
     expression: 'response.status == 200 && response.body.ibcontains(b"content=\"Gitea - Git with a cup of tea\"") && response.raw_header.ibcontains(b"Set-Cookie: i_like_gitea")'
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"content=\"go,git,self-hosted,gitea\"")
+expression: r0() || r1()

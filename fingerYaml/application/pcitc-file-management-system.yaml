@@ -8,6 +8,7 @@ info:
   product:
     id: pcitc.file-management-system
     name: 石化盈科文件管理系统
+    vendor: 石化盈科
     category: application
     identity: product
     assurance: inferred

@@ -27,4 +27,14 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"cloudproxy@sucuri.net")
-expression: r0() || r1()
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Server: Sucuri/Cloudproxy")'
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.raw_header.ibcontains(b"X-Sucuri-ID:")
+expression: r0() || r1() || r2() || r3()

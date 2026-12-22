@@ -25,5 +25,10 @@ rules:
     request:
       method: GET
       path: /
+    expression: response.body.ibcontains(b"<title>奇安信代码卫士")
+  r2:
+    request:
+      method: GET
+      path: /
     expression: 'response.body.ibcontains(b"baseurl : ''app'',        //配置模块根路径到静态资源根目录。")'
-expression: r0() || r1()
+expression: r0() || r1() || r2()

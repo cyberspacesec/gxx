@@ -25,4 +25,14 @@ rules:
       method: GET
       path: /
     expression: response.status == 200 && response.body.ibcontains(b"checkLocalServiceStatus") && response.body.ibcontains(b"天玥运维安全网关")
-expression: r0() || r1()
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"天玥运维安全网关V6.0")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"kaasapp/views/css/assign.css")
+expression: r0() || r1() || r2() || r3()

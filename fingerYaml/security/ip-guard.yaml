@@ -20,4 +20,19 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"onchange=\"is_empty('#txtusername','#lblemptyname')")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.icon_hash == "2030860561"
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"IP-guard") && response.body.ibcontains(b"sign/login")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>IP-guard</title>")
+expression: r0() || r1() || r2() || r3()

@@ -42,4 +42,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"Powered by <strong><a href=\"http://www.discuz.net") || response.body.ibcontains(b"Powered by <strong><a href=\"https://www.discuz.net")
-expression: r0() || r1() || r2() || r3() || r4()
+  r5:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"discuz_uid = '")
+expression: r0() || r1() || r2() || r3() || r4() || r5()

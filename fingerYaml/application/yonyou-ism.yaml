@@ -8,6 +8,7 @@ info:
   product:
     id: yonyou.ism
     name: 用友 ISM
+    vendor: 用友网络
     category: application
     identity: product
     assurance: inferred

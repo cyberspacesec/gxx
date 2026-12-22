@@ -20,4 +20,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"id=\"dynamicpasswordwithmobile\">")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"am/ndkey.ico")
+expression: r0() || r1()

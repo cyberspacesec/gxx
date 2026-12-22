@@ -37,4 +37,9 @@ rules:
       method: GET
       path: /
     expression: response.raw_header.ibcontains(b"amlbcookie")
-expression: r0() || r1() || r2() || r3()
+  r4:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>OpenAM</title>")
+expression: r0() || r1() || r2() || r3() || r4()

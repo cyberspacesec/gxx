@@ -28,5 +28,10 @@ rules:
     request:
       method: GET
       path: /
+    expression: response.body.ibcontains(b"name=\"generator\" content=\"Tiki Wiki CMS Groupware")
+  r2:
+    request:
+      method: GET
+      path: /
     expression: response.icon_hash == "-308419081"
-expression: r0() || r1()
+expression: r0() || r1() || r2()

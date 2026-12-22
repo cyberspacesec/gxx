@@ -24,4 +24,14 @@ rules:
       method: GET
       path: /
     expression: response.icon_hash == "-1556168686"
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"全球邮邮箱登陆")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>新网全球邮")
+expression: r0() || r1() || r2()

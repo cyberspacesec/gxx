@@ -21,4 +21,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"css/css_whir.css")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"content=\"万户网络设计制作\"")
+expression: r0() || r1()

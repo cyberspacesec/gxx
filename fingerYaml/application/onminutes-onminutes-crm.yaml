@@ -19,4 +19,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"<div class=\"extras\" id=\"password_extras\">") && response.body.ibcontains(b"crm")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"- OnMinutes Online CRM")
+expression: r0() || r1()

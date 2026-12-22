@@ -20,4 +20,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"journalx/authorlogon.action?mag_id")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/styles/magtechall.css")
+expression: r0() || r1()

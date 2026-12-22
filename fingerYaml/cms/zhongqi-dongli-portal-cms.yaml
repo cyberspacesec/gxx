@@ -22,4 +22,14 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"中企动力提供技术支持")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/npublic/libs/") && response.body.ibcontains(b"cecc")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"yun300.cn") && response.body.ibcontains(b"/public/css/cecc/")
+expression: r0() || r1() || r2()

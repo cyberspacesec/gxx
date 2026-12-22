@@ -34,4 +34,14 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"start quick hack - phpbb statistics mod")
-expression: r0() || r1() || r2() || r3()
+  r4:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"Powered by <a href=\"http://www.phpbb.com/") || response.body.ibcontains(b"Powered by <a href=\"https://www.phpbb.com/")
+  r5:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Set-Cookie: phpbb2mysql_")'
+expression: r0() || r1() || r2() || r3() || r4() || r5()

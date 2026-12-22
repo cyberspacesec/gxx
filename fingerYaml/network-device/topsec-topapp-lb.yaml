@@ -28,5 +28,10 @@ rules:
     request:
       method: GET
       path: /
+    expression: 'response.raw_header.ibcontains(b"Server: TopApp Proxy")'
+  r2:
+    request:
+      method: GET
+      path: /
     expression: response.body.ibcontains(b"<title>天融信 TopAPP</title>")
-expression: r0() || r1()
+expression: r0() || r1() || r2()

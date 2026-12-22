@@ -16,5 +16,10 @@ rules:
     request:
       method: GET
       path: /
+    expression: response.body.ibcontains(b"景云网络防病毒系统")
+  r1:
+    request:
+      method: GET
+      path: /
     expression: response.body.ibcontains(b"login_form") && response.body.ibcontains(b"styles/images/logo.png") && response.body.ibcontains(b"防病毒")
-expression: r0()
+expression: r0() || r1()

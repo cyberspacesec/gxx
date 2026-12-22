@@ -25,4 +25,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"北京勤云") && (response.body.ibcontains(b"view_abstract.aspx") || response.body.ibcontains(b"期刊") || response.body.ibcontains(b"投稿"))
-expression: r0() || r1()
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"front_table_css.css") && response.body.ibcontains(b".aspx?parent_id=")
+expression: r0() || r1() || r2()

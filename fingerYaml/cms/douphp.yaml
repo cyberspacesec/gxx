@@ -19,4 +19,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"content=\"douphp ")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"Powered by DouPHP")
+expression: r0() || r1()

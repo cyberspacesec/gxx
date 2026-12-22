@@ -31,5 +31,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"ws://")
+    expression: response.body.ibcontains(b"\"ws://") || response.body.ibcontains(b"'ws://")
 expression: r0() || r1() || r2() || r3()

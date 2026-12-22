@@ -246,7 +246,8 @@ func TestFullCorpusProductSamples(t *testing.T) {
 				w.Header()[key] = nil
 				continue
 			}
-			w.Header().Set(key, value)
+			// 同名响应头（如多个 Set-Cookie）用换行分隔。
+			w.Header()[http.CanonicalHeaderKey(key)] = strings.Split(value, "\n")
 		}
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		w.WriteHeader(sample.status)
@@ -483,7 +484,7 @@ func TestRuleCatalogCoversEntireCorpusAndSeparatesUnknownMetadata(t *testing.T) 
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(catalog) != len(embedded) || len(catalog) != 2237 {
+	if len(catalog) != len(embedded) || len(catalog) != 2239 {
 		t.Fatalf("目录不完整: %d/%d", len(catalog), len(embedded))
 	}
 	products, err := sdk.ProductCatalog()

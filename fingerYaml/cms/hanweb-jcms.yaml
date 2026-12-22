@@ -42,4 +42,19 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"/jcms_files/jcms")
-expression: r0() || r1() || r2() || r3() || r4()
+  r5:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/module/jslib/urite/")
+  r6:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/cms_files/default/script/jslib/")
+  r7:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/module/jslib/jquery/jquery.js") && response.body.ibcontains(b"/col/col")
+expression: r0() || r1() || r2() || r3() || r4() || r5() || r6() || r7()

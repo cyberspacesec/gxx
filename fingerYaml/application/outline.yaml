@@ -19,4 +19,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"<title>outline</title>") && response.body.ibcontains(b"title=\"outline\"/>")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"name=\"slack-app-id\"") && response.body.ibcontains(b"title=\"Outline\"")
+expression: r0() || r1()

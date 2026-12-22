@@ -35,4 +35,9 @@ rules:
       method: GET
       path: /
     expression: response.icon_hash == "-617743584"
-expression: r0() || r1() || r2()
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"name=\"generator\" content=\"Odoo")
+expression: r0() || r1() || r2() || r3()

@@ -25,4 +25,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"<cfscript>")
-expression: r0() || r1()
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Set-Cookie: CFID=") && response.raw_header.bcontains(b"CFTOKEN=")'
+expression: r0() || r1() || r2()

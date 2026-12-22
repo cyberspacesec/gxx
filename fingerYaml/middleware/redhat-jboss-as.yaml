@@ -26,20 +26,30 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<a href=\"http://jboss.org\">")
+    expression: response.body.ibcontains(b"<title>Welcome to JBoss Application Server")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"jboss.css") && !response.body.ibcontains(b"JBoss EAP")
+    expression: response.body.ibcontains(b"<title>Welcome to JBoss AS")
   r3:
     request:
       method: GET
       path: /
-    expression: response.raw_header.ibcontains(b"jbossas")
+    expression: response.body.ibcontains(b"<a href=\"http://jboss.org\">") && (response.body.ibcontains(b"JBoss Application Server") || response.body.ibcontains(b"JBoss AS"))
   r4:
     request:
       method: GET
       path: /
+    expression: response.body.ibcontains(b"jboss.css") && !response.body.ibcontains(b"JBoss EAP")
+  r5:
+    request:
+      method: GET
+      path: /
+    expression: response.raw_header.ibcontains(b"jbossas")
+  r6:
+    request:
+      method: GET
+      path: /
     expression: response.icon_hash == "-656811182"
-expression: r0() || r1() || r2() || r3() || r4()
+expression: r0() || r1() || r2() || r3() || r4() || r5() || r6()

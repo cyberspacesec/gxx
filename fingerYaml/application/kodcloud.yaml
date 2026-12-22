@@ -22,5 +22,20 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/common/loading_simple.gif")
-expression: r0()
+    expression: response.body.ibcontains(b"/common/loading_simple.gif") && response.body.ibcontains(b"init-loading")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"Powered by KodExplorer")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"content=\"KodExplorer")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"可道云.资源管理器")
+expression: r0() || r1() || r2() || r3()

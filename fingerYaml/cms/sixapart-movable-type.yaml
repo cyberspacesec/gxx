@@ -31,4 +31,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"rel=\"generator\">movable type")
-expression: r0() || r1() || r2()
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"Powered by Movable Type")
+expression: r0() || r1() || r2() || r3()

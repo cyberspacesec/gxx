@@ -55,4 +55,19 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"/sites/all/themes/")
-expression: r0() || r1() || r2() || r3() || r4() || r5() || r6()
+  r7:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"name=\"generator\" content=\"Drupal")
+  r8:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"X-Generator: Drupal")'
+  r9:
+    request:
+      method: GET
+      path: /
+    expression: response.raw_header.ibcontains(b"X-Drupal-Cache:") || response.raw_header.ibcontains(b"X-Drupal-Dynamic-Cache:")
+expression: r0() || r1() || r2() || r3() || r4() || r5() || r6() || r7() || r8() || r9()

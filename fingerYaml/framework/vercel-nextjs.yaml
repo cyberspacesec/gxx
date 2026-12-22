@@ -27,4 +27,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"<meta name=\"next-head-count")
-expression: r0() || r1()
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/_next/static/")
+expression: r0() || r1() || r2()

@@ -26,4 +26,9 @@ rules:
       method: GET
       path: /
     expression: 'response.body.ibcontains(b"eth: gpu0")'
-expression: r0() || r1()
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"Claymore's Ethereum Dual Miner Manager")
+expression: r0() || r1() || r2()

@@ -8,6 +8,7 @@ info:
   product:
     id: jloa.oa
     name: JLOA
+    vendor: 京伦科技
     category: application
     identity: product
     assurance: inferred

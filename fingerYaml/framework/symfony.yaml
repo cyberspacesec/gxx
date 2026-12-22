@@ -26,4 +26,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"powered by <a href=\"http://www.symfony-project.org/\">")
-expression: r0() || r1()
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Set-Cookie: symfony=")'
+expression: r0() || r1() || r2()

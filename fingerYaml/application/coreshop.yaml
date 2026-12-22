@@ -23,5 +23,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"coreshop")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"核心商城（CoreShop）")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"content=\"corecms,CoreShop")
+expression: r0() || r1() || r2()

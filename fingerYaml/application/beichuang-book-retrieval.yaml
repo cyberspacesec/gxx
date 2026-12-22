@@ -7,10 +7,13 @@ info:
   created: 2025/04/24
   product:
     id: beichuang.book-retrieval
-    name: Beichuang Book Retrieval System
+    name: 北创图书检索系统
+    vendor: 北创软件
     category: application
     identity: product
     assurance: inferred
+    aliases:
+      - Beichuang Book Retrieval System
 rules:
   r0:
     request:

@@ -22,4 +22,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"secured by accellion")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.raw_header.ibcontains(b"sfcurl=deleted;")
+expression: r0() || r1()

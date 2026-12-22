@@ -22,4 +22,14 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"content=\"datalife engine")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Set-Cookie: dle_user_id=")'
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"var dle_root") && response.body.ibcontains(b"dle_skin")
+expression: r0() || r1() || r2()

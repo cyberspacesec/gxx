@@ -20,4 +20,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"href=\"/jwglxt/logo/favicon.ico\"")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"zftal-ui") && response.body.ibcontains(b"/jwglxt/")
+expression: r0() || r1()

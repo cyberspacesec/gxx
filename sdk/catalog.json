@@ -1386,6 +1386,7 @@
     {
       "id": "aliyun.rds",
       "name": "阿里云 RDS 管理系统",
+      "vendor": "阿里云",
       "category": "application",
       "identity": "product",
       "assurance": "inferred",
@@ -3238,6 +3239,17 @@
       ]
     },
     {
+      "id": "axgate.utm",
+      "name": "AXGATE UTM",
+      "vendor": "AXGATE",
+      "category": "security",
+      "identity": "product",
+      "assurance": "inferred",
+      "rule_ids": [
+        "axgate-utm"
+      ]
+    },
+    {
       "id": "axinom.axcms",
       "name": "AxCMS.net",
       "vendor": "Axinom",
@@ -3460,10 +3472,14 @@
     },
     {
       "id": "beichuang.book-retrieval",
-      "name": "Beichuang Book Retrieval System",
+      "name": "北创图书检索系统",
+      "vendor": "北创软件",
       "category": "application",
       "identity": "product",
       "assurance": "inferred",
+      "aliases": [
+        "Beichuang Book Retrieval System"
+      ],
       "rule_ids": [
         "beichuang-book-retrieval"
       ]
@@ -6152,11 +6168,7 @@
         "cms"
       ],
       "aliases": [
-        "dayrui-cms",
-        "迅睿CMS",
-        "xunruicms",
-        "FineCMS",
-        "POSCMS"
+        "dayrui-cms"
       ],
       "rule_ids": [
         "dayrui-dayrui-cms"
@@ -10507,11 +10519,13 @@
     },
     {
       "id": "guahao.appointment-registration",
-      "name": "预约挂号系统",
+      "name": "微医预约挂号系统",
+      "vendor": "微医",
       "category": "application",
       "identity": "product",
       "assurance": "inferred",
       "aliases": [
+        "预约挂号系统",
         "guahao-appointmentregistrationsystem"
       ],
       "rule_ids": [
@@ -14218,6 +14232,7 @@
     {
       "id": "jloa.oa",
       "name": "JLOA",
+      "vendor": "京伦科技",
       "category": "application",
       "identity": "product",
       "assurance": "inferred",
@@ -20169,6 +20184,7 @@
     {
       "id": "pansoft.management-system",
       "name": "普联管理系统",
+      "vendor": "普联软件",
       "category": "application",
       "identity": "product",
       "assurance": "inferred",
@@ -20287,6 +20303,7 @@
     {
       "id": "pcitc.file-management-system",
       "name": "石化盈科文件管理系统",
+      "vendor": "石化盈科",
       "category": "application",
       "identity": "product",
       "assurance": "inferred",
@@ -21558,6 +21575,17 @@
       ],
       "rule_ids": [
         "progress-sitefinity"
+      ]
+    },
+    {
+      "id": "progress.telerik-ui",
+      "name": "Telerik UI for ASP.NET AJAX",
+      "vendor": "Progress Software",
+      "category": "library",
+      "identity": "signal",
+      "assurance": "inferred",
+      "rule_ids": [
+        "progress-telerik-ui"
       ]
     },
     {
@@ -30730,6 +30758,7 @@
     {
       "id": "yonyou.ism",
       "name": "用友 ISM",
+      "vendor": "用友网络",
       "category": "application",
       "identity": "product",
       "assurance": "inferred",
@@ -31737,12 +31766,16 @@
     },
     {
       "id": "zoommeeting.zoommeeting",
-      "name": "ZoomMeeting",
+      "name": "Zoom",
+      "vendor": "Zoom",
       "category": "application",
       "identity": "product",
       "assurance": "inferred",
       "tags": [
         "video-conference"
+      ],
+      "aliases": [
+        "ZoomMeeting"
       ],
       "rule_ids": [
         "zoommeeting"

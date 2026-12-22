@@ -19,4 +19,9 @@ rules:
       method: GET
       path: /
     expression: 'response.raw_header.ibcontains(b"Set-Cookie: pbootsystem=")'
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"X-Powered-By: PbootCMS")'
+expression: r0() || r1()

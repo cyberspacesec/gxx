@@ -22,4 +22,14 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"default/xenforo/bell.png")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<html id=\"XF\"") || response.body.ibcontains(b"<html id=\"XenForo\"")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Set-Cookie: xf_csrf=") || response.raw_header.ibcontains(b"Set-Cookie: xf_session=")'
+expression: r0() || r1() || r2()

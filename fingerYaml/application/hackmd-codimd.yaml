@@ -22,4 +22,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"hackmdio/codimd") || response.body.ibcontains(b"CodiMD - ")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b" - CodiMD</title>")
+expression: r0() || r1()

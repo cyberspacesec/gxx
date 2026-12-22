@@ -8,6 +8,7 @@ info:
   product:
     id: pansoft.management-system
     name: 普联管理系统
+    vendor: 普联软件
     category: application
     identity: product
     assurance: inferred

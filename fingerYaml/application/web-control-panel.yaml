@@ -17,4 +17,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"<td><img src=\"/images/wcpe.gif")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"Web Control Panel Express")
+expression: r0() || r1()

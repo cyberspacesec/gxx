@@ -21,4 +21,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"typecho") && response.body.ibcontains(b"usr/themes")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"name=\"generator\" content=\"Typecho")
+expression: r0() || r1()

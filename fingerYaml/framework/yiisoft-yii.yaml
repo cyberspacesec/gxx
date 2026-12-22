@@ -29,4 +29,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"yii_csrf_token")
-expression: r0() || r1()
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Set-Cookie: _csrf") && response.raw_header.ibcontains(b"a%3A2%3A%7Bi%3A0%3Bs%3A")'
+expression: r0() || r1() || r2()

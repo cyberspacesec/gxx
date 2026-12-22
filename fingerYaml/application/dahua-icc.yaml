@@ -22,5 +22,20 @@ rules:
     request:
       method: GET
       path: /
-    expression: 'response.body.ibcontains(b"/authLogin") && response.body.ibcontains(b"env: ''production''")'
-expression: r0()
+    expression: response.body.ibcontains(b"location.hash.indexOf('/authLogin')")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"客户端会小于800")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>智能物联综合管理平台")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.icon_hash == "-1935899595"
+expression: r0() || r1() || r2() || r3()

@@ -17,4 +17,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"<div class=\"g-alert-content\" id=\"g-alert-contentsystem\">")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Xdecision")
+expression: r0() || r1()

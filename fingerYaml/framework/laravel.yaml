@@ -23,4 +23,9 @@ rules:
       method: GET
       path: /
     expression: 'response.raw_header.ibcontains(b"Set-Cookie: laravel_session")'
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Set-Cookie: laravel-session=")'
+expression: r0() || r1()

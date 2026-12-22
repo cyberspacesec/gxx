@@ -15,10 +15,6 @@ info:
       - cms
     aliases:
       - dayrui-cms
-      - 迅睿CMS
-      - xunruicms
-      - FineCMS
-      - POSCMS
 rules:
   r0:
     request:

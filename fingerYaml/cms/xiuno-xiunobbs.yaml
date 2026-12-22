@@ -19,4 +19,9 @@ rules:
       method: GET
       path: /
     expression: response.status == 200 && response.body.ibcontains(b"xiuno/xiunobbs")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"view/js/xiuno.js")
+expression: r0() || r1()

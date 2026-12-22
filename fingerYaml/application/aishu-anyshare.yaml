@@ -27,4 +27,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"PDFJS.cMapUrl = '/res/libs/pdfjs-dist/cmaps/'")
-expression: r0() || r1()
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b" - AnyShare</title>")
+expression: r0() || r1() || r2()

@@ -24,20 +24,25 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"frmvalidator") && response.body.ibcontains(b"邮箱用户登录")
+    expression: response.body.ibcontains(b"<title>网易企业邮箱 - ")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<span class=\"warn\">请您从网易企业邮箱用户登录页登录</span>")
+    expression: response.body.ibcontains(b"frmvalidator") && response.body.ibcontains(b"邮箱用户登录")
   r3:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"网易企业邮箱")
+    expression: response.body.ibcontains(b"<span class=\"warn\">请您从网易企业邮箱用户登录页登录</span>")
   r4:
     request:
       method: GET
       path: /
+    expression: response.body.ibcontains(b"content=\"网易企业邮箱")
+  r5:
+    request:
+      method: GET
+      path: /
     expression: response.body.ibcontains(b"src=\"http://mimg.qiye.163.com/")
-expression: r0() || r1() || r2() || r3() || r4()
+expression: r0() || r1() || r2() || r3() || r4() || r5()

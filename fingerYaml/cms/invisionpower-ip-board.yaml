@@ -29,5 +29,10 @@ rules:
     request:
       method: GET
       path: /
+    expression: response.body.ibcontains(b"powered by <a href='http://www.invisionboard.com")
+  r2:
+    request:
+      method: GET
+      path: /
     expression: response.body.ibcontains(b"powered by <a href=\"http://www.invisionboard.com")
-expression: r0() || r1()
+expression: r0() || r1() || r2()

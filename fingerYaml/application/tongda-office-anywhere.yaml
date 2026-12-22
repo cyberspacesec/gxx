@@ -39,7 +39,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"login") && response.body.ibcontains(b"tongda2000")
+    expression: response.body.ibcontains(b"tongda2000") && (response.body.ibcontains(b"logincheck.php") || response.body.ibcontains(b"Office Anywhere") || response.body.ibcontains(b"/static/templates/"))
   r4:
     request:
       method: GET

@@ -53,4 +53,24 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"<form  name=\"formsearch\" action=\"/plus/search.php\">") && response.body.ibcontains(b"name=\"q\"")
-expression: r0() || r1() || r2() || r3() || r4() || r5() || r6()
+  r7:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/plus/count.php?view=yes&aid=")
+  r8:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"\"/plus/list.php?tid=") || response.body.ibcontains(b"'/plus/list.php?tid=") || response.body.ibcontains(b"\"/plus/view.php?aid=") || response.body.ibcontains(b"'/plus/view.php?aid=")
+  r9:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/plus/search.php") && (response.body.ibcontains(b"/templets/") || response.body.ibcontains(b"name=\"kwtype\"") || response.body.ibcontains(b"/uploads/allimg/"))
+  r10:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Set-Cookie: DedeLoginTime") || response.raw_header.ibcontains(b"Set-Cookie: DedeUserID")'
+expression: r0() || r1() || r2() || r3() || r4() || r5() || r6() || r7() || r8() || r9() || r10()

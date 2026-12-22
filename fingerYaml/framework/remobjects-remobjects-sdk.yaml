@@ -23,4 +23,14 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"remobjects software, llc.")
-expression: r0() || r1()
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.icon_hash == "72005642"
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b" - RemObjects SDK for ")
+expression: r0() || r1() || r2() || r3()

@@ -20,5 +20,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"login_files") && response.body.ibcontains(b"platform") && response.body.ibcontains(b"欢迎")
-expression: r0()
+    expression: response.body.ibcontains(b"<title>platform - Login")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"login_files") && response.body.ibcontains(b"platform") && response.body.ibcontains(b"欢迎登陆系统")
+expression: r0() || r1()

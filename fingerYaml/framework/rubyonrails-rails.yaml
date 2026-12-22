@@ -33,4 +33,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"<title>Ruby on Rails</title>")
-expression: r0() || r1() || r2()
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"name=\"csrf-param\" content=\"authenticity_token\"")
+expression: r0() || r1() || r2() || r3()

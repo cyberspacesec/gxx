@@ -47,4 +47,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"/wcm\" target=\"_blank\">管理")
-expression: r0() || r1() || r2() || r3() || r4() || r5()
+  r6:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/t20") && response.body.bmatches(b"(?i)(?<=(?:href|src)=[\"'][^\"':<> ]*)/t20[0-9]{6}_[0-9]+[.]s?html")
+expression: r0() || r1() || r2() || r3() || r4() || r5() || r6()

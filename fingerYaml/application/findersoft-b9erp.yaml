@@ -20,5 +20,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"name=\"dbnameddl\"")
-expression: r0()
+    expression: response.body.ibcontains(b"方天云端ERP")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"name=\"dbnameddl\"") && (response.body.ibcontains(b"方天") || response.body.ibcontains(b"fangdee"))
+expression: r0() || r1()

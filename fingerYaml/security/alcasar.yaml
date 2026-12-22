@@ -19,4 +19,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"valoriserdiv5")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>ALCASAR - ")
+expression: r0() || r1()

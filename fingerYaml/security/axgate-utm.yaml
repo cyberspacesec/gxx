@@ -1,0 +1,21 @@
+id: axgate-utm
+info:
+  name: AXGATE UTM
+  author: zhizhuo
+  verified: false
+  description: 检测到 AXGATE UTM 系统或组件的特征
+  created: 2026/12/22
+  product:
+    id: axgate.utm
+    name: AXGATE UTM
+    vendor: AXGATE
+    category: security
+    identity: product
+    assurance: inferred
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"class=\"axgate\" ng-controller=\"loginController\"")
+expression: r0()

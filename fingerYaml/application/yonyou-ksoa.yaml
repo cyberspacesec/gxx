@@ -20,5 +20,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"onmouseout=\"this.classname='btn btnoff'\"")
-expression: r0()
+    expression: response.body.ibcontains(b"/images_index/productKSOA.jpg")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"onmouseout=\"this.classname='btn btnoff'\"") && (response.body.ibcontains(b"KSOA") || response.body.ibcontains(b"时空") || response.body.ibcontains(b"用友"))
+expression: r0() || r1()

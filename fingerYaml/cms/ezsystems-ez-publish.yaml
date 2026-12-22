@@ -20,4 +20,9 @@ rules:
       method: GET
       path: /
     expression: 'response.raw_header.ibcontains(b"Set-Cookie: ezsessioncookie")'
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"name=\"generator\" content=\"eZ Publish")
+expression: r0() || r1()

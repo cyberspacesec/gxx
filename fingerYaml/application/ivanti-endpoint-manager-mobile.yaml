@@ -24,4 +24,19 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"/whitelabel/mobileiron/img/favicon.ico")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: 'response.body.ibcontains(b"MobileIron User Portal: Sign In")'
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"j_spring_security_check") && response.body.ibcontains(b"MobileIron")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.icon_hash == "362091310"
+expression: r0() || r1() || r2() || r3()

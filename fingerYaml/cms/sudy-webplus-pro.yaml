@@ -22,4 +22,14 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"js/themes/default/easyui.css") && response.body.ibcontains(b"/login.jsp?_p=")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/_js/_portletPlugs/") && (response.body.ibcontains(b"/_upload/tpl/") || response.body.ibcontains(b"/_css/_system/system.css"))
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/_css/error/error.css") && response.body.ibcontains(b"/_js/themes/default/easyui.css")
+expression: r0() || r1() || r2()

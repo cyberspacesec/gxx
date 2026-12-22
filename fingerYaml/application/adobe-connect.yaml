@@ -30,4 +30,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"/common/scripts/showcontent.js")
-expression: r0() || r1() || r2()
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Adobe Connect Central Login")
+expression: r0() || r1() || r2() || r3()

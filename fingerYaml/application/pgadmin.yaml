@@ -27,4 +27,9 @@ rules:
       method: GET
       path: /
     expression: (response.body.ibcontains(b"pg-sp-container") && response.body.ibcontains(b"pgAdmin")) || response.body.ibcontains(b"pg-sp-icon")
-expression: r0() || r1()
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>pgAdmin 4</title>")
+expression: r0() || r1() || r2()

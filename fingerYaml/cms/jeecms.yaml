@@ -37,4 +37,14 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"http://www.jeecms.com") && response.body.ibcontains(b"Powered by") && response.body.ibcontains(b"JEECMS")
-expression: r0() || r1() || r2() || r3() || r4()
+  r5:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/r/cms/") && (response.body.ibcontains(b".jhtml") || response.body.ibcontains(b".jspx") || response.body.ibcontains(b"/r/cms/front.js") || response.body.ibcontains(b"/u/cms/"))
+  r6:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Set-Cookie: _site_id_cookie=")'
+expression: r0() || r1() || r2() || r3() || r4() || r5() || r6()

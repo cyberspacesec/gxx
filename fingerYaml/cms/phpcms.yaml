@@ -19,4 +19,14 @@ rules:
       method: GET
       path: /
     expression: response.status == 200 && response.body.ibcontains(b"<a href=\"http://www.phpcms.cn\" target=\"_blank\">PHPCMS</a>")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"\"/index.php?m=content&c=index&a=") || response.body.ibcontains(b"'/index.php?m=content&c=index&a=") || response.body.ibcontains(b"\"index.php?m=content&c=index&a=")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/index.php?m=content&c=index&a=") && response.body.ibcontains(b"/statics/")
+expression: r0() || r1() || r2()

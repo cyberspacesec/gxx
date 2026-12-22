@@ -26,4 +26,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"class=\"flink\">mibew messenger")
-expression: r0() || r1()
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b" - Mibew Messenger") && response.body.ibcontains(b"/styles/pages/")
+expression: r0() || r1() || r2()

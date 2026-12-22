@@ -26,4 +26,14 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"name=\"generator\" content=\"eyoucms")
-expression: r0() || r1()
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Set-Cookie: home_lang=") && (response.raw_header.ibcontains(b"admin_lang=") || response.raw_header.ibcontains(b"site_info=") || response.body.ibcontains(b"/uploads/allimg/"))'
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/public/static/common/js/ey_global.js")
+expression: r0() || r1() || r2() || r3()

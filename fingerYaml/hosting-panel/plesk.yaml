@@ -27,10 +27,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"parallels ip holdings gmbh")
+    expression: 'response.raw_header.ibcontains(b"X-Powered-By: PleskLin") || response.raw_header.ibcontains(b"X-Powered-By: PleskWin")'
   r2:
     request:
       method: GET
       path: /
+    expression: response.body.ibcontains(b"parallels ip holdings gmbh")
+  r3:
+    request:
+      method: GET
+      path: /
     expression: response.body.ibcontains(b"<img src=\"./img/panel-logo.png\" alt=\"parallels plesk panel\"></a>")
-expression: r0() || r1() || r2()
+expression: r0() || r1() || r2() || r3()

@@ -17,4 +17,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"- Powered by Jspxcms") && response.body.ibcontains(b"template/")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/_files/") && response.body.bmatches(b"/template/[0-9]+/[^/\"'<> ]+/_files/")
+expression: r0() || r1()

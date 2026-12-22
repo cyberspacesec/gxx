@@ -22,4 +22,14 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"type=\"text/javascript\" SourceControl=\"EpointCommon\" ></script>")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"window.location.href='../netoffice6'")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"新点助手工具包.exe")
+expression: r0() || r1() || r2()

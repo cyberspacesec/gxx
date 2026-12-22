@@ -19,5 +19,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"class=\"axgate\"")
+    expression: response.body.ibcontains(b"class=\"axgate\"") && response.body.ibcontains(b"SSL VPN Client")
 expression: r0()

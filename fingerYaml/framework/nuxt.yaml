@@ -23,4 +23,14 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"__nuxt") && response.body.ibcontains(b"buildAssetsDir")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"X-Powered-By: Nuxt")'
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"window.__NUXT__")
+expression: r0() || r1() || r2()

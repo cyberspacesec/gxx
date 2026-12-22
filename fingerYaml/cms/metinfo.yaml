@@ -29,4 +29,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"<div class=\"powered_by_metinfo\"></div>")
-expression: r0() || r1()
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"Powered by MetInfo")
+expression: r0() || r1() || r2()

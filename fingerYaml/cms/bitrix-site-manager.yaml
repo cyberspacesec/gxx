@@ -27,4 +27,14 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"bx.setcsslist")
-expression: r0() || r1()
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"X-Powered-CMS: Bitrix Site Manager")'
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.raw_header.ibcontains(b"policyref=\"/bitrix/p3p.xml\"")
+expression: r0() || r1() || r2() || r3()

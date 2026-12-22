@@ -7,12 +7,15 @@ info:
   created: 2025/04/24
   product:
     id: zoommeeting.zoommeeting
-    name: ZoomMeeting
+    name: Zoom
+    vendor: Zoom
     category: application
     identity: product
     assurance: inferred
     tags:
       - video-conference
+    aliases:
+      - ZoomMeeting
 rules:
   r0:
     request:

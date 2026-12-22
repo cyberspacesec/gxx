@@ -19,5 +19,20 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"NSFOCUS")
-expression: r0()
+    expression: 'response.raw_header.ibcontains(b"Server: NSFOCUS")'
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>NSFOCUS")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"stylesheet/nsfocus") || response.body.ibcontains(b"_nsfocus.png") || response.body.ibcontains(b"/nsfocus.png") || response.body.ibcontains(b"/nsfocus_")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"NSFOCUS") && response.body.ibcontains(b"type=\"password\"")
+expression: r0() || r1() || r2() || r3()

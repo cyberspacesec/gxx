@@ -1,0 +1,26 @@
+id: progress-telerik-ui
+info:
+  name: Telerik UI for ASP.NET AJAX
+  author: zhizhuo
+  verified: false
+  description: 检测到页面使用 Telerik UI for ASP.NET AJAX 组件
+  created: 2026/12/22
+  product:
+    id: progress.telerik-ui
+    name: Telerik UI for ASP.NET AJAX
+    vendor: Progress Software
+    category: library
+    identity: signal
+    assurance: inferred
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"Telerik.Web.UI.WebResource.axd")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"$create(Telerik.Web.UI.")
+expression: r0() || r1()

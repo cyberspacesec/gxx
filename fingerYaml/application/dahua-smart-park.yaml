@@ -19,5 +19,10 @@ rules:
     request:
       method: GET
       path: /
+    expression: response.body.ibcontains(b"/WPMS/asset/")
+  r1:
+    request:
+      method: GET
+      path: /
     expression: response.body.ibcontains(b"<li id=\"DSS-help\">") && response.body.ibcontains(b"<span>DSS助手</span>")
-expression: r0()
+expression: r0() || r1()

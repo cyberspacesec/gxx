@@ -8,6 +8,7 @@ info:
   product:
     id: aliyun.rds
     name: 阿里云 RDS 管理系统
+    vendor: 阿里云
     category: application
     identity: product
     assurance: inferred

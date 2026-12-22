@@ -57,4 +57,9 @@ rules:
       method: GET
       path: /
     expression: response.status == 200 && response.body.ibcontains(b"/wp-content/uploads/")
-expression: r0() || r1() || r2() || r3() || r4() || r5()
+  r6:
+    request:
+      method: GET
+      path: /
+    expression: response.raw_header.ibcontains(b"rel=\"https://api.w.org/\"") || response.body.ibcontains(b"rel=\"https://api.w.org/\"")
+expression: r0() || r1() || r2() || r3() || r4() || r5() || r6()

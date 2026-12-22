@@ -26,4 +26,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"so.kaipuyun.cn")
-expression: r0() || r1()
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"zs.kaipuyun.cn/")
+expression: r0() || r1() || r2()

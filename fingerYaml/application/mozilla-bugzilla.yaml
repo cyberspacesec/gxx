@@ -21,10 +21,20 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"enter_bug.cgi")
+    expression: response.body.ibcontains(b"href=\"enter_bug.cgi")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/cgi-bin/bugzilla/")
-expression: r0() || r1()
+    expression: response.body.ibcontains(b"\"/cgi-bin/bugzilla/")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"Bugzilla Main Page")
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.raw_header.ibcontains(b"Bugzilla_login_request_cookie")
+expression: r0() || r1() || r2() || r3()

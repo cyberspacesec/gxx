@@ -2365,5 +2365,7 @@ web-zzzcms,fingerYaml/jiajiu/zzzcms.yaml,zzzcms,fingerYaml/cms/zzzcms.yaml,zzzcm
 ,,gaspot,fingerYaml/security/gaspot.yaml,gaspot.gaspot,added
 ,,adbhoney,fingerYaml/security/adbhoney.yaml,adbhoney.adbhoney,added
 ,,redishoneypot,fingerYaml/security/redishoneypot.yaml,redishoneypot.redishoneypot,added
+,,axgate-utm,fingerYaml/security/axgate-utm.yaml,axgate.utm,added
+,,progress-telerik-ui,fingerYaml/library/progress-telerik-ui.yaml,progress.telerik-ui,added
 ,,ruijie-vendor-mark,fingerYaml/network-device/ruijie-vendor-mark.yaml,ruijie.vendor-mark,added
 ,,sangfor-sg,fingerYaml/security/sangfor-sg.yaml,sangfor.sg,added

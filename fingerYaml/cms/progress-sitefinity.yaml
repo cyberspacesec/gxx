@@ -21,10 +21,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"telerik.web.ui.webresource.axd")
+    expression: response.body.ibcontains(b"content=\"sitefinity")
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"sitefinity")
+    expression: response.body.ibcontains(b"poweredBySitefinity")
 expression: r0() || r1()

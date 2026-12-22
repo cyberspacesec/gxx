@@ -35,4 +35,14 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"/media/system/js/mootools-core.js")
-expression: r0() || r1() || r2()
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"joomla-script-options")
+  r4:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/media/system/js/mootools.js")
+expression: r0() || r1() || r2() || r3() || r4()

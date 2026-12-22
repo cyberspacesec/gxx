@@ -23,4 +23,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"generator\" content=\"z-blog")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"zb_users/theme/") || response.body.ibcontains(b"zb_system/script/")
+expression: r0() || r1()

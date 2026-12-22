@@ -7,11 +7,13 @@ info:
   created: 2025/04/24
   product:
     id: guahao.appointment-registration
-    name: 预约挂号系统
+    name: 微医预约挂号系统
+    vendor: 微医
     category: application
     identity: product
     assurance: inferred
     aliases:
+      - 预约挂号系统
       - guahao-appointmentregistrationsystem
 rules:
   r0:

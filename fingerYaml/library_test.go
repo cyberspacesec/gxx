@@ -37,7 +37,7 @@ func builtinRules(t *testing.T) map[string]*finger2.Finger {
 // 每条规则声明产品，同一产品的声明一致，verified 产品都有参考链接。
 func TestBuiltinLibraryLayoutAndDeclarations(t *testing.T) {
 	rules := builtinRules(t)
-	if len(rules) != 2237 {
+	if len(rules) != 2239 {
 		t.Fatalf("内置规则数量变化: %d", len(rules))
 	}
 	// 磁盘上的每个规则文件都在嵌入库中：嵌入模式只收 <分类>/*.yaml，放错位置或用 .yml
