@@ -154,6 +154,9 @@ var tightenedRuleSamples = []productSample{
 	{"kyan-login", "kyan-monitoring-device", nil, `<title>platform - Login</title>`, 200, true, ""},
 	{"kodexplorer-login", "kodcloud", nil, `<div class="init-loading"><div><img src="./static/images/common/loading_simple.gif?v=4.40"/></div></div>`, 200, true, ""},
 	{"ksoa-product-image", "yonyou-ksoa", nil, `<img src="/images_index/productKSOA.jpg">`, 200, true, ""},
+	{"siteserver-form-plugin", "siteserver-siteserver-cms", nil, `<a href="/SiteFiles/Plugins/SS.Form/templates/submit5/index.html">在线留言</a>`, 200, true, ""},
+	{"siteserver-tag-assets", "siteserver-siteserver-cms", nil, `<script src="/sitefiles/assets/lib/iframe-resizer-4.3.6/iframeResizer.min.js"></script>`, 200, true, ""},
+	{"wezhan-numbered-sitefiles", "siteserver-siteserver-cms", nil, `<link rel="icon" href="//img.example.com/sitefiles10113/10113715/3020964.png"/>`, 200, false, ""},
 	// 库里已有规则、但识别不到的真实站点：片段取自真实网页，网址已替换。
 	{"webplus-site", "sudy-webplus-pro", nil, `<link href="/_css/_system/system.css"><link href="/_js/_portletPlugs/sudyNavi/css/sudyNav.css"><link href="/_upload/tpl/03/5d/861/template861/style.css">`, 200, true, ""},
 	{"webplus-error-page", "sudy-webplus-pro", nil, `<title>提示信息</title><link href="/_css/error/error.css"><link href="/_js/themes/default/easyui.css">`, 200, true, ""},
@@ -164,6 +167,9 @@ var tightenedRuleSamples = []productSample{
 	{"generic-jslib-directory", "hanweb-jcms", nil, `<script src="/module/jslib/jquery/jquery.js"></script>`, 200, false, ""},
 	{"jeecms-custom-template", "jeecms", nil, `<link href="/r/cms/demo/demo/css/app.css"><a href="/xjxw/13934.jhtml">新闻</a>`, 200, true, ""},
 	{"jeecms-site-cookie", "jeecms", map[string]string{"Set-Cookie": "_site_id_cookie=49; Path=/"}, `<p>首页</p>`, 200, true, ""},
+	{"jeecms-site-and-template", "jeecms", nil, `<link rel="stylesheet" href="/r/cms/demo/demo/css/layer.css">`, 200, true, ""},
+	{"jeecms-context-path", "jeecms", nil, `<link href="/demo/r/cms/www/demo/style/base.css"><a href="/demo/news/7267.jhtml">新闻</a>`, 200, true, ""},
+	{"migrated-jeecms-assets", "jeecms", nil, `<link href="../dfiles/16424/r/cms/www/default/css/base.css"><script src="../dfiles/16424/r/cms/www/default/js/base.js"></script><script src="../dfiles/16424/r/cms/front.js"></script><a href="list.jhtml">新闻</a>`, 200, false, ""},
 	{"r-cms-directory-only", "jeecms", nil, `<link href="/r/cms/site.css">`, 200, false, ""},
 	{"phpcms-relative-route", "phpcms", nil, `<a href="/index.php?m=content&c=index&a=lists&catid=1">关于我们</a>`, 200, true, ""},
 	{"phpcms-absolute-route", "phpcms", nil, `<script src="/statics/js/jquery.js"></script><a href="http://demo.example/index.php?m=content&c=index&a=show&catid=34&id=209">通知</a>`, 200, true, ""},
@@ -238,6 +244,7 @@ var tightenedRuleSamples = []productSample{
 	{"discuz-script-variable", "comsenz-discuz", nil, `<script>var STYLEID = '1', discuz_uid = '0', cookiepre = 'q7d4_2132_';</script>`, 200, true, ""},
 	{"whir-author-meta", "wanhu-vendor-mark", nil, `<meta name="Author" content="万户网络设计制作" />`, 200, true, ""},
 	{"kaipuyun-search-form", "kaipuyun-ucap-search", nil, `<form action="https://zs.kaipuyun.cn/search5/html/searchResult.html">`, 200, true, ""},
+	{"discuz-mobile-cookies", "comsenz-discuz", map[string]string{"Set-Cookie": "a1b2_2132_saltkey=Zx9; path=/; httponly"}, `<p>论坛</p>`, 200, true, ""},
 	// 产品源码的页面模板与真实部署的标题。
 	{"outline-current-template", "outline", nil, "<title>Outline</title><meta name=\"slack-app-id\" content=\"\" /><link rel=\"search\" type=\"application/opensearchdescription+xml\" href=\"/opensearch.xml\" title=\"Outline\"\n    />", 200, true, ""},
 	{"outline-word", "outline", nil, `<title>Outline</title><h1>Course outline</h1>`, 200, false, ""},

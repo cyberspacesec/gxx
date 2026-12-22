@@ -254,11 +254,11 @@
   },
   {
     "rule_id": "comsenz-discuz",
-    "rule_sha256": "3d6a5b43bf5df71d38732ffef130a246845ea171656853027a164c43a129e05d",
+    "rule_sha256": "9c53054c393ad6f270c791a14d76f0e13845d304989e45199ff6cba80c2dc171",
     "validation": {
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
-      "positive_samples": 2,
+      "positive_samples": 3,
       "negative_samples": 1,
       "reviewed_at": "2026-12-22",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
@@ -747,12 +747,12 @@
   },
   {
     "rule_id": "jeecms",
-    "rule_sha256": "cc76d93849560ab17f3a773f9843981ec15970efe351e89737d69fad30173b1d",
+    "rule_sha256": "40ac85c96793894e4e527bfcb86b35780e0816b9d00ad000e5e628af0b4e54af",
     "validation": {
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
-      "positive_samples": 3,
-      "negative_samples": 2,
+      "positive_samples": 5,
+      "negative_samples": 3,
       "reviewed_at": "2026-12-22",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
@@ -1460,6 +1460,19 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
+      "reviewed_at": "2026-12-22",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "siteserver-siteserver-cms",
+    "rule_sha256": "b449d2a3905d2bdb7312095d073bf1a705a19508a8e3d07bb7805d194763e2a6",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 2,
+      "negative_samples": 1,
       "reviewed_at": "2026-12-22",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },

@@ -21,7 +21,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/r/cms/") && response.body.ibcontains(b"default/js/") && response.body.ibcontains(b"default/css/")
+    expression: response.body.ibcontains(b"/r/cms/") && response.body.ibcontains(b"default/js/") && response.body.ibcontains(b"default/css/") && (response.body.ibcontains(b"\"/r/cms/") || response.body.ibcontains(b"'/r/cms/"))
   r2:
     request:
       method: GET
@@ -41,10 +41,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/r/cms/") && (response.body.ibcontains(b".jhtml") || response.body.ibcontains(b".jspx") || response.body.ibcontains(b"/r/cms/front.js") || response.body.ibcontains(b"/u/cms/"))
+    expression: (response.body.ibcontains(b"\"/r/cms/") || response.body.ibcontains(b"'/r/cms/")) && (response.body.ibcontains(b".jhtml") || response.body.ibcontains(b".jspx") || response.body.ibcontains(b"/r/cms/front.js") || response.body.ibcontains(b"/u/cms/") || response.body.bmatches(b"/r/cms/[^/\"'<> ]+/[^/\"'<> ]+/(?:css|js|img|images)/"))
   r6:
     request:
       method: GET
       path: /
+    expression: response.body.ibcontains(b"/r/cms/") && response.body.ibcontains(b".jhtml") && !response.body.ibcontains(b"dfiles/")
+  r7:
+    request:
+      method: GET
+      path: /
     expression: 'response.raw_header.ibcontains(b"Set-Cookie: _site_id_cookie=")'
-expression: r0() || r1() || r2() || r3() || r4() || r5() || r6()
+expression: r0() || r1() || r2() || r3() || r4() || r5() || r6() || r7()

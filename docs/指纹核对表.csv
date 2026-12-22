@@ -490,7 +490,7 @@ web-Dify,langgenius-dify,langgenius.dify,Dify,LangGenius,application,product,ver
 web-digitalguardian-system,digitalguardian-digital-guardian,digitalguardian.digital-guardian,Digital Guardian,,security,product,inferred,low,,仅凭 /brands/guardian/favicon.ico 路径，是否为 Digital Guardian 数据防泄漏产品未核实。
 web-digiwin-system,digiwin-vendor-mark,digiwin.vendor-mark,鼎捷软件厂商标识,鼎捷软件,application,signal,inferred,low,,仅凭页脚样式类名，对应鼎捷哪一款产品无法确定。〔汇总：产品键由 digiwin.digiwin-system 改为 digiwin.vendor-mark〕
 web-dingruan-cgm,dingruan-cgm,dingruan.cgm,CGM,,application,product,inferred,low,,唯一特征为 id=cgm 的背景样式，产品与厂商仅来自规则名。
-web-discuz,comsenz-discuz,comsenz.discuz,Discuz!,康盛,cms,product,inferred,high,,generator 含 Discuz!、discuz_uid 或 portal.php?mod=。〔收紧：恢复原始规则中的“且”：/forum.php 链接须与 discuz_uid 同时出现，并补充标题后缀与 https 页脚；补充识别方式：补充页面脚本变量；依据：Goby、FOFA、真实网页抽样〕
+web-discuz,comsenz-discuz,comsenz.discuz,Discuz!,康盛,cms,product,inferred,high,,generator 含 Discuz!、discuz_uid 或 portal.php?mod=。〔收紧：恢复原始规则中的“且”：/forum.php 链接须与 discuz_uid 同时出现，并补充标题后缀与 https 页脚；补充识别方式：补充页面脚本变量；补充识别方式：补充 Discuz! X 固定的 Cookie 名，移动版与自定义模板也能识别；2132 由默认 Cookie 路径算出；依据：Goby、FOFA、真实网页抽样〕
 web-disqus,disqus,disqus.disqus,Disqus,Disqus,other,signal,inferred,high,,disqus_thread 为嵌入式评论组件容器，只说明站点使用 Disqus 服务。
 web-distributed-regtech-collaboration-platform,drc-regtech-collaboration-platform,drc.regtech-collaboration-platform,分布式监管科技协作平台,,application,product,inferred,low,,唯一特征为 drc 字样，产品与厂商仅来自规则名。
 web-diyou-p2p,diyou-p2p,diyou.p2p,帝友P2P借贷系统,,application,product,inferred,medium,,引用 /js/diyou.js 或 dyweb 主题目录，厂商主体未核实。
@@ -980,7 +980,7 @@ web-jboss-as,redhat-jboss-as,redhat.jboss-as,JBoss Application Server,Red Hat,mi
 web-jboss-eap,redhat-jboss-eap,redhat.jboss-eap,JBoss Enterprise Application Platform,Red Hat,middleware,product,inferred,high,,标题 JBoss EAP 7 与 EAP 欢迎语。
 web-jboss,redhat-jboss-as,redhat.jboss-as,JBoss Application Server,Red Hat,middleware,product,inferred,medium,图标哈希 -656811182 分支是否也会命中 JBoss EAP 未核实,2026-12 人工核对：排除 JBoss EAP；jboss.org 链接、jboss.css、JBossAS 响应头或图标。〔收紧：指向 jboss.org 的链接须与 JBoss AS 字样同时出现，欢迎页本身同时含有两者；依据：产品源码（JBoss AS 7.1.1 welcome-content）〕〔去重：同一产品的不同识别方式，条件并入 redhat-jboss-as〕
 web-jeecgboot,jeecg-jeecg-boot,jeecg.jeecg-boot,JeecgBoot,北京国炬信息技术有限公司,framework,product,verified,high,,JeecgBoot 字样、fileview.jeecg.com 与图标哈希；plug-in/ace/ 来自旧版 JEECG，颜色与 lang 组合子规则较宽泛。〔收紧：颜色、语言与加载样式为 Ant Design Vue 模板通用，须与 jeecg 同时出现；补充自带 polyfill 路径与标题；plug-in/ace/ 已在 JEECG 登录页源码中确认；依据：Goby、nuclei、产品源码〕
-web-jeecms,jeecms,jeecms.jeecms,JEECMS,,cms,product,inferred,medium,,/r/cms/www/ 模板路径与 jeecms.com 链接；开发公司全称未核实，厂商留空。〔收紧：恢复原始规则中的“且”：官网链接须与页脚署名同时出现；补充识别方式：模板目录不一定是 www 或 default，改为资源目录与 .jhtml、.jspx 地址等同时出现，并补充站点 Cookie；依据：FOFA、Goby、真实网页抽样〕
+web-jeecms,jeecms,jeecms.jeecms,JEECMS,,cms,product,inferred,medium,,/r/cms/www/ 模板路径与 jeecms.com 链接；开发公司全称未核实，厂商留空。〔收紧：恢复原始规则中的“且”：官网链接须与页脚署名同时出现；补充识别方式：模板目录不一定是 www 或 default，改为资源目录与 .jhtml、.jspx 地址等同时出现，并补充站点 Cookie；资源目录须从站点根或应用路径引用，迁移后残留在 dfiles/ 下的不算；依据：FOFA、Goby、真实网页抽样〕
 web-jeesite,jeesite,jeesite.jeesite,JeeSite,,framework,product,inferred,high,,jeesite.css/js 与 jeesite.session.id cookie，为开源 JeeSite 快速开发平台。〔收紧：官网域名须与 Powered By 同时出现；依据：Goby〕
 web-jeewms,jeewms,jeewms.jeewms,JeeWMS,,application,product,inferred,medium,,仅凭 jeewms 子串；JeeWMS 开源仓储系统的维护方未核实。〔收紧：正文提到 jeewms 改为部署路径（页面或跳转地址）与标题；依据：Goby〕
 web-jellyfin,jellyfin,jellyfin.jellyfin,Jellyfin,,application,product,verified,high,,标题与 meta 均为 Jellyfin。
@@ -1774,7 +1774,7 @@ web-sinosoft-technology-e-government-system,sinosoft-e-government-system,sinosof
 web-sitecore,sitecore,sitecore.sitecore,Sitecore Experience Platform,Sitecore,cms,product,verified,high,,scLogo 与 Sitecore 文档链接。
 web-siteengine,boka-siteengine,boka.siteengine,BOKA SiteEngine,,cms,product,inferred,medium,,meta“boka siteengine”；中文厂商名未确认。
 web-sitegenius,sitegenius,sitegenius.sitegenius,SiteGenius,,cms,product,inferred,low,,仅 popup.php 弹窗脚本，产品来源不明。
-web-siteserver,siteserver-siteserver-cms,siteserver.siteserver-cms,SiteServer CMS,,cms,product,inferred,medium,,页面含 siteserver.cn 与 siteserver cms；厂商未填。〔收紧：正文提到产品名改为页脚；默认模板名单独成立，sitefiles 须与 siteserver 同时出现；依据：FOFA、Goby〕
+web-siteserver,siteserver-siteserver-cms,siteserver.siteserver-cms,SiteServer CMS,,cms,product,inferred,medium,,页面含 siteserver.cn 与 siteserver cms；厂商未填。〔收紧：正文提到产品名改为页脚；默认模板名单独成立，sitefiles 须与 siteserver 同时出现；补充识别方式：页面没有 siteserver 字样时，用自带的资源、插件与旧版脚本目录识别；阿里云建站的 sitefiles 加数字目录不算；依据：FOFA、Goby、产品源码（SSCMS.Core StlForm.cs）、真实网页抽样〕
 web-skillsoft-skillport-lms,skillsoft-skillport,skillsoft.skillport,SkillPort,Skillsoft,application,product,inferred,high,,引用 customer.skillport.com 资源。
 web-slideshowpro-director,slideshowpro-director,slideshowpro.director,SlideShowPro Director,,application,product,inferred,medium,,页脚“slideshowpro director”；厂商未填。
 web-sma-sunny_webbox,sma-sunny-webbox,sma.sunny-webbox,Sunny WebBox,SMA Solar Technology,iot,product,inferred,high,,跳转 /culture/index.dml，SMA Sunny WebBox。

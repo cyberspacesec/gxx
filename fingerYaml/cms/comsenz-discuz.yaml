@@ -47,4 +47,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"discuz_uid = '")
-expression: r0() || r1() || r2() || r3() || r4() || r5()
+  r6:
+    request:
+      method: GET
+      path: /
+    expression: response.raw_header.ibcontains(b"_2132_saltkey=") || response.raw_header.ibcontains(b"_saltkey=") && response.raw_header.ibcontains(b"_lastvisit=")
+expression: r0() || r1() || r2() || r3() || r4() || r5() || r6()
