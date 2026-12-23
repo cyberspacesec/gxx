@@ -1688,7 +1688,7 @@ web-sangfor-employee-internet-management,sangfor-ac,sangfor.ac,深信服全网�
 web-sangfor-ipsec-vpn,sangfor-ipsec-vpn,sangfor.ipsec-vpn,深信服 IPSec VPN,深信服,security,product,inferred,medium,,"2026-12 人工核对：IPSec VPN 与 SSL VPN 的登录入口不重叠；首页正文含 sangfor-ipsec。不再探测 SSL VPN 的登录接口 /cgi-bin/login.cgi，其条件与首页相同。〔核对：与 Goby、P1finger 等公开指纹库收录的特征一致，6,314 个真实网站中没有误命中〕"
 web-sangfor-osm,sangfor-osm,sangfor.osm,深信服运维安全管理系统 OSM,深信服,security,product,verified,high,,跳转 /fort/login，深信服运维安全管理（堡垒机）。
 web-sangfor-reporting,sangfor-ad,sangfor.ad,深信服应用交付 AD,深信服,network-device,product,inferred,low,,仅“ad report”字样，泛化严重；推测为 AD 报表中心。〔收紧：恢复原始规则中的“且”：AD Report 会命中 Download Report 等普通文字，须与 user_blur 同时出现；依据：Goby〕〔去重：同一产品的不同识别方式，条件并入 sangfor-ad〕
-web-sangfor-sip,sangfor-sip,sangfor.sip,深信服安全感知平台 SIP,深信服,security,product,verified,high,,secvisual 静态资源与 auth_manage 登录接口，深信服 SIP。〔去重：并入同一产品的 sangfor-sip-title 中未被覆盖的条件〕
+web-sangfor-sip,sangfor-sip,sangfor.sip,深信服安全感知平台 SIP,深信服,security,product,verified,high,,secvisual 静态资源与 auth_manage 登录接口，深信服 SIP。〔去重：并入同一产品的 sangfor-sip-title 中未被覆盖的条件〕〔修正：日志分析管理系统 SIP-Logger 是与 SIP 配套的另一产品，页面含其产品全名时各条件都不成立；依据：厂商支持站点与产品白皮书把二者列为不同产品〕
 web-sangfor-tamper-resistance,sangfor-web-tamper-protection,sangfor.web-tamper-protection,深信服 Web 防篡改管理系统,深信服,security,product,inferred,medium,,特征 tamper/style/control.css。〔去重：同一产品的不同识别方式，条件并入 sangfor-web-tamper-protection〕
 web-sangfor-virtualization-management,sangfor-virtualization-management,sangfor.virtualization-management,深信服虚拟化管理平台,深信服,application,product,inferred,medium,,webkit|ie-stand 与 privacytipwin；与超融合 HCI 的界限未确认。〔去重：并入同一产品的 sangfor-virtualization-management-seajs 中未被覆盖的条件〕
 web-sanshuichinatelecombusinesssupportroomsystem,,,,,,,,,,2026-12 人工核对：删除。唯一特征为通用背景图 images/vista.jpg，搜索结果多为无关的广告站点，没有精准资产。
@@ -2414,3 +2414,4 @@ web-zzzcms,zzzcms,zzzcms.zzzcms,ZZZcms,,cms,product,verified,high,,页面含 pow
 ,node-red,node-red.node-red,Node-RED,,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，编辑器容器 red-ui-editor。
 ,adguard-adguard-home,adguard.adguard-home,AdGuard Home,AdGuard,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，标题 AdGuard Home、Setup AdGuard Home，或标题 Login 与产品配色的图标同时出现。
 ,fit2cloud-1panel,fit2cloud.1panel,1Panel,飞致云,hosting-panel,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，访问限制提示页的标题与 1pctl 命令同时出现。
+,sangfor-sip-logger,sangfor.sip-logger,深信服日志分析管理系统 SIP-Logger,深信服,security,product,verified,medium,没有公开的登录页源码可核对，只依据标题,2026-12-24 新增：产品名称取自厂商支持站点与产品白皮书，标题为产品全名。

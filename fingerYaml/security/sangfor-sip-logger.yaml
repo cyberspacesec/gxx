@@ -1,0 +1,35 @@
+id: sangfor-sip-logger
+info:
+  name: 深信服日志分析管理系统 SIP-Logger
+  author: kkx600
+  verified: false
+  description: 识别深信服日志分析管理系统 SIP-Logger 的登录页；它与安全感知平台 SIP 配套，依据标题区分两者
+  reference:
+    - https://support.sangfor.com.cn/product/detail?product_id=81
+    - https://download.sangfor.com.cn/2b339ed355904e4c8dec675ed2e7ed22.pdf
+  created: 2026/12/24
+  product:
+    id: sangfor.sip-logger
+    name: 深信服日志分析管理系统 SIP-Logger
+    vendor: 深信服
+    category: security
+    identity: product
+    assurance: verified
+    tags:
+      - audit
+      - admin-console
+    aliases:
+      - SIP-Logger
+      - 深信服日志分析管理系统
+    references:
+      - https://support.sangfor.com.cn/product/detail?product_id=81
+      - https://download.sangfor.com.cn/2b339ed355904e4c8dec675ed2e7ed22.pdf
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: >-
+      response.body.ibcontains(b"深信服日志分析管理系统") &&
+      "(?i)(?:<title[^>]*>|document\\.title\\s*=\\s*[\"'])\\s*深信服日志分析管理系统\\s*(?:</title>|[\"'])".bmatches(response.body)
+expression: r0()

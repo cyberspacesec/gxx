@@ -1987,6 +1987,32 @@
     "confidence": null
   },
   {
+    "rule_id": "sangfor-sip",
+    "rule_sha256": "34190456b263b7ecc87666ab37fbc423e20363ad33ff4e18df23384007ce2d8f",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 4,
+      "negative_samples": 4,
+      "reviewed_at": "2026-12-24",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "sangfor-sip-logger",
+    "rule_sha256": "08ede6c725e122845a7f882f29f38a1b7f6ea33ae7e6ff6cc50c85f43492cdf3",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 3,
+      "negative_samples": 3,
+      "reviewed_at": "2026-12-24",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
     "rule_id": "sangfor-ssl-vpn",
     "rule_sha256": "677450c188ab6c59e8c4ce05e7cf03eb00ae9615ee690d95757cd69755371de4",
     "validation": {
