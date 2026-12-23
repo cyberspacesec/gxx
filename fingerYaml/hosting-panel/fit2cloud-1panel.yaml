@@ -1,0 +1,30 @@
+id: fit2cloud-1panel
+info:
+  name: 1Panel
+  author: kkx600
+  verified: false
+  description: 识别服务器面板 1Panel 第 2 版的访问限制提示页（安全入口、绑定域名、授权 IP）；登录页模板没有可用的产品标识，没有启用这些限制的部署识别不到
+  reference:
+    - https://github.com/1Panel-dev/1Panel/blob/9a4f15109c9f166903dc53c3476f5855af761275/core/cmd/server/res/html/200.html
+    - https://github.com/1Panel-dev/1Panel/blob/9a4f15109c9f166903dc53c3476f5855af761275/core/cmd/server/res/html/200_err_domain.html
+    - https://github.com/1Panel-dev/1Panel/blob/9a4f15109c9f166903dc53c3476f5855af761275/core/cmd/server/res/html/200_err_ip_limit.html
+  created: 2026/12/23
+  product:
+    id: fit2cloud.1panel
+    name: 1Panel
+    vendor: 飞致云
+    category: hosting-panel
+    identity: product
+    assurance: verified
+    tags:
+      - hosting-panel
+      - admin-console
+    references:
+      - https://github.com/1Panel-dev/1Panel
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Access Temporarily Unavailable</title>") && response.body.ibcontains(b"class=\"command\">1pctl ")
+expression: r0()

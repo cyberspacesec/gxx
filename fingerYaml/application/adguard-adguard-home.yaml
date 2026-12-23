@@ -1,0 +1,31 @@
+id: adguard-adguard-home
+info:
+  name: AdGuard Home
+  author: kkx600
+  verified: false
+  description: 识别 DNS 过滤服务 AdGuard Home 的管理界面、登录页与初始化向导
+  reference:
+    - https://github.com/AdguardTeam/AdGuardHome/blob/v0.107.0/client/public/index.html
+    - https://github.com/AdguardTeam/AdGuardHome/blob/v0.107.0/client/public/login.html
+    - https://github.com/AdguardTeam/AdGuardHome/blob/v0.107.0/client/public/install.html
+    - https://github.com/AdguardTeam/AdGuardHome/blob/ad5429a3aae024a4003c6717d28abf239b4c23bb/client_v2/public/index.html
+  created: 2026/12/23
+  product:
+    id: adguard.adguard-home
+    name: AdGuard Home
+    vendor: AdGuard
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - dns
+      - admin-console
+    references:
+      - https://github.com/AdguardTeam/AdGuardHome
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>AdGuard Home</title>") || response.body.ibcontains(b"<title>Setup AdGuard Home</title>") || (response.body.ibcontains(b"<title>Login</title>") && response.body.ibcontains(b"safari-pinned-tab.svg\" color=\"#67B279\""))
+expression: r0()

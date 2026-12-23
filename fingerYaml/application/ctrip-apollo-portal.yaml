@@ -1,0 +1,31 @@
+id: ctrip-apollo-portal
+info:
+  name: Apollo 配置中心管理界面
+  author: kkx600
+  verified: false
+  description: 识别 Apollo 配置中心的管理界面 Apollo Portal 及其登录页；标题由前端翻译写入，依据页面模板自带的标题标记与图标
+  reference:
+    - https://github.com/apolloconfig/apollo/blob/3e4d1524fc13e8edd4cb34ec2eb3d6294fa2907f/apollo-portal/src/main/resources/static/login.html
+    - https://github.com/apolloconfig/apollo/blob/3e4d1524fc13e8edd4cb34ec2eb3d6294fa2907f/apollo-portal/src/main/resources/static/index.html
+  created: 2026/12/23
+  product:
+    id: ctrip.apollo-portal
+    name: Apollo 配置中心管理界面
+    vendor: 携程
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - dev-framework
+      - admin-console
+    aliases:
+      - Apollo Portal
+    references:
+      - https://github.com/apolloconfig/apollo
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"'Common.Title' | translate") && response.body.ibcontains(b"img/config.png")
+expression: r0()

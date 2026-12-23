@@ -175,7 +175,7 @@ web-apache-ofbiz,apache-ofbiz,apache.ofbiz,Apache OFBiz,Apache Software Foundati
 web-apache-oozie-web-console,apache-oozie-web-console,apache.oozie-web-console,Apache Oozie,Apache Software Foundation,application,product,verified,high,,沿用目录产品。
 web-apache-ranger,apache-ranger,apache.ranger,Apache Ranger,Apache Software Foundation,security,product,verified,high,,沿用目录产品。
 web-apache-shiro,apache-shiro,apache.shiro,Apache Shiro,Apache Software Foundation,framework,product,verified,high,,沿用目录产品；rememberMe Cookie。
-web-apache-skywalking,apache-skywalking,apache.skywalking,Apache SkyWalking,Apache Software Foundation,application,product,verified,high,,沿用目录产品。
+web-apache-skywalking,apache-skywalking,apache.skywalking,Apache SkyWalking,Apache Software Foundation,application,product,verified,high,,沿用目录产品。〔补充识别方式：9.x 起的标题 Apache SkyWalking，须与应用容器同时出现；依据：官方仓库 skywalking-booster-ui v9.7.0 与 v10.1.0 的 index.html〕
 web-apache-solr,apache-solr,apache.solr,Apache Solr,Apache Software Foundation,database,product,verified,high,,沿用目录产品；Location: /solr/。〔补充识别方式：控制台标题 Solr Admin 与 Solr Admin UI，原条件只认根路径的跳转；依据：官方仓库 solr/webapp/web/index.html 与 ui/webApp/src/webMain/resources/index.html〕
 web-apache-storm,apache-storm,apache.storm,Apache Storm,Apache Software Foundation,middleware,product,verified,high,,沿用目录产品；标题 Storm UI。〔去重：并入同一产品的 apache-storm-timestr 中未被覆盖的条件〕
 web-apache-struts,apache-struts,apache.struts,Apache Struts,Apache Software Foundation,framework,product,verified,high,,沿用目录产品；.action 跳转与 struts.token.name。
@@ -505,7 +505,7 @@ web-doclever,doclever,doclever.doclever,DOClever,,application,product,inferred,l
 web-docmail-cwindow,guoxinguanqun-docmail,guoxinguanqun.docmail,DocMail 邮件系统,国信冠群,application,product,inferred,high,,页面含 docmail.cn 链接与“北京国信冠群技术有限公司”。
 web-document-security-management-system,qianyan-document-security,qianyan.document-security,前沿文档安全管理软件,,security,product,inferred,low,,特征为 /drm/ 下登录页与 barrett.js 加密脚本，厂商不明。〔收紧：恢复原始规则中的“且”：样式与登录接口，并补充产品名；依据：Goby〕〔去重：公开指纹库中为同一产品，条件并入 qianyan-document-security；产品键 drm.document-security-management 并入 qianyan.document-security〕
 web-dokuwiki,dokuwiki,dokuwiki.dokuwiki,DokuWiki,,cms,product,inferred,high,,powered by dokuwiki、generator 或 div#dokuwiki。
-web-dolphinscheduler,apache-dolphinscheduler,apache.dolphinscheduler,Apache DolphinScheduler,Apache Software Foundation,application,product,verified,high,,页面标题 dolphinscheduler。
+web-dolphinscheduler,apache-dolphinscheduler,apache.dolphinscheduler,Apache DolphinScheduler,Apache Software Foundation,application,product,verified,high,,页面标题 dolphinscheduler。〔修正：补充 3.x 标题 Dolphin Scheduler Admin 与旧版登录页标题；let node_env = 'true' 是多种前端项目的通用写法，官方模板中没有，删除；依据：官方仓库 1.2.0 至 2.0.9 的 view/login/index.html 与 3.0.6、3.1.9、3.2.0 的 dolphinscheduler-ui/index.html〕
 web-dotclear,dotclear,dotclear.dotclear,Dotclear,,cms,product,verified,high,,页脚 powered by dotclear.org。
 web-dotproject,dotproject,dotproject.dotproject,dotProject,,application,product,inferred,medium,,仅凭 /images/dp_icon.gif 图标路径。
 web-douphp,douphp,douphp.douphp,DouPHP,,cms,product,inferred,medium,,generator 含 douphp，国产 PHP 企业建站系统，开发主体未核实。〔修正：补充识别方式：补充页脚署名；依据：真实网页抽样〕
@@ -1534,7 +1534,7 @@ web-power-cpms,power-cpms,power.cpms,CPMS,,application,product,inferred,low,,仅
 web-power-powerpms,power-powerpms,power.powerpms,PowerPMS,,application,product,inferred,low,,apphub 注册脚本与 boot.js，较通用；PowerPMS 疑为普华科技项目管理系统，未核实〔收紧：恢复原始规则中的“且”：扫码注册脚本与主题样式；原始规则中 boot.js 为“不得包含”，转换时误作正向条件；依据：Goby〕
 web-poweralert,tripplite-poweralert,tripplite.poweralert,PowerAlert,Tripp Lite,device,product,inferred,high,,Server 头 PowerAlert HTTP Server；Tripp Lite 现属 Eaton
 web-powercreator-cms,powercreator-powercreator-cms,powercreator.powercreator-cms,PowerCreator CMS,,cms,product,inferred,medium,,支持邮箱 support@powercreator.com.cn；厂商中文名未核实〔收紧：恢复原始规则中的“且”：版本号标签与 PowerCreator；依据：Goby〕
-web-powerjob,powerjob,powerjob.powerjob,PowerJob,,middleware,product,verified,high,,标题 PowerJob，开源分布式任务调度
+web-powerjob,powerjob,powerjob.powerjob,PowerJob,,middleware,product,verified,high,,标题 PowerJob，开源分布式任务调度〔收紧：产品官网的标题也是 PowerJob，须与控制台页面的脚本提示同时出现；依据：官方仓库 v3.4.0、v4.0.0、v4.3.9、v5.1.0 与主干的 static/index.html〕
 web-powermta,powermta,powermta.powermta,PowerMTA,,application,product,inferred,medium,,http-access 拒绝提示为 PowerMTA 监控页；原厂 Port25 后被收购，厂商未填
 web-powerweb,powerweb,powerweb.powerweb,PowerWeb,,web-server,product,inferred,low,,仅有 Server 头 powerweb
 web-ppvod-videosystem,ppvod,ppvod.ppvod,PPVOD 视频系统,,application,product,inferred,medium,,ppvod copyright 字样；厂商未核实
@@ -1639,7 +1639,7 @@ web-rising-antivirus-online,rising-online-antivirus,rising.online-antivirus,瑞�
 web-rising-antivirus-wall,rising-antivirus-wall,rising.antivirus-wall,瑞星防毒墙,瑞星,security,product,inferred,medium,,特征为通用登录表单，产品依规则名判断。〔收紧：登录表单须与瑞星同时出现，并补充产品名；依据：Goby〕
 web-riverbed-appresponse,riverbed-appresponse,riverbed.appresponse,Riverbed AppResponse,Riverbed,application,product,verified,high,,特征 uiwebinsights/webinsights.html，Riverbed AppResponse。
 web-rmihttpserver,rmihttpserver,rmihttpserver.rmihttpserver,rmihttpserver,,application,product,inferred,low,,仅“cloudclient httpserver is running...”，产品与厂商不明。
-web-rocketmq-console,apache-rocketmq-console,apache.rocketmq-console,Apache RocketMQ Console,Apache Software Foundation,application,product,inferred,high,,标题 RocketMq-console-ng，RocketMQ 控制台（现名 Dashboard）。
+web-rocketmq-console,apache-rocketmq-console,apache.rocketmq-console,Apache RocketMQ Console,Apache Software Foundation,application,product,inferred,high,,标题 RocketMq-console-ng，RocketMQ 控制台（现名 Dashboard）。〔补充识别方式：改名后的标题 RocketMQ-Dashboard 与 RocketMQ Dashboard；依据：官方仓库 rocketmq-dashboard 1.0.0 与 2.1.0 的 index.html〕
 web-融智兴华-物联网网关,rongzhi-xinghua-iot-gateway,rongzhi-xinghua.iot-gateway,融智兴华物联网网关,北京融智兴华科技有限公司,iot,product,inferred,medium,,页面含“物联网网关-北京融智兴华科技有限公司”。
 web-roundcube-webmail,roundcube-webmail,roundcube.webmail,Roundcube Webmail,,application,product,verified,high,,标题 RoundCube 与图标哈希。
 web-roxy-wi,roxy-wi,roxy-wi.roxy-wi,Roxy-WI,,application,product,inferred,high,,页面含 Roxy-WI 与图标哈希。
@@ -2218,7 +2218,7 @@ web-xtoa-oa,xtoa,xtoa.xtoa,XTOA,,application,product,inferred,medium,,页面引�
 web-xuanniao-traffic-management-platform,xuanniao-traffic-management-platform,xuanniao.traffic-management-platform,玄鸟流量管理平台,,application,product,inferred,medium,,页面含“玄鸟流量管理平台”字样，厂商未能确认。
 web-xunruicms,xunruicms,xunruicms.xunruicms,迅睿CMS,,cms,product,inferred,high,,页面图片 alt 为 xunruicms，为迅睿CMS。
 web-xwiki,xwiki,xwiki.xwiki,XWiki,XWiki SAS,application,product,inferred,high,,页面含 data-xwiki-reference 属性，为 XWiki 固有标记。
-web-xxl-job,xxl-job,xxl-job.xxl-job,XXL-JOB,,middleware,product,verified,high,,页面含“分布式任务调度平台XXL-JOB”。〔修正：登录页标题是“任务调度中心”，原条件的全名不在登录页出现，改为登录页自带的标识，全名只在标题中成立；依据：官方仓库 2.4.0 与 3.x 的 login.ftl〕
+web-xxl-job,xxl-job,xxl-job.xxl-job,XXL-JOB,,middleware,product,verified,high,,页面含“分布式任务调度平台XXL-JOB”。〔修正：登录页标题是“任务调度中心”，原条件的全名不在登录页出现，改为登录页自带的标识；产品官网的标题也是全名，不作为条件；依据：官方仓库 2.4.0 与 3.x 的 login.ftl〕
 web-xycms,xycms,xycms.xycms,XYCMS,,cms,product,inferred,low,,仅凭 advfile/ad12.js，产品与厂商均无法核实。
 web-xyhcms,xyhcms,xyhcms.xyhcms,XYHCMS,,cms,product,inferred,high,,页面含 power by xyhcms。
 web-亚东科技-神盾fs3文档安全共享,yadongsoft-fs3,yadongsoft.fs3,神盾 FS3 文档安全共享系统,亚东科技,security,product,inferred,medium,,页面含“神盾fs3文档安全共享系统v2.0”，厂商取自规则名“亚东科技”。〔去重：并入 yadongsoft-fs3-version-banner 中未被覆盖的条件〕〔去重：删除 1 条被本规则其他条件完全覆盖的子规则〕
@@ -2402,3 +2402,15 @@ web-zzzcms,zzzcms,zzzcms.zzzcms,ZZZcms,,cms,product,verified,high,,页面含 pow
 ,zephyruso-zashboard,zephyruso.zashboard,Zashboard,,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，标题 zashboard。
 ,dreamacro-clash-dashboard,dreamacro.clash-dashboard,Clash Dashboard,,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，标题 Clash 与页面描述 Clash web port 同时出现。
 ,alibaba-druid,alibaba.druid,Druid 监控页,Alibaba,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，登录页标题 druid monitor 与监控首页标题 Druid Stat Index。
+,mhsanaei-3x-ui,mhsanaei.3x-ui,3x-ui,,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，新版页面写入的变量 X_UI_BASE_PATH，或 2.x 登录脚本中的 panel/ 跳转与 ant-design-vue 目录同时出现。
+,prometheus-alertmanager,prometheus.alertmanager,Alertmanager,,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，标题 Alertmanager。
+,louislam-uptime-kuma,louislam.uptime-kuma,Uptime Kuma,,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，标题 Uptime Kuma。
+,ccfos-nightingale,ccfos.nightingale,夜莺监控,,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，标题 Nightingale 与图标路径同时出现，或加载提示 Loading Nightingale。
+,opensearch-dashboards,opensearch.dashboards,OpenSearch Dashboards,,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，默认标题 OpenSearch Dashboards 与元素 osd-injected-metadata 同时出现。
+,provectus-kafka-ui,provectus.kafka-ui,UI for Apache Kafka,Provectus,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，标题 UI for Apache Kafka。
+,apache-dubbo-admin,apache.dubbo-admin,Apache Dubbo Admin,Apache Software Foundation,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，标题 Dubbo Admin。
+,ctrip-apollo-portal,ctrip.apollo-portal,Apollo 配置中心管理界面,携程,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，标题的翻译标记 Common.Title 与图标 img/config.png 同时出现。
+,jc21-nginx-proxy-manager,jc21.nginx-proxy-manager,Nginx Proxy Manager,,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，标题 Nginx Proxy Manager 与图标目录 /images/favicon 同时出现。
+,node-red,node-red.node-red,Node-RED,,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，编辑器容器 red-ui-editor。
+,adguard-adguard-home,adguard.adguard-home,AdGuard Home,AdGuard,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，标题 AdGuard Home、Setup AdGuard Home，或标题 Login 与产品配色的图标同时出现。
+,fit2cloud-1panel,fit2cloud.1panel,1Panel,飞致云,hosting-panel,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，访问限制提示页的标题与 1pctl 命令同时出现。

@@ -20,5 +20,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>PowerJob</title>")
+    expression: response.body.ibcontains(b"<title>PowerJob</title>") && response.body.ibcontains(b"doesn't work properly without JavaScript enabled")
 expression: r0()

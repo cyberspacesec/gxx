@@ -1,0 +1,31 @@
+id: ccfos-nightingale
+info:
+  name: 夜莺监控
+  author: kkx600
+  verified: false
+  description: 识别监控告警平台夜莺（Nightingale）的登录页；7.0 至 8.1 的页面模板没有可用的产品标识，识别不到
+  reference:
+    - https://github.com/n9e/fe/blob/v6.0.0/index.html
+    - https://github.com/n9e/fe/blob/v8.2.0/index.html
+  created: 2026/12/23
+  product:
+    id: ccfos.nightingale
+    name: 夜莺监控
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - monitoring
+      - admin-console
+    aliases:
+      - Nightingale
+      - n9e
+    references:
+      - https://github.com/ccfos/nightingale
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: (response.body.ibcontains(b"<title>Nightingale</title>") && response.body.ibcontains(b"/favicon.svg")) || response.body.ibcontains(b"aria-label=\"Loading Nightingale\"")
+expression: r0()

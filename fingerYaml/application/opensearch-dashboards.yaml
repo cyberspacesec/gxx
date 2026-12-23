@@ -1,0 +1,28 @@
+id: opensearch-dashboards
+info:
+  name: OpenSearch Dashboards
+  author: kkx600
+  verified: false
+  description: 识别 OpenSearch 的可视化控制台 OpenSearch Dashboards；Wazuh 等定制版沿用同一元素，须与标题同时出现
+  reference:
+    - https://github.com/opensearch-project/OpenSearch-Dashboards/blob/c0579dae6fbeff0dc151a26f0e28d316f010ee8b/src/core/server/rendering/views/template.tsx
+    - https://github.com/opensearch-project/OpenSearch-Dashboards/blob/c0579dae6fbeff0dc151a26f0e28d316f010ee8b/src/core/server/rendering/rendering_service.tsx
+  created: 2026/12/23
+  product:
+    id: opensearch.dashboards
+    name: OpenSearch Dashboards
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - monitoring
+      - admin-console
+    references:
+      - https://github.com/opensearch-project/OpenSearch-Dashboards
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>OpenSearch Dashboards</title>") && response.body.ibcontains(b"<osd-injected-metadata")
+expression: r0()
