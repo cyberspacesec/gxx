@@ -13,6 +13,7 @@ info:
     assurance: verified
     tags:
       - virtualization
+      - admin-console
     references:
       - https://www.ovirt.org/
 rules:

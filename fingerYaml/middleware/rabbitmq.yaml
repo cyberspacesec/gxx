@@ -16,6 +16,7 @@ info:
     assurance: verified
     tags:
       - middleware
+      - admin-console
     references:
       - https://www.rabbitmq.com/
     description: 支持消息队列与多种消息传输协议的消息代理。

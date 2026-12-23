@@ -13,6 +13,7 @@ info:
     assurance: verified
     tags:
       - proxy
+      - admin-console
     references:
       - https://github.com/fatedier/frp
 rules:

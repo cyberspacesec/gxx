@@ -14,6 +14,7 @@ info:
     assurance: verified
     tags:
       - container
+      - admin-console
     aliases:
       - Mesosphere Marathon
     references:

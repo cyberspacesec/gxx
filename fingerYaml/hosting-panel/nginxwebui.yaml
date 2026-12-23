@@ -13,6 +13,7 @@ info:
     assurance: inferred
     tags:
       - proxy
+      - admin-console
 rules:
   r0:
     request:

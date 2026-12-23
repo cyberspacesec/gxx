@@ -18,6 +18,7 @@ info:
     tags:
       - application
       - monitoring
+      - admin-console
     references:
       - https://grafana.com/oss/grafana/
     description: 用于查询、可视化与监控指标和日志的应用。

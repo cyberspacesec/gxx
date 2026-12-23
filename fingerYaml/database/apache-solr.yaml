@@ -17,6 +17,7 @@ info:
     assurance: verified
     tags:
       - database
+      - admin-console
     aliases:
       - apache-solr
     references:

@@ -18,6 +18,7 @@ info:
     tags:
       - application
       - monitoring
+      - admin-console
     references:
       - https://www.elastic.co/kibana
     description: 用于查询、分析和可视化 Elasticsearch 数据的应用。

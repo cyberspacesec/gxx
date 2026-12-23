@@ -14,6 +14,7 @@ info:
     assurance: verified
     tags:
       - virtualization
+      - admin-console
     aliases:
       - Proxmox VE
       - PVE

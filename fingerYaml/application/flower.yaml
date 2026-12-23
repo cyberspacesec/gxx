@@ -13,6 +13,7 @@ info:
     assurance: inferred
     tags:
       - monitoring
+      - admin-console
     aliases:
       - Celery Flower
     references:

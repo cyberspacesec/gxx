@@ -680,7 +680,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "db-admin"
+        "db-admin",
+        "admin-console"
       ],
       "references": [
         "https://www.adminer.org/"
@@ -1052,6 +1053,9 @@
       "category": "hosting-panel",
       "identity": "product",
       "assurance": "verified",
+      "tags": [
+        "admin-console"
+      ],
       "references": [
         "https://ajenti.org/"
       ],
@@ -1174,7 +1178,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "db-admin"
+        "db-admin",
+        "admin-console"
       ],
       "references": [
         "https://github.com/alibaba/canal"
@@ -1278,6 +1283,9 @@
       "category": "middleware",
       "identity": "product",
       "assurance": "verified",
+      "tags": [
+        "admin-console"
+      ],
       "references": [
         "https://github.com/alibaba/nacos"
       ],
@@ -1292,6 +1300,9 @@
       "category": "middleware",
       "identity": "product",
       "assurance": "verified",
+      "tags": [
+        "admin-console"
+      ],
       "aliases": [
         "Otter Manager"
       ],
@@ -1328,7 +1339,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "monitoring"
+        "monitoring",
+        "admin-console"
       ],
       "references": [
         "https://github.com/alibaba/Sentinel"
@@ -1708,7 +1720,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "middleware"
+        "middleware",
+        "admin-console"
       ],
       "aliases": [
         "apache-activemq"
@@ -1730,7 +1743,8 @@
       "assurance": "verified",
       "tags": [
         "application",
-        "devops"
+        "devops",
+        "admin-console"
       ],
       "aliases": [
         "apache-airflow"
@@ -1752,7 +1766,8 @@
       "assurance": "verified",
       "tags": [
         "application",
-        "big-data"
+        "big-data",
+        "admin-console"
       ],
       "aliases": [
         "apache-ambari"
@@ -1796,7 +1811,8 @@
       "assurance": "verified",
       "tags": [
         "hosting-panel",
-        "api-gateway"
+        "api-gateway",
+        "admin-console"
       ],
       "aliases": [
         "apache-apisix-dashboard"
@@ -1944,7 +1960,8 @@
       "assurance": "verified",
       "tags": [
         "database",
-        "big-data"
+        "big-data",
+        "admin-console"
       ],
       "aliases": [
         "apache-druid",
@@ -1991,7 +2008,8 @@
       "assurance": "verified",
       "tags": [
         "middleware",
-        "big-data"
+        "big-data",
+        "admin-console"
       ],
       "aliases": [
         "apache-flink"
@@ -2080,7 +2098,8 @@
       "assurance": "verified",
       "tags": [
         "middleware",
-        "big-data"
+        "big-data",
+        "admin-console"
       ],
       "aliases": [
         "apache-hadoop-yarn"
@@ -2102,7 +2121,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "big-data"
+        "big-data",
+        "admin-console"
       ],
       "aliases": [
         "HBase"
@@ -2191,7 +2211,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "middleware"
+        "middleware",
+        "admin-console"
       ],
       "aliases": [
         "apache-mesos"
@@ -2300,7 +2321,8 @@
       "identity": "product",
       "assurance": "inferred",
       "tags": [
-        "monitoring"
+        "monitoring",
+        "admin-console"
       ],
       "aliases": [
         "RocketMQ-console-ng",
@@ -2341,7 +2363,8 @@
       "assurance": "verified",
       "tags": [
         "application",
-        "monitoring"
+        "monitoring",
+        "admin-console"
       ],
       "aliases": [
         "apache-skywalking"
@@ -2362,7 +2385,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "database"
+        "database",
+        "admin-console"
       ],
       "aliases": [
         "apache-solr"
@@ -2403,7 +2427,8 @@
       "assurance": "verified",
       "tags": [
         "middleware",
-        "big-data"
+        "big-data",
+        "admin-console"
       ],
       "aliases": [
         "apache-storm"
@@ -2764,7 +2789,8 @@
       "assurance": "verified",
       "tags": [
         "devops",
-        "ci"
+        "ci",
+        "admin-console"
       ],
       "references": [
         "https://github.com/argoproj/argo-cd"
@@ -2972,7 +2998,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "monitoring"
+        "monitoring",
+        "admin-console"
       ],
       "references": [
         "https://github.com/hibiken/asynqmon"
@@ -4080,6 +4107,9 @@
       "category": "hosting-panel",
       "identity": "product",
       "assurance": "verified",
+      "tags": [
+        "admin-console"
+      ],
       "aliases": [
         "宝塔控制面板",
         "BT Panel"
@@ -4234,7 +4264,8 @@
       "identity": "product",
       "assurance": "inferred",
       "tags": [
-        "monitoring"
+        "monitoring",
+        "admin-console"
       ],
       "rule_ids": [
         "cacti"
@@ -4468,7 +4499,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "monitoring"
+        "monitoring",
+        "admin-console"
       ],
       "references": [
         "https://www.centreon.com/"
@@ -4497,7 +4529,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "db-admin"
+        "db-admin",
+        "admin-console"
       ],
       "references": [
         "https://github.com/lmenezes/cerebro"
@@ -5354,7 +5387,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "big-data"
+        "big-data",
+        "admin-console"
       ],
       "references": [
         "https://www.cloudera.com/"
@@ -5561,6 +5595,9 @@
       "category": "hosting-panel",
       "identity": "product",
       "assurance": "verified",
+      "tags": [
+        "admin-console"
+      ],
       "references": [
         "https://cockpit-project.org/"
       ],
@@ -5592,7 +5629,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "monitoring"
+        "monitoring",
+        "admin-console"
       ],
       "references": [
         "https://github.com/codecentric/spring-boot-admin"
@@ -7814,7 +7852,8 @@
       "assurance": "verified",
       "tags": [
         "application",
-        "monitoring"
+        "monitoring",
+        "admin-console"
       ],
       "references": [
         "https://www.elastic.co/kibana"
@@ -7999,7 +8038,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "iot-platform"
+        "iot-platform",
+        "admin-console"
       ],
       "references": [
         "https://github.com/emqx/emqx"
@@ -8256,7 +8296,8 @@
       "identity": "product",
       "assurance": "inferred",
       "tags": [
-        "db-admin"
+        "db-admin",
+        "admin-console"
       ],
       "rule_ids": [
         "etcd-viewer"
@@ -8997,7 +9038,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "bastion"
+        "bastion",
+        "admin-console"
       ],
       "aliases": [
         "JumpServer堡垒机"
@@ -9068,7 +9110,8 @@
       "identity": "product",
       "assurance": "inferred",
       "tags": [
-        "monitoring"
+        "monitoring",
+        "admin-console"
       ],
       "aliases": [
         "Celery Flower"
@@ -9408,7 +9451,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "proxy"
+        "proxy",
+        "admin-console"
       ],
       "references": [
         "https://github.com/fatedier/frp"
@@ -9510,7 +9554,8 @@
       "identity": "product",
       "assurance": "inferred",
       "tags": [
-        "monitoring"
+        "monitoring",
+        "admin-console"
       ],
       "rule_ids": [
         "ganglia"
@@ -10417,7 +10462,8 @@
       "assurance": "inferred",
       "tags": [
         "container",
-        "devops"
+        "devops",
+        "admin-console"
       ],
       "references": [
         "https://goharbor.io/"
@@ -10584,7 +10630,8 @@
       "assurance": "verified",
       "tags": [
         "application",
-        "monitoring"
+        "monitoring",
+        "admin-console"
       ],
       "references": [
         "https://grafana.com/oss/grafana/"
@@ -10630,7 +10677,8 @@
       "assurance": "verified",
       "tags": [
         "siem",
-        "monitoring"
+        "monitoring",
+        "admin-console"
       ],
       "references": [
         "https://graylog.org/"
@@ -10825,7 +10873,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "db-admin"
+        "db-admin",
+        "admin-console"
       ],
       "aliases": [
         "H2 Console"
@@ -11254,7 +11303,8 @@
       "assurance": "verified",
       "tags": [
         "load-balancer",
-        "proxy"
+        "proxy",
+        "admin-console"
       ],
       "references": [
         "https://www.haproxy.org/"
@@ -13103,7 +13153,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "monitoring"
+        "monitoring",
+        "admin-console"
       ],
       "aliases": [
         "icinga"
@@ -13986,7 +14037,8 @@
       "assurance": "verified",
       "tags": [
         "nas",
-        "storage"
+        "storage",
+        "admin-console"
       ],
       "aliases": [
         "TrueNAS CORE"
@@ -14155,7 +14207,8 @@
       "tags": [
         "application",
         "ci",
-        "devops"
+        "devops",
+        "admin-console"
       ],
       "references": [
         "https://www.jenkins.io/"
@@ -14703,7 +14756,8 @@
       "assurance": "inferred",
       "tags": [
         "big-data",
-        "monitoring"
+        "monitoring",
+        "admin-console"
       ],
       "aliases": [
         "kafka-center"
@@ -17181,7 +17235,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "container"
+        "container",
+        "admin-console"
       ],
       "aliases": [
         "Mesosphere Marathon"
@@ -17697,7 +17752,8 @@
       "assurance": "verified",
       "tags": [
         "storage",
-        "cloud"
+        "cloud",
+        "admin-console"
       ],
       "aliases": [
         "MinIO Console",
@@ -17794,7 +17850,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "db-admin"
+        "db-admin",
+        "admin-console"
       ],
       "aliases": [
         "Mongo Express"
@@ -18327,6 +18384,9 @@
       "category": "middleware",
       "identity": "product",
       "assurance": "verified",
+      "tags": [
+        "admin-console"
+      ],
       "aliases": [
         "Eureka Server"
       ],
@@ -18752,7 +18812,8 @@
       "identity": "product",
       "assurance": "inferred",
       "tags": [
-        "proxy"
+        "proxy",
+        "admin-console"
       ],
       "rule_ids": [
         "nginxwebui"
@@ -19155,7 +19216,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "monitoring"
+        "monitoring",
+        "admin-console"
       ],
       "references": [
         "https://www.ntop.org/"
@@ -19270,7 +19332,8 @@
       "identity": "product",
       "assurance": "inferred",
       "tags": [
-        "monitoring"
+        "monitoring",
+        "admin-console"
       ],
       "rule_ids": [
         "observium"
@@ -19793,7 +19856,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "monitoring"
+        "monitoring",
+        "admin-console"
       ],
       "references": [
         "https://zipkin.io/"
@@ -20294,7 +20358,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "virtualization"
+        "virtualization",
+        "admin-console"
       ],
       "references": [
         "https://www.ovirt.org/"
@@ -20830,7 +20895,8 @@
       "identity": "product",
       "assurance": "inferred",
       "tags": [
-        "db-admin"
+        "db-admin",
+        "admin-console"
       ],
       "references": [
         "https://www.pgadmin.org/",
@@ -21096,7 +21162,8 @@
       "identity": "product",
       "assurance": "inferred",
       "tags": [
-        "db-admin"
+        "db-admin",
+        "admin-console"
       ],
       "rule_ids": [
         "phpldapadmin"
@@ -21163,7 +21230,8 @@
       "assurance": "verified",
       "tags": [
         "application",
-        "db-admin"
+        "db-admin",
+        "admin-console"
       ],
       "references": [
         "https://www.phpmyadmin.net/"
@@ -21279,7 +21347,8 @@
       "identity": "product",
       "assurance": "inferred",
       "tags": [
-        "db-admin"
+        "db-admin",
+        "admin-console"
       ],
       "rule_ids": [
         "phppgadmin"
@@ -21728,7 +21797,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "container"
+        "container",
+        "admin-console"
       ],
       "references": [
         "https://www.portainer.io/"
@@ -21803,6 +21873,9 @@
       "category": "middleware",
       "identity": "product",
       "assurance": "verified",
+      "tags": [
+        "admin-console"
+      ],
       "references": [
         "https://github.com/PowerJob/PowerJob"
       ],
@@ -22050,7 +22123,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "virtualization"
+        "virtualization",
+        "admin-console"
       ],
       "aliases": [
         "Proxmox VE",
@@ -22818,7 +22892,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "middleware"
+        "middleware",
+        "admin-console"
       ],
       "references": [
         "https://www.rabbitmq.com/"
@@ -25598,7 +25673,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "devops"
+        "devops",
+        "admin-console"
       ],
       "references": [
         "https://github.com/SonarSource/sonarqube"
@@ -26372,7 +26448,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "devops"
+        "devops",
+        "admin-console"
       ],
       "aliases": [
         "supervisord"
@@ -27228,7 +27305,8 @@
       "assurance": "inferred",
       "tags": [
         "ci",
-        "devops"
+        "devops",
+        "admin-console"
       ],
       "references": [
         "https://www.gocd.org/"
@@ -29067,6 +29145,9 @@
       "category": "hosting-panel",
       "identity": "product",
       "assurance": "verified",
+      "tags": [
+        "admin-console"
+      ],
       "references": [
         "https://www.virtualmin.com/"
       ],
@@ -29910,6 +29991,9 @@
       "category": "hosting-panel",
       "identity": "product",
       "assurance": "verified",
+      "tags": [
+        "admin-console"
+      ],
       "references": [
         "https://webmin.com/"
       ],
@@ -30918,6 +31002,9 @@
       "category": "middleware",
       "identity": "product",
       "assurance": "verified",
+      "tags": [
+        "admin-console"
+      ],
       "references": [
         "https://github.com/xuxueli/xxl-job"
       ],
@@ -30987,7 +31074,8 @@
       "assurance": "verified",
       "tags": [
         "big-data",
-        "monitoring"
+        "monitoring",
+        "admin-console"
       ],
       "aliases": [
         "kafka-manager"
@@ -31006,7 +31094,8 @@
       "identity": "product",
       "assurance": "inferred",
       "tags": [
-        "db-admin"
+        "db-admin",
+        "admin-console"
       ],
       "rule_ids": [
         "yearning"
@@ -31694,7 +31783,8 @@
       "assurance": "verified",
       "tags": [
         "application",
-        "monitoring"
+        "monitoring",
+        "admin-console"
       ],
       "references": [
         "https://www.zabbix.com/"

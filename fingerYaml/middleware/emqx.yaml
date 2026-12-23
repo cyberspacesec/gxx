@@ -14,6 +14,7 @@ info:
     assurance: verified
     tags:
       - iot-platform
+      - admin-console
     references:
       - https://github.com/emqx/emqx
 rules:

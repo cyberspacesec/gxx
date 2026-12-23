@@ -90,7 +90,7 @@
   },
   {
     "rule_id": "alibaba-canal-admin",
-    "rule_sha256": "3950c6aee61185f6a788cc3eaceee222939cd0cea4ec596f064bbcd7d018cccf",
+    "rule_sha256": "c4f89183f59ea304716d241bb2557a189f8a214dd804d72c2294f5333e59820a",
     "validation": {
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
@@ -116,7 +116,7 @@
   },
   {
     "rule_id": "alibaba-nacos",
-    "rule_sha256": "ba4c60c2aefaad1af164197614a02a8dd6e54775abf3537e9760516500c0c687",
+    "rule_sha256": "9d521f3243f38848a988c907d5e1f9875bb9fd44a0a1c7cc3373c578ee62a7f5",
     "validation": {
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
@@ -178,7 +178,7 @@
   },
   {
     "rule_id": "apache-airflow",
-    "rule_sha256": "9e0bc777b4271926959236810e0f3bfb4a06ad2f60fadc522b308078e5c14a77",
+    "rule_sha256": "ce6fcb32d7c71655948d5f58c578d27e074d794141970d4907746f3664e22b85",
     "validation": {
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
@@ -204,7 +204,7 @@
   },
   {
     "rule_id": "apache-solr",
-    "rule_sha256": "78741ad28aa13ff2a496114f88a14d7332e82ce0af8228437cf6b998d3b857da",
+    "rule_sha256": "b943023c9067f8f44d68a441820b3e7f3f6e0933894a17475e841561ba328918",
     "validation": {
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
@@ -353,7 +353,7 @@
   },
   {
     "rule_id": "codecentric-spring-boot-admin",
-    "rule_sha256": "655373624eb228e350133a68fa753ad51d698ecf643fcfb3813f1a6f28ec0c2f",
+    "rule_sha256": "8705c3cd1374bea4f9a64e34407d199d97e62e2b9e8fd0dc99d3fcbf1012f2ba",
     "validation": {
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
@@ -569,7 +569,7 @@
   },
   {
     "rule_id": "fit2cloud-jumpserver",
-    "rule_sha256": "ea136f63b1fb71986b5110814918e49e1fd7171103d93f70cb633746af52bf8e",
+    "rule_sha256": "757cd23d4398b3e6b238cb3634929b20846d1bc04d26bfc51310c880cb24ecd1",
     "validation": {
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
@@ -606,7 +606,7 @@
   },
   {
     "rule_id": "frp",
-    "rule_sha256": "ba0f113bf798ed682f6ac984265537a5891d766f71affcdd8cfdb90469cac802",
+    "rule_sha256": "551b938485c4e7a6d3940b64e6967e0ee02e793f5cbfe390461cbaa596c5fe1a",
     "validation": {
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
@@ -682,7 +682,7 @@
   },
   {
     "rule_id": "goharbor-harbor",
-    "rule_sha256": "6d56c1eaec4fd620bc7466d4414fe2f1f48a888cdd19faa1fe170bbda29ccdce",
+    "rule_sha256": "e9559b2a866271f468f7dbbc0c1aef74658053c61d2ad8f116daa88406b55110",
     "validation": {
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
@@ -732,7 +732,7 @@
   },
   {
     "rule_id": "h2database-h2",
-    "rule_sha256": "d2be7c82f4e0c08a4d565dde85a6d307b04e2e885b0296ed7d3a858a9a7eb9ac",
+    "rule_sha256": "b5b9afa8798c5bb2afa748a98f87cae33b46cf05d6896ad505cfc99c2c047eb7",
     "validation": {
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
@@ -945,7 +945,7 @@
   },
   {
     "rule_id": "jenkins",
-    "rule_sha256": "bccf03ef2f6e831f294c5916acd6e79f5ec33acaa07bc1ae1c954a982c135db8",
+    "rule_sha256": "57df1b7953b0784597ca5928487fbb53a35aeec7f202d72982aaf99d72ede59d",
     "validation": {
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
@@ -1404,7 +1404,7 @@
   },
   {
     "rule_id": "pgadmin",
-    "rule_sha256": "a4683f73ff3f42df7bcf7a5d70d48c6a42194f4817af9df8773d6abb2f5130a6",
+    "rule_sha256": "f0f9a5034771c3c71c7cebccb5fbb6bceec2ca9d5b088c15f3142093924ddad4",
     "validation": {
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
@@ -1850,7 +1850,7 @@
   },
   {
     "rule_id": "sonarsource-sonarqube",
-    "rule_sha256": "05d9de7cb66edc38240ef9e3e97b6f5d61ad13b0eb2a813b27a66a3b0adbd297",
+    "rule_sha256": "9fb14d20c96f6665efd4e9118fab3c2566245443cef68c50edaa01b1c056e8bb",
     "validation": {
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
@@ -2348,7 +2348,7 @@
   },
   {
     "rule_id": "xxl-job",
-    "rule_sha256": "d8767b2d46e2534b22ff16155303e7a1d570eab2ce773e6b654336674a2c57d7",
+    "rule_sha256": "bc4fdbaafe92f84d63cc84e7de1a25abab030fed9badeb6f8629e0a29c67d902",
     "validation": {
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
@@ -2386,7 +2386,7 @@
   },
   {
     "rule_id": "zabbix",
-    "rule_sha256": "cd07f58e6d5db37085a496b34d1c3d0b7bbfc9cfafac69249c4c5a8fadde65fe",
+    "rule_sha256": "a957179a04df90e823696e75e1735862470c002e34f639d3573dac42b978e51a",
     "validation": {
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",

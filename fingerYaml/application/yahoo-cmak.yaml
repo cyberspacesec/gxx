@@ -15,6 +15,7 @@ info:
     tags:
       - big-data
       - monitoring
+      - admin-console
     aliases:
       - kafka-manager
     references:

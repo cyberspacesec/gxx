@@ -18,6 +18,7 @@ info:
     tags:
       - middleware
       - big-data
+      - admin-console
     aliases:
       - apache-hadoop-yarn
     references:

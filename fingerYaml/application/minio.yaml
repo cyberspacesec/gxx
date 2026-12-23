@@ -15,6 +15,7 @@ info:
     tags:
       - storage
       - cloud
+      - admin-console
     aliases:
       - MinIO Console
       - MinIO Browser

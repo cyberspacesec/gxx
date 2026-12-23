@@ -17,6 +17,7 @@ info:
     assurance: verified
     tags:
       - middleware
+      - admin-console
     aliases:
       - apache-activemq
     references:

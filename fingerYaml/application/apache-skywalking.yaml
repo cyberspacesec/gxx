@@ -18,6 +18,7 @@ info:
     tags:
       - application
       - monitoring
+      - admin-console
     aliases:
       - apache-skywalking
     references:

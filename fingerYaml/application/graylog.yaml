@@ -15,6 +15,7 @@ info:
     tags:
       - siem
       - monitoring
+      - admin-console
     references:
       - https://graylog.org/
 rules:

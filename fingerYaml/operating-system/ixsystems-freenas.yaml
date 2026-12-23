@@ -15,6 +15,7 @@ info:
     tags:
       - nas
       - storage
+      - admin-console
     aliases:
       - TrueNAS CORE
     references:

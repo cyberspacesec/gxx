@@ -15,6 +15,7 @@ info:
     tags:
       - ci
       - devops
+      - admin-console
     references:
       - https://www.gocd.org/
 rules:
