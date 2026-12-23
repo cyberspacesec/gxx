@@ -1683,7 +1683,7 @@ web-samphpweb,spacial-sam-broadcaster,spacial.sam-broadcaster,SAM Broadcaster,Sp
 web-三零盛安-安全邮件系统,30san-secure-mail,30san.secure-mail,三零盛安安全邮件系统,三零盛安,application,product,inferred,medium,,页脚“30san.all rights reserved”；厂商段用其域名品牌 30san。
 web-sandu-oa,sandu-oa,sandu.oa,叁度 OA,青岛叁度信息技术有限公司,application,product,inferred,medium,,页面含“青岛叁度信息技术有限公司”。
 web-sangfor-ba,sangfor-ba,sangfor.ba,深信服 BA,深信服,security,product,inferred,low,,仅深信服设备通用的混淆函数名；BA 具体指哪款产品未确认。〔修正：去掉特征结尾多余的空格；依据：Goby〕
-web-sangfor-edr,sangfor-edr,sangfor.edr,深信服终端检测响应平台 EDR,深信服,security,product,inferred,high,,客户端下载页 download_installer_win.php，深信服 EDR。〔去重：并入同一产品的 sangfor-edr-console 中未被覆盖的条件〕
+web-sangfor-edr,sangfor-edr,sangfor.edr,深信服终端检测响应平台 EDR,深信服,security,product,inferred,high,,客户端下载页 download_installer_win.php，深信服 EDR。〔去重：并入同一产品的 sangfor-edr-console 中未被覆盖的条件〕〔修正：新版登录页的客户端下载地址带协议与主机，原条件只认相对地址，改为两种写法都成立；依据：产品登录页结构〕
 web-sangfor-employee-internet-management,sangfor-ac,sangfor.ac,深信服全网行为管理 AC,深信服,security,product,inferred,high,,sangfor_session_hash 与“上网优化管理”，深信服上网行为管理 AC。2026-12 人工核对：产品名与 sangfor-ac-login 同步更新为全网行为管理。〔收紧：原始规则中上网优化管理为“不得包含”，转换时误作正向条件，该名称属于 SG 上网优化管理系统，另立 sangfor-sg；安全公告链接与英文认证系统名称须与产品名同时出现；依据：Goby〕〔去重：并入同一产品的 sangfor-ac-login 中未被覆盖的条件〕
 web-sangfor-ipsec-vpn,sangfor-ipsec-vpn,sangfor.ipsec-vpn,深信服 IPSec VPN,深信服,security,product,inferred,medium,,"2026-12 人工核对：IPSec VPN 与 SSL VPN 的登录入口不重叠；首页正文含 sangfor-ipsec。不再探测 SSL VPN 的登录接口 /cgi-bin/login.cgi，其条件与首页相同。〔核对：与 Goby、P1finger 等公开指纹库收录的特征一致，6,314 个真实网站中没有误命中〕"
 web-sangfor-osm,sangfor-osm,sangfor.osm,深信服运维安全管理系统 OSM,深信服,security,product,verified,high,,跳转 /fort/login，深信服运维安全管理（堡垒机）。
@@ -1724,7 +1724,7 @@ web-山石网科防火墙,hillstone-ngfw,hillstone.ngfw,山石网科下一代防
 web-shanshanes-system,,,,,,,,,,2026-12 人工核对：删除。特征为 layui 样式与高德地图鼠标工具等通用前端代码，实测与大量无关站点相撞，没有精准资产。
 web-sheca-cert,sheca-yizhengtong,sheca.yizhengtong,SHECA 一证通,上海市数字证书认证中心,security,product,inferred,medium,,页面提示“获取一证通信息异常”，上海 CA 一证通。〔收紧：证书标签须与一证通同时出现；依据：Goby〕
 web-深信服安全感知平台,sangfor-sip,sangfor.sip,深信服安全感知平台 SIP,深信服,security,product,verified,high,,页面含“安全感知平台”与图标哈希。〔去重：同一产品的不同识别方式，条件并入 sangfor-sip〕
-web-深信服BBC集中安全管理平台,sangfor-bbc,sangfor.bbc,深信服 BBC 集中安全管理平台,深信服,security,product,verified,high,,跳转 /bbc/index。
+web-深信服BBC集中安全管理平台,sangfor-bbc,sangfor.bbc,深信服 BBC 集中安全管理平台,深信服,security,product,verified,high,,跳转 /bbc/index。〔收紧：3parts/babelRuntime.js 是该厂商多个产品共用的前端脚本，终端检测响应平台的登录页也引用它，须排除该页面的 window.EPS 配置与客户端下载地址；依据：产品登录页结构〕
 web-深信服超融合平台,sangfor-hci,sangfor.hci,深信服超融合平台 HCI,深信服,application,product,inferred,medium,,仅 enterprise_custom/favicon.ico 路径。
 web-深信服防火墙数据中心,sangfor-data-center-loginout,sangfor.data-center,深信服数据中心,深信服,security,product,inferred,medium,,LogInOut.php 登录页；与“数据中心管理系统”归为同一产品。
 web-深信服防火墙,sangfor-ngaf,sangfor.ngaf,深信服下一代防火墙 NGAF,深信服,security,product,inferred,medium,条件过宽：图标哈希与深信服通用混淆函数；混入其他产品特征：r2 特征与上网行为管理规则相同，可能误命中 AC,图标哈希与深信服通用混淆函数；r2 特征与上网行为管理规则相同，可能误命中 AC。〔去重：同一产品的不同识别方式，条件并入 sangfor-ngaf〕

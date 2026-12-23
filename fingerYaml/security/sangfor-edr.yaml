@@ -23,7 +23,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: 'response.body.ibcontains(b"windows_download_name: \"/download_installer_win.php\",")'
+    expression: 'response.body.ibcontains(b"windows_download_name: \"") && response.body.ibcontains(b"/download_installer_win.php\"")'
   r1:
     request:
       method: GET
