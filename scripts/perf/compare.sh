@@ -112,7 +112,7 @@ start_fixture() { # 延迟
   "$WORK/fixture" -base "$PORT_BASE" -n "$FIXTURE_N" -delay "$1" > "$WORK/fixture.log" 2>&1 &
   FIXTURE_PID=$!
   for _ in $(seq 1 100); do curl -sf "http://127.0.0.1:$CONTROL_PORT/count" >/dev/null 2>&1 && return 0; sleep 0.1; done
-  echo "本地站点没有启动（端口 $CONTROL_PORT–$((CONTROL_PORT + FIXTURE_N)) 是否被占用？可用 -p 换一段端口）" >&2; cat "$WORK/fixture.log" >&2; exit 1
+  echo "本地站点没有启动（端口 ${CONTROL_PORT}–$((CONTROL_PORT + FIXTURE_N)) 是否被占用？可用 -p 换一段端口）" >&2; cat "$WORK/fixture.log" >&2; exit 1
 }
 counter() { curl -sf "http://127.0.0.1:$CONTROL_PORT/$1"; }
 time_wait() { netstat -an 2>/dev/null | grep -c TIME_WAIT || true; }
