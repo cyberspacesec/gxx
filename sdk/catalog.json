@@ -24742,6 +24742,29 @@
       ]
     },
     {
+      "id": "sangfor.sip-logger",
+      "name": "深信服日志分析管理系统 SIP-Logger",
+      "vendor": "深信服",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "audit",
+        "admin-console"
+      ],
+      "aliases": [
+        "SIP-Logger",
+        "深信服日志分析管理系统"
+      ],
+      "references": [
+        "https://support.sangfor.com.cn/product/detail?product_id=81",
+        "https://download.sangfor.com.cn/2b339ed355904e4c8dec675ed2e7ed22.pdf"
+      ],
+      "rule_ids": [
+        "sangfor-sip-logger"
+      ]
+    },
+    {
       "id": "sangfor.ssl-vpn",
       "name": "深信服 SSL VPN",
       "vendor": "深信服",

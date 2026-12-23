@@ -2414,3 +2414,4 @@ web-zzzcms,fingerYaml/jiajiu/zzzcms.yaml,zzzcms,fingerYaml/cms/zzzcms.yaml,zzzcm
 ,,node-red,fingerYaml/application/node-red.yaml,node-red.node-red,added
 ,,adguard-adguard-home,fingerYaml/application/adguard-adguard-home.yaml,adguard.adguard-home,added
 ,,fit2cloud-1panel,fingerYaml/hosting-panel/fit2cloud-1panel.yaml,fit2cloud.1panel,added
+,,sangfor-sip-logger,fingerYaml/security/sangfor-sip-logger.yaml,sangfor.sip-logger,added
