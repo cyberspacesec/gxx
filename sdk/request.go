@@ -63,6 +63,7 @@ type HTTPResponse struct {
 	Proto         string        `json:"proto"`
 	Header        http.Header   `json:"header"`
 	HeaderOrder   []string      `json:"header_order,omitempty"` // 每行响应头一项，按服务器发送的顺序
+	Head          string        `json:"head,omitempty"`         // 服务器发送的状态行与响应头原文，见 Exchange.ResponseHead
 	Body          []byte        `json:"body"`                   // 解码分块与压缩后的正文，前 BodyLimit 字节
 	BodyTruncated bool          `json:"body_truncated,omitempty"`
 	Title         string        `json:"title"`
@@ -207,6 +208,7 @@ func sendPage(ctx context.Context, client *network.HTTPClient, target string, op
 		Proto:         resp.Proto,
 		Header:        resp.Header,
 		HeaderOrder:   base.HeaderOrder,
+		Head:          network.ResponseHead(resp),
 		Body:          base.BodyBytes,
 		BodyTruncated: base.BodyTruncated(),
 		Title:         base.Title,
@@ -285,6 +287,7 @@ func readResponse(ctx context.Context, client *network.HTTPClient, resp *http.Re
 		Proto:         resp.Proto,
 		Header:        resp.Header,
 		HeaderOrder:   network.ResponseHeaderOrder(resp),
+		Head:          network.ResponseHead(resp),
 		Body:          body,
 		BodyTruncated: truncated,
 		Latency:       time.Since(start),

@@ -240,11 +240,16 @@ func httpRequestRaw(ex sdk.Exchange) string {
 	return b.String()
 }
 
-// httpResponseRaw 写出状态行、按服务器顺序的响应头与正文。
+// httpResponseRaw 写出服务器发送的状态行与响应头原文、空行与正文；记录没有原文时（由规则响应构造的
+// 复用记录）按状态码与响应头写出。
 func httpResponseRaw(ex sdk.Exchange) string {
 	var b strings.Builder
-	fmt.Fprintf(&b, "HTTP/1.1 %d %s\r\n", ex.StatusCode, http.StatusText(ex.StatusCode))
-	writeHeaders(&b, ex.ResponseHeader, ex.ResponseHeaderOrder)
+	if ex.ResponseHead != "" {
+		b.WriteString(strings.ToValidUTF8(ex.ResponseHead, "\uFFFD") + "\r\n")
+	} else {
+		fmt.Fprintf(&b, "HTTP/1.1 %d %s\r\n", ex.StatusCode, http.StatusText(ex.StatusCode))
+		writeHeaders(&b, ex.ResponseHeader, ex.ResponseHeaderOrder)
+	}
 	b.WriteString("\r\n")
 	b.WriteString(displayBody(ex.ResponseBody))
 	return b.String()

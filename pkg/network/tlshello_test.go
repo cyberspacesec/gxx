@@ -226,6 +226,7 @@ func TestResponseHeaderOrder(t *testing.T) {
 	}()
 	client := NewHTTPClient()
 	defer client.Close()
+	heads := []string{"HTTP/1.1 200 OK\r\nX-Zeta: 1\r\nset-cookie: a=1\r\nAlpha: 2\r\nSet-Cookie: b=2\r\nContent-Length: 2", strings.TrimSuffix(responses[1], "\r\n\r\n")}
 	want := [][]string{{"X-Zeta", "set-cookie", "Alpha", "Set-Cookie", "Content-Length"}, {"Server", "Content-Length", "Date"}}
 	for i := range responses {
 		resp, err := client.SendRequestHttp(context.Background(), http.MethodGet, "http://"+ln.Addr().String()+"/", "", OptionsRequest{Timeout: 3 * time.Second, FollowRedirects: true})
@@ -237,5 +238,43 @@ func TestResponseHeaderOrder(t *testing.T) {
 		if got := ResponseHeaderOrder(resp); !reflect.DeepEqual(got, want[i]) {
 			t.Fatalf("第 %d 个响应的顺序 %q != %q", i+1, got, want[i])
 		}
+		if got := ResponseHead(resp); got != heads[i] {
+			t.Fatalf("第 %d 个响应的原文 %q != %q", i+1, got, heads[i])
+		}
+	}
+}
+
+// 响应头原文不受读取分段影响；不是 HTTP 报文时停止记录且不保留数据，超过上限时只留完整的行。
+func TestHeaderSniffer(t *testing.T) {
+	head := "HTTP/1.1 200 OK\r\nX-Zeta: 1\r\nset-cookie: a=1\r\n folded\r\nno-colon\r\nSet-Cookie: b=2"
+	names := []string{"X-Zeta", "set-cookie", "Set-Cookie"}
+	take := func(stream string, size int) (string, []string, int) {
+		conn := &trackedConn{}
+		conn.sniffer.begin()
+		for data := []byte(stream); len(data) > 0; data = data[min(size, len(data)):] {
+			conn.sniffer.feed(data[:min(size, len(data))])
+		}
+		got, order := conn.takeHead()
+		return got, order, len(conn.sniffer.head)
+	}
+	for _, size := range []int{1, 2, 3, 7, 4096} {
+		for name, stream := range map[string]string{
+			"CRLF":  head + "\r\n\r\nHTTP/1.1 body",
+			"LF":    strings.ReplaceAll(head, "\r\n", "\n") + "\n\nbody",
+			"1xx 后": "HTTP/1.1 103 Early Hints\r\nLink: </a>\r\n\r\n" + head + "\r\n\r\nbody",
+		} {
+			if got, order, kept := take(stream, size); got != head || !reflect.DeepEqual(order, names) || kept != 0 {
+				t.Fatalf("%s 每次 %d 字节：%q %q 残留 %d", name, size, got, order, kept)
+			}
+		}
+		if got, order, kept := take("SSH-2.0-OpenSSH_9.6\r\n"+strings.Repeat("x", 8192), size); got != "" || order != nil || kept != 0 {
+			t.Fatalf("非 HTTP 报文：%q %q 残留 %d", got, order, kept)
+		}
+		if got, order, _ := take("HTTP/1.1 200 OK\r\nServer: demo\r\nX-Cut: 1", size); got != "" || order != nil {
+			t.Fatalf("未读完的响应头不应返回：%q %q", got, order)
+		}
+	}
+	if got, order, _ := take("HTTP/1.1 200 OK\r\nServer: demo\r\nX-Long: "+strings.Repeat("x", maxHeaderBlockBytes), 4096); got != "HTTP/1.1 200 OK\r\nServer: demo" || len(order) != 1 {
+		t.Fatalf("超过上限：%d 字节 %q", len(got), order)
 	}
 }

@@ -514,7 +514,7 @@ func (t *requestTransport) RoundTrip(req *http.Request) (*http.Response, error) 
 	if state != nil && state.override != nil {
 		rt = state.wrappedFor(t.base)
 	}
-	// 取得本次请求实际使用的连接，读取握手摘要与响应头顺序。摘要随 resp.Request 的 ctx
+	// 取得本次请求实际使用的连接，读取握手摘要与响应头原文。摘要随 resp.Request 的 ctx
 	// 交给调用方（见 ResponseDetails）。GotConn 在调用 RoundTrip 的协程中触发。
 	details := &responseDetails{}
 	var used net.Conn
@@ -529,7 +529,7 @@ func (t *requestTransport) RoundTrip(req *http.Request) (*http.Response, error) 
 		return resp, err
 	}
 	if tracked, ok := used.(*trackedConn); ok {
-		details.headerOrder = tracked.takeHeaderOrder()
+		details.head, details.headerOrder = tracked.takeHead()
 		if tracked.tls != nil {
 			details.tls, details.secure = tracked.tls.info, true
 			if resp.TLS == nil {
@@ -543,7 +543,7 @@ func (t *requestTransport) RoundTrip(req *http.Request) (*http.Response, error) 
 		}
 	}
 	if rec != nil {
-		rec.observeResponse(ex, resp, details.headerOrder, start)
+		rec.observeResponse(ex, resp, details, start)
 	}
 	return resp, nil
 }
@@ -552,9 +552,20 @@ type responseDetailsKey struct{}
 
 // responseDetails 是 Transport 读取一个响应时记录的连接信息。
 type responseDetails struct {
+	head        string
 	headerOrder []string
 	tls         TLSInfo
 	secure      bool
+}
+
+// ResponseHead 返回服务器发送的状态行与响应头原文：行间为 CRLF，不含结尾空行，含 net/http 处理后从
+// Header 中移走的行（如 Transfer-Encoding、自动解压时的 Content-Encoding 与 Content-Length）；
+// 响应不是经当前客户端读取的，或无法记录时返回空串。
+func ResponseHead(resp *http.Response) string {
+	if details := detailsOf(resp); details != nil {
+		return details.head
+	}
+	return ""
 }
 
 // ResponseHeaderOrder 返回响应头名称按服务器发送的顺序（保留重复与原始大小写）；

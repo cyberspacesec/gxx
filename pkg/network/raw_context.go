@@ -149,20 +149,25 @@ func (c *HTTPClient) SendRawRequest(ctx context.Context, rawText, baseURL string
 			return nil, fail(err)
 		}
 		h := make(http.Header, len(response.Headers))
+		status := strconv.Itoa(response.Status.Code) + " " + response.Status.Reason
 		details := &responseDetails{headerOrder: make([]string, 0, len(response.Headers))}
+		var head strings.Builder
+		head.WriteString(response.Version.String() + " " + status)
 		for _, v := range response.Headers {
 			h.Add(v.Key, v.Value)
 			details.headerOrder = append(details.headerOrder, v.Key)
+			head.WriteString("\r\n" + v.Key + ": " + v.Value)
 		}
+		details.head = head.String()
 		var state *tls.ConnectionState
 		details.tls, state, details.secure = ConnTLSInfo(conn)
 		var body io.Reader = response.Body
 		if parsed.Method == http.MethodHead {
 			body = http.NoBody
 		}
-		resp := &http.Response{StatusCode: response.Status.Code, Status: strconv.Itoa(response.Status.Code) + " " + response.Status.Reason, Proto: response.Version.String(), ProtoMajor: response.Version.Major, ProtoMinor: response.Version.Minor, Header: h, ContentLength: response.ContentLength(), Body: &rawResponseBody{Reader: body, ctx: ctx, conn: conn, stop: stop}, TLS: state, Request: (&http.Request{Method: parsed.Method, URL: &requested, Header: make(http.Header)}).WithContext(context.WithValue(ctx, responseDetailsKey{}, details))}
+		resp := &http.Response{StatusCode: response.Status.Code, Status: status, Proto: response.Version.String(), ProtoMajor: response.Version.Major, ProtoMinor: response.Version.Minor, Header: h, ContentLength: response.ContentLength(), Body: &rawResponseBody{Reader: body, ctx: ctx, conn: conn, stop: stop}, TLS: state, Request: (&http.Request{Method: parsed.Method, URL: &requested, Header: make(http.Header)}).WithContext(context.WithValue(ctx, responseDetailsKey{}, details))}
 		if rec != nil {
-			rec.observeResponse(ex, resp, details.headerOrder, start)
+			rec.observeResponse(ex, resp, details, start)
 		}
 		if options.FollowRedirects && response.Status.IsRedirect() && h.Get("Location") != "" && redirects < maxRedirects {
 			// 相对的 Location 按本次请求的地址解析；无法解析时返回 30x 响应本身。

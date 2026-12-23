@@ -4,21 +4,23 @@ import (
 	"bytes"
 	"crypto/tls"
 	"net"
+	"strings"
 	"sync"
 )
 
-// 响应头顺序的记录上限：只记录名称，超出部分不再记录。
+// 响应头块的记录上限，超出部分不再记录；块的上限与 net/http 默认允许的响应头大小同级。
 const (
 	maxHeaderNames      = 256
 	maxHeaderNameBytes  = 256
 	maxHeaderBlockBytes = 1 << 20
+	maxIdleHeadBytes    = 16 << 10
 )
 
 // maxOpeningBytes 是每个连接保留的首段数据长度，足够区分服务横幅与 HTTP 状态行。
 const maxOpeningBytes = 32
 
 // trackedConn 包装 Transport 使用的连接（HTTPS 时位于 TLS 之上），记录每个响应的
-// 响应头名称顺序，TLS 连接另外保存握手摘要。只观察 Transport 本来就会读写的字节。
+// 状态行与响应头原文，TLS 连接另外保存握手摘要。只观察 Transport 本来就会读写的字节。
 type trackedConn struct {
 	net.Conn
 	tls *connTLS
@@ -76,32 +78,38 @@ func (c *trackedConn) openingBytes() []byte {
 	return bytes.Clone(c.opening[:c.opened])
 }
 
-// takeHeaderOrder 返回最近一个已读完的最终响应头块的名称顺序，并清除记录。
+// takeHead 返回最近一个已读完的最终响应头块（状态行与各响应头，行间为 CRLF，不含结尾空行）与其中
+// 响应头的名称顺序，并清除记录；没有记录时返回空串与 nil。
 // HTTP/1.x 同一连接上一次只有一个请求在途，RoundTrip 返回时该块属于本次请求。
-func (c *trackedConn) takeHeaderOrder() []string {
+func (c *trackedConn) takeHead() (string, []string) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	order := c.sniffer.done
-	c.sniffer.done = nil
-	return order
+	if !c.sniffer.done {
+		return "", nil
+	}
+	head := string(c.sniffer.head)
+	c.sniffer.done, c.sniffer.head = false, c.sniffer.head[:0]
+	// 空闲连接不长期占用异常大的缓冲区。
+	if cap(c.sniffer.head) > maxIdleHeadBytes {
+		c.sniffer.head = nil
+	}
+	return head, headerNames(head)
 }
 
-// headerSniffer 逐字节解析 HTTP/1.x 响应头块，只保留名称。1xx 中间响应跳过。
+// headerSniffer 从连接读到的字节中取出 HTTP/1.x 响应头块，原样保留状态行与响应头。1xx 中间响应跳过。
 type headerSniffer struct {
-	active   bool
-	started  bool // 已读到状态行
-	informal bool // 当前块是 1xx 响应
-	line     []byte
-	names    []string
-	bytes    int
-	done     []string
+	active bool
+	done   bool
+	head   []byte // 已读完的行以 CRLF 分隔，末尾是未读完的一行
+	line   int    // 未读完的一行在 head 中的起点
+	bytes  int
 }
 
 func (s *headerSniffer) begin() {
 	if s.active {
 		return
 	}
-	*s = headerSniffer{active: true, line: s.line[:0]}
+	*s = headerSniffer{active: true, head: s.head[:0]}
 }
 
 func (s *headerSniffer) feed(data []byte) {
@@ -109,68 +117,73 @@ func (s *headerSniffer) feed(data []byte) {
 		end := bytes.IndexByte(data, '\n')
 		chunk := data
 		if end >= 0 {
-			chunk = data[:end]
-			data = data[end+1:]
+			chunk, data = data[:end], data[end+1:]
 			s.bytes++
 		} else {
 			data = nil
 		}
 		s.bytes += len(chunk)
-		// 只需要冒号之前的名称，过长的行截断保存。
-		if room := maxHeaderNameBytes - len(s.line); room > 0 {
-			s.line = append(s.line, chunk[:min(room, len(chunk))]...)
+		s.head = append(s.head, chunk...)
+		// 状态行：不是 HTTP 报文时不再解析，也不继续保留数据。
+		if s.line == 0 && !statusLinePrefix(s.head) {
+			s.active, s.head = false, s.head[:0]
+			return
 		}
-		if end < 0 {
-			if s.bytes > maxHeaderBlockBytes {
-				s.finish()
-			}
-			continue
+		if end >= 0 {
+			s.endLine()
 		}
-		s.line = bytes.TrimSuffix(s.line, []byte("\r"))
-		s.endLine()
-		s.line = s.line[:0]
-		if s.bytes > maxHeaderBlockBytes {
+		if s.active && s.bytes > maxHeaderBlockBytes {
 			s.finish()
 		}
 	}
 }
 
-func (s *headerSniffer) endLine() {
-	line := s.line
-	if !s.started {
-		// 状态行：不是 HTTP 报文时不再解析。
-		if !bytes.HasPrefix(line, []byte("HTTP/")) {
-			s.active = false
-			return
-		}
-		s.started = true
-		if space := bytes.IndexByte(line, ' '); space >= 0 && len(line) > space+1 && line[space+1] == '1' {
-			s.informal = true
-		}
-		return
-	}
-	if len(line) == 0 {
-		if s.informal {
-			s.started, s.informal, s.names = false, false, nil
-			return
-		}
-		s.finish()
-		return
-	}
-	if line[0] == ' ' || line[0] == '\t' {
-		return
-	}
-	colon := bytes.IndexByte(line, ':')
-	if colon <= 0 || len(s.names) >= maxHeaderNames {
-		return
-	}
-	s.names = append(s.names, string(bytes.TrimRight(line[:colon], " \t")))
+// statusLinePrefix 判断已读到的开头部分是否仍可能是 HTTP 状态行。
+func statusLinePrefix(line []byte) bool {
+	const prefix = "HTTP/"
+	n := min(len(line), len(prefix))
+	return string(line[:n]) == prefix[:n]
 }
 
-func (s *headerSniffer) finish() {
-	s.done = s.names
-	if s.done == nil {
-		s.done = []string{}
+func (s *headerSniffer) endLine() {
+	s.head = bytes.TrimSuffix(s.head, []byte("\r"))
+	if s.line == 0 && len(s.head) < len("HTTP/") {
+		s.active, s.head = false, s.head[:0]
+		return
 	}
-	s.active, s.names = false, nil
+	if len(s.head) > s.line {
+		s.head = append(s.head, '\r', '\n')
+		s.line = len(s.head)
+		return
+	}
+	// 空行：1xx 是中间响应，其后才是最终响应。
+	if space := bytes.IndexByte(s.head, ' '); space >= 0 && len(s.head) > space+1 && s.head[space+1] == '1' {
+		s.head, s.line = s.head[:0], 0
+		return
+	}
+	s.finish()
+}
+
+// finish 结束当前块，去掉未读完的一行与末尾的换行。
+func (s *headerSniffer) finish() {
+	s.head = bytes.TrimSuffix(s.head[:s.line], []byte("\r\n"))
+	s.active, s.done, s.line = false, true, 0
+}
+
+// headerNames 返回响应头块中各行的名称，保留重复与原始大小写；折行与没有名称的行不计入。
+func headerNames(head string) []string {
+	_, lines, _ := strings.Cut(head, "\r\n")
+	names := make([]string, 0, strings.Count(lines, "\r\n")+1)
+	for line := range strings.SplitSeq(lines, "\r\n") {
+		if len(names) >= maxHeaderNames {
+			break
+		}
+		if line == "" || line[0] == ' ' || line[0] == '\t' {
+			continue
+		}
+		if colon := strings.IndexByte(line[:min(len(line), maxHeaderNameBytes)], ':'); colon > 0 {
+			names = append(names, strings.TrimRight(line[:colon], " \t"))
+		}
+	}
+	return names
 }
