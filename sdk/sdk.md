@@ -20,7 +20,7 @@ import "github.com/cyberspacesec/gxx/sdk"
 在调用方的 Go 模块中执行：
 
 ```bash
-go get github.com/cyberspacesec/gxx/sdk@v1.8.10
+go get github.com/cyberspacesec/gxx/sdk@v1.8.11
 ```
 
 模块路径为 `github.com/cyberspacesec/gxx`，调用方无需配置本地 `replace`。使用 `@latest` 获取当前版本线的最新稳定版本，按当前字段适配调用代码；`FingerInfo.Tags` 为 `[]string`。
@@ -476,12 +476,15 @@ type Exchange struct {
     Method, URL          string
     Redirect             bool
     StatusCode           int
+    Proto                string      // 响应状态行的协议版本，如 HTTP/1.1；没有得到 HTTP 响应时为空
+    Status               string      // 响应状态行的状态码与原因短语，如 200 OK
     RequestHeader        http.Header
     RequestHeaderOrder   []string    // Raw 请求实际发送请求头的顺序（每行一项），其他请求为空
     RequestBody          []byte      // 请求正文的前 MaxBody 字节
     RequestBodyTruncated bool
     ResponseHeader       http.Header
     ResponseHeaderOrder  []string
+    ResponseHead         string      // 服务器发送的状态行与响应头原文，见下
     ResponseBody         []byte      // 响应正文的前 MaxBody 字节
     BodyTruncated        bool
     BodyBytes            int64       // 实际读取的完整响应正文字节数（经分块与压缩解码）
@@ -505,6 +508,8 @@ type ExchangeLimits struct{ MaxBody, MaxHeader, MaxExchanges int } // 零值取 
 ```
 
 `ResponseFields` 是规则在这个响应上求值时 `response` 中报文里没有、由引擎计算的字段，与规则看到的值相同：规则请求的记录与 `Cached` 记录都带有它。入口跳转链各页的原始记录在构造规则响应之前生成，为 `nil`；规则使用这些页面时另有 `Cached` 记录。`IconHash` 在 HTML 页面没有可用的图标时为 `"0"`，不计算图标的响应（非 HTML、30x、非根路径的规则请求、raw 请求）为空。
+
+`ResponseHead` 是服务器发送的状态行与响应头原文：行间为 CRLF，不含结尾空行，不转换编码，保留顺序、大小写与重复的行。`ResponseHeader` 与 `http.Response.Header` 相同，不含 net/http 处理后移走的行（如 `Transfer-Encoding`，以及自动解压时的 `Content-Encoding` 与 `Content-Length`），需要完整原文时用 `ResponseHead`。超过 `MaxHeader` 时只保留前面完整的行；没有得到 HTTP 响应或无法记录时为空。
 
 `RequestBody` 是发出的请求正文：HTTP 请求（含 307 / 308 跳转后重发的正文）、Raw 报文的请求体、TCP / UDP 规则写入连接的数据（`data-type: hex` 时为解码后的字节）、TLS 探测的 ClientHello。`MaxBody` 分别限制请求正文与响应正文；正文超过上限时 `RequestBodyTruncated` 为 `true`，`MaxBody` 为负数时不复制正文，有正文的记录标记截断。
 
@@ -657,6 +662,7 @@ type HTTPResponse struct {
     Status, Proto string      // "200 OK"、"HTTP/1.1"
     Header        http.Header
     HeaderOrder   []string    // 每行响应头一项，按服务器发送的顺序
+    Head          string      // 服务器发送的状态行与响应头原文（同 Exchange.ResponseHead）
     Body          []byte      // 解码分块与压缩后的正文，前 BodyLimit 字节
     BodyTruncated bool
     Title         string

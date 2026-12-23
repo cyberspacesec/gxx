@@ -76,15 +76,12 @@ func convertHTTPResponse(out *sdk.HTTPResponse) *model.SendRequestOutput {
 	for name, values := range out.Header {
 		headers[name] = strings.Join(values, ", ")
 	}
-	var rawHeader strings.Builder
-	fmt.Fprintf(&rawHeader, "%s %s\r\n", out.Proto, out.Status)
-	writeHeaders(&rawHeader, out.Header, out.HeaderOrder)
 	body, isBase64 := encodeBody(out.Body)
 	result := &model.SendRequestOutput{
 		Status:       out.StatusCode,
 		StatusText:   out.Status,
 		Headers:      headers,
-		RawHeader:    rawHeader.String(),
+		RawHeader:    strings.ToValidUTF8(out.Head, "\uFFFD") + "\r\n",
 		Body:         body,
 		BodyIsBase64: isBase64,
 		BodyBytes:    len(out.Body),

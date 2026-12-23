@@ -11,6 +11,7 @@ import (
 	"hash"
 	"io"
 	"net/http"
+	"strings"
 	"sync"
 	"time"
 
@@ -19,6 +20,14 @@ import (
 
 // Exchange 是一次请求与响应的记录。Cached 为 true 表示规则复用了本次扫描中已取得的
 // 响应，没有发出新请求；此时请求与响应的内容与原始记录相同。
+//
+// Proto 与 Status 是响应状态行中的协议版本（如 HTTP/1.1）与状态码、原因短语（如 200 OK），与
+// http.Response 的同名字段相同；没有得到 HTTP 响应时为空。
+//
+// ResponseHead 是服务器发送的状态行与响应头原文：行间为 CRLF，不含结尾空行，不转换编码，保留顺序、
+// 大小写与重复的行。ResponseHeader 与 http.Response.Header 相同，不含 net/http 处理后移走的行（如
+// Transfer-Encoding，以及自动解压时的 Content-Encoding 与 Content-Length），需要完整原文时用
+// ResponseHead。超过 MaxHeader 时只保留前面完整的行；无法记录时为空。
 //
 // RequestHeaderOrder 是 Raw 请求实际发送请求头的顺序，每行一项；其他请求为空（net/http 按名称排序发送）。
 //
@@ -49,12 +58,15 @@ type Exchange struct {
 	URL                  string              `json:"url"`
 	Redirect             bool                `json:"redirect,omitempty"`
 	StatusCode           int                 `json:"status_code"`
+	Proto                string              `json:"proto,omitempty"`
+	Status               string              `json:"status,omitempty"`
 	RequestHeader        http.Header         `json:"request_header,omitempty"`
 	RequestHeaderOrder   []string            `json:"request_header_order,omitempty"`
 	RequestBody          []byte              `json:"request_body,omitempty"`
 	RequestBodyTruncated bool                `json:"request_body_truncated,omitempty"`
 	ResponseHeader       http.Header         `json:"response_header,omitempty"`
 	ResponseHeaderOrder  []string            `json:"response_header_order,omitempty"`
+	ResponseHead         string              `json:"response_head,omitempty"`
 	ResponseBody         []byte              `json:"response_body,omitempty"`
 	BodyTruncated        bool                `json:"body_truncated,omitempty"`
 	BodyBytes            int64               `json:"body_bytes"`
@@ -261,6 +273,17 @@ func (r *Recorder) copyHeader(header http.Header) http.Header {
 	return out
 }
 
+// clipHead 把响应头原文限制在 MaxHeader 字节内，只保留完整的行。
+func (r *Recorder) clipHead(head string) string {
+	if r.limits.MaxHeader < 0 {
+		return ""
+	}
+	if len(head) <= r.limits.MaxHeader {
+		return head
+	}
+	return head[:max(strings.LastIndex(head[:r.limits.MaxHeader], "\r\n"), 0)]
+}
+
 // boundedError 截断错误文本，不把任意长度的远端内容写进记录。
 func boundedError(err error) error {
 	if err == nil {
@@ -331,10 +354,12 @@ func (r *Recorder) failed(ex Exchange, start time.Time, err error) {
 }
 
 // observe 包装响应正文：边读边计算摘要并保留前 MaxBody 字节，关闭时回调。
-func (r *Recorder) observeResponse(ex Exchange, resp *http.Response, order []string, start time.Time) {
+func (r *Recorder) observeResponse(ex Exchange, resp *http.Response, details *responseDetails, start time.Time) {
 	ex.StatusCode = resp.StatusCode
+	ex.Proto, ex.Status = resp.Proto, truncateText(resp.Status, maxExchangeError)
 	ex.ResponseHeader = r.copyHeader(resp.Header)
-	ex.ResponseHeaderOrder = order
+	ex.ResponseHeaderOrder = details.headerOrder
+	ex.ResponseHead = r.clipHead(details.head)
 	if resp.TLS != nil {
 		ex.Certificates = resp.TLS.PeerCertificates
 	}

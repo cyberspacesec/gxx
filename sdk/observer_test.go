@@ -1,14 +1,17 @@
 package sdk_test
 
 import (
+	"bufio"
 	"bytes"
 	"compress/gzip"
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"io"
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"strconv"
 	"strings"
 	"sync"
 	"testing"
@@ -363,5 +366,82 @@ func TestExchangeResponseFields(t *testing.T) {
 	}
 	if len(want) != 0 {
 		t.Fatalf("缺少子规则的记录: %v", want)
+	}
+}
+
+// 每条记录带有服务器发送的状态行与响应头原文：保留非标准原因短语、名称大小写、重复的行与 net/http
+// 处理后移走的行；复用入口响应的记录与原始记录相同，没有得到响应时为空，超过 MaxHeader 时只留完整的行。
+func TestExchangeResponseHead(t *testing.T) {
+	var body bytes.Buffer
+	zipped := gzip.NewWriter(&body)
+	_, _ = zipped.Write([]byte("page"))
+	_ = zipped.Close()
+	page := "HTTP/1.0 200 Fine\r\nserver: demo\r\nContent-Encoding: gzip\r\nSet-Cookie: a=1\r\nX-Empty:\r\nSet-Cookie: b=2\r\nContent-Length: " + strconv.Itoa(body.Len()) + "\r\nConnection: close"
+	raw := "HTTP/1.1 403 Blocked By Gateway\r\nContent-Length: 4\r\nx-node: 7"
+	listener, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer listener.Close()
+	go func() {
+		for {
+			conn, err := listener.Accept()
+			if err != nil {
+				return
+			}
+			go func() {
+				defer conn.Close()
+				request, err := http.ReadRequest(bufio.NewReader(conn))
+				if err != nil {
+					return
+				}
+				switch request.URL.Path {
+				case "/drop":
+				case "/raw":
+					_, _ = io.WriteString(conn, raw+"\r\n\r\npage")
+				default:
+					_, _ = io.WriteString(conn, page+"\r\n\r\n"+body.String())
+				}
+			}()
+		}
+	}()
+	target := "http://" + listener.Addr().String()
+	rule := "id: head\ninfo:\n  name: head\nrules:\n" +
+		"  r0:\n    request:\n      method: GET\n      path: /\n    expression: response.body == b\"page\"\n" +
+		"  r1:\n    request:\n      raw: |\n        GET /raw HTTP/1.1\n        Host: {{Hostname}}\n\n    expression: response.status == 403\n" +
+		"  r2:\n    request:\n      method: GET\n      path: /drop\n    expression: response.status == 200\n" +
+		"expression: r0() && r1() && r2()\n"
+	e := newRuleEngine(t, map[string]string{"head": rule})
+	type line struct{ proto, status, head string }
+	for limit, want := range map[int]map[string]line{
+		0: {"": {"HTTP/1.0", "200 Fine", page}, "r0": {"HTTP/1.0", "200 Fine", page}, "r1": {"HTTP/1.1", "403 Blocked By Gateway", raw}, "r2": {}},
+		40: {"": {"HTTP/1.0", "200 Fine", "HTTP/1.0 200 Fine\r\nserver: demo"}, "r0": {"HTTP/1.0", "200 Fine", "HTTP/1.0 200 Fine\r\nserver: demo"},
+			"r1": {"HTTP/1.1", "403 Blocked By Gateway", "HTTP/1.1 403 Blocked By Gateway"}, "r2": {}},
+	} {
+		var log exchangeLog
+		if _, err := e.DebugRule(context.Background(), target, "head", sdk.ScanObserver(log.observe, sdk.ExchangeLimits{MaxHeader: limit})); err != nil {
+			t.Fatal(err)
+		}
+		seen := make(map[string]bool, len(want))
+		for _, ex := range log.list {
+			if ex.Kind == sdk.RequestIcon {
+				continue
+			}
+			if got := (line{ex.Proto, ex.Status, ex.ResponseHead}); got != want[ex.SubRule] {
+				t.Fatalf("上限 %d，%q 的响应头原文 %+v，期望 %+v", limit, ex.SubRule, got, want[ex.SubRule])
+			}
+			seen[ex.SubRule] = true
+		}
+		for name := range want {
+			if !seen[name] {
+				t.Fatalf("缺少 %q 的记录: %+v", name, log.list)
+			}
+		}
+	}
+	for path, want := range map[string]string{"/": page, "/raw": raw} {
+		out, err := sdk.SendRequest(context.Background(), sdk.HTTPRequest{URL: target + path}, sdk.RequestOptions{})
+		if err != nil || out.Head != want {
+			t.Fatalf("%s: %v %q", path, err, out.Head)
+		}
 	}
 }
