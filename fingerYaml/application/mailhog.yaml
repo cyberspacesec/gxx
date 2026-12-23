@@ -1,0 +1,26 @@
+id: mailhog
+info:
+  name: MailHog
+  author: kkx600
+  verified: false
+  description: 识别测试邮件接收工具 MailHog
+  reference:
+    - https://github.com/mailhog/MailHog-UI/blob/0d4125fc4276898194ef8d48244b2fa6fbe4ccdc/assets/templates/layout.html
+  created: 2026/12/24
+  product:
+    id: mailhog.mailhog
+    name: MailHog
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - mail
+    references:
+      - https://github.com/mailhog/MailHog-UI
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>MailHog</title>") && response.body.ibcontains(b"ng-app=\"mailhogApp\"")
+expression: r0()

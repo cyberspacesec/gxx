@@ -1,0 +1,29 @@
+id: netknights-privacyidea
+info:
+  name: privacyIDEA
+  author: kkx600
+  verified: false
+  description: 识别多因素认证系统 privacyIDEA 的管理界面
+  reference:
+    - https://github.com/privacyidea/privacyidea/blob/aa697e850ac2a3aa8b5e640b86375a9041c29824/privacyidea/static/src/index.html
+    - https://github.com/privacyidea/privacyidea/blob/aa697e850ac2a3aa8b5e640b86375a9041c29824/privacyidea/static_old/templates/header.html
+  created: 2026/12/24
+  product:
+    id: netknights.privacyidea
+    name: privacyIDEA
+    vendor: NetKnights
+    category: security
+    identity: product
+    assurance: verified
+    tags:
+      - sso
+      - admin-console
+    references:
+      - https://github.com/privacyidea/privacyidea
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"ng-app=\"privacyideaApp\"") || (response.body.ibcontains(b">privacyIDEA Authentication System</title>") && response.body.ibcontains(b"<app-root"))
+expression: r0()

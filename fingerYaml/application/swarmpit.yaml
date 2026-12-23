@@ -1,0 +1,27 @@
+id: swarmpit
+info:
+  name: Swarmpit
+  author: kkx600
+  verified: false
+  description: 识别 Docker Swarm 管理面板 Swarmpit
+  reference:
+    - https://github.com/swarmpit/swarmpit/blob/4ffd815a0a4655e4387e6595c230fc204ad41a83/resources/index.html
+  created: 2026/12/24
+  product:
+    id: swarmpit.swarmpit
+    name: Swarmpit
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - container
+      - admin-console
+    references:
+      - https://github.com/swarmpit/swarmpit
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>swarmpit</title>") && response.body.ibcontains(b"content=\"Lightweight Docker Swarm management UI\"")
+expression: r0()

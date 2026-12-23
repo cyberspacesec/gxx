@@ -1,0 +1,28 @@
+id: seaweedfs
+info:
+  name: SeaweedFS
+  author: kkx600
+  verified: false
+  description: 识别分布式存储 SeaweedFS 的 master、filer 状态页与管理端
+  reference:
+    - https://github.com/seaweedfs/seaweedfs/blob/276c57b1fb113718838097afcc45c2bc94062012/weed/server/master_ui/master.html
+    - https://github.com/seaweedfs/seaweedfs/blob/276c57b1fb113718838097afcc45c2bc94062012/weed/admin/view/layout/layout.templ
+  created: 2026/12/24
+  product:
+    id: seaweedfs.seaweedfs
+    name: SeaweedFS
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - storage
+      - admin-console
+    references:
+      - https://github.com/seaweedfs/seaweedfs
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: (response.body.ibcontains(b"<title>SeaweedFS Admin</title>") && response.body.ibcontains(b"name=\"csrf-token\"")) || (response.body.ibcontains(b"<title>SeaweedFS ") && response.body.ibcontains(b"/seaweedfsstatic/"))
+expression: r0()

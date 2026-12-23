@@ -1,0 +1,28 @@
+id: concourse
+info:
+  name: Concourse CI
+  author: kkx600
+  verified: false
+  description: 识别持续集成系统 Concourse 的 Web 界面
+  reference:
+    - https://github.com/concourse/concourse/blob/52ba1eeff2b8ad69c0e337059e185276a074bd32/web/public/index.html
+  created: 2026/12/24
+  product:
+    id: concourse.concourse
+    name: Concourse CI
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - devops
+      - ci
+      - admin-console
+    references:
+      - https://github.com/concourse/concourse
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Concourse</title>") && response.body.ibcontains(b"id=\"elm-app-embed\"")
+expression: r0()

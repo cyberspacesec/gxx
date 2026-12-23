@@ -1,0 +1,27 @@
+id: headlamp
+info:
+  name: Headlamp
+  author: kkx600
+  verified: false
+  description: 识别 Kubernetes 的 Web 管理界面 Headlamp
+  reference:
+    - https://github.com/kubernetes-sigs/headlamp/blob/fe28ef0da8e58a89d9f91e9b9389ad13c1e532f2/frontend/index.html
+  created: 2026/12/24
+  product:
+    id: headlamp.headlamp
+    name: Headlamp
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - container
+      - admin-console
+    references:
+      - https://github.com/kubernetes-sigs/headlamp
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: 'response.body.ibcontains(b"content=\"Headlamp: Kubernetes Web UI\"") && response.body.ibcontains(b"data-headlamp-product-name")'
+expression: r0()

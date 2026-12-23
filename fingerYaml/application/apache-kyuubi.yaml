@@ -1,0 +1,28 @@
+id: apache-kyuubi
+info:
+  name: Apache Kyuubi
+  author: kkx600
+  verified: false
+  description: 识别 SQL 网关 Apache Kyuubi 的控制台
+  reference:
+    - https://github.com/apache/kyuubi/blob/bf41cbd72df6046451ab839b63eb6ca3f313a168/kyuubi-server/web-ui/index.html
+  created: 2026/12/24
+  product:
+    id: apache.kyuubi
+    name: Apache Kyuubi
+    vendor: Apache Software Foundation
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - big-data
+      - admin-console
+    references:
+      - https://github.com/apache/kyuubi
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Apache Kyuubi Dashboard</title>") && response.body.ibcontains(b"<div id=\"app\"></div>")
+expression: r0()

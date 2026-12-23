@@ -1,0 +1,29 @@
+id: kestra
+info:
+  name: Kestra
+  author: kkx600
+  verified: false
+  description: 识别编排与调度平台 Kestra 的控制台
+  reference:
+    - https://github.com/kestra-io/kestra/blob/6e6b9c3f273c33b930b6a30ec64d30afe9b33ecc/ui/index.html
+  created: 2026/12/24
+  product:
+    id: kestra.kestra
+    name: Kestra
+    vendor: Kestra
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - devops
+      - big-data
+      - admin-console
+    references:
+      - https://github.com/kestra-io/kestra
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Kestra</title>") && response.body.ibcontains(b"window.KESTRA_UI_PATH")
+expression: r0()

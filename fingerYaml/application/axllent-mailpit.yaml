@@ -1,0 +1,26 @@
+id: axllent-mailpit
+info:
+  name: Mailpit
+  author: kkx600
+  verified: false
+  description: 识别测试邮件接收工具 Mailpit
+  reference:
+    - https://github.com/axllent/mailpit/blob/1f1ccd007e399c83911634a56ba42edf9ae2bbf5/server/server.go
+  created: 2026/12/24
+  product:
+    id: axllent.mailpit
+    name: Mailpit
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - mail
+    references:
+      - https://github.com/axllent/mailpit
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Mailpit</title>") && response.body.ibcontains(b"data-webroot=\"")
+expression: r0()

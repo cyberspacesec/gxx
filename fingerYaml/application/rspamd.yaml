@@ -1,0 +1,28 @@
+id: rspamd
+info:
+  name: Rspamd
+  author: kkx600
+  verified: false
+  description: 识别反垃圾邮件系统 Rspamd 的管理界面
+  reference:
+    - https://github.com/rspamd/rspamd/blob/ca671d218ec6713f9bac105c67732e8d3d35997a/interface/index.html
+  created: 2026/12/24
+  product:
+    id: rspamd.rspamd
+    name: Rspamd
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - mail
+      - antispam
+      - admin-console
+    references:
+      - https://github.com/rspamd/rspamd
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Rspamd Web Interface</title>") && response.body.ibcontains(b"css/rspamd.css")
+expression: r0()

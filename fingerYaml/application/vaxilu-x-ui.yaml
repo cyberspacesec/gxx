@@ -1,0 +1,27 @@
+id: vaxilu-x-ui
+info:
+  name: x-ui
+  author: kkx600
+  verified: false
+  description: 识别 Xray 管理面板 x-ui 的登录页
+  reference:
+    - https://github.com/vaxilu/x-ui/blob/f335c8d39a7191883b88aac56fbaf2a6f02656be/web/html/login.html
+  created: 2026/12/24
+  product:
+    id: vaxilu.x-ui
+    name: x-ui
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - proxy
+      - admin-console
+    references:
+      - https://github.com/vaxilu/x-ui
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"basePath + 'xui/'")
+expression: r0()

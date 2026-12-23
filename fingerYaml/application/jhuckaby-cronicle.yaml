@@ -1,0 +1,27 @@
+id: jhuckaby-cronicle
+info:
+  name: Cronicle
+  author: kkx600
+  verified: false
+  description: 识别分布式任务调度工具 Cronicle；标题固定为 Loading，依据页面描述与作者声明
+  reference:
+    - https://github.com/jhuckaby/Cronicle/blob/58594f350f695e82b4ef43f1879367540025db71/htdocs/index-dev.html
+  created: 2026/12/24
+  product:
+    id: jhuckaby.cronicle
+    name: Cronicle
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - devops
+      - admin-console
+    references:
+      - https://github.com/jhuckaby/Cronicle
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"content=\"A simple distributed task scheduler and runner.\"") && response.body.ibcontains(b"content=\"Joseph Huckaby\"")
+expression: r0()

@@ -1,0 +1,28 @@
+id: dependencytrack-dependency-track
+info:
+  name: Dependency-Track
+  author: kkx600
+  verified: false
+  description: 识别软件成分分析平台 Dependency-Track 的控制台
+  reference:
+    - https://github.com/DependencyTrack/frontend/blob/a992a79f4036d91e7a83973d5671ebe4128d2481/index.html
+  created: 2026/12/24
+  product:
+    id: dependencytrack.dependency-track
+    name: Dependency-Track
+    vendor: OWASP
+    category: security
+    identity: product
+    assurance: verified
+    tags:
+      - devops
+      - admin-console
+    references:
+      - https://github.com/DependencyTrack/frontend
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Dependency-Track</title>") && response.body.ibcontains(b"<body class=\"sidebar-minimized\">")
+expression: r0()

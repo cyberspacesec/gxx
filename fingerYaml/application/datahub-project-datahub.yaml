@@ -1,0 +1,26 @@
+id: datahub-project-datahub
+info:
+  name: DataHub（元数据平台）
+  author: kkx600
+  verified: false
+  description: 识别元数据管理平台 DataHub；标题与其他同名产品相同，须与页面描述同时出现
+  reference:
+    - https://github.com/datahub-project/datahub/blob/182cbbd9938884b34d33b292be93823df88c0c26/datahub-web-react/index.html
+  created: 2026/12/24
+  product:
+    id: datahub-project.datahub
+    name: DataHub（元数据平台）
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - big-data
+    references:
+      - https://github.com/datahub-project/datahub
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>DataHub</title>") && response.body.ibcontains(b"content=\"A Metadata Platform for the Modern Data Stack\"")
+expression: r0()

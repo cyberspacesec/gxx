@@ -1,0 +1,28 @@
+id: prestodb-presto
+info:
+  name: Presto
+  author: kkx600
+  verified: false
+  description: 识别分布式查询引擎 Presto 的集群状态页
+  reference:
+    - https://github.com/prestodb/presto/blob/7c6855a82b018be308ca3ff6d3f1e6d3b4f661f1/presto-ui/src/static/index.html
+  created: 2026/12/24
+  product:
+    id: prestodb.presto
+    name: Presto
+    vendor: Presto Foundation
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - big-data
+      - admin-console
+    references:
+      - https://github.com/prestodb/presto
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Cluster Overview - Presto</title>") && response.body.ibcontains(b"assets/presto.css")
+expression: r0()

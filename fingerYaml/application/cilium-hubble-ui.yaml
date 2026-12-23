@@ -1,0 +1,28 @@
+id: cilium-hubble-ui
+info:
+  name: Hubble UI
+  author: kkx600
+  verified: false
+  description: 识别 Cilium 网络可观测界面 Hubble UI
+  reference:
+    - https://github.com/cilium/hubble-ui/blob/2e38ec9fae30e23089fc2ebb29ad17b4c7a3104a/src/index.html
+  created: 2026/12/24
+  product:
+    id: cilium.hubble-ui
+    name: Hubble UI
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - container
+      - monitoring
+      - admin-console
+    references:
+      - https://github.com/cilium/hubble-ui
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Hubble UI</title>") && response.body.ibcontains(b"<div id=\"app\" class=\"test\">")
+expression: r0()

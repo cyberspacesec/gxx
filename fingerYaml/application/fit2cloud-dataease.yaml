@@ -1,0 +1,27 @@
+id: fit2cloud-dataease
+info:
+  name: DataEase
+  author: kkx600
+  verified: false
+  description: 识别数据可视化平台 DataEase；标题由管理员设置，依据页面图标与容器样式
+  reference:
+    - https://github.com/dataease/dataease/blob/62a7f86fdd7f4f7a87c7f081d7c93ebfe86e7488/core/core-frontend/index.html
+  created: 2026/12/24
+  product:
+    id: fit2cloud.dataease
+    name: DataEase
+    vendor: 飞致云
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - bi
+    references:
+      - https://github.com/dataease/dataease
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/dataease.svg") && response.body.ibcontains(b"de-main_scrollbar")
+expression: r0()

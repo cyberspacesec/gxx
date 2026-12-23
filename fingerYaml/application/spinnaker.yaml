@@ -1,0 +1,28 @@
+id: spinnaker
+info:
+  name: Spinnaker
+  author: kkx600
+  verified: false
+  description: 识别持续交付平台 Spinnaker 的 Web 界面
+  reference:
+    - https://github.com/spinnaker/deck/blob/d820af08d0960ca9c6da0946ea3f66809616d7c0/packages/app/index.html
+  created: 2026/12/24
+  product:
+    id: spinnaker.spinnaker
+    name: Spinnaker
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - devops
+      - ci
+      - admin-console
+    references:
+      - https://github.com/spinnaker/deck
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Spinnaker</title>") && response.body.ibcontains(b"ng-app=\"netflix.spinnaker\"")
+expression: r0()

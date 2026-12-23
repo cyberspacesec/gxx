@@ -1,0 +1,30 @@
+id: nagios-nagios-core
+info:
+  name: Nagios Core
+  author: kkx600
+  verified: false
+  description: 识别监控系统 Nagios Core 的 Web 界面：框架页标题与侧栏、认证提示
+  reference:
+    - https://github.com/NagiosEnterprises/nagioscore/blob/5a5be216f95335865444a4b2d0c1b44a0cf8eacb/html/index.php.in
+    - https://github.com/NagiosEnterprises/nagioscore/blob/5a5be216f95335865444a4b2d0c1b44a0cf8eacb/html/main.php
+    - https://github.com/NagiosEnterprises/nagioscore/blob/5a5be216f95335865444a4b2d0c1b44a0cf8eacb/sample-config/httpd.conf.in
+  created: 2026/12/24
+  product:
+    id: nagios.nagios-core
+    name: Nagios Core
+    vendor: Nagios Enterprises
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - monitoring
+      - admin-console
+    references:
+      - https://github.com/NagiosEnterprises/nagioscore
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: '(response.body.ibcontains(b"<title>Nagios Core</title>") && response.body.ibcontains(b"js/nag_funcs.js")) || (response.body.ibcontains(b"<title>Nagios: ") && response.body.ibcontains(b"src=\"side.php\"")) || response.raw_header.ibcontains(b"Basic realm=\"Nagios Access\"")'
+expression: r0()

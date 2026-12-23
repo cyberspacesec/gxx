@@ -1,0 +1,27 @@
+id: dromara-maxkey
+info:
+  name: MaxKey
+  author: kkx600
+  verified: false
+  description: 识别单点登录认证系统 MaxKey
+  reference:
+    - https://github.com/dromara/MaxKey/blob/72aed20420b7b6c662b1bf7fbe4753357764feaf/maxkey-web-frontend/maxkey-web-ng/src/index.html
+    - https://github.com/dromara/MaxKey/blob/72aed20420b7b6c662b1bf7fbe4753357764feaf/maxkey-web-frontend/maxkey-web-mgt-ng/src/index.html
+  created: 2026/12/24
+  product:
+    id: dromara.maxkey
+    name: MaxKey
+    category: security
+    identity: product
+    assurance: verified
+    tags:
+      - sso
+    references:
+      - https://github.com/dromara/MaxKey
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title id=\"maxkey_title\"") || (response.body.ibcontains(b"<title>MaxKey单点登录认证系统</title>") && response.body.ibcontains(b"<app-root></app-root>"))
+expression: r0()

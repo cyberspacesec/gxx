@@ -1,0 +1,28 @@
+id: technitium-dns-server
+info:
+  name: Technitium DNS Server
+  author: kkx600
+  verified: false
+  description: 识别 DNS 服务器 Technitium DNS Server 的管理界面
+  reference:
+    - https://github.com/TechnitiumSoftware/DnsServer/blob/9c16176002f17d88a255180d2668169411dc39e7/DnsServerCore/www/index.html
+  created: 2026/12/24
+  product:
+    id: technitium.dns-server
+    name: Technitium DNS Server
+    vendor: Technitium
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - dns
+      - admin-console
+    references:
+      - https://github.com/TechnitiumSoftware/DnsServer
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Technitium DNS Server</title>") && response.body.ibcontains(b"id=\"pageLogin\"")
+expression: r0()

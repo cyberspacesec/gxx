@@ -1,0 +1,27 @@
+id: sqlpad
+info:
+  name: SQLPad
+  author: kkx600
+  verified: false
+  description: 识别 Web SQL 查询工具 SQLPad
+  reference:
+    - https://github.com/sqlpad/sqlpad/blob/57cc866b4c5e8cb5a1964d6a58a789e76853d537/client/index.html
+  created: 2026/12/24
+  product:
+    id: sqlpad.sqlpad
+    name: SQLPad
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - db-admin
+      - admin-console
+    references:
+      - https://github.com/sqlpad/sqlpad
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>SQLPad</title>") && response.body.ibcontains(b"/javascripts/vendor/tauCharts/")
+expression: r0()

@@ -1,0 +1,29 @@
+id: prefect-prefect-server
+info:
+  name: Prefect Server
+  author: kkx600
+  verified: false
+  description: 识别工作流编排平台 Prefect 的服务端界面
+  reference:
+    - https://github.com/PrefectHQ/prefect/blob/07bc6a2475faab33cf21a4a7b02629baba45b300/ui/index.html
+  created: 2026/12/24
+  product:
+    id: prefect.prefect-server
+    name: Prefect Server
+    vendor: Prefect
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - devops
+      - big-data
+      - admin-console
+    references:
+      - https://github.com/PrefectHQ/prefect
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Prefect Server</title>") && response.body.ibcontains(b"/ico/safari-pinned-tab.svg")
+expression: r0()

@@ -1,0 +1,27 @@
+id: sosedoff-pgweb
+info:
+  name: pgweb
+  author: kkx600
+  verified: false
+  description: 识别 PostgreSQL 的 Web 管理工具 pgweb
+  reference:
+    - https://github.com/sosedoff/pgweb/blob/e4858a16d8e032730055289596ea9059a91bca64/static/index.html
+  created: 2026/12/24
+  product:
+    id: sosedoff.pgweb
+    name: pgweb
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - db-admin
+      - admin-console
+    references:
+      - https://github.com/sosedoff/pgweb
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>pgweb</title>") && response.body.ibcontains(b"id=\"table_constraints\"")
+expression: r0()

@@ -1,0 +1,28 @@
+id: ldap-account-manager-lam
+info:
+  name: LDAP Account Manager
+  author: kkx600
+  verified: false
+  description: 识别 LDAP 账号管理工具 LDAP Account Manager
+  reference:
+    - https://github.com/LDAPAccountManager/lam/blob/9804101e971df04f60269b225e6f4a9f3dd04b83/lam/index.html
+  created: 2026/12/24
+  product:
+    id: ldap-account-manager.lam
+    name: LDAP Account Manager
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - admin-console
+    aliases:
+      - LAM
+    references:
+      - https://github.com/LDAPAccountManager/lam
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>LDAP Account Manager</title>") && response.body.ibcontains(b"templates/login.php")
+expression: r0()

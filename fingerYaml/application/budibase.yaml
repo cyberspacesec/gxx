@@ -1,0 +1,27 @@
+id: budibase
+info:
+  name: Budibase
+  author: kkx600
+  verified: false
+  description: 识别低代码平台 Budibase 的构建器界面
+  reference:
+    - https://github.com/Budibase/budibase/blob/95957281bd090d6b11a622eae6ab0700f4887ee3/packages/builder/index.html
+  created: 2026/12/24
+  product:
+    id: budibase.budibase
+    name: Budibase
+    vendor: Budibase
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - dev-framework
+    references:
+      - https://github.com/Budibase/budibase
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Budibase</title>") && response.body.ibcontains(b"/builder/fonts/")
+expression: r0()

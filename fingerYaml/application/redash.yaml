@@ -1,0 +1,27 @@
+id: redash
+info:
+  name: Redash
+  author: kkx600
+  verified: false
+  description: 识别数据查询与报表平台 Redash 的登录页
+  reference:
+    - https://github.com/getredash/redash/blob/4b6a2fad4c304960cc3a3c97d38184a86f6335fc/redash/templates/login.html
+    - https://github.com/getredash/redash/blob/4b6a2fad4c304960cc3a3c97d38184a86f6335fc/redash/templates/layouts/signed_out.html
+  created: 2026/12/24
+  product:
+    id: redash.redash
+    name: Redash
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - bi
+    references:
+      - https://github.com/getredash/redash
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Login to Redash</title>") && response.body.ibcontains(b"/static/images/redash_icon_small.png")
+expression: r0()

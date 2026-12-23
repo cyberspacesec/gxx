@@ -1,0 +1,32 @@
+id: camunda-camunda-platform
+info:
+  name: Camunda Platform
+  author: kkx600
+  verified: false
+  description: 识别流程引擎 Camunda Platform 7 的欢迎页与 Cockpit 控制台
+  reference:
+    - https://github.com/camunda/camunda-bpm-platform/blob/ee4826e5e76c2348a1510ef46a2f4ccd3b080e48/webapps/assembly/src/main/webapp/index.html
+    - https://github.com/camunda/camunda-bpm-platform/blob/ee4826e5e76c2348a1510ef46a2f4ccd3b080e48/webapps/frontend/ui/cockpit/client/scripts/index.html
+    - https://github.com/camunda/camunda-bpm-platform/blob/ee4826e5e76c2348a1510ef46a2f4ccd3b080e48/distro/camunda-welcome/index.html
+  created: 2026/12/24
+  product:
+    id: camunda.camunda-platform
+    name: Camunda Platform
+    vendor: Camunda
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - dev-framework
+      - admin-console
+    aliases:
+      - Camunda BPM
+    references:
+      - https://github.com/camunda/camunda-bpm-platform
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: (response.body.ibcontains(b"<title>Camunda Cockpit</title>") && response.body.ibcontains(b"cockpit-api=\"")) || (response.body.ibcontains(b"<title>Camunda Welcome</title>") && response.body.ibcontains(b"URL='app/welcome/'")) || (response.body.ibcontains(b"<title>Welcome to the Camunda Platform</title>") && response.body.ibcontains(b"cam-widget-header"))
+expression: r0()

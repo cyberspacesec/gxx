@@ -1,0 +1,29 @@
+id: pingcap-tidb-dashboard
+info:
+  name: TiDB Dashboard
+  author: kkx600
+  verified: false
+  description: 识别 TiDB 集群的 Web 管理界面 TiDB Dashboard；标题由脚本写入，依据页面自带的发行资源标记与入口脚本
+  reference:
+    - https://github.com/pingcap/tidb-dashboard/blob/00a2917016b08569eafbfb74f4d0fc31f309ffb1/ui/packages/tidb-dashboard-for-op/public/index.html
+  created: 2026/12/24
+  product:
+    id: pingcap.tidb-dashboard
+    name: TiDB Dashboard
+    vendor: PingCAP
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - db-admin
+      - monitoring
+      - admin-console
+    references:
+      - https://github.com/pingcap/tidb-dashboard
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"name=\"x-distro-strings-res\"") && response.body.ibcontains(b"dashboardApp")
+expression: r0()

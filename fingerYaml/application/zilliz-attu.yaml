@@ -1,0 +1,28 @@
+id: zilliz-attu
+info:
+  name: Attu
+  author: kkx600
+  verified: false
+  description: 识别 Milvus 向量数据库的 Web 管理界面 Attu
+  reference:
+    - https://github.com/zilliztech/attu/blob/90b091a9cb735e3fbe295ead70dbd73415cb32b2/client/index.html
+  created: 2026/12/24
+  product:
+    id: zilliz.attu
+    name: Attu
+    vendor: Zilliz
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - db-admin
+      - admin-console
+    references:
+      - https://github.com/zilliztech/attu
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Attu</title>") && response.body.ibcontains(b"content=\"Attu, best milvus management tool\"")
+expression: r0()

@@ -1,0 +1,27 @@
+id: froxlor
+info:
+  name: Froxlor
+  author: kkx600
+  verified: false
+  description: 识别主机面板 Froxlor
+  reference:
+    - https://github.com/froxlor/froxlor/blob/1347b877a548bbef59134c60a0b3b68544c118de/templates/Froxlor/base.html.twig
+  created: 2026/12/24
+  product:
+    id: froxlor.froxlor
+    name: Froxlor
+    category: hosting-panel
+    identity: product
+    assurance: verified
+    tags:
+      - hosting-panel
+      - admin-console
+    references:
+      - https://github.com/froxlor/froxlor
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Froxlor") && response.body.ibcontains(b"templates/Froxlor/assets/")
+expression: r0()

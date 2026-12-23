@@ -1,0 +1,27 @@
+id: pantsel-konga
+info:
+  name: Konga
+  author: kkx600
+  verified: false
+  description: 识别 Kong 网关的第三方管理界面 Konga
+  reference:
+    - https://github.com/pantsel/konga/blob/c7518acae7ec4082a996ffcc5067c6a169606351/views/layout.ejs
+  created: 2026/12/24
+  product:
+    id: pantsel.konga
+    name: Konga
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - api-gateway
+      - admin-console
+    references:
+      - https://github.com/pantsel/konga
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Konga</title>") && response.body.ibcontains(b"window.KONGA_CONFIG")
+expression: r0()

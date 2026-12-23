@@ -1,0 +1,29 @@
+id: tektoncd-dashboard
+info:
+  name: Tekton Dashboard
+  author: kkx600
+  verified: false
+  description: 识别 Tekton 流水线的 Web 控制台
+  reference:
+    - https://github.com/tektoncd/dashboard/blob/312c37d18354a983f79d9b25d909610614ffa41a/index.html
+  created: 2026/12/24
+  product:
+    id: tektoncd.dashboard
+    name: Tekton Dashboard
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - devops
+      - ci
+      - container
+      - admin-console
+    references:
+      - https://github.com/tektoncd/dashboard
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Tekton Dashboard</title>") && response.body.ibcontains(b"class=\"tkn--dashboard\"")
+expression: r0()

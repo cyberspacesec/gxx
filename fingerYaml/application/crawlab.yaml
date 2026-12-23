@@ -1,0 +1,27 @@
+id: crawlab
+info:
+  name: Crawlab
+  author: kkx600
+  verified: false
+  description: 识别爬虫管理平台 Crawlab
+  reference:
+    - https://github.com/crawlab-team/crawlab/blob/93106589aabb16a0ed0673533d05a476b4f2563c/frontend/index.html
+  created: 2026/12/24
+  product:
+    id: crawlab.crawlab
+    name: Crawlab
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - big-data
+      - admin-console
+    references:
+      - https://github.com/crawlab-team/crawlab
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Crawlab</title>") && response.body.ibcontains(b"js/login-canvas.js")
+expression: r0()

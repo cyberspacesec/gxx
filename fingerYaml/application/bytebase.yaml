@@ -1,0 +1,29 @@
+id: bytebase
+info:
+  name: Bytebase
+  author: kkx600
+  verified: false
+  description: 识别数据库变更管理平台 Bytebase 的控制台
+  reference:
+    - https://github.com/bytebase/bytebase/blob/b8eefddebe1bef1180f8000df8b03521cf59a83e/frontend/index.html
+  created: 2026/12/24
+  product:
+    id: bytebase.bytebase
+    name: Bytebase
+    vendor: Bytebase
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - db-admin
+      - devops
+      - admin-console
+    references:
+      - https://github.com/bytebase/bytebase
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Bytebase</title>") && response.body.ibcontains(b"<div id=\"react-app\">")
+expression: r0()

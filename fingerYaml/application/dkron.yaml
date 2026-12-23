@@ -1,0 +1,27 @@
+id: dkron
+info:
+  name: Dkron
+  author: kkx600
+  verified: false
+  description: 识别分布式定时任务系统 Dkron 的控制台
+  reference:
+    - https://github.com/dkron-io/dkron/blob/afa1012d2d8cde4d355a71c64993e74e209958a8/ui/index.html
+  created: 2026/12/24
+  product:
+    id: dkron.dkron
+    name: Dkron
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - devops
+      - admin-console
+    references:
+      - https://github.com/dkron-io/dkron
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Dkron</title>") && response.body.ibcontains(b"window.DKRON_API_URL")
+expression: r0()

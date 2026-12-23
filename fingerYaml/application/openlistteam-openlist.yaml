@@ -1,0 +1,27 @@
+id: openlistteam-openlist
+info:
+  name: OpenList
+  author: kkx600
+  verified: false
+  description: 识别多存储文件列表程序 OpenList
+  reference:
+    - https://github.com/OpenListTeam/OpenList-Frontend/blob/9152e4f12624d0f816b907859948a40d16d10b07/index.html
+  created: 2026/12/24
+  product:
+    id: openlistteam.openlist
+    name: OpenList
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - file-sharing
+      - storage
+    references:
+      - https://github.com/OpenListTeam/OpenList-Frontend
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"window.OPENLIST_CONFIG")
+expression: r0()

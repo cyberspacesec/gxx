@@ -1,0 +1,27 @@
+id: openspug-spug
+info:
+  name: Spug
+  author: kkx600
+  verified: false
+  description: 识别运维平台 Spug 的控制台
+  reference:
+    - https://github.com/openspug/spug/blob/90ecc4c74ca72f8c62a80656f3c088af80b90ef7/spug_web/public/index.html
+  created: 2026/12/24
+  product:
+    id: openspug.spug
+    name: Spug
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - devops
+      - admin-console
+    references:
+      - https://github.com/openspug/spug
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Spug</title>") && response.body.ibcontains(b"content=\"Web site created using create-react-app\"")
+expression: r0()

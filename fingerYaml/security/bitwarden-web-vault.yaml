@@ -1,0 +1,27 @@
+id: bitwarden-web-vault
+info:
+  name: Bitwarden 网页密码库
+  author: kkx600
+  verified: false
+  description: 识别密码管理器 Bitwarden 的网页密码库
+  reference:
+    - https://github.com/bitwarden/clients/blob/f929ca141895977d6a8eb55a95faa94326cea754/apps/web/src/index.html
+  created: 2026/12/24
+  product:
+    id: bitwarden.web-vault
+    name: Bitwarden 网页密码库
+    vendor: Bitwarden
+    category: security
+    identity: product
+    assurance: verified
+    aliases:
+      - Bitwarden Web Vault
+    references:
+      - https://github.com/bitwarden/clients
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title page-title>Bitwarden Web vault</title>")
+expression: r0()

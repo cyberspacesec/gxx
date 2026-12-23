@@ -1,0 +1,27 @@
+id: hangfireio-hangfire
+info:
+  name: Hangfire
+  author: kkx600
+  verified: false
+  description: 识别 .NET 后台任务组件 Hangfire 的控制台；标题可配置，依据页面配置元素标识
+  reference:
+    - https://github.com/HangfireIO/Hangfire/blob/01f457f5d4e69a8f96cd52d1ae69347375428303/src/Hangfire.Core/Dashboard/Pages/LayoutPage.cshtml
+  created: 2026/12/24
+  product:
+    id: hangfireio.hangfire
+    name: Hangfire
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - dev-framework
+      - admin-console
+    references:
+      - https://github.com/HangfireIO/Hangfire
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"id=\"hangfireConfig\"")
+expression: r0()

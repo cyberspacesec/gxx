@@ -1,0 +1,29 @@
+id: pi-hole
+info:
+  name: Pi-hole
+  author: kkx600
+  verified: false
+  description: 识别 DNS 过滤服务 Pi-hole 的管理界面
+  reference:
+    - https://github.com/pi-hole/web/blob/4680a252bcc1a7be4eb3de66069e8dac3eccc2f3/scripts/lua/header.lp
+    - https://github.com/pi-hole/web/blob/40bb0a3bc71b407d1098ca48c83f560ac670f8a0/scripts/pi-hole/php/header.php
+  created: 2026/12/24
+  product:
+    id: pi-hole.pi-hole
+    name: Pi-hole
+    vendor: Pi-hole
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - dns
+      - admin-console
+    references:
+      - https://github.com/pi-hole/web
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Pi-hole") && response.body.ibcontains(b"img/favicons/apple-touch-icon.png")
+expression: r0()

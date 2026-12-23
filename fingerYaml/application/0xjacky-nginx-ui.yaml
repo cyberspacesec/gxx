@@ -1,0 +1,27 @@
+id: 0xjacky-nginx-ui
+info:
+  name: Nginx UI
+  author: kkx600
+  verified: false
+  description: 识别 Nginx 的 Web 管理界面 Nginx UI
+  reference:
+    - https://github.com/0xJacky/nginx-ui/blob/501eaa9a83e9bfc249bdff041d207a7d7ee5e712/app/index.html
+  created: 2026/12/24
+  product:
+    id: 0xjacky.nginx-ui
+    name: Nginx UI
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - proxy
+      - admin-console
+    references:
+      - https://github.com/0xJacky/nginx-ui
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Nginx UI</title>") && response.body.ibcontains(b"name=\"apple-mobile-web-app-title\" content=\"Nginx UI\"")
+expression: r0()

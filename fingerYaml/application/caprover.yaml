@@ -1,0 +1,28 @@
+id: caprover
+info:
+  name: CapRover
+  author: kkx600
+  verified: false
+  description: 识别应用部署平台 CapRover 的控制台
+  reference:
+    - https://github.com/caprover/caprover-frontend/blob/2081c52111ca81bac91323010bff2806be8b05e8/public/index.html
+  created: 2026/12/24
+  product:
+    id: caprover.caprover
+    name: CapRover
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - container
+      - devops
+      - admin-console
+    references:
+      - https://github.com/caprover/caprover-frontend
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>CapRover | Server Dashboard</title>") && response.body.ibcontains(b"You need to enable JavaScript to run this app.")
+expression: r0()

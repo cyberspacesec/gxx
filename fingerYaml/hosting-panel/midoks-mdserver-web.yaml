@@ -1,0 +1,27 @@
+id: midoks-mdserver-web
+info:
+  name: mdserver-web
+  author: kkx600
+  verified: false
+  description: 识别服务器面板 mdserver-web 的登录页；标题可配置，依据登录页自带的找回密码链接
+  reference:
+    - https://github.com/midoks/mdserver-web/blob/353c090b6cb66c68a7ffb580ab6da763c4ab8cc0/web/templates/default/login.html
+  created: 2026/12/24
+  product:
+    id: midoks.mdserver-web
+    name: mdserver-web
+    category: hosting-panel
+    identity: product
+    assurance: verified
+    tags:
+      - hosting-panel
+      - admin-console
+    references:
+      - https://github.com/midoks/mdserver-web
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"class=\"resetpw\"") && response.body.ibcontains(b"github.com/midoks/mdserver-web/wiki/")
+expression: r0()

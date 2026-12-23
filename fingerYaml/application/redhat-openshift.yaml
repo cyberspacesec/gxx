@@ -1,0 +1,31 @@
+id: redhat-openshift
+info:
+  name: OpenShift 控制台
+  author: kkx600
+  verified: false
+  description: 识别 Red Hat OpenShift 与 OKD 的 Web 控制台
+  reference:
+    - https://github.com/openshift/console/blob/6758ab871a82c59341119cc76276acafd8aa5eed/frontend/public/index.html
+  created: 2026/12/24
+  product:
+    id: redhat.openshift
+    name: OpenShift 控制台
+    vendor: Red Hat
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - container
+      - admin-console
+    aliases:
+      - OKD
+      - OpenShift Console
+    references:
+      - https://github.com/openshift/console
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"window.SERVER_FLAGS") && (response.body.ibcontains(b"content=\"Red Hat OpenShift") || response.body.ibcontains(b"content=\"OKD\""))
+expression: r0()

@@ -1,0 +1,27 @@
+id: erikdubbelboer-phpredisadmin
+info:
+  name: phpRedisAdmin
+  author: kkx600
+  verified: false
+  description: 识别 Redis 的 Web 管理工具 phpRedisAdmin
+  reference:
+    - https://github.com/ErikDubbelboer/phpRedisAdmin/blob/2945cc0ffe800569b39e2616f879a3e97393802e/includes/header.inc.php
+  created: 2026/12/24
+  product:
+    id: erikdubbelboer.phpredisadmin
+    name: phpRedisAdmin
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - db-admin
+      - admin-console
+    references:
+      - https://github.com/ErikDubbelboer/phpRedisAdmin
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b" - phpRedisAdmin</title>") && response.body.ibcontains(b"content=\"https://github.com/ErikDubbelboer/\"")
+expression: r0()

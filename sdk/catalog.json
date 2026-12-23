@@ -14,6 +14,23 @@
       ]
     },
     {
+      "id": "0xjacky.nginx-ui",
+      "name": "Nginx UI",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "proxy",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/0xJacky/nginx-ui"
+      ],
+      "rule_ids": [
+        "0xjacky-nginx-ui"
+      ]
+    },
+    {
       "id": "17mail.yiqiyou",
       "name": "易企邮",
       "category": "application",
@@ -398,6 +415,23 @@
       ],
       "rule_ids": [
         "aakuan-attendance"
+      ]
+    },
+    {
+      "id": "aapanel.aapanel",
+      "name": "aaPanel",
+      "category": "hosting-panel",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "hosting-panel",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/aaPanel/aaPanel"
+      ],
+      "rule_ids": [
+        "aapanel"
       ]
     },
     {
@@ -936,6 +970,24 @@
       ]
     },
     {
+      "id": "aerokube.selenoid-ui",
+      "name": "Selenoid UI",
+      "vendor": "Aerokube",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "devops",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/aerokube/selenoid-ui"
+      ],
+      "rule_ids": [
+        "aerokube-selenoid-ui"
+      ]
+    },
+    {
       "id": "afterlogic.webmail-pro",
       "name": "AfterLogic WebMail Pro",
       "vendor": "AfterLogic",
@@ -1003,6 +1055,23 @@
       "assurance": "inferred",
       "rule_ids": [
         "aidex-vendor-mark"
+      ]
+    },
+    {
+      "id": "airbyte.airbyte",
+      "name": "Airbyte",
+      "vendor": "Airbyte",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "big-data"
+      ],
+      "references": [
+        "https://github.com/airbytehq/airbyte-platform"
+      ],
+      "rule_ids": [
+        "airbyte"
       ]
     },
     {
@@ -1425,6 +1494,40 @@
       ]
     },
     {
+      "id": "alireza0.s-ui",
+      "name": "S-UI",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "proxy",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/alireza0/s-ui"
+      ],
+      "rule_ids": [
+        "alireza0-s-ui"
+      ]
+    },
+    {
+      "id": "alistgo.alist",
+      "name": "AList",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "file-sharing",
+        "storage"
+      ],
+      "references": [
+        "https://github.com/AlistGo/alist-web"
+      ],
+      "rule_ids": [
+        "alistgo-alist"
+      ]
+    },
+    {
       "id": "aliyun.cdn",
       "name": "阿里云 CDN",
       "vendor": "阿里云",
@@ -1610,6 +1713,24 @@
       "assurance": "inferred",
       "rule_ids": [
         "ami-megarac-spx"
+      ]
+    },
+    {
+      "id": "amir20.dozzle",
+      "name": "Dozzle",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "container",
+        "monitoring",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/amir20/dozzle"
+      ],
+      "rule_ids": [
+        "amir20-dozzle"
       ]
     },
     {
@@ -1888,6 +2009,27 @@
       ]
     },
     {
+      "id": "apache.artemis",
+      "name": "Apache ActiveMQ Artemis",
+      "vendor": "Apache Software Foundation",
+      "category": "middleware",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "middleware",
+        "admin-console"
+      ],
+      "aliases": [
+        "Apache Artemis"
+      ],
+      "references": [
+        "https://github.com/apache/activemq-artemis"
+      ],
+      "rule_ids": [
+        "apache-artemis"
+      ]
+    },
+    {
       "id": "apache.axis",
       "name": "Apache Axis",
       "vendor": "Apache Software Foundation",
@@ -1927,6 +2069,25 @@
       "description": "SOAP 和 Web 服务的实现框架。",
       "rule_ids": [
         "apache-axis2"
+      ]
+    },
+    {
+      "id": "apache.cloudstack",
+      "name": "Apache CloudStack",
+      "vendor": "Apache Software Foundation",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "cloud",
+        "virtualization",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/apache/cloudstack"
+      ],
+      "rule_ids": [
+        "apache-cloudstack"
       ]
     },
     {
@@ -2056,6 +2217,24 @@
       ],
       "rule_ids": [
         "apache-dubbo-admin"
+      ]
+    },
+    {
+      "id": "apache.elasticjob-ui",
+      "name": "ShardingSphere ElasticJob UI",
+      "vendor": "Apache Software Foundation",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "dev-framework",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/apache/shardingsphere-elasticjob-ui"
+      ],
+      "rule_ids": [
+        "apache-elasticjob-ui"
       ]
     },
     {
@@ -2194,6 +2373,24 @@
       ]
     },
     {
+      "id": "apache.hertzbeat",
+      "name": "Apache HertzBeat",
+      "vendor": "Apache Software Foundation",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "monitoring",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/apache/hertzbeat"
+      ],
+      "rule_ids": [
+        "apache-hertzbeat"
+      ]
+    },
+    {
       "id": "apache.http-server",
       "name": "Apache HTTP Server",
       "vendor": "Apache Software Foundation",
@@ -2260,6 +2457,24 @@
       "description": "面向多维分析与大规模数据查询的 OLAP 引擎。",
       "rule_ids": [
         "apache-kylin"
+      ]
+    },
+    {
+      "id": "apache.kyuubi",
+      "name": "Apache Kyuubi",
+      "vendor": "Apache Software Foundation",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "big-data",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/apache/kyuubi"
+      ],
+      "rule_ids": [
+        "apache-kyuubi"
       ]
     },
     {
@@ -2389,6 +2604,42 @@
       ],
       "rule_ids": [
         "apache-rocketmq-console"
+      ]
+    },
+    {
+      "id": "apache.seata",
+      "name": "Apache Seata",
+      "vendor": "Apache Software Foundation",
+      "category": "middleware",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "dev-framework",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/apache/incubator-seata"
+      ],
+      "rule_ids": [
+        "apache-seata"
+      ]
+    },
+    {
+      "id": "apache.shenyu",
+      "name": "Apache ShenYu",
+      "vendor": "Apache Software Foundation",
+      "category": "middleware",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "api-gateway",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/apache/shenyu-dashboard"
+      ],
+      "rule_ids": [
+        "apache-shenyu"
       ]
     },
     {
@@ -2772,6 +3023,23 @@
       ],
       "rule_ids": [
         "appserv"
+      ]
+    },
+    {
+      "id": "appsmith.appsmith",
+      "name": "Appsmith",
+      "vendor": "Appsmith",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "dev-framework"
+      ],
+      "references": [
+        "https://github.com/appsmithorg/appsmith"
+      ],
+      "rule_ids": [
+        "appsmith"
       ]
     },
     {
@@ -3194,6 +3462,22 @@
       ]
     },
     {
+      "id": "authelia.authelia",
+      "name": "Authelia",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "sso"
+      ],
+      "references": [
+        "https://github.com/authelia/authelia"
+      ],
+      "rule_ids": [
+        "authelia"
+      ]
+    },
+    {
       "id": "authine.h3-bpm",
       "name": "H3 BPM",
       "vendor": "奥哲网络",
@@ -3428,6 +3712,22 @@
       ]
     },
     {
+      "id": "axllent.mailpit",
+      "name": "Mailpit",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "mail"
+      ],
+      "references": [
+        "https://github.com/axllent/mailpit"
+      ],
+      "rule_ids": [
+        "axllent-mailpit"
+      ]
+    },
+    {
       "id": "axtls.axhttpd",
       "name": "axhttpd",
       "category": "web-server",
@@ -3438,6 +3738,23 @@
       ],
       "rule_ids": [
         "axtls-axhttpd"
+      ]
+    },
+    {
+      "id": "azkaban.azkaban",
+      "name": "Azkaban",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "big-data",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/azkaban/azkaban"
+      ],
+      "rule_ids": [
+        "azkaban"
       ]
     },
     {
@@ -3860,6 +4177,23 @@
       ]
     },
     {
+      "id": "bitwarden.web-vault",
+      "name": "Bitwarden 网页密码库",
+      "vendor": "Bitwarden",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "aliases": [
+        "Bitwarden Web Vault"
+      ],
+      "references": [
+        "https://github.com/bitwarden/clients"
+      ],
+      "rule_ids": [
+        "bitwarden-web-vault"
+      ]
+    },
+    {
       "id": "bjca.cert-app-environment",
       "name": "BJCA 证书应用环境",
       "vendor": "北京数字认证",
@@ -4181,6 +4515,23 @@
       ]
     },
     {
+      "id": "budibase.budibase",
+      "name": "Budibase",
+      "vendor": "Budibase",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "dev-framework"
+      ],
+      "references": [
+        "https://github.com/Budibase/budibase"
+      ],
+      "rule_ids": [
+        "budibase"
+      ]
+    },
+    {
       "id": "bugfree.bugfree",
       "name": "BugFree",
       "category": "application",
@@ -4191,6 +4542,24 @@
       ],
       "rule_ids": [
         "bugfree"
+      ]
+    },
+    {
+      "id": "buildbot.buildbot",
+      "name": "Buildbot",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "devops",
+        "ci",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/buildbot/buildbot"
+      ],
+      "rule_ids": [
+        "buildbot"
       ]
     },
     {
@@ -4255,6 +4624,25 @@
       ],
       "rule_ids": [
         "bxemail"
+      ]
+    },
+    {
+      "id": "bytebase.bytebase",
+      "name": "Bytebase",
+      "vendor": "Bytebase",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "db-admin",
+        "devops",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/bytebase/bytebase"
+      ],
+      "rule_ids": [
+        "bytebase"
       ]
     },
     {
@@ -4367,6 +4755,27 @@
       ]
     },
     {
+      "id": "camunda.camunda-platform",
+      "name": "Camunda Platform",
+      "vendor": "Camunda",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "dev-framework",
+        "admin-console"
+      ],
+      "aliases": [
+        "Camunda BPM"
+      ],
+      "references": [
+        "https://github.com/camunda/camunda-bpm-platform"
+      ],
+      "rule_ids": [
+        "camunda-camunda-platform"
+      ]
+    },
+    {
       "id": "cancosoft.asset-management",
       "name": "Cancosoft Asset Management",
       "category": "application",
@@ -4391,6 +4800,43 @@
       ],
       "rule_ids": [
         "canon-printer"
+      ]
+    },
+    {
+      "id": "canonical.lxd-ui",
+      "name": "LXD UI",
+      "vendor": "Canonical",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "virtualization",
+        "container",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/canonical/lxd-ui"
+      ],
+      "rule_ids": [
+        "canonical-lxd-ui"
+      ]
+    },
+    {
+      "id": "caprover.caprover",
+      "name": "CapRover",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "container",
+        "devops",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/caprover/caprover-frontend"
+      ],
+      "rule_ids": [
+        "caprover"
       ]
     },
     {
@@ -4942,6 +5388,24 @@
       ],
       "rule_ids": [
         "cicro-cws"
+      ]
+    },
+    {
+      "id": "cilium.hubble-ui",
+      "name": "Hubble UI",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "container",
+        "monitoring",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/cilium/hubble-ui"
+      ],
+      "rule_ids": [
+        "cilium-hubble-ui"
       ]
     },
     {
@@ -5686,6 +6150,24 @@
       ]
     },
     {
+      "id": "cockroachlabs.cockroachdb",
+      "name": "CockroachDB",
+      "vendor": "Cockroach Labs",
+      "category": "database",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "database",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/cockroachdb/cockroach"
+      ],
+      "rule_ids": [
+        "cockroachlabs-cockroachdb"
+      ]
+    },
+    {
       "id": "code-push-server.code-push-server",
       "name": "code-push-server",
       "category": "application",
@@ -5890,6 +6372,24 @@
       ]
     },
     {
+      "id": "concourse.concourse",
+      "name": "Concourse CI",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "devops",
+        "ci",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/concourse/concourse"
+      ],
+      "rule_ids": [
+        "concourse"
+      ]
+    },
+    {
       "id": "conftool.conftool",
       "name": "ConfTool",
       "category": "application",
@@ -5967,6 +6467,25 @@
       ],
       "rule_ids": [
         "cool-admin"
+      ]
+    },
+    {
+      "id": "coollabs.coolify",
+      "name": "Coolify",
+      "vendor": "coolLabs",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "container",
+        "devops",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/coollabsio/coolify"
+      ],
+      "rule_ids": [
+        "coollabs-coolify"
       ]
     },
     {
@@ -6063,6 +6582,23 @@
       ],
       "rule_ids": [
         "cpanel"
+      ]
+    },
+    {
+      "id": "crawlab.crawlab",
+      "name": "Crawlab",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "big-data",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/crawlab-team/crawlab"
+      ],
+      "rule_ids": [
+        "crawlab"
       ]
     },
     {
@@ -6255,6 +6791,27 @@
       ]
     },
     {
+      "id": "dagster.dagster",
+      "name": "Dagster",
+      "vendor": "Dagster Labs",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "big-data",
+        "admin-console"
+      ],
+      "aliases": [
+        "Dagit"
+      ],
+      "references": [
+        "https://github.com/dagster-io/dagster"
+      ],
+      "rule_ids": [
+        "dagster"
+      ]
+    },
+    {
       "id": "dahua.dss",
       "name": "大华 DSS 数字监控系统",
       "vendor": "大华",
@@ -6355,6 +6912,19 @@
       ]
     },
     {
+      "id": "dani-garcia.vaultwarden",
+      "name": "Vaultwarden",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "references": [
+        "https://github.com/dani-garcia/vaultwarden"
+      ],
+      "rule_ids": [
+        "dani-garcia-vaultwarden"
+      ]
+    },
+    {
       "id": "darkstat.darkstat",
       "name": "darkstat",
       "category": "application",
@@ -6389,6 +6959,22 @@
       "assurance": "inferred",
       "rule_ids": [
         "data-angle-guard"
+      ]
+    },
+    {
+      "id": "datahub-project.datahub",
+      "name": "DataHub（元数据平台）",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "big-data"
+      ],
+      "references": [
+        "https://github.com/datahub-project/datahub"
+      ],
+      "rule_ids": [
+        "datahub-project-datahub"
       ]
     },
     {
@@ -6833,6 +7419,24 @@
       ]
     },
     {
+      "id": "dependencytrack.dependency-track",
+      "name": "Dependency-Track",
+      "vendor": "OWASP",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "devops",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/DependencyTrack/frontend"
+      ],
+      "rule_ids": [
+        "dependencytrack-dependency-track"
+      ]
+    },
+    {
       "id": "deshang.dsmall",
       "name": "DSMall",
       "category": "application",
@@ -7119,6 +7723,23 @@
       ]
     },
     {
+      "id": "dkron.dkron",
+      "name": "Dkron",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "devops",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/dkron-io/dkron"
+      ],
+      "rule_ids": [
+        "dkron"
+      ]
+    },
+    {
       "id": "dmxready.portfolio-manager",
       "name": "DMXReady Portfolio Manager",
       "vendor": "DMXReady",
@@ -7400,6 +8021,58 @@
       ],
       "rule_ids": [
         "dreamacro-clash-dashboard"
+      ]
+    },
+    {
+      "id": "dromara.jpom",
+      "name": "Jpom",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "devops",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/dromara/Jpom"
+      ],
+      "rule_ids": [
+        "dromara-jpom"
+      ]
+    },
+    {
+      "id": "dromara.maxkey",
+      "name": "MaxKey",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "sso"
+      ],
+      "references": [
+        "https://github.com/dromara/MaxKey"
+      ],
+      "rule_ids": [
+        "dromara-maxkey"
+      ]
+    },
+    {
+      "id": "drone.drone",
+      "name": "Drone CI",
+      "vendor": "Harness",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "devops",
+        "ci",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/drone/drone-ui"
+      ],
+      "rule_ids": [
+        "drone"
       ]
     },
     {
@@ -8044,6 +8717,23 @@
       ]
     },
     {
+      "id": "elkozmon.zoonavigator",
+      "name": "ZooNavigator",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "db-admin",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/elkozmon/zoonavigator"
+      ],
+      "rule_ids": [
+        "elkozmon-zoonavigator"
+      ]
+    },
+    {
       "id": "eln3.e-learning",
       "name": "e-Learning 学习平台",
       "category": "application",
@@ -8237,6 +8927,26 @@
       ]
     },
     {
+      "id": "envoyproxy.envoy-admin",
+      "name": "Envoy 管理接口",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "proxy",
+        "admin-console"
+      ],
+      "aliases": [
+        "Envoy Admin"
+      ],
+      "references": [
+        "https://github.com/envoyproxy/envoy"
+      ],
+      "rule_ids": [
+        "envoyproxy-envoy-admin"
+      ]
+    },
+    {
       "id": "epignosis.efront",
       "name": "eFront",
       "vendor": "Epignosis",
@@ -8347,6 +9057,23 @@
       ],
       "rule_ids": [
         "eqmail"
+      ]
+    },
+    {
+      "id": "erikdubbelboer.phpredisadmin",
+      "name": "phpRedisAdmin",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "db-admin",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/ErikDubbelboer/phpRedisAdmin"
+      ],
+      "rule_ids": [
+        "erikdubbelboer-phpredisadmin"
       ]
     },
     {
@@ -8966,6 +9693,23 @@
       ]
     },
     {
+      "id": "felixmosh.bull-board",
+      "name": "Bull Board",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "dev-framework",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/felixmosh/bull-board"
+      ],
+      "rule_ids": [
+        "felixmosh-bull-board"
+      ]
+    },
+    {
       "id": "femr.femr",
       "name": "fEMR",
       "category": "application",
@@ -9078,6 +9822,22 @@
       ]
     },
     {
+      "id": "filebrowser.filebrowser",
+      "name": "File Browser",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "file-sharing"
+      ],
+      "references": [
+        "https://github.com/filebrowser/filebrowser"
+      ],
+      "rule_ids": [
+        "filebrowser"
+      ]
+    },
+    {
       "id": "filenice.filenice",
       "name": "fileNice",
       "category": "application",
@@ -9105,6 +9865,25 @@
       ],
       "rule_ids": [
         "filigran-opencti"
+      ]
+    },
+    {
+      "id": "finb.bark-server",
+      "name": "Bark 服务端",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "notification"
+      ],
+      "aliases": [
+        "Bark"
+      ],
+      "references": [
+        "https://github.com/Finb/bark-server"
+      ],
+      "rule_ids": [
+        "finb-bark-server"
       ]
     },
     {
@@ -9171,6 +9950,23 @@
       ]
     },
     {
+      "id": "fit2cloud.dataease",
+      "name": "DataEase",
+      "vendor": "飞致云",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "bi"
+      ],
+      "references": [
+        "https://github.com/dataease/dataease"
+      ],
+      "rule_ids": [
+        "fit2cloud-dataease"
+      ]
+    },
+    {
       "id": "fit2cloud.jumpserver",
       "name": "JumpServer",
       "vendor": "飞致云",
@@ -9189,6 +9985,24 @@
       ],
       "rule_ids": [
         "fit2cloud-jumpserver"
+      ]
+    },
+    {
+      "id": "fit2cloud.kubepi",
+      "name": "KubePi",
+      "vendor": "飞致云",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "container",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/1Panel-dev/KubePi"
+      ],
+      "rule_ids": [
+        "fit2cloud-kubepi"
       ]
     },
     {
@@ -9575,6 +10389,27 @@
       ]
     },
     {
+      "id": "freeipa.freeipa",
+      "name": "FreeIPA",
+      "vendor": "Red Hat",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "sso",
+        "admin-console"
+      ],
+      "aliases": [
+        "Red Hat Identity Management"
+      ],
+      "references": [
+        "https://github.com/freeipa/freeipa"
+      ],
+      "rule_ids": [
+        "freeipa"
+      ]
+    },
+    {
       "id": "freejoomlas.freejoomlas",
       "name": "FreeJoomlas",
       "category": "other",
@@ -9582,6 +10417,23 @@
       "assurance": "inferred",
       "rule_ids": [
         "freejoomlas"
+      ]
+    },
+    {
+      "id": "froxlor.froxlor",
+      "name": "Froxlor",
+      "category": "hosting-panel",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "hosting-panel",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/froxlor/froxlor"
+      ],
+      "rule_ids": [
+        "froxlor"
       ]
     },
     {
@@ -10280,6 +11132,22 @@
       ]
     },
     {
+      "id": "gerrit.gerrit",
+      "name": "Gerrit",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "devops"
+      ],
+      "references": [
+        "https://github.com/GerritCodeReview/gerrit"
+      ],
+      "rule_ids": [
+        "gerrit"
+      ]
+    },
+    {
       "id": "getgrav.grav",
       "name": "Grav",
       "category": "cms",
@@ -10355,6 +11223,22 @@
       ],
       "rule_ids": [
         "git-gitweb"
+      ]
+    },
+    {
+      "id": "gitblit.gitblit",
+      "name": "Gitblit",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "devops"
+      ],
+      "references": [
+        "https://github.com/gitblit-org/gitblit"
+      ],
+      "rule_ids": [
+        "gitblit"
       ]
     },
     {
@@ -10579,6 +11463,23 @@
       ]
     },
     {
+      "id": "goauthentik.authentik",
+      "name": "authentik",
+      "vendor": "Authentik Security",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "sso"
+      ],
+      "references": [
+        "https://github.com/goauthentik/authentik"
+      ],
+      "rule_ids": [
+        "goauthentik-authentik"
+      ]
+    },
+    {
       "id": "gogs.gogs",
       "name": "Gogs",
       "category": "application",
@@ -10676,6 +11577,25 @@
       ]
     },
     {
+      "id": "goodrain.rainbond",
+      "name": "Rainbond",
+      "vendor": "好雨科技",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "container",
+        "devops",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/goodrain/rainbond-ui"
+      ],
+      "rule_ids": [
+        "goodrain-rainbond"
+      ]
+    },
+    {
       "id": "goodway.integrated-mis",
       "name": "综合管理信息系统",
       "category": "application",
@@ -10701,6 +11621,25 @@
       ],
       "rule_ids": [
         "google-blogger"
+      ]
+    },
+    {
+      "id": "google.cadvisor",
+      "name": "cAdvisor",
+      "vendor": "Google",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "container",
+        "monitoring",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/google/cadvisor"
+      ],
+      "rule_ids": [
+        "google-cadvisor"
       ]
     },
     {
@@ -10762,6 +11701,23 @@
       ]
     },
     {
+      "id": "gozargah.marzban",
+      "name": "Marzban",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "proxy",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/Gozargah/Marzban"
+      ],
+      "rule_ids": [
+        "gozargah-marzban"
+      ]
+    },
+    {
       "id": "grafana.grafana",
       "name": "Grafana",
       "vendor": "Grafana Labs",
@@ -10809,6 +11765,24 @@
       ]
     },
     {
+      "id": "gravitee.api-management",
+      "name": "Gravitee API Management",
+      "vendor": "Gravitee.io",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "api-gateway",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/gravitee-io/gravitee-api-management"
+      ],
+      "rule_ids": [
+        "gravitee-api-management"
+      ]
+    },
+    {
       "id": "graylog.graylog",
       "name": "Graylog",
       "vendor": "Graylog",
@@ -10838,6 +11812,24 @@
       ],
       "rule_ids": [
         "gree-logistics"
+      ]
+    },
+    {
+      "id": "greenbone.security-assistant",
+      "name": "Greenbone Security Assistant",
+      "vendor": "Greenbone",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "vulnerability-scanner",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/greenbone/gsa"
+      ],
+      "rule_ids": [
+        "greenbone-security-assistant"
       ]
     },
     {
@@ -11320,6 +12312,23 @@
       ]
     },
     {
+      "id": "hangfireio.hangfire",
+      "name": "Hangfire",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "dev-framework",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/HangfireIO/Hangfire"
+      ],
+      "rule_ids": [
+        "hangfireio-hangfire"
+      ]
+    },
+    {
       "id": "hanmasoft.vendor-mark",
       "name": "汉码软件厂商标识",
       "vendor": "汉码软件",
@@ -11474,6 +12483,28 @@
       ]
     },
     {
+      "id": "harness.open-source",
+      "name": "Harness Open Source",
+      "vendor": "Harness",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "devops",
+        "ci",
+        "admin-console"
+      ],
+      "aliases": [
+        "Gitness"
+      ],
+      "references": [
+        "https://github.com/harness/harness"
+      ],
+      "rule_ids": [
+        "harness-open-source"
+      ]
+    },
+    {
       "id": "hashicorp.consul",
       "name": "Consul",
       "vendor": "HashiCorp",
@@ -11488,6 +12519,41 @@
       ],
       "rule_ids": [
         "hashicorp-consul"
+      ]
+    },
+    {
+      "id": "hashicorp.nomad",
+      "name": "Nomad",
+      "vendor": "HashiCorp",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "container",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/hashicorp/nomad"
+      ],
+      "rule_ids": [
+        "hashicorp-nomad"
+      ]
+    },
+    {
+      "id": "hashicorp.vault",
+      "name": "Vault",
+      "vendor": "HashiCorp",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/hashicorp/vault"
+      ],
+      "rule_ids": [
+        "hashicorp-vault"
       ]
     },
     {
@@ -11569,6 +12635,23 @@
       ]
     },
     {
+      "id": "headlamp.headlamp",
+      "name": "Headlamp",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "container",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/kubernetes-sigs/headlamp"
+      ],
+      "rule_ids": [
+        "headlamp"
+      ]
+    },
+    {
       "id": "hedgedoc.hedgedoc",
       "name": "HedgeDoc",
       "vendor": "HedgeDoc",
@@ -11597,6 +12680,23 @@
       ],
       "rule_ids": [
         "hejia-oa"
+      ]
+    },
+    {
+      "id": "henrygd.beszel",
+      "name": "Beszel",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "monitoring",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/henrygd/beszel"
+      ],
+      "rule_ids": [
+        "henrygd-beszel"
       ]
     },
     {
@@ -11683,6 +12783,23 @@
       "rule_ids": [
         "hfish",
         "hfish-console"
+      ]
+    },
+    {
+      "id": "hhyo.archery",
+      "name": "Archery",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "db-admin",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/hhyo/Archery"
+      ],
+      "rule_ids": [
+        "hhyo-archery"
       ]
     },
     {
@@ -13306,6 +14423,24 @@
       ]
     },
     {
+      "id": "icewhale.casaos",
+      "name": "CasaOS",
+      "vendor": "IceWhale Technology",
+      "category": "operating-system",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "nas",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/IceWhaleTech/CasaOS-UI"
+      ],
+      "rule_ids": [
+        "icewhale-casaos"
+      ]
+    },
+    {
       "id": "icinga.icinga-web",
       "name": "Icinga Web 2",
       "vendor": "Icinga",
@@ -13626,6 +14761,20 @@
       ],
       "rule_ids": [
         "indusface-indusguard-waf"
+      ]
+    },
+    {
+      "id": "infisical.infisical",
+      "name": "Infisical",
+      "vendor": "Infisical",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "references": [
+        "https://github.com/Infisical/infisical"
+      ],
+      "rule_ids": [
+        "infisical"
       ]
     },
     {
@@ -14224,6 +15373,23 @@
       ]
     },
     {
+      "id": "jaegertracing.jaeger",
+      "name": "Jaeger",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "monitoring",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/jaegertracing/jaeger-ui"
+      ],
+      "rule_ids": [
+        "jaegertracing-jaeger"
+      ]
+    },
+    {
       "id": "jakarta.faces",
       "name": "JavaServer Faces (Jakarta Faces)",
       "category": "framework",
@@ -14347,6 +15513,23 @@
       ]
     },
     {
+      "id": "jeessy2.ddns-go",
+      "name": "ddns-go",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "dns",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/jeessy2/ddns-go"
+      ],
+      "rule_ids": [
+        "jeessy2-ddns-go"
+      ]
+    },
+    {
       "id": "jeewms.jeewms",
       "name": "JeeWMS",
       "category": "application",
@@ -14414,6 +15597,23 @@
       ],
       "rule_ids": [
         "jfrog-artifactory"
+      ]
+    },
+    {
+      "id": "jhuckaby.cronicle",
+      "name": "Cronicle",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "devops",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/jhuckaby/Cronicle"
+      ],
+      "rule_ids": [
+        "jhuckaby-cronicle"
       ]
     },
     {
@@ -14716,6 +15916,23 @@
       ]
     },
     {
+      "id": "joeferner.redis-commander",
+      "name": "Redis Commander",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "db-admin",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/joeferner/redis-commander"
+      ],
+      "rule_ids": [
+        "joeferner-redis-commander"
+      ]
+    },
+    {
       "id": "join-cheer.netrep",
       "name": "久其网络报表系统",
       "vendor": "久其软件",
@@ -14793,6 +16010,23 @@
       ],
       "rule_ids": [
         "jooyea-iwebsns"
+      ]
+    },
+    {
+      "id": "joxit.docker-registry-ui",
+      "name": "Docker Registry UI",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "container",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/Joxit/docker-registry-ui"
+      ],
+      "rule_ids": [
+        "joxit-docker-registry-ui"
       ]
     },
     {
@@ -14923,6 +16157,24 @@
       ],
       "rule_ids": [
         "jymusic"
+      ]
+    },
+    {
+      "id": "kafbat.kafka-ui",
+      "name": "Kafbat UI",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "big-data",
+        "monitoring",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/kafbat/kafka-ui"
+      ],
+      "rule_ids": [
+        "kafbat-kafka-ui"
       ]
     },
     {
@@ -15232,6 +16484,25 @@
       ]
     },
     {
+      "id": "kestra.kestra",
+      "name": "Kestra",
+      "vendor": "Kestra",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "devops",
+        "big-data",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/kestra-io/kestra"
+      ],
+      "rule_ids": [
+        "kestra"
+      ]
+    },
+    {
       "id": "kexin.kxmail",
       "name": "KXmail 科信邮件系统",
       "vendor": "科信软件",
@@ -15250,6 +16521,22 @@
       ]
     },
     {
+      "id": "keycloak.keycloak",
+      "name": "Keycloak",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "sso"
+      ],
+      "references": [
+        "https://github.com/keycloak/keycloak"
+      ],
+      "rule_ids": [
+        "keycloak"
+      ]
+    },
+    {
       "id": "keyfocus.kf-web-server",
       "name": "KF Web Server",
       "vendor": "KeyFocus",
@@ -15261,6 +16548,24 @@
       ],
       "rule_ids": [
         "keyfocus-kf-web-server"
+      ]
+    },
+    {
+      "id": "kiali.kiali",
+      "name": "Kiali",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "container",
+        "monitoring",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/kiali/kiali"
+      ],
+      "rule_ids": [
+        "kiali"
       ]
     },
     {
@@ -15529,6 +16834,24 @@
       ],
       "rule_ids": [
         "kong-kong-gateway"
+      ]
+    },
+    {
+      "id": "kong.kong-manager",
+      "name": "Kong Manager",
+      "vendor": "Kong Inc.",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "api-gateway",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/Kong/kong-manager"
+      ],
+      "rule_ids": [
+        "kong-kong-manager"
       ]
     },
     {
@@ -15925,6 +17248,25 @@
       ]
     },
     {
+      "id": "ldap-account-manager.lam",
+      "name": "LDAP Account Manager",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "admin-console"
+      ],
+      "aliases": [
+        "LAM"
+      ],
+      "references": [
+        "https://github.com/LDAPAccountManager/lam"
+      ],
+      "rule_ids": [
+        "ldap-account-manager-lam"
+      ]
+    },
+    {
       "id": "leadsec.antivirus-gateway",
       "name": "网御防病毒网关系统",
       "vendor": "网御星云",
@@ -16274,6 +17616,23 @@
       ]
     },
     {
+      "id": "librenms.librenms",
+      "name": "LibreNMS",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "monitoring",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/librenms/librenms"
+      ],
+      "rule_ids": [
+        "librenms"
+      ]
+    },
+    {
       "id": "libsys.libsys",
       "name": "汇文图书馆管理系统",
       "vendor": "江苏汇文软件",
@@ -16544,6 +17903,22 @@
       ]
     },
     {
+      "id": "lldap.lldap",
+      "name": "LLDAP",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/lldap/lldap"
+      ],
+      "rule_ids": [
+        "lldap"
+      ]
+    },
+    {
       "id": "lnmp.lnmp",
       "name": "LNMP 一键安装包",
       "category": "other",
@@ -16651,6 +18026,23 @@
       ],
       "rule_ids": [
         "looyu"
+      ]
+    },
+    {
+      "id": "louislam.dockge",
+      "name": "Dockge",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "container",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/louislam/dockge"
+      ],
+      "rule_ids": [
+        "louislam-dockge"
       ]
     },
     {
@@ -16855,6 +18247,22 @@
       ],
       "rule_ids": [
         "mailenable"
+      ]
+    },
+    {
+      "id": "mailhog.mailhog",
+      "name": "MailHog",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "mail"
+      ],
+      "references": [
+        "https://github.com/mailhog/MailHog-UI"
+      ],
+      "rule_ids": [
+        "mailhog"
       ]
     },
     {
@@ -17251,6 +18659,23 @@
       ],
       "rule_ids": [
         "mcafee-intrushield"
+      ]
+    },
+    {
+      "id": "mcsmanager.mcsmanager",
+      "name": "MCSManager",
+      "category": "hosting-panel",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "hosting-panel",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/MCSManager/MCSManager"
+      ],
+      "rule_ids": [
+        "mcsmanager"
       ]
     },
     {
@@ -17860,6 +19285,23 @@
       ]
     },
     {
+      "id": "midoks.mdserver-web",
+      "name": "mdserver-web",
+      "category": "hosting-panel",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "hosting-panel",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/midoks/mdserver-web"
+      ],
+      "rule_ids": [
+        "midoks-mdserver-web"
+      ]
+    },
+    {
       "id": "mihalism.multi-host",
       "name": "Mihalism Multi Host",
       "category": "application",
@@ -18056,6 +19498,23 @@
       ],
       "rule_ids": [
         "mobilityguard"
+      ]
+    },
+    {
+      "id": "mobz.elasticsearch-head",
+      "name": "elasticsearch-head",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "db-admin",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/mobz/elasticsearch-head"
+      ],
+      "rule_ids": [
+        "mobz-elasticsearch-head"
       ]
     },
     {
@@ -18256,6 +19715,23 @@
       ]
     },
     {
+      "id": "my8100.scrapydweb",
+      "name": "ScrapydWeb",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "big-data",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/my8100/scrapydweb"
+      ],
+      "rule_ids": [
+        "my8100-scrapydweb"
+      ]
+    },
+    {
       "id": "mybb.mybb",
       "name": "MyBB",
       "category": "cms",
@@ -18387,6 +19863,24 @@
       ]
     },
     {
+      "id": "n8n.n8n",
+      "name": "n8n",
+      "vendor": "n8n",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "devops",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/n8n-io/n8n"
+      ],
+      "rule_ids": [
+        "n8n"
+      ]
+    },
+    {
       "id": "nabble.nabble",
       "name": "Nabble",
       "category": "cms",
@@ -18397,6 +19891,24 @@
       ],
       "rule_ids": [
         "nabble"
+      ]
+    },
+    {
+      "id": "nagios.nagios-core",
+      "name": "Nagios Core",
+      "vendor": "Nagios Enterprises",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "monitoring",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/NagiosEnterprises/nagioscore"
+      ],
+      "rule_ids": [
+        "nagios-nagios-core"
       ]
     },
     {
@@ -18658,6 +20170,24 @@
       ],
       "rule_ids": [
         "netgear-fvs336g"
+      ]
+    },
+    {
+      "id": "netknights.privacyidea",
+      "name": "privacyIDEA",
+      "vendor": "NetKnights",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "sso",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/privacyidea/privacyidea"
+      ],
+      "rule_ids": [
+        "netknights-privacyidea"
       ]
     },
     {
@@ -18990,6 +20520,25 @@
       ]
     },
     {
+      "id": "nezhahq.nezha",
+      "name": "哪吒监控",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "monitoring"
+      ],
+      "aliases": [
+        "Nezha Monitoring"
+      ],
+      "references": [
+        "https://github.com/nezhahq/nezha"
+      ],
+      "rule_ids": [
+        "nezhahq-nezha"
+      ]
+    },
+    {
       "id": "ngi.diam4",
       "name": "DIAM4",
       "category": "application",
@@ -19062,6 +20611,23 @@
       ]
     },
     {
+      "id": "nicolargo.glances",
+      "name": "Glances",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "monitoring",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/nicolargo/glances"
+      ],
+      "rule_ids": [
+        "nicolargo-glances"
+      ]
+    },
+    {
       "id": "ninechime.wacintaki",
       "name": "Wacintaki",
       "category": "cms",
@@ -19131,6 +20697,23 @@
       ],
       "rule_ids": [
         "nmap"
+      ]
+    },
+    {
+      "id": "nocobase.nocobase",
+      "name": "NocoBase",
+      "vendor": "NocoBase",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "dev-framework"
+      ],
+      "references": [
+        "https://github.com/nocobase/nocobase"
+      ],
+      "rule_ids": [
+        "nocobase"
       ]
     },
     {
@@ -19585,6 +21168,24 @@
       ]
     },
     {
+      "id": "obsidiandynamics.kafdrop",
+      "name": "Kafdrop",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "big-data",
+        "monitoring",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/obsidiandynamics/kafdrop"
+      ],
+      "rule_ids": [
+        "obsidiandynamics-kafdrop"
+      ]
+    },
+    {
       "id": "oceansoft.oceansoft",
       "name": "欧索软件业务系统",
       "vendor": "江苏欧索软件有限公司",
@@ -19682,6 +21283,23 @@
       ]
     },
     {
+      "id": "onedev.onedev",
+      "name": "OneDev",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "devops",
+        "ci"
+      ],
+      "references": [
+        "https://github.com/theonedev/onedev"
+      ],
+      "rule_ids": [
+        "onedev"
+      ]
+    },
+    {
       "id": "online-quiz-system.online-quiz-system",
       "name": "Online Quiz System",
       "category": "application",
@@ -19774,6 +21392,22 @@
       ],
       "rule_ids": [
         "open-falcon"
+      ]
+    },
+    {
+      "id": "open-metadata.openmetadata",
+      "name": "OpenMetadata",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "big-data"
+      ],
+      "references": [
+        "https://github.com/open-metadata/OpenMetadata"
+      ],
+      "rule_ids": [
+        "open-metadata-openmetadata"
       ]
     },
     {
@@ -19901,6 +21535,63 @@
       ]
     },
     {
+      "id": "openlistteam.openlist",
+      "name": "OpenList",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "file-sharing",
+        "storage"
+      ],
+      "references": [
+        "https://github.com/OpenListTeam/OpenList-Frontend"
+      ],
+      "rule_ids": [
+        "openlistteam-openlist"
+      ]
+    },
+    {
+      "id": "openmediavault.openmediavault",
+      "name": "openmediavault",
+      "category": "operating-system",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "nas",
+        "storage",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/openmediavault/openmediavault"
+      ],
+      "rule_ids": [
+        "openmediavault"
+      ]
+    },
+    {
+      "id": "opennebula.opennebula",
+      "name": "OpenNebula",
+      "vendor": "OpenNebula Systems",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "cloud",
+        "virtualization",
+        "admin-console"
+      ],
+      "aliases": [
+        "Sunstone"
+      ],
+      "references": [
+        "https://github.com/OpenNebula/one"
+      ],
+      "rule_ids": [
+        "opennebula"
+      ]
+    },
+    {
       "id": "opennemas.opennemas",
       "name": "Opennemas",
       "category": "cms",
@@ -19924,6 +21615,23 @@
       ],
       "rule_ids": [
         "opennewsletter"
+      ]
+    },
+    {
+      "id": "openobserve.openobserve",
+      "name": "OpenObserve",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "monitoring",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/openobserve/openobserve"
+      ],
+      "rule_ids": [
+        "openobserve"
       ]
     },
     {
@@ -19977,6 +21685,45 @@
       ],
       "rule_ids": [
         "opensearch-dashboards"
+      ]
+    },
+    {
+      "id": "openspug.spug",
+      "name": "Spug",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "devops",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/openspug/spug"
+      ],
+      "rule_ids": [
+        "openspug-spug"
+      ]
+    },
+    {
+      "id": "openstack.horizon",
+      "name": "OpenStack Horizon",
+      "vendor": "OpenInfra Foundation",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "cloud",
+        "virtualization",
+        "admin-console"
+      ],
+      "aliases": [
+        "OpenStack Dashboard"
+      ],
+      "references": [
+        "https://github.com/openstack/horizon"
+      ],
+      "rule_ids": [
+        "openstack-horizon"
       ]
     },
     {
@@ -20601,6 +22348,23 @@
       ]
     },
     {
+      "id": "ouqiang.gocron",
+      "name": "gocron",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "devops",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/ouqiang/gocron"
+      ],
+      "rule_ids": [
+        "ouqiang-gocron"
+      ]
+    },
+    {
       "id": "outline.outline",
       "name": "Outline",
       "category": "application",
@@ -20684,6 +22448,24 @@
       ],
       "rule_ids": [
         "pagecookery"
+      ]
+    },
+    {
+      "id": "pagerduty.rundeck",
+      "name": "Rundeck",
+      "vendor": "PagerDuty",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "devops",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/rundeck/rundeck"
+      ],
+      "rule_ids": [
+        "pagerduty-rundeck"
       ]
     },
     {
@@ -20852,6 +22634,23 @@
       ]
     },
     {
+      "id": "pantsel.konga",
+      "name": "Konga",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "api-gateway",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/pantsel/konga"
+      ],
+      "rule_ids": [
+        "pantsel-konga"
+      ]
+    },
+    {
       "id": "papercut.papercut",
       "name": "PaperCut NG/MF",
       "vendor": "PaperCut Software",
@@ -20912,6 +22711,20 @@
       ],
       "rule_ids": [
         "paraview-uams"
+      ]
+    },
+    {
+      "id": "passbolt.passbolt",
+      "name": "Passbolt",
+      "vendor": "Passbolt",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "references": [
+        "https://github.com/passbolt/passbolt_api"
+      ],
+      "rule_ids": [
+        "passbolt"
       ]
     },
     {
@@ -21740,6 +23553,24 @@
       ]
     },
     {
+      "id": "pi-hole.pi-hole",
+      "name": "Pi-hole",
+      "vendor": "Pi-hole",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "dns",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/pi-hole/web"
+      ],
+      "rule_ids": [
+        "pi-hole"
+      ]
+    },
+    {
       "id": "piaoyou.erp",
       "name": "票友 ERP",
       "category": "application",
@@ -21820,6 +23651,25 @@
       ],
       "rule_ids": [
         "pineapp-mail-secure"
+      ]
+    },
+    {
+      "id": "pingcap.tidb-dashboard",
+      "name": "TiDB Dashboard",
+      "vendor": "PingCAP",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "db-admin",
+        "monitoring",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/pingcap/tidb-dashboard"
+      ],
+      "rule_ids": [
+        "pingcap-tidb-dashboard"
       ]
     },
     {
@@ -22130,6 +23980,23 @@
       ]
     },
     {
+      "id": "powerdns-admin.powerdns-admin",
+      "name": "PowerDNS-Admin",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "dns",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/PowerDNS-Admin/PowerDNS-Admin"
+      ],
+      "rule_ids": [
+        "powerdns-admin"
+      ]
+    },
+    {
       "id": "powerjob.powerjob",
       "name": "PowerJob",
       "category": "middleware",
@@ -22192,6 +24059,25 @@
       ]
     },
     {
+      "id": "prefect.prefect-server",
+      "name": "Prefect Server",
+      "vendor": "Prefect",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "devops",
+        "big-data",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/PrefectHQ/prefect"
+      ],
+      "rule_ids": [
+        "prefect-prefect-server"
+      ]
+    },
+    {
       "id": "prestashop.prestashop",
       "name": "PrestaShop",
       "vendor": "PrestaShop",
@@ -22209,6 +24095,24 @@
       ]
     },
     {
+      "id": "prestodb.presto",
+      "name": "Presto",
+      "vendor": "Presto Foundation",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "big-data",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/prestodb/presto"
+      ],
+      "rule_ids": [
+        "prestodb-presto"
+      ]
+    },
+    {
       "id": "pritlog.pritlog",
       "name": "Pritlog",
       "category": "cms",
@@ -22219,6 +24123,24 @@
       ],
       "rule_ids": [
         "pritlog"
+      ]
+    },
+    {
+      "id": "pritunl.pritunl",
+      "name": "Pritunl",
+      "vendor": "Pritunl",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "vpn",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/pritunl/pritunl"
+      ],
+      "rule_ids": [
+        "pritunl"
       ]
     },
     {
@@ -22433,6 +24355,22 @@
       ],
       "rule_ids": [
         "proxmox-proxmox-ve"
+      ]
+    },
+    {
+      "id": "pterodactyl.panel",
+      "name": "Pterodactyl Panel",
+      "category": "hosting-panel",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "hosting-panel"
+      ],
+      "references": [
+        "https://github.com/pterodactyl/panel"
+      ],
+      "rule_ids": [
+        "pterodactyl-panel"
       ]
     },
     {
@@ -23075,6 +25013,25 @@
       ]
     },
     {
+      "id": "quantumnous.new-api",
+      "name": "New API",
+      "vendor": "QuantumNous",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "ai",
+        "api-gateway",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/QuantumNous/new-api"
+      ],
+      "rule_ids": [
+        "quantumnous-new-api"
+      ]
+    },
+    {
       "id": "quanxi-ruohai.warehouse-office-system",
       "name": "全息若海仓储办公辅助管理系统",
       "vendor": "广州全息若海信息科技有限公司",
@@ -23438,6 +25395,22 @@
       ]
     },
     {
+      "id": "redash.redash",
+      "name": "Redash",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "bi"
+      ],
+      "references": [
+        "https://github.com/getredash/redash"
+      ],
+      "rule_ids": [
+        "redash"
+      ]
+    },
+    {
       "id": "reddoxx.reddoxx",
       "name": "REDDOXX",
       "vendor": "REDDOXX GmbH",
@@ -23508,6 +25481,28 @@
       ]
     },
     {
+      "id": "redhat.openshift",
+      "name": "OpenShift 控制台",
+      "vendor": "Red Hat",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "container",
+        "admin-console"
+      ],
+      "aliases": [
+        "OKD",
+        "OpenShift Console"
+      ],
+      "references": [
+        "https://github.com/openshift/console"
+      ],
+      "rule_ids": [
+        "redhat-openshift"
+      ]
+    },
+    {
       "id": "redhat.wildfly",
       "name": "WildFly",
       "vendor": "Red Hat",
@@ -23519,6 +25514,24 @@
       ],
       "rule_ids": [
         "redhat-wildfly"
+      ]
+    },
+    {
+      "id": "redis.redis-insight",
+      "name": "Redis Insight",
+      "vendor": "Redis",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "db-admin",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/redis/RedisInsight"
+      ],
+      "rule_ids": [
+        "redis-redis-insight"
       ]
     },
     {
@@ -23552,6 +25565,25 @@
       "rule_ids": [
         "redmine",
         "redmine-bitnami-stack"
+      ]
+    },
+    {
+      "id": "redpanda.console",
+      "name": "Redpanda Console",
+      "vendor": "Redpanda Data",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "big-data",
+        "monitoring",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/redpanda-data/console"
+      ],
+      "rule_ids": [
+        "redpanda-console"
       ]
     },
     {
@@ -23688,6 +25720,23 @@
       "assurance": "inferred",
       "rule_ids": [
         "research-instrument-platform"
+      ]
+    },
+    {
+      "id": "retspen.webvirtcloud",
+      "name": "WebVirtCloud",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "virtualization",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/retspen/webvirtcloud"
+      ],
+      "rule_ids": [
+        "retspen-webvirtcloud"
       ]
     },
     {
@@ -23864,6 +25913,24 @@
       ],
       "rule_ids": [
         "roxy-wi"
+      ]
+    },
+    {
+      "id": "rspamd.rspamd",
+      "name": "Rspamd",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "mail",
+        "antispam",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/rspamd/rspamd"
+      ],
+      "rule_ids": [
+        "rspamd"
       ]
     },
     {
@@ -24984,6 +27051,23 @@
       ]
     },
     {
+      "id": "scm-manager.scm-manager",
+      "name": "SCM-Manager",
+      "vendor": "Cloudogu",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "devops"
+      ],
+      "references": [
+        "https://github.com/scm-manager/scm-manager"
+      ],
+      "rule_ids": [
+        "scm-manager"
+      ]
+    },
+    {
       "id": "sco.openserver",
       "name": "SCO OpenServer",
       "vendor": "Xinuos",
@@ -25067,6 +27151,23 @@
       ]
     },
     {
+      "id": "seaweedfs.seaweedfs",
+      "name": "SeaweedFS",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "storage",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/seaweedfs/seaweedfs"
+      ],
+      "rule_ids": [
+        "seaweedfs"
+      ]
+    },
+    {
       "id": "secbi.secbi",
       "name": "secbi-product",
       "category": "application",
@@ -25143,6 +27244,43 @@
       ]
     },
     {
+      "id": "selenium.selenium-grid",
+      "name": "Selenium Grid",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "devops",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/SeleniumHQ/selenium"
+      ],
+      "rule_ids": [
+        "selenium-selenium-grid"
+      ]
+    },
+    {
+      "id": "semaphoreui.semaphore-ui",
+      "name": "Semaphore UI",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "devops",
+        "admin-console"
+      ],
+      "aliases": [
+        "Ansible Semaphore"
+      ],
+      "references": [
+        "https://github.com/semaphoreui/semaphore"
+      ],
+      "rule_ids": [
+        "semaphoreui-semaphore-ui"
+      ]
+    },
+    {
       "id": "sentora.sentora",
       "name": "Sentora",
       "category": "hosting-panel",
@@ -25163,6 +27301,25 @@
       "assurance": "inferred",
       "rule_ids": [
         "sentry-cloud"
+      ]
+    },
+    {
+      "id": "sentry.sentry",
+      "name": "Sentry",
+      "vendor": "Sentry",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "monitoring",
+        "devops",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/getsentry/sentry"
+      ],
+      "rule_ids": [
+        "sentry"
       ]
     },
     {
@@ -25418,6 +27575,24 @@
       ],
       "rule_ids": [
         "siangsoft-filesystem"
+      ]
+    },
+    {
+      "id": "signoz.signoz",
+      "name": "SigNoz",
+      "vendor": "SigNoz",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "monitoring",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/SigNoz/signoz"
+      ],
+      "rule_ids": [
+        "signoz"
       ]
     },
     {
@@ -26022,6 +28197,24 @@
       ]
     },
     {
+      "id": "songquanpeng.one-api",
+      "name": "One API",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "ai",
+        "api-gateway",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/songquanpeng/one-api"
+      ],
+      "rule_ids": [
+        "songquanpeng-one-api"
+      ]
+    },
+    {
       "id": "sonicwall.sma",
       "name": "SonicWall Secure Mobile Access",
       "vendor": "SonicWall",
@@ -26146,6 +28339,23 @@
       ],
       "rule_ids": [
         "sophos-web-appliance"
+      ]
+    },
+    {
+      "id": "sosedoff.pgweb",
+      "name": "pgweb",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "db-admin",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/sosedoff/pgweb"
+      ],
+      "rule_ids": [
+        "sosedoff-pgweb"
       ]
     },
     {
@@ -26320,6 +28530,24 @@
       ]
     },
     {
+      "id": "spinnaker.spinnaker",
+      "name": "Spinnaker",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "devops",
+        "ci",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/spinnaker/deck"
+      ],
+      "rule_ids": [
+        "spinnaker"
+      ]
+    },
+    {
       "id": "spip.spip",
       "name": "SPIP",
       "category": "cms",
@@ -26447,6 +28675,23 @@
       ],
       "rule_ids": [
         "sqlbuddy-sql-buddy"
+      ]
+    },
+    {
+      "id": "sqlpad.sqlpad",
+      "name": "SQLPad",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "db-admin",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/sqlpad/sqlpad"
+      ],
+      "rule_ids": [
+        "sqlpad"
       ]
     },
     {
@@ -26882,6 +29127,23 @@
       ]
     },
     {
+      "id": "swarmpit.swarmpit",
+      "name": "Swarmpit",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "container",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/swarmpit/swarmpit"
+      ],
+      "rule_ids": [
+        "swarmpit"
+      ]
+    },
+    {
       "id": "sweetrice.sweetrice",
       "name": "SweetRice",
       "category": "cms",
@@ -27077,6 +29339,23 @@
       ]
     },
     {
+      "id": "tale.headplane",
+      "name": "Headplane",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "vpn",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/tale/headplane"
+      ],
+      "rule_ids": [
+        "tale-headplane"
+      ]
+    },
+    {
       "id": "taocms.taocms",
       "name": "taoCMS",
       "category": "cms",
@@ -27160,6 +29439,27 @@
       ]
     },
     {
+      "id": "tchiotludo.akhq",
+      "name": "AKHQ",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "big-data",
+        "monitoring",
+        "admin-console"
+      ],
+      "aliases": [
+        "KafkaHQ"
+      ],
+      "references": [
+        "https://github.com/tchiotludo/akhq"
+      ],
+      "rule_ids": [
+        "tchiotludo-akhq"
+      ]
+    },
+    {
       "id": "team5.team-board",
       "name": "TEAM Board",
       "category": "cms",
@@ -27214,6 +29514,24 @@
       ]
     },
     {
+      "id": "technitium.dns-server",
+      "name": "Technitium DNS Server",
+      "vendor": "Technitium",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "dns",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/TechnitiumSoftware/DnsServer"
+      ],
+      "rule_ids": [
+        "technitium-dns-server"
+      ]
+    },
+    {
       "id": "tecnick.tcexam",
       "name": "TCExam",
       "vendor": "Tecnick.com",
@@ -27228,6 +29546,25 @@
       ],
       "rule_ids": [
         "tecnick-tcexam"
+      ]
+    },
+    {
+      "id": "tektoncd.dashboard",
+      "name": "Tekton Dashboard",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "devops",
+        "ci",
+        "container",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/tektoncd/dashboard"
+      ],
+      "rule_ids": [
+        "tektoncd-dashboard"
       ]
     },
     {
@@ -27440,6 +29777,23 @@
       "assurance": "inferred",
       "rule_ids": [
         "teslamate"
+      ]
+    },
+    {
+      "id": "thanos.thanos",
+      "name": "Thanos",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "monitoring",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/thanos-io/thanos"
+      ],
+      "rule_ids": [
+        "thanos"
       ]
     },
     {
@@ -27846,6 +30200,23 @@
       ],
       "rule_ids": [
         "tmailer"
+      ]
+    },
+    {
+      "id": "tobychui.zoraxy",
+      "name": "Zoraxy",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "proxy",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/tobychui/zoraxy"
+      ],
+      "rule_ids": [
+        "tobychui-zoraxy"
       ]
     },
     {
@@ -28383,6 +30754,24 @@
       ],
       "rule_ids": [
         "triangle-solutions-php-support-tickets"
+      ]
+    },
+    {
+      "id": "trino.trino",
+      "name": "Trino",
+      "vendor": "Trino Software Foundation",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "big-data",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/trinodb/trino"
+      ],
+      "rule_ids": [
+        "trino"
       ]
     },
     {
@@ -28984,6 +31373,23 @@
       ]
     },
     {
+      "id": "usmannasir.cyberpanel",
+      "name": "CyberPanel",
+      "category": "hosting-panel",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "hosting-panel",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/usmannasir/cyberpanel"
+      ],
+      "rule_ids": [
+        "usmannasir-cyberpanel"
+      ]
+    },
+    {
       "id": "utrust.infosec-utrust",
       "name": "UTrust 系统",
       "category": "security",
@@ -29038,6 +31444,23 @@
       ],
       "rule_ids": [
         "v2-video-conferencing"
+      ]
+    },
+    {
+      "id": "v2raya.v2raya",
+      "name": "v2rayA",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "proxy",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/v2rayA/v2rayA"
+      ],
+      "rule_ids": [
+        "v2raya"
       ]
     },
     {
@@ -29151,6 +31574,41 @@
       ],
       "rule_ids": [
         "varnish"
+      ]
+    },
+    {
+      "id": "vates.xen-orchestra",
+      "name": "Xen Orchestra",
+      "vendor": "Vates",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "virtualization",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/vatesfr/xen-orchestra"
+      ],
+      "rule_ids": [
+        "vates-xen-orchestra"
+      ]
+    },
+    {
+      "id": "vaxilu.x-ui",
+      "name": "x-ui",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "proxy",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/vaxilu/x-ui"
+      ],
+      "rule_ids": [
+        "vaxilu-x-ui"
       ]
     },
     {
@@ -29378,6 +31836,26 @@
       ]
     },
     {
+      "id": "vestacp.vesta",
+      "name": "Vesta Control Panel",
+      "category": "hosting-panel",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "hosting-panel",
+        "admin-console"
+      ],
+      "aliases": [
+        "VestaCP"
+      ],
+      "references": [
+        "https://github.com/outroll/vesta"
+      ],
+      "rule_ids": [
+        "vestacp-vesta"
+      ]
+    },
+    {
       "id": "vhsoft.vhplot",
       "name": "VHPlot",
       "category": "application",
@@ -29398,6 +31876,24 @@
       ],
       "rule_ids": [
         "vicidial"
+      ]
+    },
+    {
+      "id": "victoriametrics.victoriametrics",
+      "name": "VictoriaMetrics",
+      "vendor": "VictoriaMetrics",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "monitoring",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/VictoriaMetrics/VictoriaMetrics"
+      ],
+      "rule_ids": [
+        "victoriametrics"
       ]
     },
     {
@@ -29968,6 +32464,22 @@
       ]
     },
     {
+      "id": "warp-tech.warpgate",
+      "name": "Warpgate",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "bastion"
+      ],
+      "references": [
+        "https://github.com/warp-tech/warpgate"
+      ],
+      "rule_ids": [
+        "warp-tech-warpgate"
+      ]
+    },
+    {
       "id": "waspd.waspd",
       "name": "WASPD",
       "category": "application",
@@ -30510,6 +33022,26 @@
       ]
     },
     {
+      "id": "wg-easy.wg-easy",
+      "name": "WireGuard Easy",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "vpn",
+        "admin-console"
+      ],
+      "aliases": [
+        "wg-easy"
+      ],
+      "references": [
+        "https://github.com/wg-easy/wg-easy"
+      ],
+      "rule_ids": [
+        "wg-easy"
+      ]
+    },
+    {
       "id": "whmcs.whmcs",
       "name": "WHMCS",
       "vendor": "WHMCS",
@@ -30571,6 +33103,26 @@
       ],
       "rule_ids": [
         "whtzjkj-erp"
+      ]
+    },
+    {
+      "id": "whyour.qinglong",
+      "name": "青龙面板",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "devops",
+        "admin-console"
+      ],
+      "aliases": [
+        "Qinglong"
+      ],
+      "references": [
+        "https://github.com/whyour/qinglong"
+      ],
+      "rule_ids": [
+        "whyour-qinglong"
       ]
     },
     {
@@ -30729,6 +33281,24 @@
       ],
       "rule_ids": [
         "woltlab-burning-board-lite"
+      ]
+    },
+    {
+      "id": "woodpecker-ci.woodpecker",
+      "name": "Woodpecker CI",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "devops",
+        "ci",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/woodpecker-ci/woodpecker"
+      ],
+      "rule_ids": [
+        "woodpecker-ci-woodpecker"
       ]
     },
     {
@@ -31594,6 +34164,23 @@
       ]
     },
     {
+      "id": "yisier.nps",
+      "name": "NPS（yisier 维护版）",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "proxy",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/yisier/nps"
+      ],
+      "rule_ids": [
+        "yisier-nps"
+      ]
+    },
+    {
       "id": "yiyong.crm",
       "name": "易用 CRM 系统",
       "vendor": "合肥易用信息科技有限公司",
@@ -32116,6 +34703,24 @@
       ]
     },
     {
+      "id": "zabbly.incus-ui",
+      "name": "Incus UI",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "virtualization",
+        "container",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/zabbly/incus-ui-canonical"
+      ],
+      "rule_ids": [
+        "zabbly-incus-ui"
+      ]
+    },
+    {
       "id": "zbintel.erp",
       "name": "智邦国际 ERP",
       "vendor": "智邦国际",
@@ -32562,6 +35167,24 @@
       ]
     },
     {
+      "id": "zilliz.attu",
+      "name": "Attu",
+      "vendor": "Zilliz",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "db-admin",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/zilliztech/attu"
+      ],
+      "rule_ids": [
+        "zilliz-attu"
+      ]
+    },
+    {
       "id": "zimbra.collaboration",
       "name": "Zimbra Collaboration",
       "vendor": "Synacor",
@@ -32579,6 +35202,24 @@
       ],
       "rule_ids": [
         "zimbra-collaboration"
+      ]
+    },
+    {
+      "id": "zitadel.zitadel",
+      "name": "ZITADEL",
+      "vendor": "ZITADEL",
+      "category": "security",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "sso",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/zitadel/zitadel"
+      ],
+      "rule_ids": [
+        "zitadel"
       ]
     },
     {

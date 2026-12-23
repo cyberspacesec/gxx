@@ -1,0 +1,27 @@
+id: mobz-elasticsearch-head
+info:
+  name: elasticsearch-head
+  author: kkx600
+  verified: false
+  description: 识别 Elasticsearch 集群管理页面 elasticsearch-head
+  reference:
+    - https://github.com/mobz/elasticsearch-head/blob/2d51fecac2980d350fcd3319fd9fe2999f63c9db/index.html
+  created: 2026/12/24
+  product:
+    id: mobz.elasticsearch-head
+    name: elasticsearch-head
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - db-admin
+      - admin-console
+    references:
+      - https://github.com/mobz/elasticsearch-head
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>elasticsearch-head</title>") && response.body.ibcontains(b"_site/app.js")
+expression: r0()

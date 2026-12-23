@@ -1,0 +1,29 @@
+id: apache-shenyu
+info:
+  name: Apache ShenYu
+  author: kkx600
+  verified: false
+  description: 识别 API 网关 Apache ShenYu 的管理控制台
+  reference:
+    - https://github.com/apache/shenyu-dashboard/blob/fbd217a27e839c32d18350484852b245247f954c/index.html
+    - https://github.com/apache/shenyu-dashboard/blob/88b92df54d29a689507cb8d62d118a59c53d72f8/src/index.ejs
+  created: 2026/12/24
+  product:
+    id: apache.shenyu
+    name: Apache ShenYu
+    vendor: Apache Software Foundation
+    category: middleware
+    identity: product
+    assurance: verified
+    tags:
+      - api-gateway
+      - admin-console
+    references:
+      - https://github.com/apache/shenyu-dashboard
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: (response.body.ibcontains(b"<title>Apache ShenYu Gateway</title>") || response.body.ibcontains(b"<title>ShenYu Gateway</title>")) && response.body.ibcontains(b"id=\"httpPath\"")
+expression: r0()

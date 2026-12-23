@@ -1,0 +1,27 @@
+id: elkozmon-zoonavigator
+info:
+  name: ZooNavigator
+  author: kkx600
+  verified: false
+  description: 识别 ZooKeeper 的 Web 管理工具 ZooNavigator
+  reference:
+    - https://github.com/elkozmon/zoonavigator/blob/f5cb33f5420744f8466fc3ae01b58806c537671c/web/src/index.html
+  created: 2026/12/24
+  product:
+    id: elkozmon.zoonavigator
+    name: ZooNavigator
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - db-admin
+      - admin-console
+    references:
+      - https://github.com/elkozmon/zoonavigator
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>ZooNavigator</title>") && response.body.ibcontains(b"<zoo-app>")
+expression: r0()

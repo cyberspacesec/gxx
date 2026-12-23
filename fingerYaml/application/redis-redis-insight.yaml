@@ -1,0 +1,28 @@
+id: redis-redis-insight
+info:
+  name: Redis Insight
+  author: kkx600
+  verified: false
+  description: 识别 Redis 官方图形管理工具 Redis Insight 的 Web 版
+  reference:
+    - https://github.com/redis/RedisInsight/blob/1a54db7be340454047f93d2af23ef5b0caa861cc/redisinsight/ui/index.html
+  created: 2026/12/24
+  product:
+    id: redis.redis-insight
+    name: Redis Insight
+    vendor: Redis
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - db-admin
+      - admin-console
+    references:
+      - https://github.com/redis/RedisInsight
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Redis Insight</title>") && response.body.ibcontains(b"id=\"page-placeholder\"")
+expression: r0()

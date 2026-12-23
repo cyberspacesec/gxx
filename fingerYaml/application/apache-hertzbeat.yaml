@@ -1,0 +1,28 @@
+id: apache-hertzbeat
+info:
+  name: Apache HertzBeat
+  author: kkx600
+  verified: false
+  description: 识别监控系统 Apache HertzBeat 的 Web 界面
+  reference:
+    - https://github.com/apache/hertzbeat/blob/708b5a2b1b4a3955fb8a3790cec0654259bbd5da/web-app/src/index.html
+  created: 2026/12/24
+  product:
+    id: apache.hertzbeat
+    name: Apache HertzBeat
+    vendor: Apache Software Foundation
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - monitoring
+      - admin-console
+    references:
+      - https://github.com/apache/hertzbeat
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>HertzBeat</title>") && response.body.ibcontains(b"<app-root></app-root>")
+expression: r0()

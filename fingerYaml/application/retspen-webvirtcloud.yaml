@@ -1,0 +1,27 @@
+id: retspen-webvirtcloud
+info:
+  name: WebVirtCloud
+  author: kkx600
+  verified: false
+  description: 识别 KVM 虚拟机管理面板 WebVirtCloud
+  reference:
+    - https://github.com/retspen/webvirtcloud/blob/ccc6473e7484cc1dc1b3947d2575a862e5413e51/templates/base.html
+  created: 2026/12/24
+  product:
+    id: retspen.webvirtcloud
+    name: WebVirtCloud
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - virtualization
+      - admin-console
+    references:
+      - https://github.com/retspen/webvirtcloud
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"content=\"WebVirtCloud panel for manage virtual machine\"")
+expression: r0()

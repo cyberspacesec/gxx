@@ -1,0 +1,27 @@
+id: gozargah-marzban
+info:
+  name: Marzban
+  author: kkx600
+  verified: false
+  description: 识别 Xray 用户管理面板 Marzban
+  reference:
+    - https://github.com/Gozargah/Marzban/blob/7f396db3e703d71a28060bc9ce4a532ec64cb1f4/app/dashboard/index.html
+  created: 2026/12/24
+  product:
+    id: gozargah.marzban
+    name: Marzban
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - proxy
+      - admin-console
+    references:
+      - https://github.com/Gozargah/Marzban
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Marzban</title>") && response.body.ibcontains(b"/statics/favicon/")
+expression: r0()

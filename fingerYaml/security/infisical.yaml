@@ -1,0 +1,25 @@
+id: infisical
+info:
+  name: Infisical
+  author: kkx600
+  verified: false
+  description: 识别密钥管理平台 Infisical
+  reference:
+    - https://github.com/Infisical/infisical/blob/aa8ffa15054b3d1420f6805279d81c86fe2d0c5b/frontend/index.html
+  created: 2026/12/24
+  product:
+    id: infisical.infisical
+    name: Infisical
+    vendor: Infisical
+    category: security
+    identity: product
+    assurance: verified
+    references:
+      - https://github.com/Infisical/infisical
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title id=\"initial-document-title\">Infisical</title>")
+expression: r0()

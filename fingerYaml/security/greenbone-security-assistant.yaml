@@ -1,0 +1,28 @@
+id: greenbone-security-assistant
+info:
+  name: Greenbone Security Assistant
+  author: kkx600
+  verified: false
+  description: 识别漏洞管理系统 Greenbone（GVM）的 Web 控制台
+  reference:
+    - https://github.com/greenbone/gsa/blob/40794631a31155b39aff3a035aa183422fb55fa8/index.html
+  created: 2026/12/24
+  product:
+    id: greenbone.security-assistant
+    name: Greenbone Security Assistant
+    vendor: Greenbone
+    category: security
+    identity: product
+    assurance: verified
+    tags:
+      - vulnerability-scanner
+      - admin-console
+    references:
+      - https://github.com/greenbone/gsa
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Greenbone Security Assistant</title>") && response.body.ibcontains(b"<div id=\"portals\">")
+expression: r0()

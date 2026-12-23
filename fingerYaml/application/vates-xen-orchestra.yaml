@@ -1,0 +1,29 @@
+id: vates-xen-orchestra
+info:
+  name: Xen Orchestra
+  author: kkx600
+  verified: false
+  description: 识别 XCP-ng 与 XenServer 虚拟化管理平台 Xen Orchestra
+  reference:
+    - https://github.com/vatesfr/xen-orchestra/blob/abebeb4ff191b6507e7b52f5d1c74bdf6e200894/packages/xo-server/signin.pug
+    - https://github.com/vatesfr/xen-orchestra/blob/abebeb4ff191b6507e7b52f5d1c74bdf6e200894/@xen-orchestra/web/index.html
+  created: 2026/12/24
+  product:
+    id: vates.xen-orchestra
+    name: Xen Orchestra
+    vendor: Vates
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - virtualization
+      - admin-console
+    references:
+      - https://github.com/vatesfr/xen-orchestra
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Xen Orchestra</title>") && (response.body.ibcontains(b"content=\"Vates SAS\"") || response.body.ibcontains(b"href=\"./manifest.webmanifest\""))
+expression: r0()

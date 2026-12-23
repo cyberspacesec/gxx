@@ -1,0 +1,27 @@
+id: felixmosh-bull-board
+info:
+  name: Bull Board
+  author: kkx600
+  verified: false
+  description: 识别 Node.js 任务队列 Bull 的管理面板 Bull Board
+  reference:
+    - https://github.com/felixmosh/bull-board/blob/2aed8e2e7d237f5a55eeca4c603049c344485323/packages/ui/src/index.ejs
+  created: 2026/12/24
+  product:
+    id: felixmosh.bull-board
+    name: Bull Board
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - dev-framework
+      - admin-console
+    references:
+      - https://github.com/felixmosh/bull-board
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"id=\"__UI_CONFIG__\"") && response.body.ibcontains(b"id=\"fav-logo\"")
+expression: r0()

@@ -1,0 +1,26 @@
+id: pterodactyl-panel
+info:
+  name: Pterodactyl Panel
+  author: kkx600
+  verified: false
+  description: 识别游戏服务器管理面板 Pterodactyl；名称可配置，依据页面启动变量
+  reference:
+    - https://github.com/pterodactyl/panel/blob/b75bb8801781ba9264b097ddc36a43dcde378e90/resources/views/templates/wrapper.blade.php
+  created: 2026/12/24
+  product:
+    id: pterodactyl.panel
+    name: Pterodactyl Panel
+    category: hosting-panel
+    identity: product
+    assurance: verified
+    tags:
+      - hosting-panel
+    references:
+      - https://github.com/pterodactyl/panel
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"window.SiteConfiguration = ") && response.body.ibcontains(b"/favicons/")
+expression: r0()

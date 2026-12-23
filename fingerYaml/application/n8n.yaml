@@ -1,0 +1,28 @@
+id: n8n
+info:
+  name: n8n
+  author: kkx600
+  verified: false
+  description: 识别工作流自动化平台 n8n 的编辑器界面
+  reference:
+    - https://github.com/n8n-io/n8n/blob/4cf2764d2d60bd6ba155ada59d0ecc8eb6259f21/packages/frontend/editor-ui/index.html
+  created: 2026/12/24
+  product:
+    id: n8n.n8n
+    name: n8n
+    vendor: n8n
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - devops
+      - admin-console
+    references:
+      - https://github.com/n8n-io/n8n
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>n8n.io - Workflow Automation</title>") && response.body.ibcontains(b"sorry but the n8n Editor-UI")
+expression: r0()

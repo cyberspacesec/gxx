@@ -1,0 +1,26 @@
+id: authelia
+info:
+  name: Authelia
+  author: kkx600
+  verified: false
+  description: 识别身份认证网关 Authelia 的登录页；标题由脚本写入，依据页面根元素上的配置属性
+  reference:
+    - https://github.com/authelia/authelia/blob/3cb69bd28e310293883f8103b21b451bcdc7c5db/web/index.html
+  created: 2026/12/24
+  product:
+    id: authelia.authelia
+    name: Authelia
+    category: security
+    identity: product
+    assurance: verified
+    tags:
+      - sso
+    references:
+      - https://github.com/authelia/authelia
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"data-duoselfenrollment=") && response.body.ibcontains(b"data-basepath=")
+expression: r0()

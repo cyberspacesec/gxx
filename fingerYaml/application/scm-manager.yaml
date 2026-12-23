@@ -1,0 +1,27 @@
+id: scm-manager
+info:
+  name: SCM-Manager
+  author: kkx600
+  verified: false
+  description: 识别代码仓库管理平台 SCM-Manager
+  reference:
+    - https://github.com/scm-manager/scm-manager/blob/53a58146e42bd1bde16ecc77de982336684e78e4/scm-ui/ui-webapp/public/index.mustache
+  created: 2026/12/24
+  product:
+    id: scm-manager.scm-manager
+    name: SCM-Manager
+    vendor: Cloudogu
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - devops
+    references:
+      - https://github.com/scm-manager/scm-manager
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>SCM-Manager</title>") && response.body.ibcontains(b"window.scmStage")
+expression: r0()

@@ -1,0 +1,27 @@
+id: filebrowser
+info:
+  name: File Browser
+  author: kkx600
+  verified: false
+  description: 识别 Web 文件管理工具 File Browser；名称可配置，依据页面启动变量
+  reference:
+    - https://github.com/filebrowser/filebrowser/blob/833d908884d5c801f30f5c098d7977177eb3a36b/frontend/index.html
+    - https://github.com/filebrowser/filebrowser/blob/02db83c72ef3e14bac8df085a49f873261c6fb69/frontend/public/index.html
+  created: 2026/12/24
+  product:
+    id: filebrowser.filebrowser
+    name: File Browser
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - file-sharing
+    references:
+      - https://github.com/filebrowser/filebrowser
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"window.FileBrowser = ") && response.body.ibcontains(b"/img/icons/")
+expression: r0()

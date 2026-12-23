@@ -1,0 +1,28 @@
+id: aerokube-selenoid-ui
+info:
+  name: Selenoid UI
+  author: kkx600
+  verified: false
+  description: 识别浏览器自动化集群 Selenoid 的控制台
+  reference:
+    - https://github.com/aerokube/selenoid-ui/blob/6e82cd4328901aa3a192acbedec8ba8ba9fd512a/ui/public/index.html
+  created: 2026/12/24
+  product:
+    id: aerokube.selenoid-ui
+    name: Selenoid UI
+    vendor: Aerokube
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - devops
+      - admin-console
+    references:
+      - https://github.com/aerokube/selenoid-ui
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Selenoid UI</title>") && response.body.ibcontains(b"You need to enable JavaScript to run this app.")
+expression: r0()

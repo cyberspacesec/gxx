@@ -1,0 +1,31 @@
+id: songquanpeng-one-api
+info:
+  name: One API
+  author: kkx600
+  verified: false
+  description: 识别 AI 接口管理与分发系统 One API；衍生的 New API 沿用同一响应头与页面描述，须有 One API 的标题，并排除 New API 的响应头
+  reference:
+    - https://github.com/songquanpeng/one-api/blob/8df4a2670b98266bd287c698243fff327d9748cf/common/helper/key.go
+    - https://github.com/songquanpeng/one-api/blob/8df4a2670b98266bd287c698243fff327d9748cf/web/default/public/index.html
+    - https://github.com/songquanpeng/one-api/blob/8df4a2670b98266bd287c698243fff327d9748cf/web/air/public/index.html
+    - https://github.com/songquanpeng/one-api/blob/8df4a2670b98266bd287c698243fff327d9748cf/web/berry/public/index.html
+  created: 2026/12/24
+  product:
+    id: songquanpeng.one-api
+    name: One API
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - ai
+      - api-gateway
+      - admin-console
+    references:
+      - https://github.com/songquanpeng/one-api
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>One API</title>") && (response.raw_header.ibcontains(b"X-Oneapi-Request-Id:") || response.body.ibcontains(b"OpenAI 接口聚合管理")) && !response.raw_header.ibcontains(b"X-New-Api-Version:")
+expression: r0()

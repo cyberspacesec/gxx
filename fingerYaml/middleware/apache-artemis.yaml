@@ -1,0 +1,30 @@
+id: apache-artemis
+info:
+  name: Apache ActiveMQ Artemis
+  author: kkx600
+  verified: false
+  description: 识别消息中间件 ActiveMQ Artemis 的管理控制台
+  reference:
+    - https://github.com/apache/artemis-console/blob/ec4d2dbf4e201539f29a94ee678d3dffc765c1ff/artemis-console-extension/artemis-extension/app/public/index.html
+  created: 2026/12/24
+  product:
+    id: apache.artemis
+    name: Apache ActiveMQ Artemis
+    vendor: Apache Software Foundation
+    category: middleware
+    identity: product
+    assurance: verified
+    tags:
+      - middleware
+      - admin-console
+    aliases:
+      - Apache Artemis
+    references:
+      - https://github.com/apache/activemq-artemis
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Artemis Console</title>") && response.body.ibcontains(b"content=\"Apache Artemis Management Console\"")
+expression: r0()

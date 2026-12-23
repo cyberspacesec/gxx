@@ -1,0 +1,29 @@
+id: zitadel
+info:
+  name: ZITADEL
+  author: kkx600
+  verified: false
+  description: 识别身份认证平台 ZITADEL 的控制台
+  reference:
+    - https://github.com/zitadel/zitadel/blob/3ec2edf97e50f207444b6683eb12f51cd48cf41c/console/src/index.html
+    - https://github.com/zitadel/zitadel/blob/233b90f0048920132adf18e23a9a337d8f351b6e/console/src/index.html
+  created: 2026/12/24
+  product:
+    id: zitadel.zitadel
+    name: ZITADEL
+    vendor: ZITADEL
+    category: security
+    identity: product
+    assurance: verified
+    tags:
+      - sso
+      - admin-console
+    references:
+      - https://github.com/zitadel/zitadel
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"property=\"og:title\" content=\"ZITADEL Management Console\"") || response.body.ibcontains(b"property=\"og:title\" content=\"ZITADEL Console\"")
+expression: r0()

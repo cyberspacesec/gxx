@@ -1,0 +1,28 @@
+id: powerdns-admin
+info:
+  name: PowerDNS-Admin
+  author: kkx600
+  verified: false
+  description: 识别 PowerDNS 的 Web 管理界面 PowerDNS-Admin 的登录页
+  reference:
+    - https://github.com/PowerDNS-Admin/PowerDNS-Admin/blob/89bb5a1c19effa3da10a966abeb91e9e10897e47/powerdnsadmin/templates/login.html
+    - https://github.com/PowerDNS-Admin/PowerDNS-Admin/blob/e6f6f9cea432a50145a5e1fd9a74f6cd1fe6c31c/powerdnsadmin/templates/login.html
+  created: 2026/12/24
+  product:
+    id: powerdns-admin.powerdns-admin
+    name: PowerDNS-Admin
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - dns
+      - admin-console
+    references:
+      - https://github.com/PowerDNS-Admin/PowerDNS-Admin
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Log In - ") && response.body.ibcontains(b"Powered by <a href=\"https://") && response.body.ibcontains(b">PowerDNS-Admin</a>")
+expression: r0()

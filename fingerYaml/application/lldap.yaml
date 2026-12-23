@@ -1,0 +1,26 @@
+id: lldap
+info:
+  name: LLDAP
+  author: kkx600
+  verified: false
+  description: 识别轻量 LDAP 服务 LLDAP 的管理界面
+  reference:
+    - https://github.com/lldap/lldap/blob/92e8ae2c949ba68b8008c4783128557f6e5d0a59/app/index.html
+  created: 2026/12/24
+  product:
+    id: lldap.lldap
+    name: LLDAP
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - admin-console
+    references:
+      - https://github.com/lldap/lldap
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>LLDAP Administration</title>") && response.body.ibcontains(b"LLDAP requires JavaScript")
+expression: r0()

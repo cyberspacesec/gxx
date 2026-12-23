@@ -1,0 +1,27 @@
+id: warp-tech-warpgate
+info:
+  name: Warpgate
+  author: kkx600
+  verified: false
+  description: 识别堡垒机 Warpgate 的登录页与管理页
+  reference:
+    - https://github.com/warp-tech/warpgate/blob/cf3c1a27f487422a37aae3dd457866afe93e1064/warpgate-web/src/gateway/index.html
+    - https://github.com/warp-tech/warpgate/blob/cf3c1a27f487422a37aae3dd457866afe93e1064/warpgate-web/src/admin/index.html
+  created: 2026/12/24
+  product:
+    id: warp-tech.warpgate
+    name: Warpgate
+    category: security
+    identity: product
+    assurance: verified
+    tags:
+      - bastion
+    references:
+      - https://github.com/warp-tech/warpgate
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Warpgate</title>") && response.body.ibcontains(b"/@warpgate/assets/")
+expression: r0()

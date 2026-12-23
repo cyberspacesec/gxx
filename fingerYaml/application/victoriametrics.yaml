@@ -1,0 +1,28 @@
+id: victoriametrics
+info:
+  name: VictoriaMetrics
+  author: kkx600
+  verified: false
+  description: 识别时序数据库 VictoriaMetrics 自带的查询界面 vmui
+  reference:
+    - https://github.com/VictoriaMetrics/VictoriaMetrics/blob/a4b31f51c4a281ce5ea41d861b6846a3df852c7d/app/vmselect/vmui/index.html
+  created: 2026/12/24
+  product:
+    id: victoriametrics.victoriametrics
+    name: VictoriaMetrics
+    vendor: VictoriaMetrics
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - monitoring
+      - admin-console
+    references:
+      - https://github.com/VictoriaMetrics/VictoriaMetrics
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"content=\"Explore and troubleshoot your VictoriaMetrics data\"") && response.body.ibcontains(b"<title>vmui</title>")
+expression: r0()

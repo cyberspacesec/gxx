@@ -1,0 +1,27 @@
+id: librenms
+info:
+  name: LibreNMS
+  author: kkx600
+  verified: false
+  description: 识别网络监控系统 LibreNMS 的登录页与控制台；标题可由管理员修改，不作为依据
+  reference:
+    - https://github.com/librenms/librenms/blob/826d2de0cf57e557ae235e0b4f7c6c8885fb0b9a/resources/views/layouts/librenmsv1.blade.php
+  created: 2026/12/24
+  product:
+    id: librenms.librenms
+    name: LibreNMS
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - monitoring
+      - admin-console
+    references:
+      - https://github.com/librenms/librenms
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"js/librenms.js?ver=")
+expression: r0()

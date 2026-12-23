@@ -1,0 +1,27 @@
+id: henrygd-beszel
+info:
+  name: Beszel
+  author: kkx600
+  verified: false
+  description: 识别服务器监控面板 Beszel
+  reference:
+    - https://github.com/henrygd/beszel/blob/cc5efc77f6f1dd2c436ae3087e575524d40ffa34/internal/site/index.html
+  created: 2026/12/24
+  product:
+    id: henrygd.beszel
+    name: Beszel
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - monitoring
+      - admin-console
+    references:
+      - https://github.com/henrygd/beszel
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Beszel</title>") && response.body.ibcontains(b"globalThis.BESZEL")
+expression: r0()

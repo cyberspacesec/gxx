@@ -1,0 +1,30 @@
+id: envoyproxy-envoy-admin
+info:
+  name: Envoy 管理接口
+  author: kkx600
+  verified: false
+  description: '识别代理服务器 Envoy 的管理接口页面；只在管理端口出现，业务端口的 Server: envoy 响应头不在识别范围内'
+  reference:
+    - https://github.com/envoyproxy/envoy/blob/e213f464e20bf2aef2a3adff10e59657b4db3c4f/source/server/admin/html/admin_head_start.html
+    - https://github.com/envoyproxy/envoy/blob/e213f464e20bf2aef2a3adff10e59657b4db3c4f/source/server/admin/admin_html_util.cc
+  created: 2026/12/24
+  product:
+    id: envoyproxy.envoy-admin
+    name: Envoy 管理接口
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - proxy
+      - admin-console
+    aliases:
+      - Envoy Admin
+    references:
+      - https://github.com/envoyproxy/envoy
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Envoy Admin</title>") && response.body.ibcontains(b"class='home-table'")
+expression: r0()

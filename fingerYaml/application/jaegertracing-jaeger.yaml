@@ -1,0 +1,27 @@
+id: jaegertracing-jaeger
+info:
+  name: Jaeger
+  author: kkx600
+  verified: false
+  description: 识别链路追踪系统 Jaeger 的 Web 界面
+  reference:
+    - https://github.com/jaegertracing/jaeger-ui/blob/74ead303432e50339616e2c5d9bad37198b3ad6e/packages/jaeger-ui/index.html
+  created: 2026/12/24
+  product:
+    id: jaegertracing.jaeger
+    name: Jaeger
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - monitoring
+      - admin-console
+    references:
+      - https://github.com/jaegertracing/jaeger-ui
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Jaeger UI</title>") && response.body.ibcontains(b"id=\"jaeger-ui-root\"")
+expression: r0()

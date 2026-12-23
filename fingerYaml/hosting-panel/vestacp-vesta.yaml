@@ -1,0 +1,29 @@
+id: vestacp-vesta
+info:
+  name: Vesta Control Panel
+  author: kkx600
+  verified: false
+  description: 识别主机面板 Vesta Control Panel 的登录页
+  reference:
+    - https://github.com/outroll/vesta/blob/765509cae20630e01e9e4688ae4b7c599546d908/web/templates/login.html
+  created: 2026/12/24
+  product:
+    id: vestacp.vesta
+    name: Vesta Control Panel
+    category: hosting-panel
+    identity: product
+    assurance: verified
+    tags:
+      - hosting-panel
+      - admin-console
+    aliases:
+      - VestaCP
+    references:
+      - https://github.com/outroll/vesta
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"src=\"/images/vesta_logo.png\" alt=\"Vesta Control Panel\"")
+expression: r0()

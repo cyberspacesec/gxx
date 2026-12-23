@@ -1,0 +1,27 @@
+id: louislam-dockge
+info:
+  name: Dockge
+  author: kkx600
+  verified: false
+  description: 识别 Docker Compose 管理面板 Dockge
+  reference:
+    - https://github.com/louislam/dockge/blob/0329dabb5003f206d4fd9f7403a6af26d7138497/frontend/index.html
+  created: 2026/12/24
+  product:
+    id: louislam.dockge
+    name: Dockge
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - container
+      - admin-console
+    references:
+      - https://github.com/louislam/dockge
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Dockge</title>") && response.body.ibcontains(b"class=\"noscript-message\"")
+expression: r0()
