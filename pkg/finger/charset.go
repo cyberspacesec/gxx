@@ -1,6 +1,7 @@
 package finger
 
 import (
+	"bytes"
 	"regexp"
 	"strings"
 
@@ -44,7 +45,7 @@ func decodeHTMLBody(body []byte, contentType string) []byte {
 }
 
 // explicitCharset 返回响应明确声明的字符集名称（小写），不存在时返回空字符串。
-// 优先 Content-Type 头，其次扫描正文前 1024 字节内的 <meta> 声明。
+// 优先 Content-Type 头，其次扫描正文前 1024 字节内的 <meta> 声明，注释中的声明不算。
 func explicitCharset(contentType string, body []byte) string {
 	if m := contentTypeCharsetRe.FindStringSubmatch(contentType); len(m) >= 2 {
 		return strings.ToLower(m[1])
@@ -53,8 +54,24 @@ func explicitCharset(contentType string, body []byte) string {
 	if len(head) > 1024 {
 		head = head[:1024]
 	}
-	if m := metaCharsetRe.FindSubmatch(head); len(m) >= 2 {
-		return strings.ToLower(string(m[1]))
+	for {
+		comment := bytes.Index(head, []byte("<!--"))
+		visible := head
+		if comment >= 0 {
+			visible = head[:comment]
+		}
+		if m := metaCharsetRe.FindSubmatch(visible); len(m) >= 2 {
+			return strings.ToLower(string(m[1]))
+		}
+		if comment < 0 {
+			return ""
+		}
+		// 结束标记可以与开头共用连字符：<!--> 与 <!---> 是空注释。
+		head = head[comment+2:]
+		end := bytes.Index(head, []byte("-->"))
+		if end < 0 {
+			return ""
+		}
+		head = head[end+3:]
 	}
-	return ""
 }

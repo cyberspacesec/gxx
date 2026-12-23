@@ -51,6 +51,24 @@ func TestDecodeHTMLBodyHonorsMetaCharset(t *testing.T) {
 	}
 }
 
+// 注释中的 <meta charset> 不是页面的声明：采用注释之后的声明，没有声明时按正文内容判断。
+func TestDecodeHTMLBodyIgnoresCommentedCharset(t *testing.T) {
+	for name, body := range map[string]string{
+		"注释之后有声明":  `<!-- <meta charset="gbk"> --><meta charset="utf-8"><title>管理平台</title>`,
+		"注释之后没有声明": `<!-- <meta charset="gbk"> --><title>管理平台</title>`,
+		"注释没有结束":   `<title>管理平台</title><!-- <meta charset="gbk">`,
+		"空注释之后有声明": "<!--><meta charset=\"big5\"><title>\xb4\xfa\xb8\xd5</title>",
+	} {
+		want := "管理平台"
+		if name == "空注释之后有声明" {
+			want = "測試"
+		}
+		if got := PageTitle([]byte(body), "text/html"); got != want {
+			t.Fatalf("%s: got=%q want=%q", name, got, want)
+		}
+	}
+}
+
 // 空正文与极短正文不应 panic。
 func TestDecodeHTMLBodyEdgeCases(t *testing.T) {
 	if got := decodeHTMLBody(nil, "text/html; charset=big5"); len(got) != 0 {
