@@ -1,0 +1,27 @@
+id: zephyruso-zashboard
+info:
+  name: Zashboard
+  author: kkx600
+  verified: false
+  description: 识别 Clash 与 sing-box 的 Web 管理面板 Zashboard
+  reference:
+    - https://github.com/Zephyruso/zashboard/blob/a35833eec890c2aaa2bfe5f8797892a6998b4c78/index.html
+  created: 2026/12/23
+  product:
+    id: zephyruso.zashboard
+    name: Zashboard
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - proxy
+      - admin-console
+    references:
+      - https://github.com/Zephyruso/zashboard
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>zashboard</title>")
+expression: r0()

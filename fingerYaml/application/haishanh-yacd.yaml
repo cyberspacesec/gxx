@@ -1,0 +1,30 @@
+id: haishanh-yacd
+info:
+  name: Yacd
+  author: kkx600
+  verified: false
+  description: 识别 Clash 的 Web 管理面板 Yacd；Yacd-meta 沿用同一份页面模板，一并识别为 Yacd
+  reference:
+    - https://github.com/haishanh/yacd/blob/d37a1ffa992d45560fcdfb008a2a6a5b76062654/index.html
+    - https://github.com/MetaCubeX/Yacd-meta/blob/5cbf7cb2021d146aa04114af10825194ee3a3cfe/index.html
+  created: 2026/12/23
+  product:
+    id: haishanh.yacd
+    name: Yacd
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - proxy
+      - admin-console
+    aliases:
+      - Yacd-meta
+    references:
+      - https://github.com/haishanh/yacd
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>yacd</title>") && response.body.ibcontains(b"Yet Another Clash Dashboard")
+expression: r0()

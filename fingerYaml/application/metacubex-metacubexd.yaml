@@ -1,0 +1,27 @@
+id: metacubex-metacubexd
+info:
+  name: MetaCubeXD
+  author: kkx600
+  verified: false
+  description: 识别 mihomo（Clash）的 Web 管理面板 MetaCubeXD
+  reference:
+    - https://github.com/MetaCubeX/metacubexd/blob/6239a89f1199ff862e5845009d1bb87bda2d4982/packages/ui/nuxt.config.ts
+  created: 2026/12/23
+  product:
+    id: metacubex.metacubexd
+    name: MetaCubeXD
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - proxy
+      - admin-console
+    references:
+      - https://github.com/MetaCubeX/metacubexd
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>MetaCubeXD</title>") || response.body.ibcontains(b"window.__METACUBEXD_CONFIG__")
+expression: r0()

@@ -484,7 +484,7 @@ func TestRuleCatalogCoversEntireCorpusAndSeparatesUnknownMetadata(t *testing.T) 
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(catalog) != len(embedded) || len(catalog) != 2267 {
+	if len(catalog) != len(embedded) || len(catalog) != 2272 {
 		t.Fatalf("目录不完整: %d/%d", len(catalog), len(embedded))
 	}
 	products, err := sdk.ProductCatalog()

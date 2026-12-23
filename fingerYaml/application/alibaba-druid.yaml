@@ -1,0 +1,32 @@
+id: alibaba-druid
+info:
+  name: Druid 监控页
+  author: kkx600
+  verified: false
+  description: 识别 Alibaba Druid 数据库连接池自带的监控页（StatViewServlet）及其登录页
+  reference:
+    - https://github.com/alibaba/druid/blob/fa8dc9912637a2f729eef9f55356621fec18d40e/core/src/main/resources/support/http/resources/login.html
+    - https://github.com/alibaba/druid/blob/fa8dc9912637a2f729eef9f55356621fec18d40e/core/src/main/resources/support/http/resources/index.html
+  created: 2026/12/23
+  product:
+    id: alibaba.druid
+    name: Druid 监控页
+    vendor: Alibaba
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - db-admin
+      - monitoring
+      - admin-console
+    aliases:
+      - Druid Monitor
+    references:
+      - https://github.com/alibaba/druid
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>druid monitor</title>") || response.body.ibcontains(b">Druid Stat Index</title>")
+expression: r0()

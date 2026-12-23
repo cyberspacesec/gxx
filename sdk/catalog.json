@@ -1203,6 +1203,28 @@
       ]
     },
     {
+      "id": "alibaba.druid",
+      "name": "Druid 监控页",
+      "vendor": "Alibaba",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "db-admin",
+        "monitoring",
+        "admin-console"
+      ],
+      "aliases": [
+        "Druid Monitor"
+      ],
+      "references": [
+        "https://github.com/alibaba/druid"
+      ],
+      "rule_ids": [
+        "alibaba-druid"
+      ]
+    },
+    {
       "id": "alibaba.dts",
       "name": "数据传输服务 DTS",
       "vendor": "Alibaba",
@@ -7281,6 +7303,27 @@
       ]
     },
     {
+      "id": "dreamacro.clash-dashboard",
+      "name": "Clash Dashboard",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "proxy",
+        "admin-console"
+      ],
+      "aliases": [
+        "Razord",
+        "Razord-meta"
+      ],
+      "references": [
+        "https://github.com/MetaCubeX/Razord-meta"
+      ],
+      "rule_ids": [
+        "dreamacro-clash-dashboard"
+      ]
+    },
+    {
       "id": "drrui.cloud-office",
       "name": "Drrui 云办公系统",
       "category": "application",
@@ -11103,6 +11146,26 @@
       ],
       "rule_ids": [
         "haidao-haidaoshop"
+      ]
+    },
+    {
+      "id": "haishanh.yacd",
+      "name": "Yacd",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "proxy",
+        "admin-console"
+      ],
+      "aliases": [
+        "Yacd-meta"
+      ],
+      "references": [
+        "https://github.com/haishanh/yacd"
+      ],
+      "rule_ids": [
+        "haishanh-yacd"
       ]
     },
     {
@@ -17281,6 +17344,23 @@
       ],
       "rule_ids": [
         "metabase"
+      ]
+    },
+    {
+      "id": "metacubex.metacubexd",
+      "name": "MetaCubeXD",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "proxy",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/MetaCubeX/metacubexd"
+      ],
+      "rule_ids": [
+        "metacubex-metacubexd"
       ]
     },
     {
@@ -31851,6 +31931,23 @@
       ],
       "rule_ids": [
         "zencart-zen-cart"
+      ]
+    },
+    {
+      "id": "zephyruso.zashboard",
+      "name": "Zashboard",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "proxy",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/Zephyruso/zashboard"
+      ],
+      "rule_ids": [
+        "zephyruso-zashboard"
       ]
     },
     {
