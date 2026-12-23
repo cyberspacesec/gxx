@@ -2397,3 +2397,8 @@ web-zzzcms,fingerYaml/jiajiu/zzzcms.yaml,zzzcms,fingerYaml/cms/zzzcms.yaml,zzzcm
 ,,webber-site-group,fingerYaml/cms/webber-site-group.yaml,webber.site-group,added
 ,,wisedu-authserver,fingerYaml/security/wisedu-authserver.yaml,wisedu.authserver,added
 ,,xpressengine,fingerYaml/cms/xpressengine.yaml,xpressengine.xpressengine,added
+,,metacubex-metacubexd,fingerYaml/application/metacubex-metacubexd.yaml,metacubex.metacubexd,added
+,,haishanh-yacd,fingerYaml/application/haishanh-yacd.yaml,haishanh.yacd,added
+,,zephyruso-zashboard,fingerYaml/application/zephyruso-zashboard.yaml,zephyruso.zashboard,added
+,,dreamacro-clash-dashboard,fingerYaml/application/dreamacro-clash-dashboard.yaml,dreamacro.clash-dashboard,added
+,,alibaba-druid,fingerYaml/application/alibaba-druid.yaml,alibaba.druid,added

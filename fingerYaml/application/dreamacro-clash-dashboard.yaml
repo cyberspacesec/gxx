@@ -1,0 +1,30 @@
+id: dreamacro-clash-dashboard
+info:
+  name: Clash Dashboard
+  author: kkx600
+  verified: false
+  description: 识别 Clash 的 Web 管理面板 Clash Dashboard（Razord 与 Razord-meta）；标题只有 Clash，须与页面描述同时出现
+  reference:
+    - https://github.com/MetaCubeX/Razord-meta/blob/5b11bf55db36a51b5a23124332a5b0ac418de549/index.html
+  created: 2026/12/23
+  product:
+    id: dreamacro.clash-dashboard
+    name: Clash Dashboard
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - proxy
+      - admin-console
+    aliases:
+      - Razord
+      - Razord-meta
+    references:
+      - https://github.com/MetaCubeX/Razord-meta
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Clash</title>") && response.body.ibcontains(b"content=\"Clash web port\"")
+expression: r0()

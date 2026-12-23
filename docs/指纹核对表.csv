@@ -2397,3 +2397,8 @@ web-zzzcms,zzzcms,zzzcms.zzzcms,ZZZcms,,cms,product,verified,high,,页面含 pow
 ,webber-site-group,webber.site-group,博达网站群平台,西安博达软件,cms,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据平台自带的样式、脚本目录与 VWebServer 响应头识别，官方网站可访问。
 ,wisedu-authserver,wisedu.authserver,金智统一身份认证平台,金智教育,security,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据登录页自带的版权声明、脚本名与密码加密参数识别，官方网站可访问。
 ,xpressengine,xpressengine.xpressengine,XpressEngine,,cms,product,verified,high,,2026-12-22 新增：在真实网页中常见但库里没有规则；依据generator识别，官方网站可访问。
+,metacubex-metacubexd,metacubex.metacubexd,MetaCubeXD,,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，标题 MetaCubeXD 与启动配置变量 __METACUBEXD_CONFIG__。
+,haishanh-yacd,haishanh.yacd,Yacd,,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，标题 yacd 与页面描述 Yet Another Clash Dashboard 同时出现。
+,zephyruso-zashboard,zephyruso.zashboard,Zashboard,,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，标题 zashboard。
+,dreamacro-clash-dashboard,dreamacro.clash-dashboard,Clash Dashboard,,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，标题 Clash 与页面描述 Clash web port 同时出现。
+,alibaba-druid,alibaba.druid,Druid 监控页,Alibaba,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，登录页标题 druid monitor 与监控首页标题 Druid Stat Index。
