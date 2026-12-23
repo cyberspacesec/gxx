@@ -142,3 +142,34 @@ func FuzzClientRedirect(f *testing.F) {
 		}
 	})
 }
+
+func TestContainsFold(t *testing.T) {
+	for _, tc := range []struct {
+		body, want string
+		found      bool
+	}{
+		{`<META HTTP-Equiv="refresh">`, "http-equiv", true},
+		{"http-equiv", "http-equiv", true},
+		{"a-b http-equi", "http-equiv", false},
+		{"-http-equ-http-equiv", "http-equiv", true},
+		{"-", "http-equiv", false},
+		{"", "http-equiv", false},
+		{"<a><TiTlE>", "<title", true},
+		{"<<<titl", "<title", false},
+	} {
+		if got := containsFold([]byte(tc.body), tc.want); got != tc.found {
+			t.Errorf("containsFold(%q, %q) = %v", tc.body, tc.want, got)
+		}
+	}
+}
+
+// 大正文没有客户端跳转时只扫描一遍：正文大量出现候选首字母、又没有它的大写形式时耗时不变。
+func BenchmarkClientRedirectWithoutTarget(b *testing.B) {
+	page, _ := url.Parse("http://a.test/")
+	body := []byte(strings.Repeat(`<a href="http://a.test/">the path</a>`, 1<<20/37))
+	b.ReportAllocs()
+	b.SetBytes(int64(len(body)))
+	for i := 0; i < b.N; i++ {
+		ClientRedirect(page, http.Header{}, body)
+	}
+}
