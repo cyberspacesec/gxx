@@ -19,7 +19,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"3parts/babelRuntime.js")
+    expression: response.body.ibcontains(b"3parts/babelRuntime.js") && !response.body.ibcontains(b"window.EPS = {") && !response.body.ibcontains(b"/download_installer_win.php")
   r1:
     request:
       method: GET
