@@ -52,6 +52,47 @@ func TestIconURLHTMLVariants(t *testing.T) {
 	}
 }
 
+// 标题取第一个 HTML <title> 元素，与浏览器的 document.title 相同。
+func TestPageTitleHTMLRules(t *testing.T) {
+	for _, tc := range []struct{ name, body, want string }{
+		{"普通标题", `<html><head><title>控制台</title></head></html>`, "控制台"},
+		{"脚本写入的标题", `<script>document.write("<title>" + ID_VC_Welcome + "</title>");</script>`, ""},
+		{"脚本之后的标题", `<script>document.write("<title>" + name + "</title>");</script><title>控制台</title>`, "控制台"},
+		{"带属性", `<title lang="en">Sign in</title>`, "Sign in"},
+		{"带引号的结束符", `<title data-text="a>b">控制台</title>`, "控制台"},
+		{"大小写与空白", "<TITLE\n ID='t' >控制台</Title\n>", "控制台"},
+		{"相似标签名", `<titlebar>窗口</titlebar><title>控制台</title>`, "控制台"},
+		{"注释中的标题", `<!-- <title>旧标题</title> --><title>新标题</title>`, "新标题"},
+		{"只有注释中的标题", `<!-- <title>旧标题</title> -->`, ""},
+		{"条件注释", `<!--[if lt IE 9]><title>浏览器过旧</title><![endif]--><title>控制台</title>`, "控制台"},
+		{"样式中的标题", `<style>/* <title>样式</title> */</style><title>控制台</title>`, "控制台"},
+		{"文本区中的标题", `<textarea><title>示例</title></textarea><title>控制台</title>`, "控制台"},
+		{"属性中的标题", `<div data-tpl="<title>属性</title>"></div><title>控制台</title>`, "控制台"},
+		{"模板中的标题", `<template><title>模板</title></template><title>控制台</title>`, "控制台"},
+		{"禁用脚本时的标题", `<noscript><title>请启用 JavaScript</title></noscript><title>控制台</title>`, "控制台"},
+		{"SVG 说明", `<svg viewBox="0 0 8 8"><title>徽标</title><path d=""/></svg><title>控制台</title>`, "控制台"},
+		{"只有 SVG 说明", `<body><svg><g><title>徽标</title></g></svg></body>`, ""},
+		{"SVG 自闭合元素", `<svg><title/><script/><style/></svg><title>控制台</title>`, "控制台"},
+		{"自闭合 SVG", `<svg/><title>控制台</title>`, "控制台"},
+		{"嵌套 SVG", `<svg><svg></svg><title>徽标</title></svg><title>控制台</title>`, "控制台"},
+		{"MathML 说明", `<math><title>公式</title></math><title>控制台</title>`, "控制台"},
+		{"标题内的标签是文本", `<title>a <b>粗体</b> <!-- c --></title>`, "a <b>粗体</b> <!-- c -->"},
+		{"空标题", `<title></title><title>后一个</title>`, ""},
+		{"多个标题取第一个", `<title>前一个</title><title>后一个</title>`, "前一个"},
+		{"未闭合", `<title>被截断的标题`, ""},
+		{"结束标签被截断", `<title>被截断的标题</titl`, ""},
+		{"结束标签缺少尖括号", `<title>被截断的标题</title`, ""},
+		{"开始标签被截断", `<title lang="en`, ""},
+		{"实体", `<title class="t">A &amp; B&nbsp;C</title>`, "A & B C"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := PageTitle([]byte(tc.body), "text/html; charset=utf-8"); got != tc.want {
+				t.Fatalf("标题: got=%q want=%q", got, tc.want)
+			}
+		})
+	}
+}
+
 func TestICPVisibleTextVariants(t *testing.T) {
 	for _, tc := range []struct{ name, body, want string }{
 		{"普通文本", "京ICP备12345678号", "京ICP备12345678号"},
@@ -123,6 +164,30 @@ func TestGonganVisibleTextVariants(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			if got := ExtractGonganRecordFromBody([]byte(tc.body)); got != tc.want {
 				t.Fatalf("公安联网备案号: got=%q want=%q", got, tc.want)
+			}
+		})
+	}
+}
+
+// 标题位于不同位置与没有标题的大正文；取标题的耗时不随其后的正文增长。
+func BenchmarkPageTitle(b *testing.B) {
+	rich := strings.Repeat(`<div class="row"><a href="/item?id=1">普通内容</a></div>`, 2<<20/68)
+	script := strings.Repeat("function f(a,b){return a<b?a:b}\n", 2<<20/32)
+	for name, body := range map[string]string{
+		"Head":           `<!DOCTYPE html><html><head><meta charset="utf-8"><title>控制台</title></head><body>` + rich,
+		"HeadAttributes": `<!DOCTYPE html><html><head><meta charset="utf-8"><title lang="zh">控制台</title></head><body>` + rich,
+		"AfterScript":    `<html><head><script>` + script + `</script><title>控制台</title></head></html>`,
+		"AfterBody":      `<html><body>` + rich + `<title>控制台</title></body></html>`,
+		"ScriptOnly":     `<html><body>` + rich + `<script>document.write("<title>" + name + "</title>")</script>`,
+		"NoTitle":        `<html><body>` + rich,
+		"Unclosed":       `<html><head><title>` + rich,
+	} {
+		b.Run(name, func(b *testing.B) {
+			data := []byte(body)
+			b.ReportAllocs()
+			b.SetBytes(int64(len(data)))
+			for i := 0; i < b.N; i++ {
+				PageTitle(data, "text/html; charset=utf-8")
 			}
 		})
 	}

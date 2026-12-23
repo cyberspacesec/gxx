@@ -31,6 +31,7 @@ func TestExtractPageMetadataMatchesScan(t *testing.T) {
 		{"meta charset", "", append([]byte(`<meta charset="gbk">`), gbk...), sdk.PageMetadata{Title: "中文 标题", ICP: "粤ICP备12345678号", Gongan: "粤公网安备44030502000001号"}},
 		{"entities and spaces", "text/html", []byte("<title>\n  A &amp; B\t</title><footer>京ICP备<span>1234</span>5678号-2</footer>"), sdk.PageMetadata{Title: "A & B", ICP: "京ICP备12345678号-2"}},
 		{"document.title", "text/html", []byte(`<title>` + longTitle + `</title><script>document.title = ("控制台")</script>`), sdk.PageMetadata{Title: "控制台"}},
+		{"script and comment titles ignored", "text/html", []byte(`<!-- <title>old</title> --><script>document.write("<title>" + name + "</title>");</script><title lang="en">Sign in</title>`), sdk.PageMetadata{Title: "Sign in"}},
 		{"official link first", "text/html", []byte(`<p>沪ICP备11111111号 沪公网安备31010402001111号</p><a href="https://beian.miit.gov.cn/">沪ICP备22222222号</a><a href="https://beian.mps.gov.cn/#/query/webSearch"><img src="/ga.png">沪公网安备 <span>31010402002222</span>号</a>`), sdk.PageMetadata{ICP: "沪ICP备22222222号", Gongan: "沪公网安备31010402002222号"}},
 		{"comment sample ignored", "text/html", []byte(`<title>t</title><!-- 京ICP备00000000号 京公网安备11010502012345号 --><script>var s="京ICP备99999999号"</script>`), sdk.PageMetadata{Title: "t"}},
 	}

@@ -38,19 +38,25 @@ func GetTitleFromBody(ctx context.Context, urlStr string, resp *http.Response, b
 	title := documentTitle(logger.FromContext(ctx), body)
 	var titleURL string
 
-	// 查找i18n JavaScript文件
-	i18nRegex := titlePattern5
-	// 可用脚本的原始地址必须同时包含这两个区分大小写的片段。
-	hasI18nSource := bytes.Contains(body, []byte("i18n")) && bytes.Contains(body, []byte(".js"))
-	// 只消费到第一个适用的脚本，不保留页面内全部脚本的匹配切片。
-	for start := 0; hasI18nSource && start < len(body); {
-		match := i18nRegex.FindSubmatchIndex(body[start:])
-		if match == nil {
-			break
-		}
-		source := string(body[start+match[2] : start+match[3]])
-		start += match[1]
-		if strings.HasSuffix(source, ".js") && strings.Contains(source, "i18n") {
+	// 查找 i18n 脚本：可用脚本的原始地址必须同时包含这两个区分大小写的片段。
+	if bytes.Contains(body, []byte("i18n")) && bytes.Contains(body, []byte(".js")) {
+		// 只看真正的 <script> 标签：注释或脚本字符串中的写法不会被浏览器加载。取第一个适用的脚本。
+		for lexer := (metadataLexer[[]byte]{body: body}); ; {
+			tok, ok := lexer.next()
+			if !ok {
+				break
+			}
+			if tok.end || !metadataEqualFold(tok.name, "script") {
+				continue
+			}
+			match := titlePattern5.FindSubmatch(tok.attrs)
+			if match == nil {
+				continue
+			}
+			source := string(match[1])
+			if !strings.HasSuffix(source, ".js") || !strings.Contains(source, "i18n") {
+				continue
+			}
 			// 按页面地址解析相对路径；只读取同一资产上的脚本。
 			if ref, err := url.Parse(strings.TrimSpace(source)); err == nil {
 				if resolved := parsedURL.ResolveReference(ref); network.SameOrigin(parsedURL, resolved) {
@@ -98,12 +104,9 @@ func PageTitle(body []byte, contentType string) string {
 func documentTitle(log logger.Sink, body []byte) string {
 	var title string
 
-	// 使用正则表达式查找标题，使用(?s)模式修饰符支持跨行匹配
-	titleRegex := titlePattern3
-	titleMatches := titleRegex.FindSubmatch(body)
-	if len(titleMatches) > 1 {
-		title = cleanTitle(string(titleMatches[1]))
-		log.Debug("通过正则表达式识别到标题: %s", title)
+	if text, ok := titleElement(body); ok {
+		title = cleanTitle(string(text))
+		log.Debug("识别到标题: %s", title)
 	}
 
 	// 在JavaScript中查找document.title
@@ -142,6 +145,46 @@ func documentTitle(log logger.Sink, body []byte) string {
 	return title
 }
 
+// titleElement 返回第一个 HTML <title> 元素的原文，取法与浏览器的 document.title 相同：脚本、样式、
+// 注释、文本区、<noscript> 与 <template> 中的内容不是页面元素，SVG 与 MathML 中的 <title> 是图形的说明；
+// 标签可以带属性。没有读到完整的结束标签（正文被截断）时不返回。返回值引用正文。
+func titleElement(body []byte) ([]byte, bool) {
+	if !containsFold(body, "<title") {
+		return nil, false
+	}
+	lexer := metadataLexer[[]byte]{body: body}
+	depthForeign, depthTemplate := 0, 0
+	for {
+		tok, ok := lexer.next()
+		if !ok {
+			return nil, false
+		}
+		switch {
+		case len(tok.name) == 0:
+		case metadataEqualFold(tok.name, "svg"), metadataEqualFold(tok.name, "math"):
+			if tok.end || !bytes.HasSuffix(tok.attrs, []byte("/")) {
+				depthForeign = nest(depthForeign, tok.end)
+			}
+		case depthForeign > 0:
+			// SVG 与 MathML 中的同名标签不是原始文本元素，可以自闭合，其后仍按标签解析。
+			lexer.rawTag = ""
+		case metadataEqualFold(tok.name, "template"):
+			depthTemplate = nest(depthTemplate, tok.end)
+		case tok.end:
+		case metadataEqualFold(tok.name, "noscript"):
+			// 浏览器启用脚本，<noscript> 的内容是原始文本。
+			lexer.rawTag = "noscript"
+		case metadataEqualFold(tok.name, "title") && depthTemplate == 0:
+			var text []byte
+			if tok, ok = lexer.next(); ok && tok.raw {
+				text = tok.text
+				tok, ok = lexer.next()
+			}
+			return text, ok && tok.end
+		}
+	}
+}
+
 // cleanTitle 移除空白字符并清理标题字符串
 func cleanTitle(title string) string {
 	// 先确保标题是UTF-8编码，再把 &amp; 这类 HTML 实体还原成浏览器显示的字符
@@ -173,8 +216,8 @@ func cleanTitle(title string) string {
 }
 
 var (
-	titlePattern3 = regexp.MustCompile(`(?is)<title>(.*?)</title>`)
 	titlePattern4 = regexp.MustCompile(`(?i)document\.title.*?=.*?\((.*?)\)`)
+	// titlePattern5 匹配 <script> 标签的属性部分。
 	titlePattern5 = regexp.MustCompile(`(?i)type="text/javascript".*?src="(.*?)"`)
 	titlePattern6 = regexp.MustCompile(`"top\.login\.title": "(.*?)",`)
 )

@@ -107,6 +107,9 @@ func TestTitleSourcesPreserveContent(t *testing.T) {
 		{"DOM", "<title>" + strings.Repeat("x", 80) + `</title><script>document.title = ("动态标题")</script>`, "text/html", "动态标题"},
 		{"i18n", `<title>静态标题</title><script type="text/javascript" src="/assets/i18n/messages.js"></script>`, "text/html", "国际化标题"},
 		{"多个脚本", `<title>静态标题</title><script type="text/javascript" src=""></script><script type="text/javascript" src="/ordinary.js"></script><script type="text/javascript" src="/i18n/data.txt"></script><script TYPE="text/javascript" src="/assets/i18n/messages.js"></script><script type="text/javascript" src="/later/i18n/messages.js"></script>`, "text/html", "国际化标题"},
+		{"注释中的 i18n 脚本", `<title>静态标题</title><!-- <script type="text/javascript" src="/assets/i18n/messages.js"></script> -->`, "text/html", "静态标题"},
+		{"脚本字符串中的 i18n 脚本", `<title>静态标题</title><script>var s = '<script type="text/javascript" src="/assets/i18n/messages.js">';</script>`, "text/html", "静态标题"},
+		{"注释之后的 i18n 脚本", `<title>静态标题</title><!-- <script type="text/javascript" src="/old/i18n.js"></script> --><script type="text/javascript" src="/assets/i18n/messages.js"></script>`, "text/html", "国际化标题"},
 		{"GB18030", "<title>\xc4\xe3\xba\xc3</title>", "text/html; charset=gb18030", "你好"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
