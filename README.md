@@ -57,7 +57,7 @@ gxx -u https://example.com -rt 500
 在调用方的 Go 模块内安装 SDK：
 
 ```bash
-go get github.com/cyberspacesec/gxx/sdk@v1.8.10
+go get github.com/cyberspacesec/gxx/sdk@v1.8.11
 ```
 
 发布包见 [GitHub Releases](https://github.com/cyberspacesec/gxx/releases)，自动测试与发布流程见 [构建与发布](docs/构建与发布.md)。
@@ -236,9 +236,9 @@ HTTP Keep-Alive、规则快照和技术栈规则索引可复用。引擎拨号�
 
 ### 发版对比测量
 
-每次发版前用 `scripts/perf/compare.sh` 在同一台机器上交替运行上一版与当前版本，只访问本机模拟站点。1.8.10（2026-12-23，Apple M6，基线 v1.8.9）只改规则，引擎代码不变：
+每次发版前用 `scripts/perf/compare.sh` 在同一台机器上交替运行上一版与当前版本，只访问本机模拟站点。1.8.11（2026-12-24，Apple M6，基线 v1.8.10）在读取响应时另外保留线路上的状态行与响应头，规则不变：
 
-- **扫描：** 每个 Web 目标仍为 6 次 HTTP 请求。1,000 个站点 4 轮中位数 3.04 s（v1.8.9 为 3.56 s），500 个 30 ms 延迟站点 1.74 s（v1.8.9 为 1.98 s），峰值内存约 101–104 MiB，与上一版相同；耗时差异属于单轮波动。
+- **扫描：** 每个 Web 目标仍为 6 次 HTTP 请求。1,000 个站点 4 轮中位数 3.89 s（v1.8.10 为 3.77 s），500 个 30 ms 延迟站点 1.79 s（v1.8.10 为 1.91 s），峰值内存约 102–105 MiB，与上一版相同；两个场景的耗时差异方向相反，属于单轮波动。
 - **端口：** 连续 3 轮不等待也没有端口耗尽，本机 TIME_WAIT 不累积。
 - **识别结果：** 每一轮都与上一版一致。
 
