@@ -1,0 +1,27 @@
+id: selenium-selenium-grid
+info:
+  name: Selenium Grid
+  author: kkx600
+  verified: false
+  description: 识别浏览器自动化集群 Selenium Grid 的控制台
+  reference:
+    - https://github.com/SeleniumHQ/selenium/blob/e94ca22b45c51f641c1cf2f687aa95a3952f89bc/javascript/grid-ui/public/index.html
+  created: 2026/12/24
+  product:
+    id: selenium.selenium-grid
+    name: Selenium Grid
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - devops
+      - admin-console
+    references:
+      - https://github.com/SeleniumHQ/selenium
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Selenium Grid</title>") && response.body.ibcontains(b"You need to enable JavaScript to run this app.")
+expression: r0()

@@ -1,0 +1,28 @@
+id: woodpecker-ci-woodpecker
+info:
+  name: Woodpecker CI
+  author: kkx600
+  verified: false
+  description: 识别持续集成平台 Woodpecker 的 Web 界面；标题为普通单词，须与自带的图标文件名同时出现
+  reference:
+    - https://github.com/woodpecker-ci/woodpecker/blob/56117ef16c41547cf3620780aea0dbf4a25adb09/web/index.html
+  created: 2026/12/24
+  product:
+    id: woodpecker-ci.woodpecker
+    name: Woodpecker CI
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - devops
+      - ci
+      - admin-console
+    references:
+      - https://github.com/woodpecker-ci/woodpecker
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Woodpecker</title>") && response.body.ibcontains(b"favicons/favicon-light-default")
+expression: r0()

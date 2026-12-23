@@ -1,0 +1,28 @@
+id: cockroachlabs-cockroachdb
+info:
+  name: CockroachDB
+  author: kkx600
+  verified: false
+  description: 识别分布式数据库 CockroachDB 自带的管理控制台 DB Console
+  reference:
+    - https://github.com/cockroachdb/cockroach/blob/11147ab57483aac4cbd8bf18193ff0492f409db6/pkg/ui/ui.go
+  created: 2026/12/24
+  product:
+    id: cockroachlabs.cockroachdb
+    name: CockroachDB
+    vendor: Cockroach Labs
+    category: database
+    identity: product
+    assurance: verified
+    tags:
+      - database
+      - admin-console
+    references:
+      - https://github.com/cockroachdb/cockroach
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Cockroach Console</title>") && response.body.ibcontains(b"id=\"react-layout\"")
+expression: r0()

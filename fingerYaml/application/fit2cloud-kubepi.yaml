@@ -1,0 +1,28 @@
+id: fit2cloud-kubepi
+info:
+  name: KubePi
+  author: kkx600
+  verified: false
+  description: 识别 Kubernetes 管理面板 KubePi
+  reference:
+    - https://github.com/1Panel-dev/KubePi/blob/e183085da6e5b74dd17a44a3a6812cbe6dacc652/web/kubepi/public/index.html
+  created: 2026/12/24
+  product:
+    id: fit2cloud.kubepi
+    name: KubePi
+    vendor: 飞致云
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - container
+      - admin-console
+    references:
+      - https://github.com/1Panel-dev/KubePi
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>KubePi</title>") && response.body.ibcontains(b"fav.png")
+expression: r0()

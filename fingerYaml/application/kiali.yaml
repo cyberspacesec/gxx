@@ -1,0 +1,29 @@
+id: kiali
+info:
+  name: Kiali
+  author: kkx600
+  verified: false
+  description: 识别 Istio 服务网格控制台 Kiali
+  reference:
+    - https://github.com/kiali/kiali/blob/3616608de1324f60e05240997f421ea69ba6be37/frontend/public/index.html
+    - https://github.com/kiali/kiali/blob/1d0d4d1ab62d4c0b9d9ce0f4d310d7bb4044d4ff/frontend/public/index.html
+  created: 2026/12/24
+  product:
+    id: kiali.kiali
+    name: Kiali
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - container
+      - monitoring
+      - admin-console
+    references:
+      - https://github.com/kiali/kiali
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Kiali</title>") && response.body.ibcontains(b"kiali_icon_lightbkg_16px.png")
+expression: r0()

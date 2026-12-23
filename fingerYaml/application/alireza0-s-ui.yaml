@@ -1,0 +1,27 @@
+id: alireza0-s-ui
+info:
+  name: S-UI
+  author: kkx600
+  verified: false
+  description: 识别 sing-box 管理面板 S-UI
+  reference:
+    - https://github.com/alireza0/s-ui-frontend/blob/7b03217f3704cf68f834335d28bf3884692295cb/index.html
+  created: 2026/12/24
+  product:
+    id: alireza0.s-ui
+    name: S-UI
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - proxy
+      - admin-console
+    references:
+      - https://github.com/alireza0/s-ui
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>S-UI</title>") && response.body.ibcontains(b"window.BASE_URL")
+expression: r0()

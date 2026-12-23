@@ -1,0 +1,29 @@
+id: google-cadvisor
+info:
+  name: cAdvisor
+  author: kkx600
+  verified: false
+  description: 识别容器资源监控工具 cAdvisor 的 Web 界面
+  reference:
+    - https://github.com/google/cadvisor/blob/5310e963bc92b01c7cebc9badfa3e9bbf12486a4/cmd/internal/pages/assets/html/containers.html
+  created: 2026/12/24
+  product:
+    id: google.cadvisor
+    name: cAdvisor
+    vendor: Google
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - container
+      - monitoring
+      - admin-console
+    references:
+      - https://github.com/google/cadvisor
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>cAdvisor - ") && response.body.ibcontains(b"class=\"container theme-showcase\"")
+expression: r0()

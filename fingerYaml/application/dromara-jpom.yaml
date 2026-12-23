@@ -1,0 +1,27 @@
+id: dromara-jpom
+info:
+  name: Jpom
+  author: kkx600
+  verified: false
+  description: 识别项目运维平台 Jpom 的控制台；标题可配置，依据页面描述
+  reference:
+    - https://github.com/dromara/Jpom/blob/d31b6e1d9ceb1fa38bf8538c77827cd860ca1cee/web-vue/index.html
+  created: 2026/12/24
+  product:
+    id: dromara.jpom
+    name: Jpom
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - devops
+      - admin-console
+    references:
+      - https://github.com/dromara/Jpom
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"Jpom-项目管理系统,简而轻的低侵入式在线构建") && response.body.ibcontains(b"name=\"jpom-version\"")
+expression: r0()

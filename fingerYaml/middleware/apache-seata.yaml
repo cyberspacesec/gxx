@@ -1,0 +1,28 @@
+id: apache-seata
+info:
+  name: Apache Seata
+  author: kkx600
+  verified: false
+  description: 识别分布式事务组件 Seata 的控制台；标题须与控制台自带的图标文件名同时出现
+  reference:
+    - https://github.com/apache/incubator-seata/blob/4804660f567961ac5727a2f8e652f450ec73604f/console/src/main/resources/static/console-fe/public/index.html
+  created: 2026/12/24
+  product:
+    id: apache.seata
+    name: Apache Seata
+    vendor: Apache Software Foundation
+    category: middleware
+    identity: product
+    assurance: verified
+    tags:
+      - dev-framework
+      - admin-console
+    references:
+      - https://github.com/apache/incubator-seata
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Seata</title>") && response.body.ibcontains(b"img/seata_logo")
+expression: r0()

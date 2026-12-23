@@ -1,0 +1,28 @@
+id: icewhale-casaos
+info:
+  name: CasaOS
+  author: kkx600
+  verified: false
+  description: 识别家庭云系统 CasaOS 的管理界面
+  reference:
+    - https://github.com/IceWhaleTech/CasaOS-UI/blob/400a22c120e9f14b6e5c2276f9b79253acf95f35/public/index.html
+  created: 2026/12/24
+  product:
+    id: icewhale.casaos
+    name: CasaOS
+    vendor: IceWhale Technology
+    category: operating-system
+    identity: product
+    assurance: verified
+    tags:
+      - nas
+      - admin-console
+    references:
+      - https://github.com/IceWhaleTech/CasaOS-UI
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"sorry but CasaOS doesn't work properly without JavaScript enabled")
+expression: r0()

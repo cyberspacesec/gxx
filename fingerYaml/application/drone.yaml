@@ -1,0 +1,29 @@
+id: drone
+info:
+  name: Drone CI
+  author: kkx600
+  verified: false
+  description: 识别持续集成平台 Drone 的 Web 界面
+  reference:
+    - https://github.com/drone/drone-ui/blob/275452705725be3e8a9fc5e11c707d03de1cb81f/public/index.html
+  created: 2026/12/24
+  product:
+    id: drone.drone
+    name: Drone CI
+    vendor: Harness
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - devops
+      - ci
+      - admin-console
+    references:
+      - https://github.com/drone/drone-ui
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Drone CI</title>") && response.body.ibcontains(b"content=\"Drone is a self-service Continuous Integration platform for busy development teams.\"")
+expression: r0()

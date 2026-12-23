@@ -1,0 +1,28 @@
+id: joxit-docker-registry-ui
+info:
+  name: Docker Registry UI
+  author: kkx600
+  verified: false
+  description: 识别 Docker 镜像仓库的 Web 管理界面 Docker Registry UI
+  reference:
+    - https://github.com/Joxit/docker-registry-ui/blob/0e6ac9585317a441b4679e5fe485fbccbd25469a/src/index.html
+    - https://github.com/Joxit/docker-registry-ui/blob/6b012cc8fd21d473a24bbb7ee19bfdb0499c1504/src/index.html
+  created: 2026/12/24
+  product:
+    id: joxit.docker-registry-ui
+    name: Docker Registry UI
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - container
+      - admin-console
+    references:
+      - https://github.com/Joxit/docker-registry-ui
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Docker Registry UI</title>") && response.body.ibcontains(b"content=\"@Joxit\"")
+expression: r0()

@@ -1,0 +1,28 @@
+id: amir20-dozzle
+info:
+  name: Dozzle
+  author: kkx600
+  verified: false
+  description: 识别容器日志查看工具 Dozzle
+  reference:
+    - https://github.com/amir20/dozzle/blob/1bc0bdc6ea994c51a9aabb0dc4a440bef8079eb0/public/index.html
+  created: 2026/12/24
+  product:
+    id: amir20.dozzle
+    name: Dozzle
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - container
+      - monitoring
+      - admin-console
+    references:
+      - https://github.com/amir20/dozzle
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Dozzle</title>") && response.body.ibcontains(b"content=\"A log viewer for containers\"")
+expression: r0()

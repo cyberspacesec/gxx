@@ -1,0 +1,27 @@
+id: yisier-nps
+info:
+  name: NPS（yisier 维护版）
+  author: kkx600
+  verified: false
+  description: 识别内网穿透工具 NPS 的 yisier 维护版管理端；页面启动数据变量名为该版本独有
+  reference:
+    - https://github.com/yisier/nps/blob/cfae482efced1731035951613d14e693864c3cd3/web/views/spa.html
+  created: 2026/12/24
+  product:
+    id: yisier.nps
+    name: NPS（yisier 维护版）
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - proxy
+      - admin-console
+    references:
+      - https://github.com/yisier/nps
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"window.__NPS_BOOTSTRAP__")
+expression: r0()

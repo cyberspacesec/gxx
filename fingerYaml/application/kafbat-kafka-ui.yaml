@@ -1,0 +1,28 @@
+id: kafbat-kafka-ui
+info:
+  name: Kafbat UI
+  author: kkx600
+  verified: false
+  description: 识别 Kafka 集群管理界面 Kafbat UI
+  reference:
+    - https://github.com/kafbat/kafka-ui/blob/520983e2cf6e330840bb9eb848cdf711eea82d23/frontend/index.html
+  created: 2026/12/24
+  product:
+    id: kafbat.kafka-ui
+    name: Kafbat UI
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - big-data
+      - monitoring
+      - admin-console
+    references:
+      - https://github.com/kafbat/kafka-ui
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Kafbat UI</title>") && response.body.ibcontains(b"<div id=\"portal-root\">")
+expression: r0()

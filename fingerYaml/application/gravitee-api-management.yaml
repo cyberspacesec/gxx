@@ -1,0 +1,28 @@
+id: gravitee-api-management
+info:
+  name: Gravitee API Management
+  author: kkx600
+  verified: false
+  description: 识别 API 管理平台 Gravitee 的管理控制台
+  reference:
+    - https://github.com/gravitee-io/gravitee-api-management/blob/4f5c081b256e049980ef0c1ecdeb446c1e5658e3/gravitee-apim-console-webui/src/index.html
+  created: 2026/12/24
+  product:
+    id: gravitee.api-management
+    name: Gravitee API Management
+    vendor: Gravitee.io
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - api-gateway
+      - admin-console
+    references:
+      - https://github.com/gravitee-io/gravitee-api-management
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title ng-bind=\"consoleTitle\">") && response.body.ibcontains(b"gravitee-splash-screen")
+expression: r0()

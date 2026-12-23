@@ -1,0 +1,27 @@
+id: ouqiang-gocron
+info:
+  name: gocron
+  author: kkx600
+  verified: false
+  description: 识别定时任务管理系统 gocron
+  reference:
+    - https://github.com/ouqiang/gocron/blob/960fc988b11ab32a121e4448f600c5ea089962b4/web/vue/index.html
+  created: 2026/12/24
+  product:
+    id: ouqiang.gocron
+    name: gocron
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - devops
+      - admin-console
+    references:
+      - https://github.com/ouqiang/gocron
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>gocron - 定时任务系统</title>") && response.body.ibcontains(b"<div id=\"app\"></div>")
+expression: r0()

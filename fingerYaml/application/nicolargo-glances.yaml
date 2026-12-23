@@ -1,0 +1,28 @@
+id: nicolargo-glances
+info:
+  name: Glances
+  author: kkx600
+  verified: false
+  description: 识别主机监控工具 Glances 的 Web 界面；标题为普通单词，须与前端脚本名同时出现
+  reference:
+    - https://github.com/nicolargo/glances/blob/b2340fc7865bf8ccb728209888ec4649167b1491/glances/outputs/static/templates/index.html
+    - https://github.com/nicolargo/glances/blob/10b5c203d00f440377231e629a044c0970435a07/glances/outputs/static/templates/index.html.tpl
+  created: 2026/12/24
+  product:
+    id: nicolargo.glances
+    name: Glances
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - monitoring
+      - admin-console
+    references:
+      - https://github.com/nicolargo/glances
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Glances</title>") && (response.body.ibcontains(b"static/glances.js") || response.body.ibcontains(b"window.__GLANCES__"))
+expression: r0()

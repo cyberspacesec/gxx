@@ -1,0 +1,27 @@
+id: appsmith
+info:
+  name: Appsmith
+  author: kkx600
+  verified: false
+  description: 识别低代码平台 Appsmith
+  reference:
+    - https://github.com/appsmithorg/appsmith/blob/7292fd4e4f6eecb30a21d93d3741bf09c3fbfcc1/app/client/public/index.html
+  created: 2026/12/24
+  product:
+    id: appsmith.appsmith
+    name: Appsmith
+    vendor: Appsmith
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - dev-framework
+    references:
+      - https://github.com/appsmithorg/appsmith
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Appsmith</title>") && response.body.ibcontains(b"window.APPSMITH_FEATURE_CONFIGS")
+expression: r0()

@@ -1,0 +1,28 @@
+id: pritunl
+info:
+  name: Pritunl
+  author: kkx600
+  verified: false
+  description: 识别 VPN 服务器 Pritunl 的管理登录页
+  reference:
+    - https://github.com/pritunl/pritunl/blob/2b274fc2831eb689cc1c7a6a61ff7902c48126a3/www/login.html
+  created: 2026/12/24
+  product:
+    id: pritunl.pritunl
+    name: Pritunl
+    vendor: Pritunl
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - vpn
+      - admin-console
+    references:
+      - https://github.com/pritunl/pritunl
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Pritunl</title>") && response.body.ibcontains(b"sudo pritunl default-password")
+expression: r0()

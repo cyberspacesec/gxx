@@ -1,0 +1,27 @@
+id: mcsmanager
+info:
+  name: MCSManager
+  author: kkx600
+  verified: false
+  description: 识别游戏服务器管理面板 MCSManager
+  reference:
+    - https://github.com/MCSManager/MCSManager/blob/b44ee7cac8e2ef58126797b5fa0a29a5e22bcf04/frontend/index.html
+  created: 2026/12/24
+  product:
+    id: mcsmanager.mcsmanager
+    name: MCSManager
+    category: hosting-panel
+    identity: product
+    assurance: verified
+    tags:
+      - hosting-panel
+      - admin-console
+    references:
+      - https://github.com/MCSManager/MCSManager
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>MCSManager Panel</title>") && response.body.ibcontains(b"id=\"before-app-mounted\"")
+expression: r0()

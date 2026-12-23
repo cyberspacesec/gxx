@@ -1,0 +1,27 @@
+id: v2raya
+info:
+  name: v2rayA
+  author: kkx600
+  verified: false
+  description: 识别 v2rayA 的 Web 管理界面
+  reference:
+    - https://github.com/v2rayA/v2rayA/blob/479c0850f71323d8267d2a9ee89b671a535d98bb/gui/index.html
+  created: 2026/12/24
+  product:
+    id: v2raya.v2raya
+    name: v2rayA
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - proxy
+      - admin-console
+    references:
+      - https://github.com/v2rayA/v2rayA
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"sorry but v2rayA-GUI doesn't work properly")
+expression: r0()

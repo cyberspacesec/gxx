@@ -1,0 +1,27 @@
+id: openobserve
+info:
+  name: OpenObserve
+  author: kkx600
+  verified: false
+  description: 识别日志与可观测平台 OpenObserve 的控制台
+  reference:
+    - https://github.com/openobserve/openobserve/blob/af8b6b31177ee9ccea3252238c0fd1f0c471241a/web/index.html
+  created: 2026/12/24
+  product:
+    id: openobserve.openobserve
+    name: OpenObserve
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - monitoring
+      - admin-console
+    references:
+      - https://github.com/openobserve/openobserve
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>OpenObserve</title>") && response.body.ibcontains(b"window.global = window;")
+expression: r0()

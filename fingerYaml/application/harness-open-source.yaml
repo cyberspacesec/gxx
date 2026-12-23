@@ -1,0 +1,31 @@
+id: harness-open-source
+info:
+  name: Harness Open Source
+  author: kkx600
+  verified: false
+  description: 识别代码托管与持续集成平台 Harness Open Source（原 Gitness）的 Web 界面
+  reference:
+    - https://github.com/harness/harness/blob/2b0383242bbebe1c02677877849b428ae620a35d/web/src/index.html
+  created: 2026/12/24
+  product:
+    id: harness.open-source
+    name: Harness Open Source
+    vendor: Harness
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - devops
+      - ci
+      - admin-console
+    aliases:
+      - Gitness
+    references:
+      - https://github.com/harness/harness
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Harness Open Source</title>") && response.body.ibcontains(b"window.publicAccessOnGitness")
+expression: r0()

@@ -1,0 +1,28 @@
+id: obsidiandynamics-kafdrop
+info:
+  name: Kafdrop
+  author: kkx600
+  verified: false
+  description: 识别 Kafka 主题与消费组查看工具 Kafdrop
+  reference:
+    - https://github.com/obsidiandynamics/kafdrop/blob/aa954e1233809743c731bd022cbf5bf530c5d6a4/src/main/resources/templates/lib/template.ftlh
+  created: 2026/12/24
+  product:
+    id: obsidiandynamics.kafdrop
+    name: Kafdrop
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - big-data
+      - monitoring
+      - admin-console
+    references:
+      - https://github.com/obsidiandynamics/kafdrop
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: 'response.body.ibcontains(b"<title>Kafdrop: ") && response.body.ibcontains(b"/images/kafdrop-logo.svg")'
+expression: r0()

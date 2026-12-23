@@ -1,0 +1,27 @@
+id: azkaban
+info:
+  name: Azkaban
+  author: kkx600
+  verified: false
+  description: 识别批量工作流调度系统 Azkaban 的登录页；标题可配置，依据登录页自带的脚本路径
+  reference:
+    - https://github.com/azkaban/azkaban/blob/6db750049f6fdf7842e18b8d533a3b736429bdf4/azkaban-web-server/src/main/resources/azkaban/webapp/servlet/velocity/login.vm
+  created: 2026/12/24
+  product:
+    id: azkaban.azkaban
+    name: Azkaban
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - big-data
+      - admin-console
+    references:
+      - https://github.com/azkaban/azkaban
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"/js/azkaban/view/login.js")
+expression: r0()

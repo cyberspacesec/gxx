@@ -1,0 +1,29 @@
+id: finb-bark-server
+info:
+  name: Bark 服务端
+  author: kkx600
+  verified: false
+  description: 识别推送通知服务 Bark 的服务端
+  reference:
+    - https://github.com/Finb/bark-server/blob/1fd10e823df77c776cdd8a848bd08bd7ed8beb01/main.go
+    - https://github.com/Finb/bark-server/blob/1fd10e823df77c776cdd8a848bd08bd7ed8beb01/route_misc.go
+  created: 2026/12/24
+  product:
+    id: finb.bark-server
+    name: Bark 服务端
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - notification
+    aliases:
+      - Bark
+    references:
+      - https://github.com/Finb/bark-server
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: 'response.raw_header.ibcontains(b"Server: Bark") && "server" in response.headers && response.headers["server"].matches("(?i)^bark$")'
+expression: r0()

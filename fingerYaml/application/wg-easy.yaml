@@ -1,0 +1,29 @@
+id: wg-easy
+info:
+  name: WireGuard Easy
+  author: kkx600
+  verified: false
+  description: 识别 WireGuard 的 Web 管理界面 WireGuard Easy；标题只有 WireGuard，须与页脚的项目链接同时出现
+  reference:
+    - https://github.com/wg-easy/wg-easy/blob/380ff5c2f10e694bed903a3d82c48a6682ab53f8/src/www/index.html
+  created: 2026/12/24
+  product:
+    id: wg-easy.wg-easy
+    name: WireGuard Easy
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - vpn
+      - admin-console
+    aliases:
+      - wg-easy
+    references:
+      - https://github.com/wg-easy/wg-easy
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>WireGuard</title>") && response.body.ibcontains(b"href=\"https://github.com/wg-easy/wg-easy\"")
+expression: r0()

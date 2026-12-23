@@ -1,0 +1,27 @@
+id: thanos
+info:
+  name: Thanos
+  author: kkx600
+  verified: false
+  description: 识别 Prometheus 高可用组件 Thanos 的 Web 界面
+  reference:
+    - https://github.com/thanos-io/thanos/blob/36aaab61c162ff18460fa380e9693cb1eb46ce75/pkg/ui/react-app/public/index.html
+  created: 2026/12/24
+  product:
+    id: thanos.thanos
+    name: Thanos
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - monitoring
+      - admin-console
+    references:
+      - https://github.com/thanos-io/thanos
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Thanos | Highly available Prometheus setup</title>") && response.body.ibcontains(b"const THANOS_COMPONENT=")
+expression: r0()

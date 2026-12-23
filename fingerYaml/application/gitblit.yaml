@@ -1,0 +1,26 @@
+id: gitblit
+info:
+  name: Gitblit
+  author: kkx600
+  verified: false
+  description: 识别 Git 仓库服务 Gitblit；标题可配置，依据页面自带的图标与样式文件名
+  reference:
+    - https://github.com/gitblit-org/gitblit/blob/569d430f299b51b203bce88bc4c8e866a8bd009b/src/main/java/com/gitblit/wicket/pages/BasePage.html
+  created: 2026/12/24
+  product:
+    id: gitblit.gitblit
+    name: Gitblit
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - devops
+    references:
+      - https://github.com/gitblit-org/gitblit
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"gitblt-favicon.png") && response.body.ibcontains(b"gitblit.css")
+expression: r0()

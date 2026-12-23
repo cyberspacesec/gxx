@@ -1,0 +1,27 @@
+id: alistgo-alist
+info:
+  name: AList
+  author: kkx600
+  verified: false
+  description: 识别多存储文件列表程序 AList
+  reference:
+    - https://github.com/AlistGo/alist-web/blob/670f3c72323248d19edebdb83507a219b2bff5ce/index.html
+  created: 2026/12/24
+  product:
+    id: alistgo.alist
+    name: AList
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - file-sharing
+      - storage
+    references:
+      - https://github.com/AlistGo/alist-web
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"name=\"generator\" content=\"AList V3\"") && response.body.ibcontains(b"window.ALIST")
+expression: r0()

@@ -1,0 +1,27 @@
+id: onedev
+info:
+  name: OneDev
+  author: kkx600
+  verified: false
+  description: 识别代码托管与持续集成平台 OneDev
+  reference:
+    - https://github.com/theonedev/onedev/blob/63a129e6d42d9a8b704b0ef91b955848622bfbc0/server-core/src/main/java/io/onedev/server/web/page/base/BasePage.html
+  created: 2026/12/24
+  product:
+    id: onedev.onedev
+    name: OneDev
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - devops
+      - ci
+    references:
+      - https://github.com/theonedev/onedev
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"OneDev</title>") && response.body.ibcontains(b"name=\"Author\" content=\"onedev.io\"")
+expression: r0()

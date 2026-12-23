@@ -1,0 +1,27 @@
+id: joeferner-redis-commander
+info:
+  name: Redis Commander
+  author: kkx600
+  verified: false
+  description: 识别 Redis 管理工具 Redis Commander
+  reference:
+    - https://github.com/joeferner/redis-commander/blob/e61f17b3242b4ff5fd4a4ee5c14aede421394047/web/views/layout.ejs
+  created: 2026/12/24
+  product:
+    id: joeferner.redis-commander
+    name: Redis Commander
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - db-admin
+      - admin-console
+    references:
+      - https://github.com/joeferner/redis-commander
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: 'response.body.ibcontains(b"<title>Redis Commander: ") && response.body.ibcontains(b"jstree/")'
+expression: r0()

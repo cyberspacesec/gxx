@@ -1,0 +1,27 @@
+id: airbyte
+info:
+  name: Airbyte
+  author: kkx600
+  verified: false
+  description: 识别数据集成平台 Airbyte 的控制台
+  reference:
+    - https://github.com/airbytehq/airbyte-platform/blob/63d665f6442d2b821fe3ed2a33b209c1b4132da3/airbyte-webapp/index.html
+  created: 2026/12/24
+  product:
+    id: airbyte.airbyte
+    name: Airbyte
+    vendor: Airbyte
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - big-data
+    references:
+      - https://github.com/airbytehq/airbyte-platform
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Airbyte</title>") && response.body.ibcontains(b"name=\"airbyte:version\"")
+expression: r0()

@@ -1,0 +1,28 @@
+id: zabbly-incus-ui
+info:
+  name: Incus UI
+  author: kkx600
+  verified: false
+  description: 识别 Incus 容器与虚拟机的 Web 管理界面
+  reference:
+    - https://github.com/zabbly/incus-ui-canonical/blob/2ac4a0a6f4a9c9d02ae2424b49fa5258d011902e/index.html
+  created: 2026/12/24
+  product:
+    id: zabbly.incus-ui
+    name: Incus UI
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - virtualization
+      - container
+      - admin-console
+    references:
+      - https://github.com/zabbly/incus-ui-canonical
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Incus UI</title>") && response.body.ibcontains(b"assets/img/favicon-32x32.png")
+expression: r0()

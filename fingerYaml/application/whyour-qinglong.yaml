@@ -1,0 +1,29 @@
+id: whyour-qinglong
+info:
+  name: 青龙面板
+  author: kkx600
+  verified: false
+  description: 识别定时任务管理面板青龙；标题由脚本写入，依据页面引用的图标地址与环境脚本
+  reference:
+    - https://github.com/whyour/qinglong/blob/1999a11a9acc94091bdf21d9b422644e1a5a6913/.umirc.ts
+  created: 2026/12/24
+  product:
+    id: whyour.qinglong
+    name: 青龙面板
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - devops
+      - admin-console
+    aliases:
+      - Qinglong
+    references:
+      - https://github.com/whyour/qinglong
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"qn.whyour.cn/favicon.svg") && response.body.ibcontains(b"api/env.js")
+expression: r0()

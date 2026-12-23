@@ -1,0 +1,27 @@
+id: hashicorp-vault
+info:
+  name: Vault
+  author: kkx600
+  verified: false
+  description: 识别密钥管理系统 Vault 的 Web 界面；标题为普通单词，须与前端资源名同时出现
+  reference:
+    - https://github.com/hashicorp/vault/blob/8daa387cc473dbca4749ec00602b6d16f98a5235/ui/app/index.html
+  created: 2026/12/24
+  product:
+    id: hashicorp.vault
+    name: Vault
+    vendor: HashiCorp
+    category: security
+    identity: product
+    assurance: verified
+    tags:
+      - admin-console
+    references:
+      - https://github.com/hashicorp/vault
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Vault</title>") && response.body.ibcontains(b"assets/vault")
+expression: r0()

@@ -1,0 +1,28 @@
+id: usmannasir-cyberpanel
+info:
+  name: CyberPanel
+  author: kkx600
+  verified: false
+  description: 识别主机面板 CyberPanel 的登录页
+  reference:
+    - https://github.com/usmannasir/cyberpanel/blob/7ea4850284bb9f874212651dc345b9c04f8b7ef7/loginSystem/templates/loginSystem/login.html
+    - https://github.com/usmannasir/cyberpanel/blob/8e97f4f61d350c39818e55de0c6330edb68328f5/loginSystem/templates/loginSystem/login.html
+  created: 2026/12/24
+  product:
+    id: usmannasir.cyberpanel
+    name: CyberPanel
+    category: hosting-panel
+    identity: product
+    assurance: verified
+    tags:
+      - hosting-panel
+      - admin-console
+    references:
+      - https://github.com/usmannasir/cyberpanel
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title> Login - CyberPanel </title>") && response.body.ibcontains(b"finalLoginPageCSS/")
+expression: r0()

@@ -1,0 +1,25 @@
+id: passbolt
+info:
+  name: Passbolt
+  author: kkx600
+  verified: false
+  description: 识别团队密码管理器 Passbolt 的登录页；名称可配置，依据页面根元素的样式名
+  reference:
+    - https://github.com/passbolt/passbolt_api/blob/c77ea0a8f6b81590a3e5329045334dba3c024118/templates/layout/login.php
+  created: 2026/12/24
+  product:
+    id: passbolt.passbolt
+    name: Passbolt
+    vendor: Passbolt
+    category: security
+    identity: product
+    assurance: verified
+    references:
+      - https://github.com/passbolt/passbolt_api
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<html class=\"passbolt no-js no-passboltplugin version\"")
+expression: r0()

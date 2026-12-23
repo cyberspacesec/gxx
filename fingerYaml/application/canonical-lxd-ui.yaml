@@ -1,0 +1,29 @@
+id: canonical-lxd-ui
+info:
+  name: LXD UI
+  author: kkx600
+  verified: false
+  description: 识别 LXD 容器与虚拟机的 Web 管理界面
+  reference:
+    - https://github.com/canonical/lxd-ui/blob/0f0d9c3c28b71698ac4f98f7096429d106aeda72/index.html
+  created: 2026/12/24
+  product:
+    id: canonical.lxd-ui
+    name: LXD UI
+    vendor: Canonical
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - virtualization
+      - container
+      - admin-console
+    references:
+      - https://github.com/canonical/lxd-ui
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>LXD UI</title>") && response.body.ibcontains(b"assets/img/favicon-32x32.png")
+expression: r0()

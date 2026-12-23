@@ -1,0 +1,27 @@
+id: nocobase
+info:
+  name: NocoBase
+  author: kkx600
+  verified: false
+  description: 识别低代码平台 NocoBase
+  reference:
+    - https://github.com/nocobase/nocobase/blob/021b63397407aba60a4be7010c2aa62ebb5957d7/packages/templates/app-template-default/index.html
+  created: 2026/12/24
+  product:
+    id: nocobase.nocobase
+    name: NocoBase
+    vendor: NocoBase
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - dev-framework
+    references:
+      - https://github.com/nocobase/nocobase
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"content=\"NocoBase administration console\"") && response.body.ibcontains(b"aria-label=\"NocoBase\"")
+expression: r0()

@@ -1,0 +1,28 @@
+id: buildbot
+info:
+  name: Buildbot
+  author: kkx600
+  verified: false
+  description: 识别持续集成系统 Buildbot 的 Web 界面
+  reference:
+    - https://github.com/buildbot/buildbot/blob/4a635cd05f27dad82db2aec40b2cb9940cb2c08c/www/base/index.html
+  created: 2026/12/24
+  product:
+    id: buildbot.buildbot
+    name: Buildbot
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - devops
+      - ci
+      - admin-console
+    references:
+      - https://github.com/buildbot/buildbot
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Buildbot</title>") && response.body.ibcontains(b"content=\"Buildbot Web UI\"")
+expression: r0()

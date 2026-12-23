@@ -1,0 +1,28 @@
+id: signoz
+info:
+  name: SigNoz
+  author: kkx600
+  verified: false
+  description: 识别可观测平台 SigNoz 的控制台
+  reference:
+    - https://github.com/SigNoz/signoz/blob/fc65790b16bed6624868f1b703d9fd6d7eb5711d/frontend/index.html
+  created: 2026/12/24
+  product:
+    id: signoz.signoz
+    name: SigNoz
+    vendor: SigNoz
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - monitoring
+      - admin-console
+    references:
+      - https://github.com/SigNoz/signoz
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"Open source Observability platform | SigNoz") && response.body.ibcontains(b"<title data-react-helmet=\"true\">")
+expression: r0()

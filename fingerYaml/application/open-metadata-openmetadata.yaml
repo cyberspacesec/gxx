@@ -1,0 +1,26 @@
+id: open-metadata-openmetadata
+info:
+  name: OpenMetadata
+  author: kkx600
+  verified: false
+  description: 识别元数据管理平台 OpenMetadata
+  reference:
+    - https://github.com/open-metadata/OpenMetadata/blob/52693bc735128f8b3f12877791463d51dabeeb63/openmetadata-ui/src/main/resources/ui/index.html
+  created: 2026/12/24
+  product:
+    id: open-metadata.openmetadata
+    name: OpenMetadata
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - big-data
+    references:
+      - https://github.com/open-metadata/OpenMetadata
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>OpenMetadata</title>") && response.body.ibcontains(b"content=\"OpenMetadata Application\"")
+expression: r0()

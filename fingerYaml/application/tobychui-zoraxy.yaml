@@ -1,0 +1,28 @@
+id: tobychui-zoraxy
+info:
+  name: Zoraxy
+  author: kkx600
+  verified: false
+  description: 识别反向代理工具 Zoraxy 的管理界面
+  reference:
+    - https://github.com/tobychui/zoraxy/blob/bcb1b2c0824a021b3a3ed43de837670a88d5b4e3/src/web/login.html
+    - https://github.com/tobychui/zoraxy/blob/bcb1b2c0824a021b3a3ed43de837670a88d5b4e3/src/web/index.html
+  created: 2026/12/24
+  product:
+    id: tobychui.zoraxy
+    name: Zoraxy
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - proxy
+      - admin-console
+    references:
+      - https://github.com/tobychui/zoraxy
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: (response.body.ibcontains(b"<title>Login | Zoraxy</title>") || response.body.ibcontains(b"<title>Control Panel | Zoraxy</title>")) && response.body.ibcontains(b"name=\"zoraxy.csrf.Token\"")
+expression: r0()

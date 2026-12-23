@@ -1,0 +1,27 @@
+id: my8100-scrapydweb
+info:
+  name: ScrapydWeb
+  author: kkx600
+  verified: false
+  description: 识别 Scrapyd 集群管理界面 ScrapydWeb
+  reference:
+    - https://github.com/my8100/scrapydweb/blob/1341cf93561f4bbf3ca387e51f7569674453452b/scrapydweb/templates/base.html
+  created: 2026/12/24
+  product:
+    id: my8100.scrapydweb
+    name: ScrapydWeb
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - big-data
+      - admin-console
+    references:
+      - https://github.com/my8100/scrapydweb
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b" - ScrapydWeb</title>") && response.body.ibcontains(b"id=\"scrapydweb_version\"")
+expression: r0()

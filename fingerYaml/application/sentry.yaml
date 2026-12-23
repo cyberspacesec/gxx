@@ -1,0 +1,29 @@
+id: sentry
+info:
+  name: Sentry
+  author: kkx600
+  verified: false
+  description: 识别错误监控平台 Sentry 的控制台页面；只引用 Sentry SDK 的网站没有这些变量
+  reference:
+    - https://github.com/getsentry/sentry/blob/df27767d56ab76b867d12f90c228740ab7163323/src/sentry/templates/sentry/layout.html
+  created: 2026/12/24
+  product:
+    id: sentry.sentry
+    name: Sentry
+    vendor: Sentry
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - monitoring
+      - devops
+      - admin-console
+    references:
+      - https://github.com/getsentry/sentry
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"window.__initialData = ") && response.body.ibcontains(b"window.__onSentryInit")
+expression: r0()

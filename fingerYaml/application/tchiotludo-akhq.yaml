@@ -1,0 +1,30 @@
+id: tchiotludo-akhq
+info:
+  name: AKHQ
+  author: kkx600
+  verified: false
+  description: 识别 Kafka 集群管理界面 AKHQ
+  reference:
+    - https://github.com/tchiotludo/akhq/blob/080bfe42d356857746a88a284e489e4a8238a702/client/index.html
+  created: 2026/12/24
+  product:
+    id: tchiotludo.akhq
+    name: AKHQ
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - big-data
+      - monitoring
+      - admin-console
+    aliases:
+      - KafkaHQ
+    references:
+      - https://github.com/tchiotludo/akhq
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>AKHQ</title>") && response.body.ibcontains(b"content=\"Kafka GUI for Apache Kafka to manage topics")
+expression: r0()

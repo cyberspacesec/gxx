@@ -1,0 +1,29 @@
+id: goodrain-rainbond
+info:
+  name: Rainbond
+  author: kkx600
+  verified: false
+  description: 识别云原生应用管理平台 Rainbond 的控制台
+  reference:
+    - https://github.com/goodrain/rainbond-ui/blob/519eb1b8526c3ca83be4040fd76a776f64d87f7f/src/pages/document.ejs
+  created: 2026/12/24
+  product:
+    id: goodrain.rainbond
+    name: Rainbond
+    vendor: 好雨科技
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - container
+      - devops
+      - admin-console
+    references:
+      - https://github.com/goodrain/rainbond-ui
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Rainbond | 云原生多云应用管理平台</title>") && response.body.ibcontains(b"/static/dists/favicon.ico")
+expression: r0()

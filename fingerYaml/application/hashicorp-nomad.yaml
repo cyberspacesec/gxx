@@ -1,0 +1,28 @@
+id: hashicorp-nomad
+info:
+  name: Nomad
+  author: kkx600
+  verified: false
+  description: 识别任务编排系统 Nomad 的 Web 界面；标题为普通单词，须与前端资源名同时出现
+  reference:
+    - https://github.com/hashicorp/nomad/blob/d7d6b9c2844222284be750cc647d8c363498c5b4/ui/app/index.html
+  created: 2026/12/24
+  product:
+    id: hashicorp.nomad
+    name: Nomad
+    vendor: HashiCorp
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - container
+      - admin-console
+    references:
+      - https://github.com/hashicorp/nomad
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Nomad</title>") && response.body.ibcontains(b"assets/nomad-ui")
+expression: r0()

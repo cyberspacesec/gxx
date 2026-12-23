@@ -1,0 +1,29 @@
+id: apache-cloudstack
+info:
+  name: Apache CloudStack
+  author: kkx600
+  verified: false
+  description: 识别云管理平台 Apache CloudStack 的控制台
+  reference:
+    - https://github.com/apache/cloudstack/blob/f54a5a3c7c2d084d240d76aad0c50a69ee62231d/ui/public/index.html
+  created: 2026/12/24
+  product:
+    id: apache.cloudstack
+    name: Apache CloudStack
+    vendor: Apache Software Foundation
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - cloud
+      - virtualization
+      - admin-console
+    references:
+      - https://github.com/apache/cloudstack
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b">Apache CloudStack</title>") && response.body.ibcontains(b"sorry but CloudStack UI needs JavaScript enabled")
+expression: r0()

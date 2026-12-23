@@ -1,0 +1,28 @@
+id: openmediavault
+info:
+  name: openmediavault
+  author: kkx600
+  verified: false
+  description: 识别 NAS 系统 openmediavault 的管理界面
+  reference:
+    - https://github.com/openmediavault/openmediavault/blob/1dcbdc0a3b911dfcd0affe25de9b44db2f0c87b1/deb/openmediavault/workbench/src/index.html
+  created: 2026/12/24
+  product:
+    id: openmediavault.openmediavault
+    name: openmediavault
+    category: operating-system
+    identity: product
+    assurance: verified
+    tags:
+      - nas
+      - storage
+      - admin-console
+    references:
+      - https://github.com/openmediavault/openmediavault
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>openmediavault Workbench</title>") && response.body.ibcontains(b"<omv-root>")
+expression: r0()

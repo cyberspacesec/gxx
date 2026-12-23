@@ -1,0 +1,27 @@
+id: hhyo-archery
+info:
+  name: Archery
+  author: kkx600
+  verified: false
+  description: 识别 SQL 审核与查询平台 Archery 的登录页
+  reference:
+    - https://github.com/hhyo/Archery/blob/cba7d2533d5b560547abca7b0bb3cbf0c4783f9f/common/templates/login.html
+  created: 2026/12/24
+  product:
+    id: hhyo.archery
+    name: Archery
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - db-admin
+      - admin-console
+    references:
+      - https://github.com/hhyo/Archery
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>登录 Archery") && response.body.ibcontains(b"dist/css/login.css")
+expression: r0()

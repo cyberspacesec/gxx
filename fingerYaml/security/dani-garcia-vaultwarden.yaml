@@ -1,0 +1,25 @@
+id: dani-garcia-vaultwarden
+info:
+  name: Vaultwarden
+  author: kkx600
+  verified: false
+  description: 识别兼容 Bitwarden 的自建密码库 Vaultwarden
+  reference:
+    - https://github.com/dani-garcia/vaultwarden/blob/f4adff105d9feb44d3fed2aa0540d2ee6ff53cc1/src/static/templates/admin/base.hbs
+    - https://github.com/dani-garcia/bw_web_builds/blob/5a50b33360526ffab2539f932e3e94d4227db995/patches/v2025.1.1.patch
+  created: 2026/12/24
+  product:
+    id: dani-garcia.vaultwarden
+    name: Vaultwarden
+    category: security
+    identity: product
+    assurance: verified
+    references:
+      - https://github.com/dani-garcia/vaultwarden
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: (response.body.ibcontains(b"<title>Vaultwarden Admin Panel</title>") && response.body.ibcontains(b"/vw_static/")) || response.body.ibcontains(b"<title page-title>Vaultwarden Web</title>")
+expression: r0()

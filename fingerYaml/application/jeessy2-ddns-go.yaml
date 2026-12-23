@@ -1,0 +1,27 @@
+id: jeessy2-ddns-go
+info:
+  name: ddns-go
+  author: kkx600
+  verified: false
+  description: 识别动态域名解析工具 ddns-go 的管理页
+  reference:
+    - https://github.com/jeessy2/ddns-go/blob/9c27726595f05225de653fa480918f8e7a1280d0/web/login.html
+  created: 2026/12/24
+  product:
+    id: jeessy2.ddns-go
+    name: ddns-go
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - dns
+      - admin-console
+    references:
+      - https://github.com/jeessy2/ddns-go
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>DDNS-GO</title>") && response.body.ibcontains(b"name=\"author\" content=\"jeessy2\"")
+expression: r0()

@@ -1,0 +1,28 @@
+id: nezhahq-nezha
+info:
+  name: 哪吒监控
+  author: kkx600
+  verified: false
+  description: 识别服务器监控面板哪吒监控；公开的探针展示页也使用同一标题，命中不代表登录入口
+  reference:
+    - https://github.com/nezhahq/admin-frontend/blob/6c096d9f7e3b88cd539ca0b87b7c90c9e109e5a7/index.html
+  created: 2026/12/24
+  product:
+    id: nezhahq.nezha
+    name: 哪吒监控
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - monitoring
+    aliases:
+      - Nezha Monitoring
+    references:
+      - https://github.com/nezhahq/nezha
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>哪吒监控 Nezha Monitoring</title>") && response.body.ibcontains(b"href=\"/logo.svg\"")
+expression: r0()

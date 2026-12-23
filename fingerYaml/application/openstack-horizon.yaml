@@ -1,0 +1,31 @@
+id: openstack-horizon
+info:
+  name: OpenStack Horizon
+  author: kkx600
+  verified: false
+  description: 识别 OpenStack 的 Web 控制台 Horizon；品牌名可配置，依据页面的前端应用名
+  reference:
+    - https://github.com/openstack/horizon/blob/aa4cedf649a9bb03f58e821fade5334bd625a713/openstack_dashboard/templates/base.html
+  created: 2026/12/24
+  product:
+    id: openstack.horizon
+    name: OpenStack Horizon
+    vendor: OpenInfra Foundation
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - cloud
+      - virtualization
+      - admin-console
+    aliases:
+      - OpenStack Dashboard
+    references:
+      - https://github.com/openstack/horizon
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"ng-app=\"horizon.app\"")
+expression: r0()

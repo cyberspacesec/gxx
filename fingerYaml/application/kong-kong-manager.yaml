@@ -1,0 +1,28 @@
+id: kong-kong-manager
+info:
+  name: Kong Manager
+  author: kkx600
+  verified: false
+  description: 识别 Kong 网关官方管理界面 Kong Manager
+  reference:
+    - https://github.com/Kong/kong-manager/blob/bddbcf1cc9554f9cc2bd093f6928219df4ed81cd/index.html
+  created: 2026/12/24
+  product:
+    id: kong.kong-manager
+    name: Kong Manager
+    vendor: Kong Inc.
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - api-gateway
+      - admin-console
+    references:
+      - https://github.com/Kong/kong-manager
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Kong Manager OSS</title>") && response.body.ibcontains(b"kconfig.js")
+expression: r0()

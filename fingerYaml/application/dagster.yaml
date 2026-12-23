@@ -1,0 +1,31 @@
+id: dagster
+info:
+  name: Dagster
+  author: kkx600
+  verified: false
+  description: 识别数据编排平台 Dagster 的 Web 界面（旧名 Dagit）
+  reference:
+    - https://github.com/dagster-io/dagster/blob/23a6e44cd7c661708ba69044b86fc8af59edff3a/js_modules/app-oss/src/pages/_app.tsx
+    - https://github.com/dagster-io/dagster/blob/a3cc30ab521a6e005a52d19cda57769108187f3e/js_modules/dagit/packages/app/public/index.html
+  created: 2026/12/24
+  product:
+    id: dagster.dagster
+    name: Dagster
+    vendor: Dagster Labs
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - big-data
+      - admin-console
+    aliases:
+      - Dagit
+    references:
+      - https://github.com/dagster-io/dagster
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: (response.body.ibcontains(b"<title>Dagster</title>") && response.body.ibcontains(b"content=\"A036YAU6RT7\"")) || (response.body.ibcontains(b"<title>Dagit</title>") && response.body.ibcontains(b"id=\"initialization-data\""))
+expression: r0()

@@ -1,0 +1,27 @@
+id: tale-headplane
+info:
+  name: Headplane
+  author: kkx600
+  verified: false
+  description: 识别 Headscale 的 Web 管理界面 Headplane
+  reference:
+    - https://github.com/tale/headplane/blob/b02f2342404060d0e6819248c4d6d800a2517051/app/root.tsx
+  created: 2026/12/24
+  product:
+    id: tale.headplane
+    name: Headplane
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - vpn
+      - admin-console
+    references:
+      - https://github.com/tale/headplane
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Headplane</title>") && response.body.ibcontains(b"content=\"A frontend for the headscale coordination server\"")
+expression: r0()

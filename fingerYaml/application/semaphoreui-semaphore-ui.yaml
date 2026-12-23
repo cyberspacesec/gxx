@@ -1,0 +1,30 @@
+id: semaphoreui-semaphore-ui
+info:
+  name: Semaphore UI
+  author: kkx600
+  verified: false
+  description: 识别 Ansible 与 Terraform 自动化平台 Semaphore UI 的 Web 界面
+  reference:
+    - https://github.com/semaphoreui/semaphore/blob/bfc3bd1b70f2dc461bd916fc3d8d544a0a7c42c0/web/index.html
+    - https://github.com/semaphoreui/semaphore/blob/312d2af45a1c9c1f4c4fdf30491a43ac382f518d/web/public/index.html
+  created: 2026/12/24
+  product:
+    id: semaphoreui.semaphore-ui
+    name: Semaphore UI
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - devops
+      - admin-console
+    aliases:
+      - Ansible Semaphore
+    references:
+      - https://github.com/semaphoreui/semaphore
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: (response.body.ibcontains(b"<title>Dashboard - Semaphore UI</title>") || response.body.ibcontains(b"<title>Ansible Semaphore</title>")) && response.body.ibcontains(b"<div id=\"app\"></div>")
+expression: r0()

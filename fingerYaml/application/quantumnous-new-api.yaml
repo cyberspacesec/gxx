@@ -1,0 +1,40 @@
+id: quantumnous-new-api
+info:
+  name: New API
+  author: kkx600
+  verified: false
+  description: 识别 AI 接口网关与管理后台 New API；它由 One API 衍生而来，较早的版本没有自己的响应头，标题须与请求编号响应头或页面描述同时出现
+  reference:
+    - https://github.com/QuantumNous/new-api/blob/eeed74f5f06ab150c11d6b69f034a904b857b692/middleware/cors.go
+    - https://github.com/QuantumNous/new-api/blob/eeed74f5f06ab150c11d6b69f034a904b857b692/web/index.html
+    - https://github.com/QuantumNous/new-api/blob/ee53a7b6bf875778595b0437a5208d65e7e0905c/web/index.html
+    - https://github.com/QuantumNous/new-api/blob/ee53a7b6bf875778595b0437a5208d65e7e0905c/middleware/request-id.go
+  created: 2026/12/24
+  product:
+    id: quantumnous.new-api
+    name: New API
+    vendor: QuantumNous
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - ai
+      - api-gateway
+      - admin-console
+    references:
+      - https://github.com/QuantumNous/new-api
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.raw_header.ibcontains(b"X-New-Api-Version:")
+    output:
+      product_version: >-
+        "(?i)^v?(?<version>[0-9]+(?:[.][0-9]+){1,3}(?:-[0-9a-zA-Z.-]+)?)".submatch(response.headers["x-new-api-version"])["version"]
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>New API</title>") && (response.raw_header.ibcontains(b"X-Oneapi-Request-Id:") || response.body.ibcontains(b"OpenAI 接口聚合管理"))
+expression: r0() || r1()

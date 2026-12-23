@@ -1,0 +1,31 @@
+id: opennebula
+info:
+  name: OpenNebula
+  author: kkx600
+  verified: false
+  description: 识别云管理平台 OpenNebula 的 Sunstone 与 FireEdge 控制台
+  reference:
+    - https://github.com/OpenNebula/one/blob/3a41b5eeff46b435b1aafa9c46e51d6754ea11cc/src/fireedge/src/server/routes/entrypoints/App.js
+  created: 2026/12/24
+  product:
+    id: opennebula.opennebula
+    name: OpenNebula
+    vendor: OpenNebula Systems
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - cloud
+      - virtualization
+      - admin-console
+    aliases:
+      - Sunstone
+    references:
+      - https://github.com/OpenNebula/one
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b" by OpenNebula</title>") && response.body.ibcontains(b"window.__PRELOADED_CONFIG__")
+expression: r0()

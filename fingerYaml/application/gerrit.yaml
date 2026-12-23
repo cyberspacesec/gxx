@@ -1,0 +1,26 @@
+id: gerrit
+info:
+  name: Gerrit
+  author: kkx600
+  verified: false
+  description: 识别代码评审系统 Gerrit
+  reference:
+    - https://github.com/GerritCodeReview/gerrit/blob/842b21da05cb071093379b598b1c81a3300d6fc6/resources/com/google/gerrit/httpd/raw/PolyGerritIndexHtml.soy
+  created: 2026/12/24
+  product:
+    id: gerrit.gerrit
+    name: Gerrit
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - devops
+    references:
+      - https://github.com/GerritCodeReview/gerrit
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"content=\"Gerrit Code Review\"") && response.body.ibcontains(b"<gr-app id=\"pg-app\"")
+expression: r0()
