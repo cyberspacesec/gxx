@@ -1,0 +1,29 @@
+id: apache-dubbo-admin
+info:
+  name: Apache Dubbo Admin
+  author: kkx600
+  verified: false
+  description: 识别 Apache Dubbo 服务治理控制台 Dubbo Admin
+  reference:
+    - https://github.com/apache/dubbo-admin/blob/0.6.0/dubbo-admin-ui/public/index.html
+    - https://github.com/apache/dubbo-admin/blob/4ab7c7ae59d46252b1d8446facc0adb80b2c297d/ui-vue3/index.html
+  created: 2026/12/23
+  product:
+    id: apache.dubbo-admin
+    name: Apache Dubbo Admin
+    vendor: Apache Software Foundation
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - dev-framework
+      - admin-console
+    references:
+      - https://github.com/apache/dubbo-admin
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Dubbo Admin</title>")
+expression: r0()

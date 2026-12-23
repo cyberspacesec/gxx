@@ -1,0 +1,29 @@
+id: provectus-kafka-ui
+info:
+  name: UI for Apache Kafka
+  author: kkx600
+  verified: false
+  description: 识别 Kafka 集群管理界面 UI for Apache Kafka
+  reference:
+    - https://github.com/provectus/kafka-ui/blob/83b5a60cc08501b570a0c4d0b4cdfceb1b88d6b7/kafka-ui-react-app/index.html
+  created: 2026/12/23
+  product:
+    id: provectus.kafka-ui
+    name: UI for Apache Kafka
+    vendor: Provectus
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - big-data
+      - monitoring
+      - admin-console
+    references:
+      - https://github.com/provectus/kafka-ui
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>UI for Apache Kafka</title>")
+expression: r0()

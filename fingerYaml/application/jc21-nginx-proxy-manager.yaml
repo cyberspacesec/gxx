@@ -1,0 +1,29 @@
+id: jc21-nginx-proxy-manager
+info:
+  name: Nginx Proxy Manager
+  author: kkx600
+  verified: false
+  description: 识别 Nginx 反向代理管理界面 Nginx Proxy Manager；项目官网使用相同标题，须与界面自带的图标目录同时出现
+  reference:
+    - https://github.com/NginxProxyManager/nginx-proxy-manager/blob/04832b3f30fecdcf1d866deab894a8c0936831b7/frontend/index.html
+    - https://github.com/NginxProxyManager/nginx-proxy-manager/blob/v2.12.6/frontend/html/partials/header.ejs
+    - https://github.com/NginxProxyManager/nginx-proxy-manager/blob/v2.12.6/frontend/html/login.ejs
+  created: 2026/12/23
+  product:
+    id: jc21.nginx-proxy-manager
+    name: Nginx Proxy Manager
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - proxy
+      - admin-console
+    references:
+      - https://github.com/NginxProxyManager/nginx-proxy-manager
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"Nginx Proxy Manager</title>") && response.body.ibcontains(b"/images/favicon")
+expression: r0()

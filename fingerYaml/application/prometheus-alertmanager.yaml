@@ -1,0 +1,27 @@
+id: prometheus-alertmanager
+info:
+  name: Alertmanager
+  author: kkx600
+  verified: false
+  description: 识别 Prometheus 告警组件 Alertmanager 的 Web 界面
+  reference:
+    - https://github.com/prometheus/alertmanager/blob/448acfea2e7a9ac15e4b2d678a7e5e6e552e1700/ui/app/index.html
+  created: 2026/12/23
+  product:
+    id: prometheus.alertmanager
+    name: Alertmanager
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - monitoring
+      - admin-console
+    references:
+      - https://github.com/prometheus/alertmanager
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Alertmanager</title>")
+expression: r0()

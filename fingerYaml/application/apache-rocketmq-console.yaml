@@ -23,7 +23,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>RocketMq-console-ng</title>")
+    expression: response.body.ibcontains(b"<title>RocketMq-console-ng</title>") || response.body.ibcontains(b"<title>RocketMQ-Dashboard</title>") || response.body.ibcontains(b"<title>RocketMQ Dashboard</title>")
   r1:
     request:
       method: GET

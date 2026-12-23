@@ -1,0 +1,27 @@
+id: louislam-uptime-kuma
+info:
+  name: Uptime Kuma
+  author: kkx600
+  verified: false
+  description: 识别可用性监控工具 Uptime Kuma 的控制台；公开状态页会替换标题，不在识别范围内
+  reference:
+    - https://github.com/louislam/uptime-kuma/blob/16dc777094e5c43d073cdf009e4a1893343436fb/index.html
+  created: 2026/12/23
+  product:
+    id: louislam.uptime-kuma
+    name: Uptime Kuma
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - monitoring
+      - admin-console
+    references:
+      - https://github.com/louislam/uptime-kuma
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Uptime Kuma</title>")
+expression: r0()

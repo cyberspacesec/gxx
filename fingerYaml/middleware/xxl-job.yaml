@@ -20,5 +20,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.status == 200 && (response.body.ibcontains(b"<b>XXL</b>JOB") || (response.body.ibcontains(b"<b>XXL-JOB</b>") && response.body.ibcontains(b"login-logo")) || response.body.ibcontains(b"<title>分布式任务调度平台XXL-JOB"))
+    expression: response.status == 200 && (response.body.ibcontains(b"<b>XXL</b>JOB") || (response.body.ibcontains(b"<b>XXL-JOB</b>") && response.body.ibcontains(b"login-logo")))
 expression: r0()

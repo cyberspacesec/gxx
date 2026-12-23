@@ -14,6 +14,7 @@ info:
     assurance: verified
     tags:
       - big-data
+      - admin-console
     aliases:
       - DolphinScheduler
     references:
@@ -28,5 +29,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"let node_env = 'true'")
+    expression: response.body.ibcontains(b"<title>Login - DolphinScheduler</title>") || response.body.ibcontains(b"<title>Dolphin Scheduler Admin</title>")
 expression: r0() || r1()

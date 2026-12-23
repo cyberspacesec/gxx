@@ -620,6 +620,24 @@
       ]
     },
     {
+      "id": "adguard.adguard-home",
+      "name": "AdGuard Home",
+      "vendor": "AdGuard",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "dns",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/AdguardTeam/AdGuardHome"
+      ],
+      "rule_ids": [
+        "adguard-adguard-home"
+      ]
+    },
+    {
       "id": "adimoney.adimoney",
       "name": "Adimoney",
       "category": "other",
@@ -1961,7 +1979,8 @@
       "identity": "product",
       "assurance": "verified",
       "tags": [
-        "big-data"
+        "big-data",
+        "admin-console"
       ],
       "aliases": [
         "DolphinScheduler"
@@ -2019,6 +2038,24 @@
       "description": "微服务 RPC 通信、服务发现与治理框架。",
       "rule_ids": [
         "apache-dubbo"
+      ]
+    },
+    {
+      "id": "apache.dubbo-admin",
+      "name": "Apache Dubbo Admin",
+      "vendor": "Apache Software Foundation",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "dev-framework",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/apache/dubbo-admin"
+      ],
+      "rule_ids": [
+        "apache-dubbo-admin"
       ]
     },
     {
@@ -4438,6 +4475,27 @@
       ]
     },
     {
+      "id": "ccfos.nightingale",
+      "name": "夜莺监控",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "monitoring",
+        "admin-console"
+      ],
+      "aliases": [
+        "Nightingale",
+        "n9e"
+      ],
+      "references": [
+        "https://github.com/ccfos/nightingale"
+      ],
+      "rule_ids": [
+        "ccfos-nightingale"
+      ]
+    },
+    {
       "id": "ce.cloud-mail",
       "name": "CE云邮",
       "vendor": "中企动力",
@@ -6129,6 +6187,27 @@
       ],
       "rule_ids": [
         "ctrip-apollo"
+      ]
+    },
+    {
+      "id": "ctrip.apollo-portal",
+      "name": "Apollo 配置中心管理界面",
+      "vendor": "携程",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "dev-framework",
+        "admin-console"
+      ],
+      "aliases": [
+        "Apollo Portal"
+      ],
+      "references": [
+        "https://github.com/apolloconfig/apollo"
+      ],
+      "rule_ids": [
+        "ctrip-apollo-portal"
       ]
     },
     {
@@ -9071,6 +9150,24 @@
       ],
       "rule_ids": [
         "firerp"
+      ]
+    },
+    {
+      "id": "fit2cloud.1panel",
+      "name": "1Panel",
+      "vendor": "飞致云",
+      "category": "hosting-panel",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "hosting-panel",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/1Panel-dev/1Panel"
+      ],
+      "rule_ids": [
+        "fit2cloud-1panel"
       ]
     },
     {
@@ -14174,6 +14271,23 @@
       ]
     },
     {
+      "id": "jc21.nginx-proxy-manager",
+      "name": "Nginx Proxy Manager",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "proxy",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/NginxProxyManager/nginx-proxy-manager"
+      ],
+      "rule_ids": [
+        "jc21-nginx-proxy-manager"
+      ]
+    },
+    {
       "id": "jdwm.mailer",
       "name": "jdwm Mailer",
       "category": "application",
@@ -16540,6 +16654,23 @@
       ]
     },
     {
+      "id": "louislam.uptime-kuma",
+      "name": "Uptime Kuma",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "monitoring",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/louislam/uptime-kuma"
+      ],
+      "rule_ids": [
+        "louislam-uptime-kuma"
+      ]
+    },
+    {
       "id": "loyaa.auto-editing",
       "name": "Loyaa 信息自动采编系统",
       "category": "application",
@@ -17431,6 +17562,23 @@
       ],
       "rule_ids": [
         "mgb-mgb-guestbook"
+      ]
+    },
+    {
+      "id": "mhsanaei.3x-ui",
+      "name": "3x-ui",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "proxy",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/MHSanaei/3x-ui"
+      ],
+      "rule_ids": [
+        "mhsanaei-3x-ui"
       ]
     },
     {
@@ -18986,6 +19134,23 @@
       ]
     },
     {
+      "id": "node-red.node-red",
+      "name": "Node-RED",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "iot-platform",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/node-red/node-red"
+      ],
+      "rule_ids": [
+        "node-red"
+      ]
+    },
+    {
       "id": "normstar.talent-assessment",
       "name": "诺姆四达人才测评系统",
       "vendor": "诺姆四达人力资源测评咨询服务有限公司",
@@ -19795,6 +19960,23 @@
       ],
       "rule_ids": [
         "openresty"
+      ]
+    },
+    {
+      "id": "opensearch.dashboards",
+      "name": "OpenSearch Dashboards",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "monitoring",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/opensearch-project/OpenSearch-Dashboards"
+      ],
+      "rule_ids": [
+        "opensearch-dashboards"
       ]
     },
     {
@@ -22121,6 +22303,23 @@
       ]
     },
     {
+      "id": "prometheus.alertmanager",
+      "name": "Alertmanager",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "monitoring",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/prometheus/alertmanager"
+      ],
+      "rule_ids": [
+        "prometheus-alertmanager"
+      ]
+    },
+    {
       "id": "prometheus.node-exporter",
       "name": "Prometheus Node Exporter",
       "category": "application",
@@ -22193,6 +22392,25 @@
       "assurance": "inferred",
       "rule_ids": [
         "proscan"
+      ]
+    },
+    {
+      "id": "provectus.kafka-ui",
+      "name": "UI for Apache Kafka",
+      "vendor": "Provectus",
+      "category": "application",
+      "identity": "product",
+      "assurance": "verified",
+      "tags": [
+        "big-data",
+        "monitoring",
+        "admin-console"
+      ],
+      "references": [
+        "https://github.com/provectus/kafka-ui"
+      ],
+      "rule_ids": [
+        "provectus-kafka-ui"
       ]
     },
     {

@@ -1,0 +1,29 @@
+id: mhsanaei-3x-ui
+info:
+  name: 3x-ui
+  author: kkx600
+  verified: false
+  description: 识别 Xray 管理面板 3x-ui 的登录页与面板页
+  reference:
+    - https://github.com/MHSanaei/3x-ui/blob/44bb7513db579ece8fbcc385bfff4802d8ccbc22/internal/web/controller/dist.go
+    - https://github.com/MHSanaei/3x-ui/blob/v2.8.0/web/html/login.html
+    - https://github.com/MHSanaei/3x-ui/blob/v2.8.0/web/html/common/page.html
+  created: 2026/12/23
+  product:
+    id: mhsanaei.3x-ui
+    name: 3x-ui
+    category: application
+    identity: product
+    assurance: verified
+    tags:
+      - proxy
+      - admin-console
+    references:
+      - https://github.com/MHSanaei/3x-ui
+rules:
+  r0:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"window.X_UI_BASE_PATH=") || (response.body.ibcontains(b"basePath + 'panel/'") && response.body.ibcontains(b"assets/ant-design-vue"))
+expression: r0()

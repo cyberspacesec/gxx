@@ -2402,3 +2402,15 @@ web-zzzcms,fingerYaml/jiajiu/zzzcms.yaml,zzzcms,fingerYaml/cms/zzzcms.yaml,zzzcm
 ,,zephyruso-zashboard,fingerYaml/application/zephyruso-zashboard.yaml,zephyruso.zashboard,added
 ,,dreamacro-clash-dashboard,fingerYaml/application/dreamacro-clash-dashboard.yaml,dreamacro.clash-dashboard,added
 ,,alibaba-druid,fingerYaml/application/alibaba-druid.yaml,alibaba.druid,added
+,,mhsanaei-3x-ui,fingerYaml/application/mhsanaei-3x-ui.yaml,mhsanaei.3x-ui,added
+,,prometheus-alertmanager,fingerYaml/application/prometheus-alertmanager.yaml,prometheus.alertmanager,added
+,,louislam-uptime-kuma,fingerYaml/application/louislam-uptime-kuma.yaml,louislam.uptime-kuma,added
+,,ccfos-nightingale,fingerYaml/application/ccfos-nightingale.yaml,ccfos.nightingale,added
+,,opensearch-dashboards,fingerYaml/application/opensearch-dashboards.yaml,opensearch.dashboards,added
+,,provectus-kafka-ui,fingerYaml/application/provectus-kafka-ui.yaml,provectus.kafka-ui,added
+,,apache-dubbo-admin,fingerYaml/application/apache-dubbo-admin.yaml,apache.dubbo-admin,added
+,,ctrip-apollo-portal,fingerYaml/application/ctrip-apollo-portal.yaml,ctrip.apollo-portal,added
+,,jc21-nginx-proxy-manager,fingerYaml/application/jc21-nginx-proxy-manager.yaml,jc21.nginx-proxy-manager,added
+,,node-red,fingerYaml/application/node-red.yaml,node-red.node-red,added
+,,adguard-adguard-home,fingerYaml/application/adguard-adguard-home.yaml,adguard.adguard-home,added
+,,fit2cloud-1panel,fingerYaml/hosting-panel/fit2cloud-1panel.yaml,fit2cloud.1panel,added
