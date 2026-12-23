@@ -13,6 +13,7 @@ info:
     assurance: inferred
     tags:
       - monitoring
+      - admin-console
 rules:
   r0:
     request:

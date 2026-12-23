@@ -15,6 +15,7 @@ info:
     tags:
       - database
       - big-data
+      - admin-console
     aliases:
       - apache-druid
       - indexer-coordinator

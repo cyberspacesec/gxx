@@ -12,6 +12,8 @@ info:
     category: hosting-panel
     identity: product
     assurance: verified
+    tags:
+      - admin-console
     aliases:
       - 宝塔控制面板
       - BT Panel

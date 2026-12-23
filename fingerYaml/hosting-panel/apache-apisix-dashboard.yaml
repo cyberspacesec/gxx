@@ -18,6 +18,7 @@ info:
     tags:
       - hosting-panel
       - api-gateway
+      - admin-console
     aliases:
       - apache-apisix-dashboard
     references:

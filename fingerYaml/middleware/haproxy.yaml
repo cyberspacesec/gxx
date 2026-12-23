@@ -14,6 +14,7 @@ info:
     tags:
       - load-balancer
       - proxy
+      - admin-console
     references:
       - https://www.haproxy.org/
 rules:

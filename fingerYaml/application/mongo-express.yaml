@@ -13,6 +13,7 @@ info:
     assurance: verified
     tags:
       - db-admin
+      - admin-console
     aliases:
       - Mongo Express
     references:

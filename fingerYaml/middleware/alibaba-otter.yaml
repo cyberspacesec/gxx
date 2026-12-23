@@ -12,6 +12,8 @@ info:
     category: middleware
     identity: product
     assurance: verified
+    tags:
+      - admin-console
     aliases:
       - Otter Manager
     references:

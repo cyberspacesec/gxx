@@ -13,6 +13,7 @@ info:
     assurance: verified
     tags:
       - db-admin
+      - admin-console
     aliases:
       - H2 Console
     references:

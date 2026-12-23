@@ -18,6 +18,7 @@ info:
     tags:
       - application
       - devops
+      - admin-console
     aliases:
       - apache-airflow
     references:

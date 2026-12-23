@@ -11,6 +11,8 @@ info:
     category: middleware
     identity: product
     assurance: verified
+    tags:
+      - admin-console
     references:
       - https://github.com/PowerJob/PowerJob
 rules:

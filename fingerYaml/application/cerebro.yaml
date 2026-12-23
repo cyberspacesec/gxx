@@ -13,6 +13,7 @@ info:
     assurance: verified
     tags:
       - db-admin
+      - admin-console
     references:
       - https://github.com/lmenezes/cerebro
 rules:

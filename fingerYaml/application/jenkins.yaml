@@ -18,6 +18,7 @@ info:
       - application
       - ci
       - devops
+      - admin-console
     references:
       - https://www.jenkins.io/
     description: 用于构建、测试和交付流程自动化的服务器。

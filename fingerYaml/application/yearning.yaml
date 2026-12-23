@@ -13,6 +13,7 @@ info:
     assurance: inferred
     tags:
       - db-admin
+      - admin-console
 rules:
   r0:
     request: { method: GET, path: / }

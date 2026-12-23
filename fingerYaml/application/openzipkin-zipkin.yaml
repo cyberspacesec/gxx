@@ -13,6 +13,7 @@ info:
     assurance: verified
     tags:
       - monitoring
+      - admin-console
     references:
       - https://zipkin.io/
 rules:

@@ -11,6 +11,8 @@ info:
     category: hosting-panel
     identity: product
     assurance: verified
+    tags:
+      - admin-console
     references:
       - https://webmin.com/
 rules:
