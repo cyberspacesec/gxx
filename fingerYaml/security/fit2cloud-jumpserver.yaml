@@ -38,12 +38,12 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>JumpServer")
+    expression: response.body.ibcontains(b"<title>JumpServer</title>")
   r4:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"JumpServer 开源堡垒机")
+    expression: response.body.ibcontains(b"csrfmiddlewaretoken") && response.body.ibcontains(b"JumpServer 开源堡垒机")
   r5:
     request:
       method: GET

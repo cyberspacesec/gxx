@@ -20,5 +20,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>frps dashboard</title>")
+    expression: response.body.ibcontains(b"<title>frps dashboard</title>") || response.body.ibcontains(b"<title>frp server</title>") || response.body.ibcontains(b"<title>frp client admin UI</title>") || response.body.ibcontains(b"<title>frp client</title>")
 expression: r0()

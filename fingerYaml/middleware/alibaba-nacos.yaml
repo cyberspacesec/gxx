@@ -19,7 +19,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>Nacos</title>")
+    expression: response.body.ibcontains(b"<title>Nacos</title>") || response.body.ibcontains(b"<title>Nacos Console</title>")
   r1:
     request:
       method: GET

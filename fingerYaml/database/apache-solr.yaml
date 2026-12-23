@@ -28,4 +28,9 @@ rules:
       method: GET
       path: /
     expression: 'response.status == 302 && response.raw_header.ibcontains(b"Location: /solr/")'
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Solr Admin</title>") || response.body.ibcontains(b"<title>Solr Admin UI</title>")
+expression: r0() || r1()

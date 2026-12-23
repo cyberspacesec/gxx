@@ -101,7 +101,7 @@ web-agoracgi,agoracart,agoracart.agoracart,AgoraCart,,application,product,inferr
 web-ahnlab-trusguard-ssl-vpn,ahnlab-trusguard-ssl-vpn,ahnlab.trusguard-ssl-vpn,TrusGuard SSL VPN,AhnLab,security,product,inferred,high,,正文 trusguard ssl vpn client，AhnLab TrusGuard。
 web-爱办公-oa,rongneng-aibangong-oa,rongneng.aibangong-oa,爱办公OA,厦门容能科技有限公司,application,product,verified,high,,页脚“厦门容能科技有限公司”与爱办公 App 下载链接 ioa.cn。〔去重：并入同一产品的 rongneng-ioa（产品键 rongneng.ioa）中未被覆盖的条件〕〔去重：删除 1 条被本规则其他条件完全覆盖的子规则〕
 web-爱快路由器,ikuai-router,ikuai.router,爱快路由,爱快,network-device,product,inferred,medium,,特征仅为一组样式类名 fc tc Y_bg prompt-head-div，归属来自规则名；厂商全称未核实。
-web-爱数AnyShare内容协作平台,aishu-anyshare,aishu.anyshare,AnyShare,爱数,application,product,inferred,medium,,特征为 webuploader.css 或 base64.min.js（均为通用前端资源），或关系误报风险高；产品归属来自规则名。〔收紧：恢复原始规则中的“且”：webuploader.css 与 base64.min.js，并补充 PDFJS 路径；补充识别方式：补充登录页标题；依据：Goby、chunsou、真实部署的页面标题〕
+web-爱数AnyShare内容协作平台,aishu-anyshare,aishu.anyshare,AnyShare,爱数,application,product,inferred,medium,标题 Eisoo AnyShare 没有官方模板可核对，待核实。,特征为 webuploader.css 或 base64.min.js（均为通用前端资源），或关系误报风险高；产品归属来自规则名。〔收紧：恢复原始规则中的“且”：webuploader.css 与 base64.min.js，并补充 PDFJS 路径；补充识别方式：补充登录页标题；依据：Goby、chunsou、真实部署的页面标题〕〔补充识别方式：标题 Eisoo AnyShare；没有找到官方页面模板或公开规则库的对应条目，待核实；依据：搜索引擎公开索引中的页面标题〕
 web-aidex,aidex-vendor-mark,aidex.vendor-mark,AIDEX 厂商标识,,other,signal,inferred,low,,仅含 http://www.aidex.de/ 链接，只能说明与 aidex 相关，无法对应具体产品。
 web-aisino-telecom,aisino-telecom-edition,aisino.telecom-edition,航天信息电信行业版,航天信息,application,product,inferred,medium,,页脚“航天信息股份有限公司 电信行业版”；厂商确定，具体是哪款软件的电信行业版不明。
 web-ajenti-server-admin-panel,ajenti,ajenti.ajenti,Ajenti,,hosting-panel,product,verified,high,,/ajenti:auth 与 /ajenti:static/ 路径，Ajenti 服务器管理面板。〔修正：原始规则中各自成立的特征被写成了“且”，改回“或”；依据：Goby〕
@@ -115,7 +115,7 @@ web-alibaba-anyproxy,alibaba-anyproxy,alibaba.anyproxy,AnyProxy,Alibaba,applicat
 web-alibaba-fastjson,alibaba-fastjson,alibaba.fastjson,Fastjson,Alibaba,library,product,verified,high,,沿用目录产品；异常类名 com.alibaba.fastjson。
 web-alibaba-group-dms,alibaba-dms,alibaba.dms,DMS 数据管理,Alibaba,application,product,inferred,high,,页脚“dms all rights reserved（alibaba 数据管理产品）”。
 web-alibaba-group-tlog,alibaba-tlog,alibaba.tlog,TLog,Alibaba,application,product,inferred,medium,,meta“tlog 实时数据处理”；归属阿里巴巴来自规则名，产品全称未核实。
-web-alibaba-nacos,alibaba-nacos,alibaba.nacos,Nacos,Alibaba,middleware,product,verified,high,,标题 Nacos。
+web-alibaba-nacos,alibaba-nacos,alibaba.nacos,Nacos,Alibaba,middleware,product,verified,high,,标题 Nacos。〔补充识别方式：新版控制台的标题 Nacos Console；依据：官方仓库 console-ui-next/index.html〕
 web-aliyun-rds,aliyun-rds,aliyun.rds,阿里云 RDS 管理系统,阿里云,application,product,inferred,low,,"仅“rds管理系统”字样，较通用；是否为阿里云（专有云）RDS 只能从规则名推断，厂商留空。〔核对：原始规则名为“阿里巴巴-阿里云-RDS管理系统”〕〔核对：与 Goby、afrog、dismap、chunsou 等公开指纹库收录的特征一致，6,314 个真实网站中没有误命中〕"
 web-aliyuncdn,aliyun-cdn,aliyun.cdn,阿里云 CDN,阿里云,other,signal,inferred,high,,正文引用 cdn.aliyuncs.com 资源，只说明使用阿里云 CDN，属线索。
 web-aliyunoss,aliyun-oss,aliyun.oss,阿里云对象存储 OSS,阿里云,other,product,inferred,high,,Server: AliyunOSS，目标为阿里云 OSS 服务端点。
@@ -176,7 +176,7 @@ web-apache-oozie-web-console,apache-oozie-web-console,apache.oozie-web-console,A
 web-apache-ranger,apache-ranger,apache.ranger,Apache Ranger,Apache Software Foundation,security,product,verified,high,,沿用目录产品。
 web-apache-shiro,apache-shiro,apache.shiro,Apache Shiro,Apache Software Foundation,framework,product,verified,high,,沿用目录产品；rememberMe Cookie。
 web-apache-skywalking,apache-skywalking,apache.skywalking,Apache SkyWalking,Apache Software Foundation,application,product,verified,high,,沿用目录产品。
-web-apache-solr,apache-solr,apache.solr,Apache Solr,Apache Software Foundation,database,product,verified,high,,沿用目录产品；Location: /solr/。
+web-apache-solr,apache-solr,apache.solr,Apache Solr,Apache Software Foundation,database,product,verified,high,,沿用目录产品；Location: /solr/。〔补充识别方式：控制台标题 Solr Admin 与 Solr Admin UI，原条件只认根路径的跳转；依据：官方仓库 solr/webapp/web/index.html 与 ui/webApp/src/webMain/resources/index.html〕
 web-apache-storm,apache-storm,apache.storm,Apache Storm,Apache Software Foundation,middleware,product,verified,high,,沿用目录产品；标题 Storm UI。〔去重：并入同一产品的 apache-storm-timestr 中未被覆盖的条件〕
 web-apache-struts,apache-struts,apache.struts,Apache Struts,Apache Software Foundation,framework,product,verified,high,,沿用目录产品；.action 跳转与 struts.token.name。
 web-apache-superset,apache-superset,apache.superset,Apache Superset,Apache Software Foundation,application,product,verified,high,,沿用目录产品。
@@ -674,7 +674,7 @@ web-fpoll,fpoll,fpoll.fpoll,fpoll,,application,product,inferred,low,,唯一特�
 web-freakauth,freakauth,freakauth.freakauth,FreakAuth,,library,product,inferred,medium,,Cookie 名 freakauth，CodeIgniter 认证扩展。
 web-freejoomlas,freejoomlas,freejoomlas.freejoomlas,FreeJoomlas,,other,signal,inferred,medium,,页脚链接 free joomla hosting，说明站点托管于 freejoomlas.com，并非具体软件产品。
 web-freenas,ixsystems-freenas,ixsystems.freenas,FreeNAS,iXsystems,operating-system,product,verified,high,,页面标题 welcome to freenas。
-web-frp,frp,frp.frp,frp,,application,product,verified,high,,标题 frps dashboard。
+web-frp,frp,frp.frp,frp,,application,product,verified,high,,标题 frps dashboard。〔补充识别方式：新版 frps 与 frpc 管理页标题，以及旧版 frpc 管理页标题；依据：官方仓库 web/frps/index.html 与 web/frpc/index.html〕
 web-孚盟云,fumasoft-fumeng-cloud,fumasoft.fumeng-cloud,孚盟云,孚盟软件,application,product,inferred,high,,页面同时含 fumasoft 与“孚盟云”。
 web-fudforum,fudforum,fudforum.fudforum,FUDforum,,cms,product,inferred,high,,页脚 powered by: fudforum。
 web-fujitsu-netshelter-vpn,fujitsu-netshelter,fujitsu.netshelter,NetShelter,,security,product,inferred,low,,页面含 welcome to netshelter，是否为富士通 VPN 产品未核实，厂商段取自规则名。
@@ -1021,7 +1021,7 @@ web-jspxcms,jspxcms,jspxcms.jspxcms,Jspxcms,,cms,product,inferred,high,,“Power
 web-jstorm,alibaba-jstorm,alibaba.jstorm,JStorm,Alibaba,application,product,verified,high,,meta 含 jstorm，为阿里巴巴开源 JStorm UI。
 web-jsyhit-system,jsyhit-quality-query,jsyhit.quality-query,仪化产品质量查询系统,,application,product,inferred,low,规则指向单一单位（仪征化纤）的自建系统,2026-12 人工核对：仪化产品质量查询系统登录页，单位记入别名。
 web-juhe-uams,juhe-uams,juhe.uams,UAMS,,application,product,inferred,low,,ASP.NET 表单与背景色均为通用特征，juhe 与 UAMS 无法核实。〔收紧：恢复原始规则中的“且”：登录表单与背景色，并补充产品名；依据：Goby〕
-web-JumpServer堡垒机,fit2cloud-jumpserver,fit2cloud.jumpserver,JumpServer,飞致云,security,product,verified,high,,/ui/ 前端、找回密码链接与图标哈希为 JumpServer；单独的 jumpserver 子串子规则较宽泛。〔收紧：正文提到 jumpserver 改为模板引用的 css/jumpserver.css、标题与产品名；Django 登录框的通用写法只在找回口令链接同时出现时成立；依据：产品源码、Goby〕
+web-JumpServer堡垒机,fit2cloud-jumpserver,fit2cloud.jumpserver,JumpServer,飞致云,security,product,verified,high,,/ui/ 前端、找回密码链接与图标哈希为 JumpServer；单独的 jumpserver 子串子规则较宽泛。〔收紧：正文提到 jumpserver 改为模板引用的 css/jumpserver.css、标题与产品名；Django 登录框的通用写法只在找回口令链接同时出现时成立；依据：产品源码、Goby〕〔收紧：标题须完整为 JumpServer，产品全称须与登录表单的 CSRF 字段同时出现；依据：官方仓库 login.html 与前端 index.html〕
 web-juniper-hdr,juniper-hdr,juniper.hdr,Juniper HDR,Juniper,network-device,product,inferred,low,,仅有 juniper.css 与 hdr_logo.gif，不确定是否为 Juniper Networks 产品，HDR 含义未知。〔收紧：恢复原始规则中的“且”：juniper.css 与页眉图片；依据：Goby〕
 web-juniper-vpn,ivanti-connect-secure-juniper-sa,ivanti.connect-secure,Ivanti Connect Secure,Ivanti,security,product,inferred,high,,Juniper SSL VPN / Junos Pulse Secure Access 即现 Ivanti Connect Secure；另一批次 web-pulsesecure-ssl-vpn 应统一到此键。〔修正：原始规则中各自成立的特征被写成了“且”，改回“或”：不同版本的产品名；依据：Goby〕
 web-jupyter-notebook,jupyter-notebook,jupyter.notebook,Jupyter Notebook,,application,product,verified,high,,ipython-main-app 与标题 Jupyter Notebook。
@@ -1801,7 +1801,7 @@ web-softether-vpn,softether-softether-vpn,softether.softether-vpn,SoftEther VPN,
 web-solarview-compact,contec-solarview-compact,contec.solarview-compact,SolarView Compact,CONTEC,iot,product,inferred,high,,跳转 Solar_Menu.php，CONTEC SolarView Compact。
 web-solarwinds,solarwinds-vendor-mark,solarwinds.vendor-mark,SolarWinds 厂商标识,SolarWinds,application,signal,inferred,medium,条件过宽：r0 只匹配正文含 solarwinds，过于宽泛,"r0 只匹配正文含 solarwinds，过于宽泛；无法对应具体产品，按 signal 处理。〔汇总：产品键由 solarwinds.solarwinds 改为 solarwinds.vendor-mark〕〔核对：与 Goby、WhatWeb、chainreactors、afrog 等公开指纹库收录的特征一致，6,314 个真实网站中没有误命中〕"
 web-solidyne-inet-server,solidyne-inet-server,solidyne.inet-server,Solidyne iNet Server,,application,product,inferred,low,,跳转 /hmi/ 与 qfrleft.aspx，产品来源不熟悉。
-web-sonarqube,sonarsource-sonarqube,sonarsource.sonarqube,SonarQube,SonarSource,application,product,verified,high,,meta 含 sonarqube。
+web-sonarqube,sonarsource-sonarqube,sonarsource.sonarqube,SonarQube,SonarSource,application,product,verified,high,,meta 含 sonarqube。〔收紧：以 SonarQube 开头的任意 content 属性不再成立，改为 application-name；依据：官方仓库 index.html〕
 web-SonicWall防火墙,sonicwall-sonicos,sonicwall.sonicos,SonicWall SonicOS,SonicWall,security,product,inferred,medium,,仅图标哈希，归入 SonicOS 防火墙管理界面。
 web-sonicwall-ssl-vpn,sonicwall-sma,sonicwall.sma,SonicWall Secure Mobile Access,SonicWall,security,product,inferred,medium,,aventail.js，SonicWall SMA（原 Aventail）。
 web-sony-liv,sony-sony-liv,sony.sony-liv,Sony LIV,Sony Pictures Networks India,other,product,inferred,medium,,识别 Sony LIV 流媒体网站本身，非可部署产品。
@@ -1825,7 +1825,7 @@ web-spiceworks,spiceworks,spiceworks.spiceworks,Spiceworks,Spiceworks,applicatio
 web-SpiderFlow爬虫平台,spider-flow,spider-flow.spider-flow,Spider-Flow,,application,product,inferred,medium,,仅图标哈希，依规则名判断为开源 spider-flow。
 web-splunk,splunk-splunk-enterprise,splunk.splunk-enterprise,Splunk Enterprise,Splunk,application,product,verified,high,,Server: Splunkd 与 splunkweb_uid。
 web-splunkd,splunk-splunk-enterprise-splunkd,splunk.splunk-enterprise,Splunk Enterprise,Splunk,application,product,verified,high,,splunkd 管理端口页面。
-web-spring-boot-admin,codecentric-spring-boot-admin,codecentric.spring-boot-admin,Spring Boot Admin,codecentric,application,product,verified,high,,icon-spring-boot-admin.svg。
+web-spring-boot-admin,codecentric-spring-boot-admin,codecentric.spring-boot-admin,Spring Boot Admin,codecentric,application,product,verified,high,,icon-spring-boot-admin.svg。〔收紧：正文提到产品名不再成立，改为页面标题与 sba-settings.js；依据：官方仓库 spring-boot-admin-server-ui 的 index.html〕
 web-spring-cloud-netflix,spring-cloud-hystrix-dashboard,spring.cloud-netflix-hystrix-dashboard,Spring Cloud Netflix Hystrix Dashboard,,framework,product,inferred,medium,,2026-12 人工核对：实际识别的是 Hystrix Dashboard；页面标题、Hystrix 标志、monitor?stream 或 x-application-context: hystrix-dashboard。
 web-spring-framework,spring-framework,spring.framework,Spring Framework,,framework,product,verified,high,,沿用目录产品键；Whitelabel 错误页实际多见于 Spring Boot。
 web-springer,springernature-springer-static,springernature.springer-static,Springer 站点静态资源,Springer Nature,other,signal,inferred,low,,仅引用 static.springer.com，只说明页面加载 Springer 资源。
@@ -2218,7 +2218,7 @@ web-xtoa-oa,xtoa,xtoa.xtoa,XTOA,,application,product,inferred,medium,,页面引�
 web-xuanniao-traffic-management-platform,xuanniao-traffic-management-platform,xuanniao.traffic-management-platform,玄鸟流量管理平台,,application,product,inferred,medium,,页面含“玄鸟流量管理平台”字样，厂商未能确认。
 web-xunruicms,xunruicms,xunruicms.xunruicms,迅睿CMS,,cms,product,inferred,high,,页面图片 alt 为 xunruicms，为迅睿CMS。
 web-xwiki,xwiki,xwiki.xwiki,XWiki,XWiki SAS,application,product,inferred,high,,页面含 data-xwiki-reference 属性，为 XWiki 固有标记。
-web-xxl-job,xxl-job,xxl-job.xxl-job,XXL-JOB,,middleware,product,verified,high,,页面含“分布式任务调度平台XXL-JOB”。
+web-xxl-job,xxl-job,xxl-job.xxl-job,XXL-JOB,,middleware,product,verified,high,,页面含“分布式任务调度平台XXL-JOB”。〔修正：登录页标题是“任务调度中心”，原条件的全名不在登录页出现，改为登录页自带的标识，全名只在标题中成立；依据：官方仓库 2.4.0 与 3.x 的 login.ftl〕
 web-xycms,xycms,xycms.xycms,XYCMS,,cms,product,inferred,low,,仅凭 advfile/ad12.js，产品与厂商均无法核实。
 web-xyhcms,xyhcms,xyhcms.xyhcms,XYHCMS,,cms,product,inferred,high,,页面含 power by xyhcms。
 web-亚东科技-神盾fs3文档安全共享,yadongsoft-fs3,yadongsoft.fs3,神盾 FS3 文档安全共享系统,亚东科技,security,product,inferred,medium,,页面含“神盾fs3文档安全共享系统v2.0”，厂商取自规则名“亚东科技”。〔去重：并入 yadongsoft-fs3-version-banner 中未被覆盖的条件〕〔去重：删除 1 条被本规则其他条件完全覆盖的子规则〕
@@ -2281,7 +2281,7 @@ web-yunhezi,yunhezi,yunhezi.yunhezi,云盒子,,application,product,inferred,medi
 web-yunsuo,jiaotu-yunsuo,jiaotu.yunsuo,云锁,椒图科技,security,product,inferred,medium,,页面链接 bbs.yunsuo.com.cn 并含云锁标志；按经验厂商为椒图科技，厂商段用拼音。
 web-yzruida-system,yzruida-yzruida-system,yzruida.yzruida-system,Yzruida 系统,,application,product,inferred,low,,仅凭 headerbar gradientbar 样式，产品与厂商均无法核实。
 web-z-blog,zblog,zblog.zblog,Z-Blog,,cms,product,verified,high,,generator 为 z-blog。〔修正：补充识别方式：补充主题与系统脚本目录；只引用上传目录 zb_users/upload 的迁移站点不算；依据：真实网页抽样〕
-web-zabbix,zabbix,zabbix.zabbix,Zabbix,Zabbix,application,product,verified,high,,沿用已有产品键；页面含 Zabbix SIA 版权或 zabbix.ico。
+web-zabbix,zabbix,zabbix.zabbix,Zabbix,Zabbix,application,product,verified,high,,沿用已有产品键；页面含 Zabbix SIA 版权或 zabbix.ico。〔收紧：正文提到公司名不再成立，改为页脚中指向官网的版权链接；依据：官方仓库 ui/include/classes/helpers/CBrandHelper.php〕
 web-zbintel-system,zbintel-erp,zbintel.erp,智邦国际 ERP,智邦国际,application,product,inferred,medium,,名称指向智邦国际，特征仅为登录背景图，具体产品按其主营 ERP 推断。
 web-zcms,zcms,zcms.zcms,ZCMS,,cms,product,inferred,medium,,页面含 _zcms_shownewmessage 与 zcms_skin；疑为泽元软件 ZCMS，未核实故厂商留空。〔修正：原始规则中各自成立的特征被写成了“且”，改回“或”；依据：Goby〕
 web-zen_cart-shopping,zencart-zen-cart,zencart.zen-cart,Zen Cart,,cms,product,inferred,high,,页面含 shopping cart program by zen cart 或 zenid Cookie。

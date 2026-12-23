@@ -21,7 +21,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"spring boot admin")
+    expression: response.body.ibcontains(b"<title>Spring Boot Admin</title>") || response.body.ibcontains(b"src=\"sba-settings.js\"")
   r1:
     request:
       method: GET

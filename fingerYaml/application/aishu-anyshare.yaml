@@ -32,4 +32,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b" - AnyShare</title>")
-expression: r0() || r1() || r2()
+  r3:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Eisoo AnyShare</title>")
+expression: r0() || r1() || r2() || r3()
