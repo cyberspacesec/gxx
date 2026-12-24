@@ -1,0 +1,21 @@
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN" "http://www.w3.org/TR/html4/frameset.dtd">
+
+<html class="<?= $theme ?>">
+<head>
+	<meta name="ROBOTS" content="NOINDEX, NOFOLLOW">
+	<title>Nagios: <?php echo $_SERVER['SERVER_NAME']; ?></title>
+	<link rel="shortcut icon" href="images/favicon.ico" type="image/ico">
+
+	<style></style>
+height: 100vh;
+			width: 100%;
+			border: none;
+		}
+	</style>
+</head>
+
+<body id="root">
+	<iframe src="side.php" name="side"></iframe>
+	<iframe src="<?php echo $url; ?>" name="main"></iframe>
+</body>

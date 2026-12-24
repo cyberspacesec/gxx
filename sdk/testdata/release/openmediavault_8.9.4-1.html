@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-beasties-container>
+<head>
+  <meta charset="utf-8">
+  <title>openmediavault Workbench</title>
+
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="ROBOTS" content="NOINDEX, NOFOLLOW">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link> elements have an integrity property.
+      if (loader && e.target.integrity) {
+        // Move the box out of <omv-root> and remove that, so Angular cannot
+        // bootstrap (e.g. if only the stylesheet failed) and replace it.
+        var box = document.querySelector('.boot-loader');
+        var root = document.querySelector('omv-root');
+        box.classList.add('boot-error');
+        document.body.appendChild(box);
+        if (root) root.remove();
+        loader.innerHTML = 'Software Failure.&nbsp;&nbsp;&nbsp;The Workbench was not loaded ' +
+          'because its files are corrupted or have been manipulated. ' +
+          'Clear the browser cache or reinstall the package.\n\n' +
+          'Guru Meditation #81000003.48454C50';
+      }
+    }, true);
+  </script>
+<link rel="stylesheet" href="styles-XF266P57.css" crossorigin="anonymous" integrity="sha384-SNnj4/KnNmk/QLzR4Z+jNVpMN+vvTR3GNMUauq2MGLnrvJGXDW6AJbI3FMDq7PQ8"></noscript></head>
+<body>
+  <omv-root>
+    <div class="boot-loader">
+      <div id="boot-message">
+        Loading ...<span class="blinking-cursor">█</span>
+      </div>

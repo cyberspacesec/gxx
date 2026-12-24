@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html id="konga">
+  <head>
+    <title>Konga</title>
+
+    <!-- Viewport mobile tag for sensible mobile support -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<script>
+    angular.element(document).ready(function() {
+
+      var initInjector = angular.injector(["ng"]);
+      var $http = initInjector.get("$http");
+
+      // Load initial configuration to window
+      $http.get('api/settings')
+              .then(function(response){
+                window.KONGA_CONFIG = response.data.data
+                window.KONGA_CONFIG_ID = response.data.id
+                angular.bootstrap(document, ['frontend']);
+              })
+              .catch(function(err){
+                alert("Error getting initial configuration")
+              })
+
+
+    });
+  </script>

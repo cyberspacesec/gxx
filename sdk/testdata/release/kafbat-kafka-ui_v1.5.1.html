@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Favicons -->
+    <link
+      rel="icon"
+      href="PUBLIC-PATH-VARIABLE/favicon/favicon.svg"
+      type="image/svg+xml"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="PUBLIC-PATH-VARIABLE/favicon/apple-touch-icon.png"
+    />
+    <link rel="manifest" href="PUBLIC-PATH-VARIABLE/manifest.json" />
+
+    <title>Kafbat UI</title>
+    <script type="text/javascript">
+      window.basePath = 'PUBLIC-PATH-VARIABLE';
+
+      window.__assetsPathBuilder = function (importer) {
+        return window.basePath + '/' + importer;
+      };
+    </script>
+<body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    <div id="portal-root"></div>
+  </body>

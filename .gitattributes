@@ -1,3 +1,5 @@
 # 规则摘要按实际文件字节计算，Git 不自动转换规则与流水线文件的换行。
 *.yaml -text
 *.yml -text
+# 发布产物的页面按原始字节存放。
+sdk/testdata/release/* -text

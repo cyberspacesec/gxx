@@ -69,6 +69,7 @@ gxx/
 │   ├── catalog.json                  # 内置产品目录（go generate ./sdk 由 fingerYaml/ 生成）
 │   ├── validations.json              # 专项样本记录（样本测试 -update-validations 据实写入）
 │   ├── writer.go / writer_test.go    # 实例化 Writer 抽象（File/Sock/Multi/Nop）
+│   ├── testdata/release/             # 正式发布产物的页面（release_page_samples_test.go 的阳性样本）
 │   └── sdk.md                        # SDK 使用文档
 │
 ├── pkg/                              # ③ 引擎核心

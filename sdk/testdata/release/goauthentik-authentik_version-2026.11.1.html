@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html
+    lang="{{ LANGUAGE_CODE }}"
+    class="pf-theme-dark ak-m-safe-mode"
+    data-theme="darklight"
+    data-theme-choice="darklightauto"
+>
+    <head>
+        <meta charset="UTF-8">
+<meta name="darkreader-lock">
+        <title></title>
+{{ block.super }}
+<link rel="prefetch" href="{{ flow_background_url }}" />
+<meta name="{{key}}" content="{{ value }}" />
+    </head>
+    <body>
+<ak-skip-to-content></ak-skip-to-content>
+<ak-message-container></ak-message-container>
+<ak-drawer id="flow-drawer">
+    <ak-flow-executor
+        slug="{{ flow.slug }}"
+        data-layout="{{ flow.layout|default:'stacked' }}"
+        loading
+    >
+        <div class="ak-c-flow-overlay" slot="overlay-viewport">

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Incus UI</title>
+    <script>
+      (function() {
+        const path = window.location.pathname;
+
+        const uiIndex = path.indexOf("/ui/");
+        const rootPath = uiIndex > -1 ? path.substring(0, uiIndex) : "";
+        window.ROOT_PATH = rootPath;
+        
+        const basePath = rootPath + "/ui/";
+        const baseTag = document.createElement('base');
+        baseTag.href = window.location.origin + basePath;
+        document.head.appendChild(baseTag);
+      
+        const script_index_DYjlEA9b_js = document.createElement('script');
+        script_index_DYjlEA9b_js.type = 'module';
+        script_index_DYjlEA9b_js.crossOrigin = '';
+        script_index_DYjlEA9b_js.src = window.ROOT_PATH + '/ui/assets/index-DYjlEA9b.js';
+        document.head.appendChild(script_index_DYjlEA9b_js);
+
+        const link_index_Bu43ZArA_css = document.createElement('link');
+        link_index_Bu43ZArA_css.rel = 'stylesheet';
+        link_index_Bu43ZArA_css.crossOrigin = '';
+        link_index_Bu43ZArA_css.href = window.ROOT_PATH + '/ui/assets/index-Bu43ZArA.css';
+        document.head.appendChild(link_index_Bu43ZArA_css);
+      })();
+    </script>
+    
+    <link rel="shortcut icon" href="assets/img/favicon-32x32.png" id="favicon">
+    <script>const global = globalThis;</script>
+    
+    
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>

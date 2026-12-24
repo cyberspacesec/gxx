@@ -1,0 +1,24 @@
+<!doctype html>
+<html class="bg-base-200 text-base-content">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+<!-- With an opaque status bar this paints it, so it must not be empty before App.vue runs.
+         #121212 is the dark theme, matching the manifest's theme_color for the same reason. -->
+    <meta name="theme-color" content="#121212" />
+    <title>Dozzle</title>
+    <script type="application/json" id="config__json">
+      {{ marshal .Config }}
+    </script>
+    <link rel="icon" href="{{ .Base }}/favicon.png" type="image/png" sizes="192x192" />
+<script type="module" src="{{ .Base }}/{{ .Entry }}"></script>
+    {{- end }}
+    <meta name="description" content="A log viewer for containers" />
+    <meta name="robots" content="noindex" />
+    <link rel="apple-touch-icon" href="{{ .Base }}/apple-touch-icon.png" sizes="512x512" />
+</head>
+
+  <body>
+    <div id="app"></div>
+  </body>

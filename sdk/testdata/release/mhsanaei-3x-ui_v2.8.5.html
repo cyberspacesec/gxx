@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="renderer" content="webkit">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="stylesheet" href="/assets/ant-design-vue/antd.min.css">
+  <link rel="stylesheet" href="/assets/css/custom.min.css?2.8.5">
+  <style>
+    [v-cloak] {
+      display: none;
+    }
+    /* vazirmatn-regular - arabic_latin_latin-ext */
+    @font-face {
+      font-display: swap;
+      font-family: 'Vazirmatn';
+      font-style: normal;
+      font-weight: 400;
+      src: url('/assets/Vazirmatn-UI-NL-Regular.woff2') format('woff2');
+      unicode-range: U+0600-06FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE80-FEFC, U+0030-0039;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Vazirmatn', 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    }
+  </style>
+  <title>{{ .host }} – {{ i18n .title}}</title>
+
+
+</head>
+
+
+
+<body>
+  <div id="message"></div>
+
+<a-layout id="app" v-cloak :class="themeSwitcher.currentTheme + ' login-app'">
+<script src="/assets/vue/vue.min.js?2.8.5"></script>
+<script src="/assets/moment/moment.min.js"></script>
+<script src="/assets/ant-design-vue/antd.min.js"></script>
+<script src="/assets/axios/axios.min.js?2.8.5"></script>
+<script src="/assets/qs/qs.min.js"></script>
+sg = await HttpUtil.post('/login', this.user);
+        if (msg.success) {
+          location.href = basePath + 'panel/';
+        }
+        this.loadingStates.spinning = false;
+      },
+      async getTwoFactorEnable() {
+        const msg = await HttpUtil.post('/getTwoFactorEnable');
+        if (msg.success) {
+          this.twoFactorEnable = msg.obj;
+          this.loadingStates.fetched = true;
+          this.$nextTick(() =>
