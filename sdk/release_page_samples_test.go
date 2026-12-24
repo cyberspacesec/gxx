@@ -3,6 +3,7 @@ package sdk_test
 import (
 	"embed"
 	"io/fs"
+	"strings"
 	"testing"
 )
 
@@ -31,6 +32,7 @@ func init() {
 	for _, page := range releasePages {
 		productSamples = append(productSamples, productSample{"release-" + page.name(), page.rule, page.headers, page.body(), 200, true, page.want})
 	}
+	productSamples = append(productSamples, releaseCounterSamples...)
 }
 
 // TestReleasePageFiles 检查清单与页面文件一一对应。
@@ -59,6 +61,12 @@ func TestReleasePageFiles(t *testing.T) {
 	}
 }
 
+// 发布页面换了响应头或部署路径后的结论。
+var releaseCounterSamples = []productSample{
+	// Artemis 沿用 Hawtio 的登录页，部署在其他路径下的 Hawtio 不是 Artemis。
+	{"hawtio-login-is-not-artemis", "apache-artemis", nil, strings.Replace(releasePage{rule: "apache-artemis", version: "2.31.2-login"}.body(), "<base href='/console/'>", "<base href='/hawtio/'>", 1), 200, false, ""},
+}
+
 // 页面取自官方发布包、包仓库、镜像内的静态文件与可执行文件内嵌的资源；没有发布构建产物的取自发布标签的源码，
 // 服务端模板按发布标签的模板和默认配置写出，来源中注明。
 // 较大的页面只截取含识别特征的片段，并补上被截断的脚本、样式与标签的结尾。
@@ -68,6 +76,12 @@ var releasePages = []releasePage{
 	{"0xjacky-nginx-ui", "v3.3.0", "0xJacky/nginx-ui v3.3.0 的 nginx-ui-linux-64.tar.gz 中 nginx-ui 内嵌的页面", nil, ""},
 	{"aapanel", "v7.58.0", "aaPanel/aaPanel v7.58.0 的 BTPanel/templates/default/login.html", nil, ""},
 	{"aapanel", "7.65.0", "aaPanel/aaPanel 7.65.0 的 BTPanel/templates/default/login.html", nil, ""},
+	{"adguard-adguard-home", "v0.107.52", "AdguardTeam/AdGuardHome v0.107.52 的 AdGuardHome_linux_amd64.tar.gz 中 AdGuardHome/AdGuardHome 内嵌的页面", nil, ""},
+	{"adguard-adguard-home", "v0.107.52-login", "AdguardTeam/AdGuardHome v0.107.52 的 AdGuardHome_linux_amd64.tar.gz 中 AdGuardHome/AdGuardHome 内嵌的页面", nil, ""},
+	{"adguard-adguard-home", "v1.0.0-login", "AdguardTeam/AdGuardHome v1.0.0 的 AdGuardHome_linux_amd64.tar.gz 中 AdGuardHome/AdGuardHome 内嵌的页面", nil, ""},
+	{"adguard-adguard-home", "v1.0.3-index", "AdguardTeam/AdGuardHome v1.0.3 的 AdGuardHome_linux_amd64.tar.gz 中 AdGuardHome/AdGuardHome 内嵌的页面", nil, ""},
+	{"adguard-adguard-home", "v1.0.3-setup", "AdguardTeam/AdGuardHome v1.0.3 的 AdGuardHome_linux_amd64.tar.gz 中 AdGuardHome/AdGuardHome 内嵌的页面", nil, ""},
+	{"adguard-adguard-home", "v1.0.3-login", "AdguardTeam/AdGuardHome v1.0.3 的 AdGuardHome_linux_amd64.tar.gz 中 AdGuardHome/AdGuardHome 内嵌的页面", nil, ""},
 	{"aerokube-selenoid-ui", "1.10.8", "aerokube/selenoid-ui 1.10.8 的 selenoid-ui_linux_amd64 中的 index.html", nil, ""},
 	{"aerokube-selenoid-ui", "1.10.11", "aerokube/selenoid-ui 1.10.11 的 selenoid-ui_linux_amd64 中的 index.html", nil, ""},
 	{"airbyte", "1.7.2", "镜像 airbyte/webapp:1.7.2 中的 usr/share/nginx/html/index.html", nil, ""},
@@ -84,6 +98,12 @@ var releasePages = []releasePage{
 	{"alistgo-alist", "3.70.0", "AlistGo/alist-web 3.70.0 的 dist.zip 中的 index.html", nil, ""},
 	{"amir20-dozzle", "v11.3.0", "镜像 amir20/dozzle:v11.3.0 中 dozzle 内嵌的页面", nil, ""},
 	{"amir20-dozzle", "v11.6.6", "镜像 amir20/dozzle:v11.6.6 中 dozzle 内嵌的页面", nil, ""},
+	{"apache-artemis", "2.10.1", "artemis-website-2.10.1.jar 中的 index.html", nil, ""},
+	{"apache-artemis", "2.31.2", "apache-artemis-2.31.2-bin.tar.gz 中的 apache-artemis-2.31.2/web/console.war!index.html", nil, ""},
+	{"apache-artemis", "2.31.2-login", "apache-artemis-2.31.2-bin.tar.gz 的 web/console.war!login.html，base 按默认应用路径 /console 改写", nil, ""},
+	{"apache-artemis", "2.41.0", "apache-artemis-2.41.0-bin.tar.gz 中的 apache-artemis-2.41.0/web/console.war/index.html", nil, ""},
+	{"apache-artemis", "2.58.0", "artemis-console-2.58.0.war 中的 index.html", nil, ""},
+	{"apache-artemis", "console-ec4d2db", "apache/artemis-console 提交 ec4d2db 的 artemis-extension/app/public/index.html", nil, ""},
 	{"apache-cloudstack", "4.18.2.5", "cloudstack-ui_4.18.2.5_all.deb 中的 usr/share/cloudstack-ui/index.html", nil, ""},
 	{"apache-cloudstack", "4.22.2.0", "cloudstack-ui_4.22.2.0_all.deb 中的 usr/share/cloudstack-ui/index.html", nil, ""},
 	{"apache-dolphinscheduler", "1.3.9-index", "apache-dolphinscheduler-1.3.9-bin.tar.gz 中的 ui/index.html", nil, ""},
@@ -95,6 +115,9 @@ var releasePages = []releasePage{
 	{"apache-elasticjob-ui", "3.0.2", "apache-shardingsphere-elasticjob-3.0.2-lite-ui-bin.tar.gz 中的 lib/shardingsphere-elasticjob-lite-ui-backend-3.0.2.jar!public/index.html", nil, ""},
 	{"apache-hertzbeat", "1.7.3", "镜像 apache/hertzbeat:1.7.3 中的 opt/hertzbeat/dist/index.html", nil, ""},
 	{"apache-hertzbeat", "1.9.1", "镜像 apache/hertzbeat:1.9.1 中的 opt/hertzbeat/dist/index.html", nil, ""},
+	{"apache-kyuubi", "1.9.4", "镜像 apache/kyuubi:1.9.4 中的 opt/kyuubi/web-ui/dist/index.html", nil, ""},
+	{"apache-kyuubi", "1.13.0-without-ui", "kyuubi-server_2.12-1.13.0.jar 中的 dist/index.html", nil, ""},
+	{"apache-kyuubi", "1.13.0", "镜像 apache/kyuubi:1.13.0 中的 opt/kyuubi/web-ui/dist/index.html", nil, ""},
 	{"apache-rocketmq-console", "rocketmq-console-1.0.0", "apache/rocketmq-externals rocketmq-console-1.0.0 的 rocketmq-console/src/main/resources/static/index.html", nil, ""},
 	{"apache-rocketmq-console", "2.0.0", "rocketmq-dashboard-2.0.0.jar 中的 BOOT-INF/classes/static/index.html", nil, ""},
 	{"apache-rocketmq-console", "2.1.0", "apache/rocketmq-dashboard rocketmq-dashboard-2.1.0 的 frontend-new/public/index.html", nil, ""},
@@ -125,6 +148,12 @@ var releasePages = []releasePage{
 	{"buildbot", "4.3.0", "buildbot_www-4.3.0-py3-none-any.whl 中的 buildbot_www/static/index.html", nil, ""},
 	{"bytebase", "3.12.1", "镜像 bytebase/bytebase:3.12.1 中 usr/local/bin/bytebase 内嵌的页面", nil, ""},
 	{"bytebase", "3.26.0", "镜像 bytebase/bytebase:3.26.0 中 usr/local/bin/bytebase 内嵌的页面", nil, ""},
+	{"camunda-camunda-platform", "7.19.0", "camunda-webapp-webjar-7.19.0.jar 中的 META-INF/resources/camunda-welcome/index.html", nil, ""},
+	{"camunda-camunda-platform", "7.19.0-app", "camunda-webapp-webjar-7.19.0.jar 的 app/welcome/index.html，路径按 Spring Boot 启动器的默认取值写出", nil, ""},
+	{"camunda-camunda-platform", "7.24.0-welcome", "camunda-webapp-webjar-7.24.0.jar 中的 META-INF/resources/camunda-welcome/index.html", nil, ""},
+	{"camunda-camunda-platform", "7.24.0-cockpit", "camunda-webapp-webjar-7.24.0.jar 中的 META-INF/resources/webjars/camunda/app/cockpit/index.html", nil, ""},
+	{"camunda-camunda-platform", "7.24.0-redirect", "camunda-webapp-webjar-7.24.0.jar 中的 META-INF/resources/webjars/camunda/index.html", nil, ""},
+	{"camunda-camunda-platform", "7.24.0-app", "camunda-webapp-webjar-7.24.0.jar 的 app/welcome/index.html，路径按 Spring Boot 启动器的默认取值写出", nil, ""},
 	{"canonical-lxd-ui", "0.17", "canonical/lxd-ui 0.17 的 index.html", nil, ""},
 	{"canonical-lxd-ui", "0.23.1", "canonical/lxd-ui 0.23.1 的 index.html", nil, ""},
 	{"caprover", "1.14.1", "镜像 caprover/caprover:1.14.1 中的 usr/src/app/dist-frontend/index.html", nil, ""},
@@ -175,6 +204,8 @@ var releasePages = []releasePage{
 	{"felixmosh-bull-board", "9.15.1", "npm 包 ui-9.15.1.tgz 中的 package/dist/index.ejs", nil, ""},
 	{"filebrowser", "v2.42.0", "filebrowser/filebrowser v2.42.0 的 linux-amd64-filebrowser.tar.gz 中 filebrowser 内嵌的页面", nil, ""},
 	{"filebrowser", "v2.63.23", "filebrowser/filebrowser v2.63.23 的 linux-amd64-filebrowser.tar.gz 中 filebrowser 内嵌的页面", nil, ""},
+	{"fit2cloud-1panel", "v1.10.35-lts", "1panel-v1.10.35-lts-linux-amd64.tar.gz 中 1panel 内嵌的页面", nil, ""},
+	{"fit2cloud-1panel", "v2.6.1", "1panel-v2.6.1-linux-amd64.tar.gz 中 1panel-core 内嵌的页面", nil, ""},
 	{"fit2cloud-dataease", "v2.10.11", "镜像 registry.cn-qingdao.aliyuncs.com/dataease/dataease:v2.10.11 中的 opt/apps/app.jar!BOOT-INF/classes/static/index.html", nil, ""},
 	{"fit2cloud-dataease", "v2.10.29", "镜像 registry.cn-qingdao.aliyuncs.com/dataease/dataease:v2.10.29 中的 opt/apps/app.jar!BOOT-INF/classes/static/index.html", nil, ""},
 	{"fit2cloud-dataease", "v3.3.1", "镜像 registry.cn-qingdao.aliyuncs.com/dataease/dataease:v3.3.1 中的 opt/apps/app.jar!BOOT-INF/classes/static/index.html", nil, ""},
@@ -246,6 +277,11 @@ var releasePages = []releasePage{
 	{"kafbat-kafka-ui", "v1.5.1", "kafbat/kafka-ui v1.5.1 的 api-v1.5.1.jar 中的 BOOT-INF/classes/static/index.html", nil, ""},
 	{"kestra", "v0.22.38", "kestra-io/kestra v0.22.38 的 kestra-0.22.38 中的 ui/index.html", nil, ""},
 	{"kestra", "v2.1.2", "kestra-io/kestra v2.1.2 的 kestra-2.1.2 中的 ui/index.html", nil, ""},
+	{"keycloak", "26.3.2", "keycloak-themes-26.3.2.jar 中的 theme/base/login/template.ftl", nil, ""},
+	{"keycloak", "26.8.4", "keycloak-themes-26.8.4.jar 中的 theme/base/login/template.ftl", nil, ""},
+	{"keycloak", "26.8.4-admin-ui", "keycloak-admin-ui-26.8.4.jar 的 theme/keycloak.v2/admin/index.ftl，主题属性取模板默认值", nil, ""},
+	{"keycloak", "12.0.4-welcome", "keycloak/keycloak 12.0.4 的 theme/keycloak/welcome/index.ftl，按已有管理员的取值写出", nil, ""},
+	{"keycloak", "21.1.2-welcome", "keycloak/keycloak 21.1.2 的 theme/keycloak/welcome/index.ftl，按已有管理员的取值写出", nil, ""},
 	{"kiali", "v1.79.0", "镜像 quay.io/kiali/kiali:v1.79.0 中的 opt/kiali/console/index.html", nil, ""},
 	{"kiali", "v2.36.1", "镜像 quay.io/kiali/kiali:v2.36.1 中 opt/kiali/kiali 内嵌的页面", nil, ""},
 	{"kong-kong-manager", "v3.5.0.0", "Kong/kong-manager v3.5.0.0 的 release.tar.gz 中的 dist/index.html", nil, ""},
@@ -270,6 +306,9 @@ var releasePages = []releasePage{
 	{"mhsanaei-3x-ui", "v3.13.0", "发布二进制 x-ui-linux-amd64.tar.gz 内嵌的 dist/login.html，按 v3.13.0 的 internal/web/controller/dist.go 注入页首", nil, ""},
 	{"midoks-mdserver-web", "0.16.4", "midoks/mdserver-web 0.16.4 的 route/templates/default/login.html", nil, ""},
 	{"midoks-mdserver-web", "0.19.1", "midoks/mdserver-web 0.19.1 的 web/templates/default/login.html", nil, ""},
+	{"mobz-elasticsearch-head", "1", "镜像 mobz/elasticsearch-head:1 中的 usr/src/app/index.html", nil, ""},
+	{"mobz-elasticsearch-head", "5-alpine", "镜像 mobz/elasticsearch-head:5-alpine 中的 usr/src/app/index.html", nil, ""},
+	{"mobz-elasticsearch-head", "5-alpine-site", "镜像 mobz/elasticsearch-head:5-alpine 中的 usr/src/app/_site/index.html", nil, ""},
 	{"my8100-scrapydweb", "1.5.0", "scrapydweb-1.5.0-py3-none-any.whl 中的 scrapydweb/templates/base.html", nil, ""},
 	{"my8100-scrapydweb", "1.6.0", "scrapydweb-1.6.0-py3-none-any.whl 中的 scrapydweb/templates/base.html", nil, ""},
 	{"n8n", "1.123.56", "npm 包 n8n-editor-ui-1.123.56.tgz 中的 package/index.html", nil, ""},
@@ -292,6 +331,8 @@ var releasePages = []releasePage{
 	{"node-red", "4.1.20", "npm 包 editor-client-4.1.20.tgz 中的 package/templates/index.mst", nil, ""},
 	{"obsidiandynamics-kafdrop", "4.2.0", "obsidiandynamics/kafdrop 4.2.0 的 kafdrop-4.2.0.jar 中的 BOOT-INF/classes/templates/lib/template.ftlh", nil, ""},
 	{"obsidiandynamics-kafdrop", "4.3.1", "obsidiandynamics/kafdrop 4.3.1 的 kafdrop-4.3.1.jar 中的 BOOT-INF/classes/templates/lib/template.ftlh", nil, ""},
+	{"onedev", "v8.6.13", "theonedev/onedev v8.6.13 的 BasePage.html，标题取 BasePage.java 的 getPageTitle", nil, ""},
+	{"onedev", "v17.2.13", "theonedev/onedev v17.2.13 的 BasePage.html，标题取 BasePage.java 的 getPageTitle", nil, ""},
 	{"open-metadata-openmetadata", "1.11.3", "openmetadata-ui-1.11.3.jar 中的 assets/index.html", nil, ""},
 	{"open-metadata-openmetadata", "2.1.0", "openmetadata-ui-2.1.0.jar 中的 assets/index.html", nil, ""},
 	{"openlistteam-openlist", "v4.1.7", "OpenListTeam/OpenList v4.1.7 的 openlist-linux-amd64.tar.gz 中 openlist 内嵌的页面", nil, ""},
@@ -310,6 +351,9 @@ var releasePages = []releasePage{
 	{"openstack-horizon", "27.0.0", "horizon-27.0.0-py3-none-any.whl 中的 openstack_dashboard/templates/base.html", nil, ""},
 	{"ouqiang-gocron", "v1.5", "ouqiang/gocron v1.5 的 gocron-v1.5-linux-amd64.tar.gz 中的 gocron-linux-amd64/gocron!index.html", nil, ""},
 	{"ouqiang-gocron", "v1.5.3", "ouqiang/gocron v1.5.3 的 gocron-v1.5.3-linux-amd64.tar.gz 中的 gocron-linux-amd64/gocron!index.html", nil, ""},
+	{"pagerduty-rundeck", "v3.0.0-login", "rundeck/rundeck v3.0.0 的 rundeckapp/grails-app/views/user/login.gsp 去掉 GSP 标签", nil, ""},
+	{"pagerduty-rundeck", "v6.4.1-login", "rundeck/rundeck v6.4.1 的 rundeckapp/grails-app/views/user/login.gsp 去掉 GSP 标签", nil, ""},
+	{"pagerduty-rundeck", "v6.4.1-layout", "rundeck/rundeck v6.4.1 的 rundeckapp/grails-app/views/layouts/base.gsp", nil, ""},
 	{"pantsel-konga", "0.10.4", "pantsel/konga 0.10.4 的 views/layout.ejs", nil, ""},
 	{"pantsel-konga", "0.14.9", "pantsel/konga 0.14.9 的 views/layout.ejs", nil, ""},
 	{"passbolt", "v4.9.0", "passbolt/passbolt_api v4.9.0 的 templates/layout/login.php", nil, ""},
@@ -324,6 +368,9 @@ var releasePages = []releasePage{
 	{"powerjob", "5.1.7", "powerjob-server-starter-5.1.7.jar 中的 BOOT-INF/classes/static/index.html", nil, ""},
 	{"prefect-prefect-server", "3.6.7", "prefect-3.6.7-py3-none-any.whl 中的 prefect/server/ui/index.html", nil, ""},
 	{"prefect-prefect-server", "3.9.9", "prefect-3.9.9-py3-none-any.whl 中的 prefect/server/ui/index.html", nil, ""},
+	{"prestodb-presto", "0.230", "presto-main-0.230.jar 中的 webapp/index.html", nil, ""},
+	{"prestodb-presto", "0.300-disabled", "presto-main-0.300.jar 中的 nowebapp/index.html", nil, ""},
+	{"prestodb-presto", "0.300", "presto-ui-0.300.jar 中的 webapp-router/index.html", nil, ""},
 	{"pritunl", "1.32.4400.99", "pritunl/pritunl 1.32.4400.99 的 pritunl-1.32.4400.99-1-x86_64.pkg.tar.zst 中的 usr/share/pritunl/www/login.html", nil, ""},
 	{"pritunl", "1.34.4822.59", "pritunl/pritunl 1.34.4822.59 的 pritunl-1.34.4822.59-1-x86_64.pkg.tar.zst 中的 usr/share/pritunl/www/login.html", nil, ""},
 	{"prometheus-alertmanager", "v0.29.0", "prometheus/alertmanager v0.29.0 的 alertmanager-0.29.0.linux-amd64.tar.gz 中 alertmanager 内嵌的页面", nil, ""},
@@ -340,10 +387,17 @@ var releasePages = []releasePage{
 	{"redis-redis-insight", "3.12.0", "镜像 redis/redisinsight:3.12.0 中的 usr/src/app/redisinsight/ui/dist/index.html", nil, ""},
 	{"redpanda-console", "v2.8.20", "镜像 redpandadata/console:v2.8.20 中 app/console 内嵌的页面", nil, ""},
 	{"redpanda-console", "v3.15.0", "镜像 redpandadata/console:v3.15.0 中 app/console 内嵌的页面", nil, ""},
+	{"retspen-webvirtcloud", "v1.0", "retspen/webvirtcloud v1.0 的 accounts/templates/login.html 拼入 base_auth.html", nil, ""},
+	{"retspen-webvirtcloud", "b47ec2e8f9", "retspen/webvirtcloud b47ec2e8f9 的 accounts/templates/login.html 拼入 base.html", nil, ""},
 	{"rspamd", "3.1", "rspamd/rspamd 3.1 的 interface/index.html", nil, ""},
 	{"rspamd", "4.3.4", "rspamd/rspamd 4.3.4 的 interface/index.html", nil, ""},
 	{"scm-manager", "3.11.1", "镜像 scmmanager/scm-manager:3.11.1 中的 opt/scm-server/var/webapp/scm-webapp.war!index.mustache", nil, ""},
 	{"scm-manager", "3.12.6", "镜像 scmmanager/scm-manager:3.12.6 中的 opt/scm-server/var/webapp/scm-webapp.war!index.mustache", nil, ""},
+	{"seaweedfs", "4.03-admin", "seaweedfs/seaweedfs 4.03 的 linux_amd64.tar.gz 中 weed 内嵌的页面", nil, ""},
+	{"seaweedfs", "4.03-master", "seaweedfs/seaweedfs 4.03 的 linux_amd64.tar.gz 中 weed 内嵌的页面", nil, ""},
+	{"seaweedfs", "4.03-login", "seaweedfs/seaweedfs 4.03 的 weed/admin/view/layout/layout.templ 的 LoginForm，标题取 auth_handlers.go", nil, ""},
+	{"seaweedfs", "4.59", "seaweedfs/seaweedfs 4.59 的 linux_amd64.tar.gz 中 weed 内嵌的页面", nil, ""},
+	{"seaweedfs", "4.59-login", "seaweedfs/seaweedfs 4.59 的 weed/admin/view/layout/layout.templ 的 LoginForm，标题取 auth_handlers.go", nil, ""},
 	{"selenium-selenium-grid", "selenium-4.39.0", "SeleniumHQ/selenium selenium-4.39.0 的 selenium-server-4.39.0.jar 中的 grid-ui/index.html", nil, ""},
 	{"selenium-selenium-grid", "selenium-4.55.0", "SeleniumHQ/selenium selenium-4.55.0 的 selenium-server-4.55.0.jar 中的 grid-ui/index.html", nil, ""},
 	{"semaphoreui-semaphore-ui", "v2.9.75", "semaphoreui/semaphore v2.9.75 的 semaphore_2.9.75_linux_amd64.tar.gz 中 semaphore 内嵌的页面", nil, ""},
@@ -368,6 +422,9 @@ var releasePages = []releasePage{
 	{"tale-headplane", "0.8.3", "镜像 app/build 内 root 路由导出的 meta，按 React 服务端渲染写出", nil, ""},
 	{"tchiotludo-akhq", "0.26.0", "tchiotludo/akhq 0.26.0 的 akhq-0.26.0-all.jar 中的 ui/index.html", nil, ""},
 	{"tchiotludo-akhq", "0.29.2", "tchiotludo/akhq 0.29.2 的 akhq-0.29.2-all.jar 中的 ui/index.html", nil, ""},
+	{"technitium-dns-server", "v11.5.3", "TechnitiumSoftware/DnsServer v11.5.3 的 DnsServerCore/www/index.html", nil, ""},
+	{"technitium-dns-server", "v15.6.2", "TechnitiumSoftware/DnsServer v15.6.2 的 DnsServerCore/www/index.html", nil, ""},
+	{"technitium-dns-server", "DnsServerPortable-doh", "DnsServerPortable.tar.gz 中的 dohwww/index.html", nil, ""},
 	{"tektoncd-dashboard", "v0.69.0", "镜像 ghcr.io/tektoncd/dashboard/dashboard-9623576a202fe86c8b7d1bc489905f86:v0.69.0 中的 /var/run/ko/index.html", nil, ""},
 	{"tektoncd-dashboard", "v0.75.0", "镜像 ghcr.io/tektoncd/dashboard/dashboard-9623576a202fe86c8b7d1bc489905f86:v0.75.0 中的 /var/run/ko/index.html", nil, ""},
 	{"thanos", "v0.39.2", "thanos-io/thanos v0.39.2 的 thanos-0.39.2.linux-amd64.tar.gz 中 thanos 内嵌的页面", nil, ""},
@@ -391,6 +448,9 @@ var releasePages = []releasePage{
 	{"vestacp-vesta", "0.9.8-25", "outroll/vesta 0.9.8-25 的 web/templates/login.html", nil, ""},
 	{"vestacp-vesta", "v1.0.0-10", "outroll/vesta v1.0.0-10 的 web/templates/login.html", nil, ""},
 	{"vestacp-vesta", "v1.0.0-10-static", "outroll/vesta v1.0.0-10 的 web/static/index.html", nil, ""},
+	{"victoriametrics", "v1.93.0-root", "VictoriaMetrics/VictoriaMetrics v1.93.0 的 app/victoria-metrics/main.go", nil, ""},
+	{"victoriametrics", "v1.159.0-vmui", "VictoriaMetrics/VictoriaMetrics v1.159.0 的 victoria-metrics-linux-amd64-v1.159.0.tar.gz 中 victoria-metrics-prod 内嵌的页面", nil, ""},
+	{"victoriametrics", "v1.159.0-root", "VictoriaMetrics/VictoriaMetrics v1.159.0 的 app/victoria-metrics/main.go", nil, ""},
 	{"warp-tech-warpgate", "v0.18.0", "warp-tech/warpgate v0.18.0 的 warpgate-v0.18.0-x86_64-linux 内嵌的页面", nil, ""},
 	{"warp-tech-warpgate", "v0.32.0", "warp-tech/warpgate v0.32.0 的 warpgate-v0.32.0-x86_64-linux 内嵌的页面", nil, ""},
 	{"wg-easy", "15.3.0", "镜像 app/server/chunks/build/Footer-*.mjs 的服务端渲染模板，标题取自 app.vue", nil, ""},

@@ -3,9 +3,13 @@ info:
   name: Apache ActiveMQ Artemis
   author: kkx600
   verified: false
-  description: 识别消息中间件 ActiveMQ Artemis 的管理控制台
+  description: 识别消息中间件 ActiveMQ Artemis 的首页与管理控制台；部分版本未登录时只返回 Hawtio 登录页，按默认应用路径 /console/ 识别
   reference:
     - https://github.com/apache/artemis-console/blob/ec4d2dbf4e201539f29a94ee678d3dffc765c1ff/artemis-console-extension/artemis-extension/app/public/index.html
+    - https://repo1.maven.org/maven2/org/apache/artemis/artemis-console/2.58.0/
+    - https://archive.apache.org/dist/activemq/activemq-artemis/2.31.2/
+    - https://repo1.maven.org/maven2/org/apache/activemq/artemis-website/2.20.0/artemis-website-2.20.0.jar
+    - https://github.com/hawtio/hawtio/blob/hawtio-2.17.6/hawtio-system/src/main/java/io/hawt/web/auth/LoginServlet.java
   created: 2026/12/24
   product:
     id: apache.artemis
@@ -26,5 +30,15 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>Artemis Console</title>") && response.body.ibcontains(b"content=\"Apache Artemis Management Console\"")
-expression: r0()
+    expression: (response.body.ibcontains(b"<title>Apache Artemis Console</title>") || response.body.ibcontains(b"<title>ActiveMQ Artemis Console</title>") || response.body.ibcontains(b"<title>Artemis Console</title>")) && (response.body.ibcontains(b"Artemis Management Console\"") || response.body.ibcontains(b"<hawtio-app"))
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"content=\"ActiveMQ Artemis\" name=\"author\"")
+  r2:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<base href='/console/'>") && response.body.ibcontains(b"<hawtio-login>")
+expression: r0() || r1() || r2()

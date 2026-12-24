@@ -3,9 +3,10 @@ info:
   name: Rundeck
   author: kkx600
   verified: false
-  description: 识别运维作业平台 Rundeck 的登录页
+  description: 识别运维作业平台 Rundeck 的登录页与控制台
   reference:
     - https://github.com/rundeck/rundeck/blob/5036cffd0cc8affb7739713eb3092e2b09ce0cc7/rundeckapp/grails-app/views/layouts/base.gsp
+    - https://github.com/rundeck/rundeck/blob/v6.4.1/rundeckapp/grails-app/views/user/login.gsp
   created: 2026/12/24
   product:
     id: pagerduty.rundeck
@@ -25,4 +26,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"window._rundeck = Object.assign(")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"id=\"loginpage\"") && response.body.ibcontains(b"alt=\"Rundeck\"")
+expression: r0() || r1()

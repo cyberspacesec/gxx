@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!--[if lt IE 7 ]> <html class="ie6"> <![endif]-->
+<!--[if IE 7 ]>    <html class="ie7"> <![endif]-->
+<!--[if IE 8 ]>    <html class="ie8"> <![endif]-->
+<!--[if IE 9 ]>    <html class="ie9">
+<![endif]-->
+<head>
+    <title>
+    Rundeck - Login</title>
+    <META HTTP-EQUIV="Pragma" CONTENT="no-cache">
+    <META HTTP-EQUIV="Expires" CONTENT="-1">
+0;
+            color: #fff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body id="loginpage">
+    <div class="login-page">
+      <div class="content">
+        <div class="container">
+          <div class="row">
+              <div class="col-md-12" style="text-align:center;margin-bottom:3em;">
+<a href="${titleLink ? enc(attr:titleLink) : g.createLink(uri: '/')}" title="Home">
+                            <img src="/assets/static/img/rundeck-combination.svg" alt="Rundeck" style="width: 200px;" onload="SVGInject(this)"/>
+                          </a>
+                            <div style="margin-top:2em">
+<div class="sso-login-container">
+                                  <img src="/assets/rundeck2-icon-16.png" alt="Rundeck" class="sso-login-img" />
+                                   <a class='sso-login-link' href='${loginButtonUrl}'>${loginButtonTile}</a>

@@ -8,6 +8,7 @@ info:
     - https://github.com/camunda/camunda-bpm-platform/blob/ee4826e5e76c2348a1510ef46a2f4ccd3b080e48/webapps/assembly/src/main/webapp/index.html
     - https://github.com/camunda/camunda-bpm-platform/blob/ee4826e5e76c2348a1510ef46a2f4ccd3b080e48/webapps/frontend/ui/cockpit/client/scripts/index.html
     - https://github.com/camunda/camunda-bpm-platform/blob/ee4826e5e76c2348a1510ef46a2f4ccd3b080e48/distro/camunda-welcome/index.html
+    - https://github.com/camunda/camunda-bpm-platform/blob/7.19.0/webapps/assembly/src/main/java/org/camunda/bpm/webapp/impl/engine/ProcessEnginesFilter.java
   created: 2026/12/24
   product:
     id: camunda.camunda-platform
@@ -28,5 +29,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: (response.body.ibcontains(b"<title>Camunda Cockpit</title>") && response.body.ibcontains(b"cockpit-api=\"")) || (response.body.ibcontains(b"<title>Camunda Welcome</title>") && response.body.ibcontains(b"URL='app/welcome/'")) || (response.body.ibcontains(b"<title>Welcome to the Camunda Platform</title>") && response.body.ibcontains(b"cam-widget-header"))
+    expression: (response.body.ibcontains(b"<title>Camunda Cockpit</title>") && response.body.ibcontains(b"cockpit-api=\"")) || (response.body.ibcontains(b"<title>Camunda Welcome</title>") && (response.body.ibcontains(b"URL='app/welcome/'") || response.body.ibcontains(b"welcome-api=\""))) || (response.body.ibcontains(b"<title>Welcome to the Camunda Platform</title>") && response.body.ibcontains(b"cam-widget-header"))
 expression: r0()

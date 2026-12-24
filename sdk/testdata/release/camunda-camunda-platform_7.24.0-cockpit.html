@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="X-UA-Compatible"
+          content="IE=edge" />
+
+    <title>Camunda Cockpit</title>
+
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <meta name="description"
+          content="Camunda Cockpit" />
+<!-- settings the base path for relative links -->
+    <base href="$BASE"
+          admin-api="$APP_ROOT/api/admin/"
+          cockpit-api="$APP_ROOT/api/cockpit/"
+          tasklist-api="$APP_ROOT/api/tasklist/"
+          welcome-api="$APP_ROOT/api/welcome/"
+          engine-api="$APP_ROOT/api/engine/"
+          app-root="$APP_ROOT"
+          app-name="cockpit" />
+
+    <!-- an example of plugin/feature exclusion -->
+    <!--
+    <base href="$BASE"
+          admin-api="$APP_ROOT/api/admin/"
+          cockpit-api="$APP_ROOT/api/cockpit/"
+          tasklist-api="$APP_ROOT/api/tasklist/"
+          welcome-api="$APP_ROOT/api/welcome/"
+          engine-api="$APP_ROOT/api/engine/"
+          app-root="$APP_ROOT"
+          cam-exclude-plugins="cockpit.dashboard:process-definition-tiles" />
+<link rel="stylesheet"
+          type="text/css"
+          href="$APP_ROOT/app/cockpit/styles/user-styles.css?bust=7.24.0">
+  </head>
+  <body>
+    <!-- navigation -->
+    <div cam-widget-header
+         class="Header"
+         authentication="authentication"
+         user-name="userFullName"
+         current-app="cockpit"
+         ng-cloak
+         sign-out="{{ 'SIGN_OUT_ACTION' | translate }}"
+         my-profile="{{ 'MY_PROFILE' | translate }}">

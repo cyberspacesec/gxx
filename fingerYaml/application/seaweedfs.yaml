@@ -7,6 +7,7 @@ info:
   reference:
     - https://github.com/seaweedfs/seaweedfs/blob/276c57b1fb113718838097afcc45c2bc94062012/weed/server/master_ui/master.html
     - https://github.com/seaweedfs/seaweedfs/blob/276c57b1fb113718838097afcc45c2bc94062012/weed/admin/view/layout/layout.templ
+    - https://github.com/seaweedfs/seaweedfs/blob/4.59/weed/admin/view/layout/layout.templ
   created: 2026/12/24
   product:
     id: seaweedfs.seaweedfs
@@ -24,5 +25,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: (response.body.ibcontains(b"<title>SeaweedFS Admin</title>") && response.body.ibcontains(b"name=\"csrf-token\"")) || (response.body.ibcontains(b"<title>SeaweedFS ") && response.body.ibcontains(b"/seaweedfsstatic/"))
+    expression: ((response.body.ibcontains(b"<title>SeaweedFS Admin</title>") || response.body.ibcontains(b"<title>SeaweedFS Admin - Login</title>")) && (response.body.ibcontains(b"name=\"csrf-token\"") || response.body.ibcontains(b"/static/css/bootstrap.min.css"))) || (response.body.ibcontains(b"<title>SeaweedFS ") && response.body.ibcontains(b"/seaweedfsstatic/"))
 expression: r0()

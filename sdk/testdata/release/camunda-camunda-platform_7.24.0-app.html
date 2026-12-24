@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="X-UA-Compatible"
+          content="IE=edge" />
+
+    <title>Camunda Welcome</title>
+
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <meta name="description"
+          content="Camunda Welcome" />
+<!-- settings the base path for relative links -->
+    <base href="/camunda/app/welcome/default/"
+          admin-api="/camunda/api/admin/"
+          cockpit-api="/camunda/api/cockpit/"
+          tasklist-api="/camunda/api/tasklist/"
+          welcome-api="/camunda/api/welcome/"
+          engine-api="/camunda/api/engine/"
+          app-root="/camunda"
+          app-name="welcome" />
+<!--
+    <base href="/camunda/app/welcome/default/"
+          admin-api="/camunda/api/admin/"
+          cockpit-api="/camunda/api/cockpit/"
+          tasklist-api="/camunda/api/tasklist/"
+          welcome-api="/camunda/api/welcome/"
+          engine-api="/camunda/api/engine/"
+          app-root="/camunda"
+          cam-exclude-plugins="welcome.dashboard:process-definition-tiles" />
+<link rel="stylesheet"
+          type="text/css"
+          href="/camunda/app/welcome/styles/user-styles.css?bust=7.24.0">
+  </head>
+  <body ng-controller="WelcomePage as welcomePage">
+    <!-- navigation -->
+    <div cam-widget-header
+         authentication="authentication"
+         user-name="userFullName"
+         current-app="welcome"
+         no-app-switch="true"
+         no-account-menu="true"
+         toggle-navigation="{{ 'TOGGLE_NAVIGATION' | translate }}"
+         sign-out="{{ 'SIGN_OUT_ACTION' | translate }}"
+         my-profile="{{ 'MY_PROFILE' | translate }}"
+         ng-cloak>

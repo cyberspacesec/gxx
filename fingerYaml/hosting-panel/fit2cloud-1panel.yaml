@@ -8,6 +8,8 @@ info:
     - https://github.com/1Panel-dev/1Panel/blob/9a4f15109c9f166903dc53c3476f5855af761275/core/cmd/server/res/html/200.html
     - https://github.com/1Panel-dev/1Panel/blob/9a4f15109c9f166903dc53c3476f5855af761275/core/cmd/server/res/html/200_err_domain.html
     - https://github.com/1Panel-dev/1Panel/blob/9a4f15109c9f166903dc53c3476f5855af761275/core/cmd/server/res/html/200_err_ip_limit.html
+    - https://github.com/1Panel-dev/1Panel/releases/tag/v1.10.35-lts
+    - https://github.com/1Panel-dev/1Panel/releases/tag/v2.6.1
   created: 2026/12/23
   product:
     id: fit2cloud.1panel
@@ -26,5 +28,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>Access Temporarily Unavailable</title>") && response.body.ibcontains(b"class=\"command\">1pctl ")
+    expression: response.body.ibcontains(b"class=\"command\">1pctl ") && (response.body.ibcontains(b"Access Temporarily Unavailable</title>") || response.body.ibcontains(b"暂时无法访问</title>"))
 expression: r0()

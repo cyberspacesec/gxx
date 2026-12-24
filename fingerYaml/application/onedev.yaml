@@ -6,6 +6,8 @@ info:
   description: 识别代码托管与持续集成平台 OneDev
   reference:
     - https://github.com/theonedev/onedev/blob/63a129e6d42d9a8b704b0ef91b955848622bfbc0/server-core/src/main/java/io/onedev/server/web/page/base/BasePage.html
+    - https://github.com/theonedev/onedev/blob/v17.2.13/server-core/src/main/java/io/onedev/server/web/page/base/BasePage.java
+    - https://github.com/theonedev/onedev/blob/v8.6.13/server-core/src/main/java/io/onedev/server/web/page/base/BasePage.java
   created: 2026/12/24
   product:
     id: onedev.onedev
@@ -23,5 +25,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"OneDev</title>") && response.body.ibcontains(b"name=\"Author\" content=\"onedev.io\"")
+    expression: response.body.ibcontains(b"name=\"Author\" content=\"onedev.io\"") && response.body.ibcontains(b"id=\"ajax-loading-indicator\"")
 expression: r0()
