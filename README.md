@@ -8,7 +8,7 @@ GXX 是一款高性能指纹识别工具，基于 YAML 配置的 CEL 表达式�
 - **高性能并发** - ants 协程池 + 两级并发（URL 级 + 规则级），支持大规模目标
 - **多协议支持** - HTTP/HTTPS、TCP、UDP、Raw HTTP
 - **代理链路** - HTTP/HTTPS/SOCKS5/SOCKS5h 代理；TCP 经 CONNECT/SOCKS5，UDP 经 SOCKS5 UDP ASSOCIATE
-- **字符集识别** - 按 Content-Type / `<meta charset>` 解码 UTF-8/GBK/GB18030/Big5/Shift_JIS/ISO-8859-1，未声明时回退 GB18030
+- **字符集识别** - 按字节顺序标记 / Content-Type / `<meta charset>` / XML 声明解码 UTF-8/UTF-16/GBK/GB18030/Big5/Shift_JIS/ISO-8859-1，未声明时回退 GB18030
 - **页面元数据** - 标题、Server、证书（含证书指纹）、TLS 信息、ICP 与公安联网备案号、favicon 哈希（与 FOFA `icon_hash`、Shodan `http.favicon.hash` 一致）
 - **技术栈识别** - 内置 Wappalyzer 引擎识别网站技术组件，分类覆盖 Web 服务器、CMS、数据库、电商、CDN、统计分析等，未归类项保留在 Other
 - **多格式输出** - TXT / CSV / JSON，支持 Unix Domain Socket 实时推送
@@ -219,7 +219,7 @@ gxx/
                                                      (2434条规则×200并发)
 ```
 
-1. **存活探测**：对目标发起 GET / 请求，获取标题、证书、服务器信息、ICP 备案号、公安联网备案号、Wappalyzer 技术栈；响应正文按声明字符集解码为 UTF-8（Content-Type 或 `<meta charset>`），未声明时回退 GB18030
+1. **存活探测**：对目标发起 GET / 请求，获取标题、证书、服务器信息、ICP 备案号、公安联网备案号、Wappalyzer 技术栈；响应正文按声明字符集解码为 UTF-8（字节顺序标记、Content-Type、`<meta charset>` 或 XML 声明），未声明时回退 GB18030
 2. **缓存预热**：将基础响应写入缓存，后续规则匹配时直接复用（TTL + W-TinyLFU 自适应淘汰；普通构建优先使用磁盘 `fingerYaml/`，缺失时回退内置规则；`make build-embed` 的默认库使用内置规则）
 3. **规则匹配**：2434 条指纹规则通过 Runner 实例内的 `*RulePool`（默认 200 并发）并行执行 CEL 表达式评估
 4. **结果输出**：匹配结果实时输出到控制台 + 文件 + Socket
