@@ -81,7 +81,7 @@ func convertHTTPResponse(out *sdk.HTTPResponse) *model.SendRequestOutput {
 		Status:       out.StatusCode,
 		StatusText:   out.Status,
 		Headers:      headers,
-		RawHeader:    strings.ToValidUTF8(out.Head, "\uFFFD") + "\r\n",
+		RawHeader:    responseHead(out.Head, out.Proto, out.Status, out.Header, out.HeaderOrder),
 		Body:         body,
 		BodyIsBase64: isBase64,
 		BodyBytes:    len(out.Body),

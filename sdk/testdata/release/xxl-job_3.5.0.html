@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<#-- import macro -->
+	<#import "../common/common.macro.ftl" as netCommon>
+
+	<!-- 1-style start -->
+	<@netCommon.commonStyle />
+	<!-- iCheck -->
+	<link rel="stylesheet" href="${request.contextPath}/static/adminlte/plugins/iCheck/square/blue.css">
+	<!-- 1-style end -->
+
+</head>
+<body class="hold-transition login-page">
+
+	<!-- 2-biz start -->
+	<div class="login-box">
+		<div class="login-logo">
+			<a><b>XXL-JOB</b></a>
+		</div>
+		<form id="loginForm" method="post" >
+			<div class="login-box-body">
+				<p class="login-box-msg">${I18n.admin_name}</p>

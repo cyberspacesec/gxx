@@ -23,25 +23,35 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"window.sessionstorage.removeitem('serialcheckobj')") && !response.body.ibcontains(b"深信服日志分析管理系统")
+    expression: >-
+      response.body.ibcontains(b"window.sessionstorage.removeitem('serialcheckobj')") &&
+      !"(?i)(?:<title[^>]*>|document\\.title\\s*=\\s*[\"'])\\s*深信服日志分析管理系统\\s*(?:</title>|[\"'])".bmatches(response.body)
   r1:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"src=\"/apps/secvisual/static/js/runtime.js?") && !response.body.ibcontains(b"深信服日志分析管理系统")
+    expression: >-
+      response.body.ibcontains(b"src=\"/apps/secvisual/static/js/runtime.js?") &&
+      !"(?i)(?:<title[^>]*>|document\\.title\\s*=\\s*[\"'])\\s*深信服日志分析管理系统\\s*(?:</title>|[\"'])".bmatches(response.body)
   r2:
     request:
       method: GET
       path: /
-    expression: 'response.body.ibcontains(b"url: ''../auth_manage/auth_manage/on_login''") && !response.body.ibcontains(b"深信服日志分析管理系统")'
+    expression: >-
+      response.body.ibcontains(b"url: '../auth_manage/auth_manage/on_login'") &&
+      !"(?i)(?:<title[^>]*>|document\\.title\\s*=\\s*[\"'])\\s*深信服日志分析管理系统\\s*(?:</title>|[\"'])".bmatches(response.body)
   r3:
     request:
       method: GET
       path: /
-    expression: response.icon_hash == "-1389145411" && !response.body.ibcontains(b"深信服日志分析管理系统")
+    expression: >-
+      response.icon_hash == "-1389145411" &&
+      !"(?i)(?:<title[^>]*>|document\\.title\\s*=\\s*[\"'])\\s*深信服日志分析管理系统\\s*(?:</title>|[\"'])".bmatches(response.body)
   r4:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"apps") && response.body.ibcontains(b"login.js") && response.body.ibcontains(b"安全感知平台") && !response.body.ibcontains(b"深信服日志分析管理系统")
+    expression: >-
+      response.body.ibcontains(b"apps") && response.body.ibcontains(b"login.js") && response.body.ibcontains(b"安全感知平台") &&
+      !"(?i)(?:<title[^>]*>|document\\.title\\s*=\\s*[\"'])\\s*深信服日志分析管理系统\\s*(?:</title>|[\"'])".bmatches(response.body)
 expression: r0() || r1() || r2() || r3() || r4()

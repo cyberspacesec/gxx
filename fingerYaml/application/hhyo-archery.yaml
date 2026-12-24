@@ -6,6 +6,8 @@ info:
   description: 识别 SQL 审核与查询平台 Archery 的登录页
   reference:
     - https://github.com/hhyo/Archery/blob/cba7d2533d5b560547abca7b0bb3cbf0c4783f9f/common/templates/login.html
+    - https://github.com/hhyo/Archery/blob/v1.14.0/common/templates/login.html
+    - https://github.com/hhyo/Archery/blob/v1.10.0/common/templates/login.html
   created: 2026/12/24
   product:
     id: hhyo.archery
@@ -23,5 +25,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>登录 Archery") && response.body.ibcontains(b"dist/css/login.css")
+    expression: >-
+      (response.body.ibcontains(b"<title>Login To Archery") || response.body.ibcontains(b"<title>登录 Archery") || response.body.ibcontains(b"<title>Archery</title>")) &&
+      response.body.ibcontains(b"dist/css/login.css") && response.body.ibcontains(b"lsb-login")
 expression: r0()

@@ -6,6 +6,7 @@ info:
   description: 识别分布式查询引擎 Trino 的集群状态页
   reference:
     - https://github.com/trinodb/trino/blob/450af11ee3968df5125e1b1557b2153e7ee432a9/core/trino-main/src/main/resources/webapp/index.html
+    - https://repo1.maven.org/maven2/io/trino/trino-web-ui/484/
   created: 2026/12/24
   product:
     id: trino.trino
@@ -24,5 +25,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>Cluster Overview - Trino</title>") && response.body.ibcontains(b"assets/trino.css")
-expression: r0()
+    expression: response.body.ibcontains(b"<title>Cluster Overview - Trino</title>") && (response.body.ibcontains(b"assets/trino.css") || response.body.ibcontains(b"static/trino.ico"))
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Trino</title>") && response.body.ibcontains(b"static/trino.ico")
+expression: r0() || r1()

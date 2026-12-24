@@ -1,0 +1,21 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="zoraxy.csrf.Token" content="{{.csrfToken}}">
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <title>Login | Zoraxy</title>
+    <link rel="stylesheet" href="script/semantic/semantic.min.css">
+    <link href="script/aos.css" rel="stylesheet">
+    <script src="script/aos.js"></script>
+//csrf token is required
+                    let csrfToken = document.querySelector('meta[name="zoraxy.csrf.Token"]').getAttribute("content");                    payload.headers = {
+                        "X-CSRF-Token": csrfToken,
+                    }
+                }
+
+                $.ajax(payload);
+            }
+        </script>

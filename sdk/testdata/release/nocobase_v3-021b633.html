@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/assets/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#002ad1" />
+    <meta name="description" content="NocoBase administration console" />
+    <meta data-rh="true" property="og:image" content="/assets/logo-mark.png" />
+    <meta data-rh="true" name="twitter:image" content="/assets/logo-mark.png" />
+}
+    </style>
+    <title>NocoBase</title>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root">
+      <!--
+        The language is unknown until the client starts, so this placeholder shows no text. A screen reader still
+        perceives it as an indeterminate progress bar, a role it announces in its own language, named after the
+        brand in <title>, which reads the same in every language. The client's localized loading, a polite status,
+        replaces it once the language is ready, so nothing is announced twice.
+      -->
+      <div
+        class="app-bootstrap-loading"
+        role="progressbar"
+        aria-label="NocoBase"
+      >
+        <svg
+          data-slot="loading-indicator"
+          viewBox="0 0 64 64"
+          fill="none"
+          aria-hidden="true"
+        >

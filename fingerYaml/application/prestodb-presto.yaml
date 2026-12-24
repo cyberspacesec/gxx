@@ -6,6 +6,7 @@ info:
   description: 识别分布式查询引擎 Presto 的集群状态页
   reference:
     - https://github.com/prestodb/presto/blob/7c6855a82b018be308ca3ff6d3f1e6d3b4f661f1/presto-ui/src/static/index.html
+    - https://repo1.maven.org/maven2/com/facebook/presto/presto-main/0.300/
   created: 2026/12/24
   product:
     id: prestodb.presto
@@ -24,5 +25,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>Cluster Overview - Presto</title>") && response.body.ibcontains(b"assets/presto.css")
+    expression: (response.body.ibcontains(b"<title>Cluster Overview - Presto</title>") && response.body.ibcontains(b"assets/presto.css")) || (response.body.ibcontains(b"<title>Presto UI Disabled</title>") && response.body.ibcontains(b"The Presto UI has been disabled"))
 expression: r0()

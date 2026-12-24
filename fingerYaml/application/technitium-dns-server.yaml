@@ -3,9 +3,10 @@ info:
   name: Technitium DNS Server
   author: kkx600
   verified: false
-  description: 识别 DNS 服务器 Technitium DNS Server 的管理界面
+  description: 识别 DNS 服务器 Technitium DNS Server 的管理界面与 DNS-over-HTTPS 说明页
   reference:
     - https://github.com/TechnitiumSoftware/DnsServer/blob/9c16176002f17d88a255180d2668169411dc39e7/DnsServerCore/www/index.html
+    - https://download.technitium.com/dns/DnsServerPortable.tar.gz
   created: 2026/12/24
   product:
     id: technitium.dns-server
@@ -24,5 +25,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>Technitium DNS Server</title>") && response.body.ibcontains(b"id=\"pageLogin\"")
+    expression: response.body.ibcontains(b"<title>Technitium DNS Server</title>") && (response.body.ibcontains(b"id=\"pageLogin\"") || response.body.ibcontains(b"id=\"lnkDoH\""))
 expression: r0()

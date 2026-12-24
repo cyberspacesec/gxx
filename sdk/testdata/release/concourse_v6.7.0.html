@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Concourse</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="manifest" href="{{asset "manifest.json"}}" />
+<noscript>You don’t appear to have JavaScript enabled. This web UI won’t work without it!</noscript>
+    <div id="elm-app-embed"></div>
+    <script>
+      window.elmFlags = {
+        turbulenceImgSrc: {{asset "images/buckleup.svg"}},
+        notFoundImgSrc: {{asset "images/parachute-error-404.svg"}},
+        csrfToken: {{ .CSRFToken }},
+        authToken: {{ .AuthToken }},
+        pipelineRunningKeyframes: "pipeline-running",
+      };
+    </script>

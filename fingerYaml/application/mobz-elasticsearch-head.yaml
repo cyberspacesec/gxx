@@ -23,5 +23,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>elasticsearch-head</title>") && response.body.ibcontains(b"_site/app.js")
+    expression: response.body.ibcontains(b"<title>elasticsearch-head</title>") && (response.body.ibcontains(b"_site/app.js") || response.body.ibcontains(b"data-baseDir=\"lang\""))
 expression: r0()

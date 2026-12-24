@@ -515,11 +515,16 @@ func (t *requestTransport) RoundTrip(req *http.Request) (*http.Response, error) 
 		rt = state.wrappedFor(t.base)
 	}
 	// 取得本次请求实际使用的连接，读取握手摘要与响应头原文。摘要随 resp.Request 的 ctx
-	// 交给调用方（见 ResponseDetails）。GotConn 在调用 RoundTrip 的协程中触发。
+	// 交给调用方（见 ResponseDetails）。GotConn 在调用 RoundTrip 的协程中触发，先于请求写入连接；
+	// Transport 换连接重试时再次触发。
 	details := &responseDetails{}
-	var used net.Conn
+	var tracked *trackedConn
 	traced := httptrace.WithClientTrace(context.WithValue(ctx, responseDetailsKey{}, details), &httptrace.ClientTrace{
-		GotConn: func(info httptrace.GotConnInfo) { used = info.Conn },
+		GotConn: func(info httptrace.GotConnInfo) {
+			if tracked, _ = info.Conn.(*trackedConn); tracked != nil {
+				tracked.expectResponse()
+			}
+		},
 	})
 	resp, err := rt.RoundTrip(req.WithContext(traced))
 	if err != nil {
@@ -528,7 +533,7 @@ func (t *requestTransport) RoundTrip(req *http.Request) (*http.Response, error) 
 		}
 		return resp, err
 	}
-	if tracked, ok := used.(*trackedConn); ok {
+	if tracked != nil {
 		details.head, details.headerOrder = tracked.takeHead()
 		if tracked.tls != nil {
 			details.tls, details.secure = tracked.tls.info, true

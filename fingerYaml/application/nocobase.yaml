@@ -6,6 +6,7 @@ info:
   description: 识别低代码平台 NocoBase
   reference:
     - https://github.com/nocobase/nocobase/blob/021b63397407aba60a4be7010c2aa62ebb5957d7/packages/templates/app-template-default/index.html
+    - https://www.npmjs.com/package/@nocobase/app/v/2.2.64
   created: 2026/12/24
   product:
     id: nocobase.nocobase
@@ -23,5 +24,10 @@ rules:
     request:
       method: GET
       path: /
+    expression: response.body.ibcontains(b"__nocobase_public_path__") && response.body.ibcontains(b"__nocobase_api_base_url__")
+  r1:
+    request:
+      method: GET
+      path: /
     expression: response.body.ibcontains(b"content=\"NocoBase administration console\"") && response.body.ibcontains(b"aria-label=\"NocoBase\"")
-expression: r0()
+expression: r0() || r1()

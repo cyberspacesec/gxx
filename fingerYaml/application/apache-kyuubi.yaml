@@ -6,6 +6,7 @@ info:
   description: 识别 SQL 网关 Apache Kyuubi 的控制台
   reference:
     - https://github.com/apache/kyuubi/blob/bf41cbd72df6046451ab839b63eb6ca3f313a168/kyuubi-server/web-ui/index.html
+    - https://repo1.maven.org/maven2/org/apache/kyuubi/kyuubi-server_2.12/1.13.0/
   created: 2026/12/24
   product:
     id: apache.kyuubi
@@ -24,5 +25,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>Apache Kyuubi Dashboard</title>") && response.body.ibcontains(b"<div id=\"app\"></div>")
+    expression: response.body.ibcontains(b"<title>Apache Kyuubi Dashboard</title>") && (response.body.ibcontains(b"<div id=\"app\"></div>") || response.body.ibcontains(b"The Web UI is currently unavailable"))
 expression: r0()

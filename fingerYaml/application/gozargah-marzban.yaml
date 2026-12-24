@@ -6,6 +6,8 @@ info:
   description: 识别 Xray 用户管理面板 Marzban
   reference:
     - https://github.com/Gozargah/Marzban/blob/7f396db3e703d71a28060bc9ce4a532ec64cb1f4/app/dashboard/index.html
+    - https://github.com/Gozargah/Marzban/pkgs/container/marzban?tag=v0.8.4
+    - https://github.com/Gozargah/Marzban/pkgs/container/marzban?tag=v0.5.2
   created: 2026/12/24
   product:
     id: gozargah.marzban
@@ -23,5 +25,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>Marzban</title>") && response.body.ibcontains(b"/statics/favicon/")
+    expression: response.body.ibcontains(b"<title>Marzban</title>") && (response.body.ibcontains(b"/statics/favicon/") || response.body.ibcontains(b"/dashboard/favicon/"))
 expression: r0()

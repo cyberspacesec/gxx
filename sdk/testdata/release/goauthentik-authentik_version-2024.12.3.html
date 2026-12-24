@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+        <title></title>
+        <link rel="icon" href="{{ brand.branding_favicon_url }}">
+        <link rel="shortcut icon" href="{{ brand.branding_favicon_url }}">
+{{ block.super }}
+<link rel="prefetch" href="{{ flow.background_url }}" />
+<script>ShadyDOM = { force: !navigator.webdriver };</script>
+<script>
+window.authentik.flow = {
+    "layout": "{{ flow.layout }}",
+};
+</script>
+        <link rel="stylesheet" type="text/css" href="/static/dist/authentik.css">
+        <link rel="stylesheet" type="text/css" href="/static/dist/custom.css" data-inject>
+        <script src="" type="module"></script>
+        <script src="" type="module"></script>
+<script src="" type="module"></script>
+<style>
+:root {
+    --ak-flow-background: url("{{ flow.background_url }}");
+}
+</style>
+        <meta name="sentry-trace" content="{{ sentry_trace }}" />
+    </head>
+    <body>
+<ak-message-container></ak-message-container>
+<ak-flow-executor flowSlug="{{ flow.slug }}">
+    <ak-loading></ak-loading>
+</ak-flow-executor>
+    </body>
+</html>

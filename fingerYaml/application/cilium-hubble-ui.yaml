@@ -6,6 +6,8 @@ info:
   description: 识别 Cilium 网络可观测界面 Hubble UI
   reference:
     - https://github.com/cilium/hubble-ui/blob/2e38ec9fae30e23089fc2ebb29ad17b4c7a3104a/src/index.html
+    - https://github.com/cilium/hubble-ui/releases/tag/v0.13.7
+    - https://github.com/cilium/hubble-ui/releases/tag/v0.12.2
   created: 2026/12/24
   product:
     id: cilium.hubble-ui
@@ -24,5 +26,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>Hubble UI</title>") && response.body.ibcontains(b"<div id=\"app\" class=\"test\">")
+    expression: response.body.ibcontains(b"<title>Hubble UI</title>") && response.body.ibcontains(b"content=\"only light\"") && response.body.ibcontains(b"bundle.main.")
 expression: r0()

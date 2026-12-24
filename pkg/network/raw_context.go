@@ -43,6 +43,25 @@ func (b *rawResponseBody) Close() error {
 	return err
 }
 
+// rawConn 在 Raw 编解码器读取响应的同时记录状态行与响应头原文：编解码器去掉了名称与值两侧的空白。
+// 编解码器把收到的第一个响应作为结果，因此 1xx 也记录。
+type rawConn struct {
+	net.Conn
+	sniffer headerSniffer
+}
+
+func newRawConn(conn net.Conn) *rawConn {
+	raw := &rawConn{Conn: conn, sniffer: headerSniffer{interim: true}}
+	raw.sniffer.begin()
+	return raw
+}
+
+func (c *rawConn) Read(p []byte) (int, error) {
+	n, err := c.Conn.Read(p)
+	c.sniffer.feed(p[:n])
+	return n, err
+}
+
 // SendRawRequest 使用原始 HTTP 编解码器，同时保持请求取消、代理和逐次限流。
 func (c *HTTPClient) SendRawRequest(ctx context.Context, rawText, baseURL string, options OptionsRequest) (*http.Response, error) {
 	setDefaults(&options)
@@ -115,7 +134,8 @@ func (c *HTTPClient) SendRawRequest(ctx context.Context, rawText, baseURL string
 		}
 		_ = conn.SetDeadline(deadline)
 		stop := context.AfterFunc(ctx, func() { _ = conn.Close() })
-		wire := rawclient.NewClient(conn)
+		tapped := newRawConn(conn)
+		wire := rawclient.NewClient(tapped)
 		hs := make([]rawclient.Header, 0, len(headers)+1)
 		for _, header := range headers {
 			if !strings.EqualFold(header.Key, "Host") && !strings.EqualFold(header.Key, "Content-Length") {
@@ -150,15 +170,11 @@ func (c *HTTPClient) SendRawRequest(ctx context.Context, rawText, baseURL string
 		}
 		h := make(http.Header, len(response.Headers))
 		status := strconv.Itoa(response.Status.Code) + " " + response.Status.Reason
-		details := &responseDetails{headerOrder: make([]string, 0, len(response.Headers))}
-		var head strings.Builder
-		head.WriteString(response.Version.String() + " " + status)
+		details := &responseDetails{head: tapped.sniffer.take(), headerOrder: make([]string, 0, len(response.Headers))}
 		for _, v := range response.Headers {
 			h.Add(v.Key, v.Value)
 			details.headerOrder = append(details.headerOrder, v.Key)
-			head.WriteString("\r\n" + v.Key + ": " + v.Value)
 		}
-		details.head = head.String()
 		var state *tls.ConnectionState
 		details.tls, state, details.secure = ConnTLSInfo(conn)
 		var body io.Reader = response.Body

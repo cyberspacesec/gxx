@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width,initial-scale=1"><title>Dependency-Track</title><base href=/ ><link href=css/chunk-02d71e1d.94fa5663.css rel=prefetch><link href=css/chunk-0aa78947.317a86b3.css rel=prefetch>
+<link href=css/chunk-vendors.9f782157.css rel=stylesheet><link href=css/app.8380e3a3.css rel=stylesheet></head><body class=sidebar-minimized><noscript><strong>We're sorry but this app doesn't work properly without JavaScript enabled. Please enable it to continue.</strong></noscript><div id=app></div><script>(function () {
+        if (!sessionStorage.length) {
+          // Ask other tabs for session storage
+          localStorage.setItem('getSessionStorage', Date.now());
+        }
+        window.addEventListener('storage', function (event) {
+          if (event.key == 'getSessionStorage') {
+            // Some tab asked for the sessionStorage -></script>

@@ -20,7 +20,7 @@ import "github.com/cyberspacesec/gxx/sdk"
 在调用方的 Go 模块中执行：
 
 ```bash
-go get github.com/cyberspacesec/gxx/sdk@v1.8.12
+go get github.com/cyberspacesec/gxx/sdk@v1.8.13
 ```
 
 模块路径为 `github.com/cyberspacesec/gxx`，调用方无需配置本地 `replace`。使用 `@latest` 获取当前版本线的最新稳定版本，按当前字段适配调用代码；`FingerInfo.Tags` 为 `[]string`。
@@ -628,7 +628,7 @@ func ExtractPageMetadata(body []byte, contentType string) PageMetadata
 
 调用方已经取得页面正文（自己发出的请求、`Exchange.ResponseBody`、浏览器渲染后的 HTML）时，用 `ExtractPageMetadata` 提取与扫描结果相同的标题与两种备案号，不发请求，不需要 Engine。`body` 是解码分块与压缩后的正文，`contentType` 是 `Content-Type` 响应头，可以为空。
 
-规则与扫描相同：正文按 `contentType` 与 `<meta charset>` 声明的字符集解码为 UTF-8，未声明时合法 UTF-8 原样使用、其余按 GB18030 解码；`Title` 取 `<title>` 中的标题（还原 HTML 实体、合并空白），以及脚本中 `document.title` 给出的标题，`ICP`、`Gongan` 与 `TargetResult` 的同名字段相同，识别范围见 [网站元数据识别](../docs/网站元数据识别.md)。唯一的不同：页面通过同一资产上的 i18n 脚本设置标题时，扫描会读取该脚本取标题，`ExtractPageMetadata` 不发请求，返回正文本身给出的标题。不判断正文是不是 HTML；返回的字符串不引用 `body`。
+规则与扫描相同：正文按声明的字符集（字节顺序标记、`contentType`、`<meta>` 与 XML 声明）解码为 UTF-8，未声明时合法 UTF-8 原样使用、其余按 GB18030 解码；`Title` 取 `<title>` 中的标题（还原 HTML 实体、合并空白），以及脚本中 `document.title` 给出的标题，`ICP`、`Gongan` 与 `TargetResult` 的同名字段相同，识别范围见 [网站元数据识别](../docs/网站元数据识别.md)。唯一的不同：页面通过同一资产上的 i18n 脚本设置标题时，扫描会读取该脚本取标题，`ExtractPageMetadata` 不发请求，返回正文本身给出的标题。不判断正文是不是 HTML；返回的字符串不引用 `body`。
 
 ```go
 meta := sdk.ExtractPageMetadata(body, resp.Header.Get("Content-Type"))
@@ -1081,7 +1081,7 @@ if err == nil {
 
 - 大响应的重复字节包含查询可使用按需构造的 8 KiB 片段位图。候选仍调用原始包含函数，位图饱和、响应太小或复用次数不足时使用直接匹配；相关响应数据共用单次扫描 8 MiB 的估算预算
 - 技术栈识别按响应字段建立索引，正文通过必要字面量索引筛选候选；全部 HTTP 规则保持可用，候选由上游解析器判定。编译正则按 512 条工作集共享缓存，淘汰后可重新编译，不裁剪规则；覆盖大量不同模式的负载可能增加编译开销
-- 响应正文按声明的字符集解码为 UTF-8：优先 Content-Type 头，其次正文前部的 `<meta charset>`，支持 UTF-8/GBK/GB18030/Big5/Shift_JIS/ISO-8859-1 等；无任何声明时合法 UTF-8 原样保留，否则按 GB18030 兜底（面向省略或错误标注字符集的中文站点）。CEL 规则中的 `response.body` / 标题 / ICP 均基于解码后的 UTF-8 字节
+- 响应正文按声明的字符集解码为 UTF-8：依次看字节顺序标记、Content-Type 头、正文前部的 `<meta>` 声明与 XML 声明，支持 UTF-8/GBK/GB18030/Big5/Shift_JIS/ISO-8859-1 等；无任何声明时合法 UTF-8 原样保留，否则按 GB18030 兜底（面向省略或错误标注字符集的中文站点）。CEL 规则中的 `response.body` / 标题 / ICP 均基于解码后的 UTF-8 字节
 - 一个目标是一个资产（协议 + 主机 + 端口）。入口与规则请求的 30x 默认跟随，可以指向其他主机；页面里识别出的刷新与脚本跳转只在资产内跟随，指向其他资产时不访问，地址写入 `RedirectTo`。离开扫描目标后只带通用请求头，自定义请求头不会发往其他主机。跳转链上的每一页都参与根路径规则匹配。网络策略的 `Redirect` 可以阻止跟随任意一跳。完整规则见 [资产与跳转](../docs/资产与跳转.md)
 - 每次扫描使用独立的 Cookie 会话，入口、规则与图标请求共用，扫描结束即释放。同一 Engine 对同一目标的多次扫描互不影响，引擎不随目标数量累积 Cookie
 - 自定义 `Writer.Write` 收到的 `*TargetResult` 与调用方拿到的是同一指针，必须视为只读、不得在返回后异步持有；需异步使用时自行深拷贝。内置 FileWriter 入队前已深拷贝，SockWriter 在调用内同步序列化

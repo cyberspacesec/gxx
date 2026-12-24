@@ -144,7 +144,7 @@ func (c *HTTPClient) tolerantRoundTrip(req *http.Request, options OptionsRequest
 		if err != nil {
 			rec.failed(ex, start, err)
 		} else {
-			rec.observeResponse(ex, resp, nil, start)
+			rec.observeResponse(ex, resp, detailsOf(resp), start)
 		}
 	}
 	return resp, err
@@ -219,7 +219,24 @@ func (c *HTTPClient) tolerantExchange(ctx context.Context, req *http.Request, op
 	if len(raw) == 0 {
 		return nil, errors.New("宽松回退没有收到任何数据")
 	}
-	return parseTolerantResponse(raw, req), nil
+	resp := parseTolerantResponse(raw, req)
+	details := &responseDetails{}
+	details.head, details.headerOrder = tolerantHead(raw)
+	details.tls, resp.TLS, details.secure = ConnTLSInfo(conn)
+	resp.Request = req.WithContext(context.WithValue(ctx, responseDetailsKey{}, details))
+	return resp, nil
+}
+
+// tolerantHead 返回收到的状态行、响应头原文与名称顺序；对方返回的不是 HTTP 报文时返回空串与 nil。
+func tolerantHead(raw []byte) (string, []string) {
+	var sniffer headerSniffer
+	sniffer.begin()
+	sniffer.feed(raw)
+	head := sniffer.take()
+	if head == "" {
+		return "", nil
+	}
+	return head, headerNames(head)
 }
 
 // parseTolerantResponse 先按标准 HTTP 解析；失败时提取状态行与响应头，其余作为正文。

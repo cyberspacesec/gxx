@@ -3,10 +3,11 @@ info:
   name: Keycloak
   author: kkx600
   verified: false
-  description: 识别身份认证平台 Keycloak 的登录页与管理控制台
+  description: 识别身份认证平台 Keycloak 的登录页、欢迎页与管理控制台
   reference:
     - https://github.com/keycloak/keycloak/blob/8b54cedd4c91f34f4a46eafa97514a06ba9c564f/themes/src/main/resources/theme/base/login/template.ftl
     - https://github.com/keycloak/keycloak/blob/8b54cedd4c91f34f4a46eafa97514a06ba9c564f/js/apps/admin-ui/maven-resources/theme/keycloak.v3/admin/index.ftl
+    - https://github.com/keycloak/keycloak/blob/21.1.2/themes/src/main/resources/theme/keycloak/welcome/index.ftl
   created: 2026/12/24
   product:
     id: keycloak.keycloak
@@ -24,4 +25,9 @@ rules:
       method: GET
       path: /
     expression: (response.body.ibcontains(b"id=\"kc-header\"") && response.body.ibcontains(b"id=\"kc-page-title\"")) || response.body.ibcontains(b"content=\"The Keycloak Administration Console is a web-based interface for managing Keycloak.\"")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Welcome to Keycloak</title>") && response.body.ibcontains(b"/welcome/keycloak/")
+expression: r0() || r1()

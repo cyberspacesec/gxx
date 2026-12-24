@@ -8,7 +8,7 @@ GXX 是一款高性能指纹识别工具，基于 YAML 配置的 CEL 表达式�
 - **高性能并发** - ants 协程池 + 两级并发（URL 级 + 规则级），支持大规模目标
 - **多协议支持** - HTTP/HTTPS、TCP、UDP、Raw HTTP
 - **代理链路** - HTTP/HTTPS/SOCKS5/SOCKS5h 代理；TCP 经 CONNECT/SOCKS5，UDP 经 SOCKS5 UDP ASSOCIATE
-- **字符集识别** - 按 Content-Type / `<meta charset>` 解码 UTF-8/GBK/GB18030/Big5/Shift_JIS/ISO-8859-1，未声明时回退 GB18030
+- **字符集识别** - 按字节顺序标记 / Content-Type / `<meta charset>` / XML 声明解码 UTF-8/UTF-16/GBK/GB18030/Big5/Shift_JIS/ISO-8859-1，未声明时回退 GB18030
 - **页面元数据** - 标题、Server、证书（含证书指纹）、TLS 信息、ICP 与公安联网备案号、favicon 哈希（与 FOFA `icon_hash`、Shodan `http.favicon.hash` 一致）
 - **技术栈识别** - 内置 Wappalyzer 引擎识别网站技术组件，分类覆盖 Web 服务器、CMS、数据库、电商、CDN、统计分析等，未归类项保留在 Other
 - **多格式输出** - TXT / CSV / JSON，支持 Unix Domain Socket 实时推送
@@ -57,7 +57,7 @@ gxx -u https://example.com -rt 500
 在调用方的 Go 模块内安装 SDK：
 
 ```bash
-go get github.com/cyberspacesec/gxx/sdk@v1.8.12
+go get github.com/cyberspacesec/gxx/sdk@v1.8.13
 ```
 
 发布包见 [GitHub Releases](https://github.com/cyberspacesec/gxx/releases)，自动测试与发布流程见 [构建与发布](docs/构建与发布.md)。
@@ -219,7 +219,7 @@ gxx/
                                                      (2434条规则×200并发)
 ```
 
-1. **存活探测**：对目标发起 GET / 请求，获取标题、证书、服务器信息、ICP 备案号、公安联网备案号、Wappalyzer 技术栈；响应正文按声明字符集解码为 UTF-8（Content-Type 或 `<meta charset>`），未声明时回退 GB18030
+1. **存活探测**：对目标发起 GET / 请求，获取标题、证书、服务器信息、ICP 备案号、公安联网备案号、Wappalyzer 技术栈；响应正文按声明字符集解码为 UTF-8（字节顺序标记、Content-Type、`<meta charset>` 或 XML 声明），未声明时回退 GB18030
 2. **缓存预热**：将基础响应写入缓存，后续规则匹配时直接复用（TTL + W-TinyLFU 自适应淘汰；普通构建优先使用磁盘 `fingerYaml/`，缺失时回退内置规则；`make build-embed` 的默认库使用内置规则）
 3. **规则匹配**：2434 条指纹规则通过 Runner 实例内的 `*RulePool`（默认 200 并发）并行执行 CEL 表达式评估
 4. **结果输出**：匹配结果实时输出到控制台 + 文件 + Socket
@@ -236,9 +236,9 @@ HTTP Keep-Alive、规则快照和技术栈规则索引可复用。引擎拨号�
 
 ### 发版对比测量
 
-每次发版前用 `scripts/perf/compare.sh` 在同一台机器上交替运行上一版与当前版本，只访问本机模拟站点。1.8.12（2026-12-24，Apple M6，基线 v1.8.11）新增 150 条规则，标题改为按 HTML 元素提取：
+每次发版前用 `scripts/perf/compare.sh` 在同一台机器上交替运行上一版与当前版本，只访问本机模拟站点。1.8.13（2026-12-24，Apple M6，基线 v1.8.12）修正 46 条规则的识别条件，正文字符集改为按 HTML 标准的先后识别：
 
-- **扫描：** 每个 Web 目标仍为 6 次 HTTP 请求。1,000 个站点 4 轮中位数 3.21 s（v1.8.11 为 2.58 s，两版单轮都在 2.45–3.86 s 之间），500 个 30 ms 延迟站点 2.02 s（v1.8.11 为 1.82 s）；规则数增加 6.6%，CPU 时间中位数高 12%–14%。峰值内存约 104–107 MiB。
+- **扫描：** 每个 Web 目标仍为 6 次 HTTP 请求。1,000 个站点 4 轮中位数 3.33 s（v1.8.12 为 3.85 s），500 个 30 ms 延迟站点 1.72 s（v1.8.12 为 1.83 s）；耗时与 CPU 时间都在单轮波动范围内。峰值内存约 103–109 MiB。
 - **端口：** 连续 3 轮不等待也没有端口耗尽，本机 TIME_WAIT 不累积。
 - **识别结果：** 每一轮都与上一版一致。
 

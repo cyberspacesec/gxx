@@ -6,6 +6,8 @@ info:
   description: 识别应用部署平台 Coolify 的控制台；项目描述也会出现在介绍文章中，须与登录表单的 CSRF 标记同时出现
   reference:
     - https://github.com/coollabsio/coolify/blob/28de2d2097845284b28138e28c0683b8d73a10cb/resources/views/layouts/base.blade.php
+    - https://github.com/coollabsio/coolify/blob/v4.7.13/resources/views/layouts/base.blade.php
+    - https://github.com/coollabsio/coolify/blob/v4.0.0-beta.360/resources/views/layouts/base.blade.php
   created: 2026/12/24
   product:
     id: coollabs.coolify
@@ -26,4 +28,9 @@ rules:
       method: GET
       path: /
     expression: 'response.body.ibcontains(b"content=\"Coolify: An open-source & self-hostable Heroku / Netlify / Vercel alternative\"") && response.body.ibcontains(b"name=\"csrf-token\"")'
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"Coolify</title>") && response.body.ibcontains(b"/coolify-transparent.png") && response.body.ibcontains(b"name=\"csrf-token\"")
+expression: r0() || r1()

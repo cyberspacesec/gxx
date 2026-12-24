@@ -17,6 +17,7 @@ import (
 	"net/http"
 	"net/url"
 	"regexp"
+	"slices"
 	"strings"
 	"unicode"
 )
@@ -153,28 +154,39 @@ func titleElement(body []byte) ([]byte, bool) {
 		return nil, false
 	}
 	lexer := metadataLexer[[]byte]{body: body}
-	depthForeign, depthTemplate := 0, 0
+	var outer titleScopes
 	for {
+		lexer.cdata = outer.foreign()
 		tok, ok := lexer.next()
 		if !ok {
 			return nil, false
 		}
-		switch {
-		case len(tok.name) == 0:
-		case metadataEqualFold(tok.name, "svg"), metadataEqualFold(tok.name, "math"):
-			if tok.end || !bytes.HasSuffix(tok.attrs, []byte("/")) {
-				depthForeign = nest(depthForeign, tok.end)
-			}
-		case depthForeign > 0:
-			// SVG 与 MathML 中的同名标签不是原始文本元素，可以自闭合，其后仍按标签解析。
+		if len(tok.name) == 0 {
+			continue
+		}
+		if outer.foreign() {
+			// SVG 与 MathML 中的同名标签不是原始文本元素，其后仍按标签解析。
 			lexer.rawTag = ""
-		case metadataEqualFold(tok.name, "template"):
-			depthTemplate = nest(depthTemplate, tok.end)
+			outer.foreignTag(tok)
+			continue
+		}
+		switch {
 		case tok.end:
+			outer.close(tok.name)
+		case metadataEqualFold(tok.name, "svg"):
+			if !tok.selfClosing {
+				outer.open(tok.name, svgContent)
+			}
+		case metadataEqualFold(tok.name, "math"):
+			if !tok.selfClosing {
+				outer.open(tok.name, mathContent)
+			}
+		case metadataEqualFold(tok.name, "template"):
+			outer.open(tok.name, htmlContent)
 		case metadataEqualFold(tok.name, "noscript"):
 			// 浏览器启用脚本，<noscript> 的内容是原始文本。
 			lexer.rawTag = "noscript"
-		case metadataEqualFold(tok.name, "title") && depthTemplate == 0:
+		case metadataEqualFold(tok.name, "title") && !outer.contains("template"):
 			var text []byte
 			if tok, ok = lexer.next(); ok && tok.raw {
 				text = tok.text
@@ -184,6 +196,90 @@ func titleElement(body []byte) ([]byte, bool) {
 		}
 	}
 }
+
+// titleScopes 是决定 <title> 归属的外层元素，由外到内：SVG、MathML、<template>，以及 SVG 与 MathML 中
+// 内容按 HTML 解析的元素（如 <foreignObject>）。其他元素不影响取舍，不记录。
+type titleScopes []titleScope
+
+type titleScope struct {
+	name    []byte
+	content titleContent
+}
+
+// titleContent 是一层元素中的标签所属的语言。
+type titleContent uint8
+
+const (
+	htmlContent titleContent = iota
+	svgContent
+	mathContent
+)
+
+// maxTitleScopes 与浏览器的最大嵌套深度相同，更深的层不记录。
+const maxTitleScopes = 512
+
+func (s titleScopes) foreign() bool {
+	return len(s) > 0 && s[len(s)-1].content != htmlContent
+}
+
+func (s *titleScopes) open(name []byte, content titleContent) {
+	if len(*s) < maxTitleScopes {
+		*s = append(*s, titleScope{name: name, content: content})
+	}
+}
+
+// close 结束最近的同名元素及其中没有结束的各层；没有同名元素时忽略。
+func (s *titleScopes) close(name []byte) {
+	for i := len(*s) - 1; i >= 0; i-- {
+		if bytes.EqualFold((*s)[i].name, name) {
+			*s = (*s)[:i]
+			return
+		}
+	}
+}
+
+func (s titleScopes) contains(name string) bool {
+	return slices.ContainsFunc(s, func(scope titleScope) bool { return metadataEqualFold(scope.name, name) })
+}
+
+// foreignTag 处理 SVG 与 MathML 中的一个标签，规则取自 HTML 标准的 "parsing tokens in foreign content"：
+// 段落、区块等 HTML 标签表示图形没有正常结束，浏览器从这里回到 HTML。
+func (s *titleScopes) foreignTag(tok metadataToken[[]byte]) {
+	name, content := strings.ToLower(string(tok.name)), (*s)[len(*s)-1].content
+	switch {
+	case foreignBreakout[name], name == "font" && !tok.end &&
+		(metadataAttribute(tok.attrs, "color") != "" || metadataAttribute(tok.attrs, "face") != "" || metadataAttribute(tok.attrs, "size") != ""):
+		for s.foreign() {
+			*s = (*s)[:len(*s)-1]
+		}
+	case tok.end:
+		s.close(tok.name)
+	case tok.selfClosing:
+	case name == "svg", name == "math", name == "template":
+		s.open(tok.name, content)
+	case content == svgContent:
+		if name == "foreignobject" || name == "desc" || name == "title" {
+			s.open(tok.name, htmlContent)
+		}
+	case name == "mi", name == "mo", name == "mn", name == "ms", name == "mtext":
+		s.open(tok.name, htmlContent)
+	case name == "annotation-xml":
+		encoding := metadataAttribute(tok.attrs, "encoding")
+		if strings.EqualFold(encoding, "text/html") || strings.EqualFold(encoding, "application/xhtml+xml") {
+			s.open(tok.name, htmlContent)
+		}
+	}
+}
+
+// foreignBreakout 是 HTML 标准列出的、出现在 SVG 与 MathML 中时结束它们的 HTML 标签；它们的结束标签
+// 对应图形之外的元素，同样结束图形。
+var foreignBreakout = func() map[string]bool {
+	set := make(map[string]bool)
+	for name := range strings.FieldsSeq("b big blockquote body br center code dd div dl dt em embed h1 h2 h3 h4 h5 h6 head hr i img li listing menu meta nobr ol p pre ruby s small span strong strike sub sup table tt u ul var") {
+		set[name] = true
+	}
+	return set
+}()
 
 // cleanTitle 移除空白字符并清理标题字符串
 func cleanTitle(title string) string {

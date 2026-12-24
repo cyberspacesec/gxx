@@ -206,3 +206,52 @@ func TestTolerantFallbackStillWorksWithoutProxy(t *testing.T) {
 		t.Fatalf("回退响应=%q", body)
 	}
 }
+
+// 设备返回的报文无法按标准解析时改用宽松读取。带观察器扫描时同样要得到响应，并保留收到的响应头原文。
+func TestTolerantFallbackReportsExchange(t *testing.T) {
+	for _, tc := range []struct{ name, reply, head, body string }{
+		{"响应头畸形", "HTTP/1.1 200 OK\r\nServer: Device\r\nX Bad Header: 1\r\n\r\n<title>login</title>", "HTTP/1.1 200 OK\r\nServer: Device\r\nX Bad Header: 1", "<title>login</title>"},
+		{"不是 HTTP 报文", "SSH-2.0-OpenSSH_9.6\r\n", "", "SSH-2.0-OpenSSH_9.6\r\n"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			target, err := net.Listen("tcp", "127.0.0.1:0")
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer target.Close()
+			go func() {
+				for {
+					conn, err := target.Accept()
+					if err != nil {
+						return
+					}
+					go func(conn net.Conn) {
+						defer conn.Close()
+						_ = conn.SetDeadline(time.Now().Add(2 * time.Second))
+						_, _ = conn.Read(make([]byte, 4096))
+						_, _ = conn.Write([]byte(tc.reply))
+					}(conn)
+				}
+			}()
+			client := NewHTTPClient()
+			defer client.Close()
+			var exchanges []Exchange
+			recorder := NewRecorder(func(ex Exchange) { exchanges = append(exchanges, ex) }, ExchangeLimits{})
+			ctx, cancel := context.WithTimeout(WithRecorder(context.Background(), recorder), 3*time.Second)
+			defer cancel()
+			resp, err := client.SendRequestHttp(ctx, http.MethodGet, "http://"+target.Addr().String()+"/", "", OptionsRequest{Timeout: 2 * time.Second})
+			if err != nil {
+				t.Fatal(err)
+			}
+			body, _ := io.ReadAll(resp.Body)
+			_ = resp.Body.Close()
+			if string(body) != tc.body || ResponseHead(resp) != tc.head {
+				t.Fatalf("正文=%q 响应头原文=%q", body, ResponseHead(resp))
+			}
+			last := exchanges[len(exchanges)-1]
+			if last.Err != nil || last.StatusCode != http.StatusOK || last.ResponseHead != tc.head || string(last.ResponseBody) != tc.body {
+				t.Fatalf("观察到的交换=%+v", last)
+			}
+		})
+	}
+}

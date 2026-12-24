@@ -6,6 +6,7 @@ info:
   description: 识别软件成分分析平台 Dependency-Track 的控制台
   reference:
     - https://github.com/DependencyTrack/frontend/blob/a992a79f4036d91e7a83973d5671ebe4128d2481/index.html
+    - https://github.com/DependencyTrack/frontend/releases/tag/5.2.3
   created: 2026/12/24
   product:
     id: dependencytrack.dependency-track
@@ -24,5 +25,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>Dependency-Track</title>") && response.body.ibcontains(b"<body class=\"sidebar-minimized\">")
+    expression: response.body.ibcontains(b"<title>Dependency-Track</title>") && response.body.ibcontains(b"sidebar-minimized")
 expression: r0()

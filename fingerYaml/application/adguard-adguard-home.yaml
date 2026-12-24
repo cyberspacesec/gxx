@@ -9,6 +9,8 @@ info:
     - https://github.com/AdguardTeam/AdGuardHome/blob/v0.107.0/client/public/login.html
     - https://github.com/AdguardTeam/AdGuardHome/blob/v0.107.0/client/public/install.html
     - https://github.com/AdguardTeam/AdGuardHome/blob/ad5429a3aae024a4003c6717d28abf239b4c23bb/client_v2/public/index.html
+    - https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.3
+    - https://github.com/AdguardTeam/AdGuardHome/blob/v0.107.52/client/public/login.html
   created: 2026/12/23
   product:
     id: adguard.adguard-home
@@ -27,5 +29,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>AdGuard Home</title>") || response.body.ibcontains(b"<title>Setup AdGuard Home</title>") || (response.body.ibcontains(b"<title>Login</title>") && response.body.ibcontains(b"safari-pinned-tab.svg\" color=\"#67B279\""))
-expression: r0()
+    expression: response.body.ibcontains(b"<title>AdGuard Home</title>") || response.body.ibcontains(b"<title>Setup AdGuard Home</title>")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Login</title>") && (response.body.ibcontains(b"safari-pinned-tab.svg\" color=\"#67B279\"") || response.body.ibcontains(b"var THEME_KEY = 'account_theme'"))
+expression: r0() || r1()

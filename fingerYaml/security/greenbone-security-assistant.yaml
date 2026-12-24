@@ -6,6 +6,7 @@ info:
   description: 识别漏洞管理系统 Greenbone（GVM）的 Web 控制台
   reference:
     - https://github.com/greenbone/gsa/blob/40794631a31155b39aff3a035aa183422fb55fa8/index.html
+    - https://github.com/greenbone/gsa/releases/tag/v28.10.0
   created: 2026/12/24
   product:
     id: greenbone.security-assistant
@@ -24,5 +25,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>Greenbone Security Assistant</title>") && response.body.ibcontains(b"<div id=\"portals\">")
+    expression: >-
+      (response.body.ibcontains(b"<title>OPENVAS</title>") || response.body.ibcontains(b"<title>Greenbone Security Assistant</title>")) &&
+      "(?i)<div[^>]*\\sid=[\"']?portals\\b".bmatches(response.body)
 expression: r0()

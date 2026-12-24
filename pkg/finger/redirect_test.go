@@ -1,6 +1,7 @@
 package finger
 
 import (
+	"bytes"
 	"net/http"
 	"net/url"
 	"strings"
@@ -159,6 +160,32 @@ func TestContainsFold(t *testing.T) {
 	} {
 		if got := containsFold([]byte(tc.body), tc.want); got != tc.found {
 			t.Errorf("containsFold(%q, %q) = %v", tc.body, tc.want, got)
+		}
+	}
+}
+
+// 查找时正文的每个字节最多读一次：候选字符很多、候选前半段相符或没有对应的大写形式，都不回头重扫。
+func TestContainsFoldScansOnce(t *testing.T) {
+	for _, tc := range []struct{ body, want string }{
+		{strings.Repeat("http ", 4096), "http-equiv"},
+		{strings.Repeat("HTTP http ", 4096), "http-equiv"},
+		{strings.Repeat("http-equi", 4096), "http-equiv"},
+		{strings.Repeat("-", 4096), "http-equiv"},
+		{strings.Repeat("<title", 4096)[1:], "<titles"},
+		{strings.Repeat("<", 4096), "<title"},
+	} {
+		scanned := 0
+		found := containsFoldBy([]byte(tc.body), tc.want, func(data []byte, c byte) int {
+			i := bytes.IndexByte(data, c)
+			if i < 0 {
+				scanned += len(data)
+			} else {
+				scanned += i + 1
+			}
+			return i
+		})
+		if found || scanned > len(tc.body) {
+			t.Errorf("containsFold(%.20q…, %q) = %v，正文 %d 字节，读过 %d 字节", tc.body, tc.want, found, len(tc.body), scanned)
 		}
 	}
 }

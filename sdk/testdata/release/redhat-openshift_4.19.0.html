@@ -1,0 +1,10 @@
+<!doctype html><html lang="en" class="no-js"><head><base href="[[ .ServerFlags.BasePath ]]"/><meta charset="utf-8"/><meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>[[ if .ServerFlags.CustomProductName ]]<title>[[ .ServerFlags.CustomProductName ]]</title><meta name="application-name" content="[[ .ServerFlags.CustomProductName ]]"/>[[ else ]] [[ if eq .ServerFlags.Branding "okd" ]]<title>OKD</title><meta name="application-name" content="OKD"/>[[ end ]] [[ if eq .ServerFlags.Branding "openshift" ]]<title>Red Hat OpenShift</title><meta name="application-name" content="Red Hat OpenShift"/>[[ end ]] [[ if eq .ServerFlags.Branding "ocp" ]]<title>Red Hat OpenShift</title><meta name="application-name" content="Red Hat OpenShift"/>[[ end ]] [[ if eq .ServerFlags.Branding "online" ]]<title>Red Hat OpenShift Online</title><meta name="application-name" content="Red Hat OpenShift Online"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/><script nonce="[[ .ScriptNonce ]]">window.SERVER_FLAGS = [[ .ServerFlags ]];
+      let theme = localStorage.getItem('bridge/theme') || 'systemDefault';
+      if (theme === 'systemDefault' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        theme = 'dark';
+      }
+      if (theme === 'dark') {
+        document.documentElement.classList.add('pf-v6-theme-dark', 'pf-v5-theme-dark'); // legacy pf-theme-dark class needed for PF5 component styling
+      }</script>
+<div id="popper-container"></div><div id="app"></div></body>

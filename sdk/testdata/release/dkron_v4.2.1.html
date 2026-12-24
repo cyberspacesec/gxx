@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="minimum-scale=1, initial-scale=1, width=device-width, shrink-to-fit=no"
+        />
+<link rel="manifest" href="./manifest.json" />
+        <link rel="shortcut icon" href="./favicon.ico" />
+        <title>Dkron</title>
+<link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
+            rel="stylesheet"
+        />
+        <script>window.global = window;</script>
+        <script>window.DKRON_API_URL = {{.DKRON_API_URL}};
+            window.DKRON_LEADER = {{.DKRON_LEADER}};
+            window.DKRON_TOTAL_JOBS = {{.DKRON_TOTAL_JOBS}};
+            window.DKRON_SUCCESSFUL_JOBS = {{.DKRON_SUCCESSFUL_JOBS}};
+            window.DKRON_FAILED_JOBS = {{.DKRON_FAILED_JOBS}};
+            window.DKRON_UNTRIGGERED_JOBS = {{.DKRON_UNTRIGGERED_JOBS}};
+            window.DKRON_ACL_ENABLED = {{.DKRON_ACL_ENABLED}};</script>
+</noscript>
+        <div id="root">
+            <div class="loader-container">
+                <div class="loader">

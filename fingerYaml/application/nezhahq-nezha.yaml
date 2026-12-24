@@ -6,6 +6,7 @@ info:
   description: 识别服务器监控面板哪吒监控；公开的探针展示页也使用同一标题，命中不代表登录入口
   reference:
     - https://github.com/nezhahq/admin-frontend/blob/6c096d9f7e3b88cd539ca0b87b7c90c9e109e5a7/index.html
+    - https://github.com/nezhahq/nezha/releases/tag/v2.13.0
   created: 2026/12/24
   product:
     id: nezhahq.nezha
@@ -24,5 +25,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>哪吒监控 Nezha Monitoring</title>") && response.body.ibcontains(b"href=\"/logo.svg\"")
+    expression: response.body.ibcontains(b"<title>哪吒监控 Nezha Monitoring</title>") && "(?i)<div[^>]*\\sid=[\"']?root\\b".bmatches(response.body)
 expression: r0()

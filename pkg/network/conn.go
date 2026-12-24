@@ -8,7 +8,8 @@ import (
 	"sync"
 )
 
-// 响应头块的记录上限，超出部分不再记录；块的上限与 net/http 默认允许的响应头大小同级。
+// 响应头块的记录上限，超出部分不再记录。net/http 的 Transport 默认允许 10 MiB 的响应头，超过
+// maxHeaderBlockBytes 的响应仍能读取，只是原文只留前面完整的行。
 const (
 	maxHeaderNames      = 256
 	maxHeaderNameBytes  = 256
@@ -50,12 +51,12 @@ func newTrackedConn(conn net.Conn, secure *tls.Conn, recorder *helloRecorder) *t
 	return tracked
 }
 
-// Write 标记一个新请求：其后读到的首个最终响应头块属于该请求。
-func (c *trackedConn) Write(p []byte) (int, error) {
+// expectResponse 标记一个新请求，在 Transport 把连接交给请求时调用：其后读到的首个最终响应头块属于
+// 该请求。不以写入为准：服务器可能在请求正文发完之前就回应，之后的写入仍属于同一个请求。
+func (c *trackedConn) expectResponse() {
 	c.mu.Lock()
 	c.sniffer.begin()
 	c.mu.Unlock()
-	return c.Conn.Write(p)
 }
 
 func (c *trackedConn) Read(p []byte) (int, error) {
@@ -84,32 +85,41 @@ func (c *trackedConn) openingBytes() []byte {
 func (c *trackedConn) takeHead() (string, []string) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	if !c.sniffer.done {
+	head := c.sniffer.take()
+	if head == "" {
 		return "", nil
-	}
-	head := string(c.sniffer.head)
-	c.sniffer.done, c.sniffer.head = false, c.sniffer.head[:0]
-	// 空闲连接不长期占用异常大的缓冲区。
-	if cap(c.sniffer.head) > maxIdleHeadBytes {
-		c.sniffer.head = nil
 	}
 	return head, headerNames(head)
 }
 
-// headerSniffer 从连接读到的字节中取出 HTTP/1.x 响应头块，原样保留状态行与响应头。1xx 中间响应跳过。
+// headerSniffer 从连接读到的字节中取出 HTTP/1.x 响应头块，原样保留状态行与响应头。1xx 中间响应跳过，
+// interim 为 true 时不跳过。
 type headerSniffer struct {
-	active bool
-	done   bool
-	head   []byte // 已读完的行以 CRLF 分隔，末尾是未读完的一行
-	line   int    // 未读完的一行在 head 中的起点
-	bytes  int
+	interim bool
+	active  bool
+	done    bool
+	head    []byte // 已读完的行以 CRLF 分隔，末尾是未读完的一行
+	line    int    // 未读完的一行在 head 中的起点
+	bytes   int
 }
 
+// begin 清除已有的记录，从下一个字节开始记录新的响应头块。
 func (s *headerSniffer) begin() {
-	if s.active {
-		return
+	*s = headerSniffer{interim: s.interim, active: true, head: s.head[:0]}
+}
+
+// take 返回已读完的响应头块并清除记录；没有读完时返回空串。
+func (s *headerSniffer) take() string {
+	if !s.done {
+		return ""
 	}
-	*s = headerSniffer{active: true, head: s.head[:0]}
+	head := string(s.head)
+	s.done, s.head = false, s.head[:0]
+	// 空闲连接不长期占用异常大的缓冲区。
+	if cap(s.head) > maxIdleHeadBytes {
+		s.head = nil
+	}
+	return head
 }
 
 func (s *headerSniffer) feed(data []byte) {
@@ -157,7 +167,7 @@ func (s *headerSniffer) endLine() {
 		return
 	}
 	// 空行：1xx 是中间响应，其后才是最终响应。
-	if space := bytes.IndexByte(s.head, ' '); space >= 0 && len(s.head) > space+1 && s.head[space+1] == '1' {
+	if space := bytes.IndexByte(s.head, ' '); !s.interim && space >= 0 && len(s.head) > space+1 && s.head[space+1] == '1' {
 		s.head, s.line = s.head[:0], 0
 		return
 	}

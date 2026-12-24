@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="assets/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    window.BASE_URL = "{{ .BASE_URL }}"
+
+    // Dev Mode
+    if (window.BASE_URL.charAt(0) === '{') window.BASE_URL = "/app/"
+  </script>
+  <title>S-UI</title>
+  <script type="module" crossorigin src="./assets/508f60961013f69c.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/919b131075e65e6d.css">
+</head>
+
+<body>
+  <div id="app"></div>
+</body>
+
+</html>

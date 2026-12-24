@@ -6,6 +6,8 @@ info:
   description: 识别项目运维平台 Jpom 的控制台；标题可配置，依据页面描述
   reference:
     - https://github.com/dromara/Jpom/blob/d31b6e1d9ceb1fa38bf8538c77827cd860ca1cee/web-vue/index.html
+    - https://github.com/dromara/Jpom/releases/tag/v2.11.16
+    - https://github.com/dromara/Jpom/releases/tag/v2.9.6
   created: 2026/12/24
   product:
     id: dromara.jpom
@@ -23,5 +25,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"Jpom-项目管理系统,简而轻的低侵入式在线构建") && response.body.ibcontains(b"name=\"jpom-version\"")
+    expression: response.body.ibcontains(b"Jpom-项目管理系统,简而轻的低侵入式在线构建") && (response.body.ibcontains(b"name=\"jpom-version\"") || response.body.ibcontains(b"id=\"jpomCommonJs\""))
 expression: r0()

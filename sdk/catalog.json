@@ -2600,7 +2600,8 @@
       ],
       "aliases": [
         "RocketMQ-console-ng",
-        "RocketMQ Dashboard"
+        "RocketMQ Dashboard",
+        "RocketMQ Studio"
       ],
       "rule_ids": [
         "apache-rocketmq-console"

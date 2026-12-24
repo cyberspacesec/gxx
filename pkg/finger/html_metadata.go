@@ -42,6 +42,7 @@ func metadataSpace(c byte) bool { return c == ' ' || c == '\t' || c == '\n' || c
 type metadataToken[S metadataSource] struct {
 	name, attrs, text S
 	end, raw          bool
+	selfClosing       bool // 标签以 /> 结束；无引号属性值末尾的斜杠属于该值，不算
 }
 
 // metadataLexer 借用输入切片，只读取元数据所需的标签和文本。
@@ -51,6 +52,7 @@ type metadataLexer[S metadataSource] struct {
 	body   S
 	pos    int
 	rawTag string
+	cdata  bool // 位于 SVG 或 MathML 中：<![CDATA[ 到 ]]> 之间是文本；HTML 内容中它只是到 > 为止的注释
 }
 
 func (l *metadataLexer[S]) next() (metadataToken[S], bool) {
@@ -125,12 +127,16 @@ func (l *metadataLexer[S]) next() (metadataToken[S], bool) {
 		}
 		at := start + 1
 		if at < len(l.body) && (l.body[at] == '!' || l.body[at] == '?') {
-			i := metadataIndex(l.body[at:], ">")
+			closing := ">"
+			if l.cdata && metadataIndex(l.body[at:min(at+len("![CDATA["), len(l.body))], "![CDATA[") == 0 {
+				closing = "]]>"
+			}
+			i := metadataIndex(l.body[at:], closing)
 			if i < 0 {
 				l.pos = len(l.body)
 				return token, false
 			}
-			l.pos = at + i + 1
+			l.pos = at + i + len(closing)
 			continue
 		}
 		if at < len(l.body) && l.body[at] == '/' {
@@ -200,6 +206,7 @@ func (l *metadataLexer[S]) next() (metadataToken[S], bool) {
 			return metadataToken[S]{}, false
 		}
 		token.attrs = l.body[attrStart:at]
+		token.selfClosing = state != 5 && at > attrStart && l.body[at-1] == '/'
 		l.pos = at + 1
 		if !token.end {
 			for _, tag := range [...]string{"script", "style", "title", "textarea", "xmp", "iframe", "noembed", "noframes", "plaintext"} {

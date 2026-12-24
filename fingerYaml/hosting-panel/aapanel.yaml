@@ -6,6 +6,7 @@ info:
   description: 识别服务器面板 aaPanel（宝塔面板国际版）的登录页；标题可配置，依据登录页自带的找回密码链接
   reference:
     - https://github.com/aaPanel/aaPanel/blob/d31df7bda9a90d444d83ee9aa1a1c3d7b95e42ee/BTPanel/templates/default/login.html
+    - https://github.com/aaPanel/aaPanel/blob/7.65.0/BTPanel/templates/default/login.html
   created: 2026/12/24
   product:
     id: aapanel.aapanel
@@ -23,5 +24,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"aapanel.com/forum/d/16-how-to-reset-password-for-aapanel-linux-6-x\" target=\"_blank\" data-i18n=")
+    expression: response.body.ibcontains(b"how-to-reset-password-for-aapanel-linux-6-x") && response.body.ibcontains(b"Login.index_4")
 expression: r0()

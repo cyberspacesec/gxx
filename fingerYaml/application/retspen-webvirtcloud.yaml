@@ -6,6 +6,7 @@ info:
   description: 识别 KVM 虚拟机管理面板 WebVirtCloud
   reference:
     - https://github.com/retspen/webvirtcloud/blob/ccc6473e7484cc1dc1b3947d2575a862e5413e51/templates/base.html
+    - https://github.com/retspen/webvirtcloud/blob/v1.0/accounts/templates/base_auth.html
   created: 2026/12/24
   product:
     id: retspen.webvirtcloud
@@ -24,4 +25,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"content=\"WebVirtCloud panel for manage virtual machine\"")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>WebVirtCloud - ") && response.body.ibcontains(b"content=\"WebVirtMgr panel for manage virtual machine\"")
+expression: r0() || r1()

@@ -6,6 +6,7 @@ info:
   description: 识别 Redis 管理工具 Redis Commander
   reference:
     - https://github.com/joeferner/redis-commander/blob/e61f17b3242b4ff5fd4a4ee5c14aede421394047/web/views/layout.ejs
+    - https://www.npmjs.com/package/redis-commander/v/1.0.2
   created: 2026/12/24
   product:
     id: joeferner.redis-commander
@@ -24,4 +25,9 @@ rules:
       method: GET
       path: /
     expression: 'response.body.ibcontains(b"<title>Redis Commander: ") && response.body.ibcontains(b"jstree/")'
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Redis Commander</title>") && "(?i)<div[^>]*\\sid=[\"']?root\\b".bmatches(response.body)
+expression: r0() || r1()
