@@ -50,12 +50,12 @@ func newTrackedConn(conn net.Conn, secure *tls.Conn, recorder *helloRecorder) *t
 	return tracked
 }
 
-// Write 标记一个新请求：其后读到的首个最终响应头块属于该请求。
-func (c *trackedConn) Write(p []byte) (int, error) {
+// expectResponse 标记一个新请求，在 Transport 把连接交给请求时调用：其后读到的首个最终响应头块属于
+// 该请求。不以写入为准：服务器可能在请求正文发完之前就回应，之后的写入仍属于同一个请求。
+func (c *trackedConn) expectResponse() {
 	c.mu.Lock()
 	c.sniffer.begin()
 	c.mu.Unlock()
-	return c.Conn.Write(p)
 }
 
 func (c *trackedConn) Read(p []byte) (int, error) {
@@ -105,10 +105,8 @@ type headerSniffer struct {
 	bytes  int
 }
 
+// begin 清除已有的记录，从下一个字节开始记录新的响应头块。
 func (s *headerSniffer) begin() {
-	if s.active {
-		return
-	}
 	*s = headerSniffer{active: true, head: s.head[:0]}
 }
 
