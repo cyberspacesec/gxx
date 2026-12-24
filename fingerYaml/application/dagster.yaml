@@ -7,6 +7,7 @@ info:
   reference:
     - https://github.com/dagster-io/dagster/blob/23a6e44cd7c661708ba69044b86fc8af59edff3a/js_modules/app-oss/src/pages/_app.tsx
     - https://github.com/dagster-io/dagster/blob/a3cc30ab521a6e005a52d19cda57769108187f3e/js_modules/dagit/packages/app/public/index.html
+    - https://pypi.org/project/dagster-webserver/1.13.35/
   created: 2026/12/24
   product:
     id: dagster.dagster
@@ -27,5 +28,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: (response.body.ibcontains(b"<title>Dagster</title>") && response.body.ibcontains(b"content=\"A036YAU6RT7\"")) || (response.body.ibcontains(b"<title>Dagit</title>") && response.body.ibcontains(b"id=\"initialization-data\""))
-expression: r0()
+    expression: response.body.ibcontains(b"A036YAU6RT7") && response.body.ibcontains(b"initialization-data")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Dagit</title>") && response.body.ibcontains(b"initialization-data")
+expression: r0() || r1()

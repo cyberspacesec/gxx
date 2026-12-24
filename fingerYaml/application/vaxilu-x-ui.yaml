@@ -6,6 +6,7 @@ info:
   description: 识别 Xray 管理面板 x-ui 的登录页
   reference:
     - https://github.com/vaxilu/x-ui/blob/f335c8d39a7191883b88aac56fbaf2a6f02656be/web/html/login.html
+    - https://github.com/vaxilu/x-ui/releases/tag/1.0.1
   created: 2026/12/24
   product:
     id: vaxilu.x-ui
@@ -24,4 +25,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"basePath + 'xui/'")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>x-ui</title>") && response.body.ibcontains(b"/logo.svg") && "(?i)<div[^>]*\\sid=[\"']?root\\b".bmatches(response.body)
+expression: r0() || r1()

@@ -4,6 +4,10 @@ info:
   author: archer
   verified: true
   description: 检测到JumpServer 堡垒机系统或组件的特征
+  reference:
+    - https://github.com/jumpserver/lina/releases/tag/v4.10.5
+    - https://github.com/jumpserver/lina/releases/tag/v3.10.23
+    - https://github.com/jumpserver/lina/blob/v5.3.0/index.html
   created: 2025/04/24
   product:
     id: fit2cloud.jumpserver
@@ -50,4 +54,9 @@ rules:
       method: GET
       path: /
     expression: response.icon_hash == "-1162630024"
-expression: r0() || r1() || r2() || r3() || r4() || r5()
+  r6:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"pathname.startsWith('/core')") && response.body.ibcontains(b"'/ui/#' + pathname")
+expression: r0() || r1() || r2() || r3() || r4() || r5() || r6()

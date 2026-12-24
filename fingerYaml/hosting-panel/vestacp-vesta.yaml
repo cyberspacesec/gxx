@@ -6,6 +6,7 @@ info:
   description: 识别主机面板 Vesta Control Panel 的登录页
   reference:
     - https://github.com/outroll/vesta/blob/765509cae20630e01e9e4688ae4b7c599546d908/web/templates/login.html
+    - https://github.com/outroll/vesta/blob/v1.0.0-10/web/static/index.html
   created: 2026/12/24
   product:
     id: vestacp.vesta
@@ -26,4 +27,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"src=\"/images/vesta_logo.png\" alt=\"Vesta Control Panel\"")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Vesta</title>") && response.body.ibcontains(b"/images/favicon.ico") && "(?i)<div[^>]*\\sid=[\"']?root\\b".bmatches(response.body)
+expression: r0() || r1()

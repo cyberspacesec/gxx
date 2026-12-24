@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#101010" id="theme-color-meta" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="Description" content="Coolify: An open-source & self-hostable Heroku / Netlify / Vercel alternative" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="twitter:card" content="summary_large_image" />
+<meta property="og:site_name" content="Coolify" />
+    <meta property="og:image" content="https://cdn.coollabs.io/og-images/coolify.png" />
+    <title>Coolify</title>
+        <link rel="icon" href="http://coolify.example/favicon.ico" sizes="32x32" />
+        <link rel="icon" href="http://coolify.example/coolify-logo.svg" type="image/svg+xml" />
+<link rel="manifest" href="http://coolify.example/site.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="Coolify" />
+    <meta name="csrf-token" content="example">
+    <script>
+        // Update theme-color meta tag (non-critical, can run async)
+        const isDark = document.documentElement.classList.contains('dark');
+        document.getElementById('theme-color-meta')?.setAttribute('content', document.documentElement.dataset.theme === 'custom'
+            ? window.storedCustomTheme().background
+            : (isDark ? '#101010' : '#ffffff'));
+    </script>

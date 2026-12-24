@@ -6,6 +6,7 @@ info:
   description: 识别身份管理系统 FreeIPA 的管理界面；标题只是通用说法，须与界面自带的脚本同时出现
   reference:
     - https://github.com/freeipa/freeipa/blob/2086d1bc61625ba8403eea35a8cd27c4350f2f66/install/ui/index.html
+    - https://github.com/freeipa/freeipa/blob/release-4-9-3/install/ui/index.html
   created: 2026/12/24
   product:
     id: freeipa.freeipa
@@ -26,5 +27,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>Identity Management</title>") && response.body.ibcontains(b"js/inline/ipa_inline.js")
+    expression: response.body.ibcontains(b"<title>Identity Management</title>") && (response.body.ibcontains(b"js/inline/ipa_inline.js") || response.body.ibcontains(b"ipa_loader"))
 expression: r0()

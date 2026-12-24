@@ -6,6 +6,8 @@ info:
   description: 识别 Milvus 向量数据库的 Web 管理界面 Attu
   reference:
     - https://github.com/zilliztech/attu/blob/90b091a9cb735e3fbe295ead70dbd73415cb32b2/client/index.html
+    - https://hub.docker.com/r/zilliz/attu/tags?name=v3.2.0
+    - https://hub.docker.com/r/zilliz/attu/tags?name=v2.6.3
   created: 2026/12/24
   product:
     id: zilliz.attu
@@ -24,5 +26,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>Attu</title>") && response.body.ibcontains(b"content=\"Attu, best milvus management tool\"")
-expression: r0()
+    expression: response.body.ibcontains(b"<title>Attu</title>") && response.body.ibcontains(b"best milvus management tool\"")
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Attu — Milvus AI Workbench</title>") && response.body.ibcontains(b"attu.ui.theme")
+expression: r0() || r1()

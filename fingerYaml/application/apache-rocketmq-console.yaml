@@ -4,6 +4,9 @@ info:
   author: archer
   verified: false
   description: 检测到rocketmq-console系统或组件的特征
+  reference:
+    - https://github.com/apache/rocketmq-dashboard/blob/v3.1.0/web/index.html
+    - https://github.com/apache/rocketmq-dashboard/blob/rocketmq-dashboard-2.1.0/frontend-new/public/index.html
   created: 2025/04/24
   product:
     id: apache.rocketmq-console
@@ -18,12 +21,13 @@ info:
     aliases:
       - RocketMQ-console-ng
       - RocketMQ Dashboard
+      - RocketMQ Studio
 rules:
   r0:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>RocketMq-console-ng</title>") || response.body.ibcontains(b"<title>RocketMQ-Dashboard</title>") || response.body.ibcontains(b"<title>RocketMQ Dashboard</title>")
+    expression: response.body.ibcontains(b"<title>RocketMq-console-ng</title>") || response.body.ibcontains(b"<title>RocketMQ-Dashboard</title>") || response.body.ibcontains(b"<title>RocketMQ Dashboard</title>") || (response.body.ibcontains(b"<title>RocketMQ Studio</title>") && "(?i)<div[^>]*\\sid=[\"']?root\\b".bmatches(response.body))
   r1:
     request:
       method: GET

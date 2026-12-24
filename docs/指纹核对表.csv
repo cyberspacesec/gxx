@@ -1021,7 +1021,7 @@ web-jspxcms,jspxcms,jspxcms.jspxcms,Jspxcms,,cms,product,inferred,high,,“Power
 web-jstorm,alibaba-jstorm,alibaba.jstorm,JStorm,Alibaba,application,product,verified,high,,meta 含 jstorm，为阿里巴巴开源 JStorm UI。
 web-jsyhit-system,jsyhit-quality-query,jsyhit.quality-query,仪化产品质量查询系统,,application,product,inferred,low,规则指向单一单位（仪征化纤）的自建系统,2026-12 人工核对：仪化产品质量查询系统登录页，单位记入别名。
 web-juhe-uams,juhe-uams,juhe.uams,UAMS,,application,product,inferred,low,,ASP.NET 表单与背景色均为通用特征，juhe 与 UAMS 无法核实。〔收紧：恢复原始规则中的“且”：登录表单与背景色，并补充产品名；依据：Goby〕
-web-JumpServer堡垒机,fit2cloud-jumpserver,fit2cloud.jumpserver,JumpServer,飞致云,security,product,verified,high,,/ui/ 前端、找回密码链接与图标哈希为 JumpServer；单独的 jumpserver 子串子规则较宽泛。〔收紧：正文提到 jumpserver 改为模板引用的 css/jumpserver.css、标题与产品名；Django 登录框的通用写法只在找回口令链接同时出现时成立；依据：产品源码、Goby〕〔收紧：标题须完整为 JumpServer，产品全称须与登录表单的 CSRF 字段同时出现；依据：官方仓库 login.html 与前端 index.html〕
+web-JumpServer堡垒机,fit2cloud-jumpserver,fit2cloud.jumpserver,JumpServer,飞致云,security,product,verified,high,,/ui/ 前端、找回密码链接与图标哈希为 JumpServer；单独的 jumpserver 子串子规则较宽泛。〔收紧：正文提到 jumpserver 改为模板引用的 css/jumpserver.css、标题与产品名；Django 登录框的通用写法只在找回口令链接同时出现时成立；依据：产品源码、Goby〕〔收紧：标题须完整为 JumpServer，产品全称须与登录表单的 CSRF 字段同时出现；依据：官方仓库 login.html 与前端 index.html〕〔补充识别方式：3.0 至 4.10 的前端入口页没有标题，改由页面自带的跳转脚本（/core 与 /ui/# 两处写法同时出现）识别；依据：lina v3.10.23 与 v4.10.5 发布包的 index.html〕
 web-juniper-hdr,juniper-hdr,juniper.hdr,Juniper HDR,Juniper,network-device,product,inferred,low,,仅有 juniper.css 与 hdr_logo.gif，不确定是否为 Juniper Networks 产品，HDR 含义未知。〔收紧：恢复原始规则中的“且”：juniper.css 与页眉图片；依据：Goby〕
 web-juniper-vpn,ivanti-connect-secure-juniper-sa,ivanti.connect-secure,Ivanti Connect Secure,Ivanti,security,product,inferred,high,,Juniper SSL VPN / Junos Pulse Secure Access 即现 Ivanti Connect Secure；另一批次 web-pulsesecure-ssl-vpn 应统一到此键。〔修正：原始规则中各自成立的特征被写成了“且”，改回“或”：不同版本的产品名；依据：Goby〕
 web-jupyter-notebook,jupyter-notebook,jupyter.notebook,Jupyter Notebook,,application,product,verified,high,,ipython-main-app 与标题 Jupyter Notebook。
@@ -1639,7 +1639,7 @@ web-rising-antivirus-online,rising-online-antivirus,rising.online-antivirus,瑞�
 web-rising-antivirus-wall,rising-antivirus-wall,rising.antivirus-wall,瑞星防毒墙,瑞星,security,product,inferred,medium,,特征为通用登录表单，产品依规则名判断。〔收紧：登录表单须与瑞星同时出现，并补充产品名；依据：Goby〕
 web-riverbed-appresponse,riverbed-appresponse,riverbed.appresponse,Riverbed AppResponse,Riverbed,application,product,verified,high,,特征 uiwebinsights/webinsights.html，Riverbed AppResponse。
 web-rmihttpserver,rmihttpserver,rmihttpserver.rmihttpserver,rmihttpserver,,application,product,inferred,low,,仅“cloudclient httpserver is running...”，产品与厂商不明。
-web-rocketmq-console,apache-rocketmq-console,apache.rocketmq-console,Apache RocketMQ Console,Apache Software Foundation,application,product,inferred,high,,标题 RocketMq-console-ng，RocketMQ 控制台（现名 Dashboard）。〔补充识别方式：改名后的标题 RocketMQ-Dashboard 与 RocketMQ Dashboard；依据：官方仓库 rocketmq-dashboard 1.0.0 与 2.1.0 的 index.html〕
+web-rocketmq-console,apache-rocketmq-console,apache.rocketmq-console,Apache RocketMQ Console,Apache Software Foundation,application,product,inferred,high,,标题 RocketMq-console-ng，RocketMQ 控制台（现名 Dashboard）。〔补充识别方式：改名后的标题 RocketMQ-Dashboard 与 RocketMQ Dashboard；依据：官方仓库 rocketmq-dashboard 1.0.0 与 2.1.0 的 index.html〕〔补充识别方式：3.0 起改名 RocketMQ Studio，标题须与页面根元素同时出现；依据：官方仓库 v3.1.0 的 index.html〕
 web-融智兴华-物联网网关,rongzhi-xinghua-iot-gateway,rongzhi-xinghua.iot-gateway,融智兴华物联网网关,北京融智兴华科技有限公司,iot,product,inferred,medium,,页面含“物联网网关-北京融智兴华科技有限公司”。
 web-roundcube-webmail,roundcube-webmail,roundcube.webmail,Roundcube Webmail,,application,product,verified,high,,标题 RoundCube 与图标哈希。
 web-roxy-wi,roxy-wi,roxy-wi.roxy-wi,Roxy-WI,,application,product,inferred,high,,页面含 Roxy-WI 与图标哈希。
@@ -2418,9 +2418,9 @@ web-zzzcms,zzzcms,zzzcms.zzzcms,ZZZcms,,cms,product,verified,high,,页面含 pow
 ,quantumnous-new-api,quantumnous.new-api,New API,QuantumNous,application,product,verified,high,,2026-12-24 新增：依据官方仓库的源码与页面模板，每个响应都有的 X-New-Api-Version（可取得版本），较早的版本以标题 New API 与请求编号响应头或页面描述同时出现判断。
 ,songquanpeng-one-api,songquanpeng.one-api,One API,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的源码与页面模板，三套前端相同的标题 One API 与请求编号响应头或页面描述同时出现，且没有 New API 的响应头。
 ,finb-bark-server,finb.bark-server,Bark 服务端,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的源码与页面模板，响应头 Server: Bark。
-,vaxilu-x-ui,vaxilu.x-ui,x-ui,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，登录脚本里的跳转地址 xui/。
+,vaxilu-x-ui,vaxilu.x-ui,x-ui,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，登录脚本里的跳转地址 xui/。〔补充识别方式：1.0 重写后的入口页，标题 x-ui、/logo.svg 与根元素同时出现；依据：1.0.1 的发布包〕
 ,alireza0-s-ui,alireza0.s-ui,S-UI,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 S-UI 与页面启动变量 BASE_URL 同时出现。
-,gozargah-marzban,gozargah.marzban,Marzban,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Marzban 与图标目录 /statics/favicon/ 同时出现。
+,gozargah-marzban,gozargah.marzban,Marzban,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Marzban 与图标目录 /statics/favicon/ 同时出现。〔补充识别方式：较早版本的图标目录 /dashboard/favicon/；依据：v0.5.2 与 v0.8.4 的官方镜像〕
 ,v2raya,v2raya.v2raya,v2rayA,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，前端关闭脚本时的提示。
 ,jeessy2-ddns-go,jeessy2.ddns-go,ddns-go,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 DDNS-GO 与作者声明 jeessy2 同时出现。
 ,yisier-nps,yisier.nps,NPS（yisier 维护版）,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，页面启动数据的变量名 __NPS_BOOTSTRAP__。
@@ -2436,14 +2436,14 @@ web-zzzcms,zzzcms,zzzcms.zzzcms,ZZZcms,,cms,product,verified,high,,页面含 pow
 ,hashicorp-nomad,hashicorp.nomad,Nomad,HashiCorp,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Nomad 与前端资源名 nomad-ui 同时出现。
 ,hashicorp-vault,hashicorp.vault,Vault,HashiCorp,security,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Vault 与前端资源名 vault 同时出现。
 ,goodrain-rainbond,goodrain.rainbond,Rainbond,好雨科技,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Rainbond | 云原生多云应用管理平台 与图标路径同时出现。
-,coollabs-coolify,coollabs.coolify,Coolify,coolLabs,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，页面描述与 CSRF 标记同时出现。
+,coollabs-coolify,coollabs.coolify,Coolify,coolLabs,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，页面描述与 CSRF 标记同时出现。〔补充识别方式：4.0 测试版的标题后缀、图标文件名与 CSRF 标记同时出现；依据：官方仓库 v4.0.0-beta.360 与 v4.7.13 的 base.blade.php〕
 ,caprover,caprover.caprover,CapRover,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 CapRover | Server Dashboard 与前端关闭脚本时的提示同时出现。
-,cilium-hubble-ui,cilium.hubble-ui,Hubble UI,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Hubble UI 与页面根元素同时出现。
+,cilium-hubble-ui,cilium.hubble-ui,Hubble UI,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Hubble UI 与页面根元素同时出现。〔修正：较早版本的根元素没有样式名，改为标题、色彩方案声明与脚本名 bundle.main 同时出现；依据：v0.12.2 与 v0.13.7 的官方镜像〕
 ,kiali,kiali.kiali,Kiali,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Kiali 与图标文件名同时出现。
 ,drone,drone.drone,Drone CI,Harness,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Drone CI 与页面描述同时出现。
 ,harness-open-source,harness.open-source,Harness Open Source,Harness,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Harness Open Source 与页面启动变量 publicAccessOnGitness 同时出现。
 ,woodpecker-ci-woodpecker,woodpecker-ci.woodpecker,Woodpecker CI,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Woodpecker 与图标文件名同时出现。
-,buildbot,buildbot.buildbot,Buildbot,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Buildbot 与页面描述同时出现。
+,buildbot,buildbot.buildbot,Buildbot,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Buildbot 与页面描述同时出现。〔修正：3.x 的标题元素带有属性，标题改为只核对其结尾；依据：buildbot-www 3.11.2 与 4.3.0 的安装包〕
 ,concourse,concourse.concourse,Concourse CI,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Concourse 与页面根元素 elm-app-embed 同时出现。
 ,spinnaker,spinnaker.spinnaker,Spinnaker,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Spinnaker 与前端应用名 netflix.spinnaker 同时出现。
 ,tektoncd-dashboard,tektoncd.dashboard,Tekton Dashboard,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Tekton Dashboard 与页面样式名 tkn--dashboard 同时出现。
@@ -2473,7 +2473,7 @@ web-zzzcms,zzzcms,zzzcms.zzzcms,ZZZcms,,cms,product,verified,high,,页面含 pow
 ,redpanda-console,redpanda.console,Redpanda Console,Redpanda Data,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Redpanda Console 与页面描述同时出现。
 ,cockroachlabs-cockroachdb,cockroachlabs.cockroachdb,CockroachDB,Cockroach Labs,database,product,verified,high,,2026-12-24 新增：依据官方仓库的源码与页面模板，标题 Cockroach Console 与页面根元素 react-layout 同时出现。
 ,pingcap-tidb-dashboard,pingcap.tidb-dashboard,TiDB Dashboard,PingCAP,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，页面自带的发行资源声明与入口脚本名同时出现。
-,zilliz-attu,zilliz.attu,Attu,Zilliz,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Attu 与页面描述同时出现。
+,zilliz-attu,zilliz.attu,Attu,Zilliz,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Attu 与页面描述同时出现。〔补充识别方式：3.x 的标题 Attu — Milvus AI Workbench 与主题存储键同时出现；依据：v2.6.3 与 v3.2.0 的官方镜像〕
 ,seaweedfs,seaweedfs.seaweedfs,SeaweedFS,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题与 CSRF 标记或自带的静态资源目录同时出现。
 ,pantsel-konga,pantsel.konga,Konga,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Konga 与页面启动变量 KONGA_CONFIG 同时出现。
 ,mobz-elasticsearch-head,mobz.elasticsearch-head,elasticsearch-head,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 elasticsearch-head 与自带脚本路径同时出现。
@@ -2492,11 +2492,11 @@ web-zzzcms,zzzcms,zzzcms.zzzcms,ZZZcms,,cms,product,verified,high,,页面含 pow
 ,apache-elasticjob-ui,apache.elasticjob-ui,ShardingSphere ElasticJob UI,Apache Software Foundation,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 ShardingSphere ElasticJob UI 与页面根元素同时出现。〔修正：构建产物的属性不带引号，根元素改为不依赖引号的写法；依据：3.0.0 与 3.0.2 的发布包〕
 ,ouqiang-gocron,ouqiang.gocron,gocron,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 gocron - 定时任务系统 与页面根元素同时出现。〔修正：构建产物的属性不带引号，根元素改为不依赖引号的写法；依据：v1.5 与 v1.5.3 的发布包〕
 ,jhuckaby-cronicle,jhuckaby.cronicle,Cronicle,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，页面描述与作者声明同时出现。
-,crawlab,crawlab.crawlab,Crawlab,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Crawlab 与自带脚本名同时出现。
+,crawlab,crawlab.crawlab,Crawlab,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Crawlab 与自带脚本名同时出现。〔修正：只有部分版本引用登录页脚本，改为两种标题之一与加载占位元素同时出现；依据：0.6.0 与 0.6.4 的官方镜像〕
 ,kestra,kestra.kestra,Kestra,Kestra,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Kestra 与页面启动变量 KESTRA_UI_PATH 同时出现。
 ,n8n,n8n.n8n,n8n,n8n,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题与前端关闭脚本时的提示同时出现。
 ,prefect-prefect-server,prefect.prefect-server,Prefect Server,Prefect,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Prefect Server 与图标路径同时出现。
-,dagster,dagster.dagster,Dagster,Dagster Labs,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Dagster 与应用编号声明、旧标题 Dagit 与启动数据元素同时出现。
+,dagster,dagster.dagster,Dagster,Dagster Labs,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Dagster 与应用编号声明、旧标题 Dagit 与启动数据元素同时出现。〔修正：标题与应用编号所在的元素带有构建工具加的属性，改为应用编号与启动数据元素同时出现；依据：dagster-webserver 1.13.35 与 dagit 1.0.17 的安装包〕
 ,camunda-camunda-platform,camunda.camunda-platform,Camunda Platform,Camunda,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，Cockpit、跳转页与欢迎页的标题分别与页面自带的接口属性、跳转地址和页头元素同时出现。
 ,hangfireio-hangfire,hangfireio.hangfire,Hangfire,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，页面配置元素标识 hangfireConfig。
 ,felixmosh-bull-board,felixmosh.bull-board,Bull Board,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，页面配置元素与图标元素的标识同时出现。
@@ -2521,7 +2521,7 @@ web-zzzcms,zzzcms,zzzcms.zzzcms,ZZZcms,,cms,product,verified,high,,页面含 pow
 ,powerdns-admin,powerdns-admin.powerdns-admin,PowerDNS-Admin,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，登录页标题前缀与页脚署名同时出现。
 ,aapanel,aapanel.aapanel,aaPanel,,hosting-panel,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，登录页的找回密码链接。〔修正：找回密码链接的路径随版本不同，改为链接末段与登录页文案键同时出现；依据：官方仓库 v7.58.0 与 7.65.0 的 login.html〕
 ,usmannasir-cyberpanel,usmannasir.cyberpanel,CyberPanel,,hosting-panel,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，登录页标题与自带样式目录同时出现。
-,vestacp-vesta,vestacp.vesta,Vesta Control Panel,,hosting-panel,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，登录页的徽标元素。
+,vestacp-vesta,vestacp.vesta,Vesta Control Panel,,hosting-panel,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，登录页的徽标元素。〔补充识别方式：1.0 重写后的入口页，标题、图标路径与根元素同时出现；依据：官方仓库 v1.0.0-10 的 index.html〕
 ,froxlor,froxlor.froxlor,Froxlor,,hosting-panel,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题前缀与模板资源目录同时出现。
 ,midoks-mdserver-web,midoks.mdserver-web,mdserver-web,,hosting-panel,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，登录页的找回密码链接。
 ,mcsmanager,mcsmanager.mcsmanager,MCSManager,,hosting-panel,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题与加载提示元素标识同时出现。
@@ -2549,13 +2549,13 @@ web-zzzcms,zzzcms,zzzcms.zzzcms,ZZZcms,,cms,product,verified,high,,页面含 pow
 ,ldap-account-manager-lam,ldap-account-manager.lam,LDAP Account Manager,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题与登录页跳转地址同时出现。
 ,lldap,lldap.lldap,LLDAP,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 LLDAP Administration 与关闭脚本时的提示同时出现。
 ,netknights-privacyidea,netknights.privacyidea,privacyIDEA,NetKnights,security,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，旧界面的前端应用名，以及新界面标题与页面根元素同时出现。
-,freeipa,freeipa.freeipa,FreeIPA,Red Hat,security,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题与界面自带的脚本路径同时出现。
+,freeipa,freeipa.freeipa,FreeIPA,Red Hat,security,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题与界面自带的脚本路径同时出现。〔补充识别方式：4.9 及以前没有内联脚本目录，标题与加载元素 ipa_loader 同时出现；依据：官方仓库 release-4-9-3 的 index.html〕
 ,onedev,onedev.onedev,OneDev,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题后缀与作者声明同时出现。
 ,gerrit,gerrit.gerrit,Gerrit,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，页面描述与页面根元素同时出现。
 ,scm-manager,scm-manager.scm-manager,SCM-Manager,Cloudogu,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 SCM-Manager 与页面启动变量 scmStage 同时出现。
 ,gitblit,gitblit.gitblit,Gitblit,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，自带的图标与样式文件名同时出现。
 ,apache-artemis,apache.artemis,Apache ActiveMQ Artemis,Apache Software Foundation,middleware,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题与页面描述同时出现。
-,dromara-jpom,dromara.jpom,Jpom,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，页面描述与版本声明同时出现。
+,dromara-jpom,dromara.jpom,Jpom,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，页面描述与版本声明同时出现。〔修正：较早的版本没有版本声明，改为页面描述与版本声明或公共脚本标识同时出现；依据：v2.9.6 与 v2.11.16 的发布包〕
 ,openspug-spug,openspug.spug,Spug,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Spug 与前端脚手架的默认描述同时出现。
 ,selenium-selenium-grid,selenium.selenium-grid,Selenium Grid,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Selenium Grid 与前端关闭脚本时的提示同时出现。
 ,aerokube-selenoid-ui,aerokube.selenoid-ui,Selenoid UI,Aerokube,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Selenoid UI 与前端关闭脚本时的提示同时出现。
