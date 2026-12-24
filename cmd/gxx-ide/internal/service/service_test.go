@@ -23,6 +23,7 @@ import (
 
 	"github.com/cyberspacesec/gxx/cmd/gxx-ide/internal/model"
 	"github.com/cyberspacesec/gxx/cmd/gxx-ide/internal/response"
+	"github.com/cyberspacesec/gxx/sdk"
 )
 
 func TestLibraryRestrictsPathsAndPreservesFailedSaves(t *testing.T) {
@@ -578,6 +579,29 @@ func TestRequestSendsThroughSDK(t *testing.T) {
 	}
 	if _, err := NewRequestService().Send(context.Background(), &model.SendRequestInput{Mode: model.RequestModeURL, Target: "ftp://example.com"}); err == nil {
 		t.Fatal("非 http(s) 地址应报错")
+	}
+}
+
+// 没有记录响应头原文时按协议版本、状态与响应头写出，请求测试与规则运行相同；有原文时原样使用。
+func TestResponseHeadFallback(t *testing.T) {
+	header := http.Header{"Server": {"demo"}, "Set-Cookie": {"a=1", "b=2"}}
+	order := []string{"Set-Cookie", "Server", "Set-Cookie"}
+	const rebuilt = "HTTP/1.0 413 Too Large\r\nSet-Cookie: a=1\r\nSet-Cookie: b=2\r\nServer: demo\r\n"
+	out := convertHTTPResponse(&sdk.HTTPResponse{StatusCode: 413, Status: "413 Too Large", Proto: "HTTP/1.0", Header: header, HeaderOrder: order})
+	if out.RawHeader != rebuilt {
+		t.Fatalf("请求测试: %q", out.RawHeader)
+	}
+	ex := sdk.Exchange{Kind: sdk.RequestHTTP, StatusCode: 413, Status: "413 Too Large", Proto: "HTTP/1.0", ResponseHeader: header, ResponseHeaderOrder: order, ResponseBody: []byte("ok")}
+	if got := convertExchange(ex).ResponseRaw; got != rebuilt+"\r\nok" {
+		t.Fatalf("规则运行: %q", got)
+	}
+	ex.Status, ex.Proto = "", ""
+	if got := convertExchange(ex).ResponseRaw; !strings.HasPrefix(got, "HTTP/1.1 413 Request Entity Too Large\r\nSet-Cookie: a=1\r\n") {
+		t.Fatalf("没有状态行的记录: %q", got)
+	}
+	const head = "HTTP/1.1 413 Too Large\r\nserver:demo"
+	if out := convertHTTPResponse(&sdk.HTTPResponse{StatusCode: 413, Head: head, Header: header}); out.RawHeader != head+"\r\n" {
+		t.Fatalf("有原文时: %q", out.RawHeader)
 	}
 }
 
