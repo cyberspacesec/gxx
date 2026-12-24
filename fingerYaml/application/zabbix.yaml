@@ -27,7 +27,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"Zabbix SIA</a>")
+    expression: response.body.ibcontains(b"Zabbix SIA</a>") && response.body.ibcontains(b"grey link-alt")
   r1:
     request:
       method: GET

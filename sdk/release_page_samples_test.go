@@ -63,6 +63,8 @@ func TestReleasePageFiles(t *testing.T) {
 
 // 发布页面换了响应头或部署路径后的结论。
 var releaseCounterSamples = []productSample{
+	// 没有注入版本号的构建发送 v0.0.0，识别为该产品，但不输出版本。
+	{"new-api-unversioned-build", "quantumnous-new-api", map[string]string{"X-New-Api-Version": "v0.0.0"}, releasePage{rule: "quantumnous-new-api", version: "v1.0.0-rc.53"}.body(), 200, true, ""},
 	// Artemis 沿用 Hawtio 的登录页，部署在其他路径下的 Hawtio 不是 Artemis。
 	{"hawtio-login-is-not-artemis", "apache-artemis", nil, strings.Replace(releasePage{rule: "apache-artemis", version: "2.31.2-login"}.body(), "<base href='/console/'>", "<base href='/hawtio/'>", 1), 200, false, ""},
 }
@@ -192,6 +194,9 @@ var releasePages = []releasePage{
 	{"dreamacro-clash-dashboard", "gh-pages", "gh-pages 中的 Razord-meta-gh-pages/index.html", nil, ""},
 	{"dromara-jpom", "v2.9.6", "dromara/Jpom v2.9.6 的 server-2.9.6-release.tar.gz 中的 lib/server-2.9.6.jar!BOOT-INF/classes/dist/index.html", nil, ""},
 	{"dromara-jpom", "v2.11.16", "dromara/Jpom v2.11.16 的 server-2.11.16-release.tar.gz 中的 lib/server-2.11.16.jar!BOOT-INF/classes/dist/index.html", nil, ""},
+	{"dromara-maxkey", "3.5.19-sso", "镜像 maxkeytop/maxkey-frontend:3.5.19 中的 usr/share/nginx/html/maxkey/index.html", nil, ""},
+	{"dromara-maxkey", "4.2.0", "镜像 maxkeytop/maxkey-frontend:4.2.0 中的 usr/share/nginx/html/maxkey/index.html", nil, ""},
+	{"dromara-maxkey", "4.2.0-mgt", "镜像 maxkeytop/maxkey-mgt-frontend:4.2.0 中的 usr/share/nginx/html/maxkey-mgt/index.html", nil, ""},
 	{"drone", "2.26.0", "镜像 drone/drone:2.26.0 中 bin/drone-server 内嵌的页面", nil, ""},
 	{"drone", "2.28.3", "镜像 drone/drone:2.28.3 中 bin/drone-server 内嵌的页面", nil, ""},
 	{"elkozmon-zoonavigator", "1.1.3", "镜像 elkozmon/zoonavigator:1.1.3 中的 app/lib/com.elkozmon.zoonavigator-play-0.1.0-SNAPSHOT-assets.jar!public/index.html", nil, ""},
@@ -379,6 +384,10 @@ var releasePages = []releasePage{
 	{"provectus-kafka-ui", "v0.7.2", "provectus/kafka-ui v0.7.2 的 kafka-ui-api-v0.7.2.jar 中的 BOOT-INF/classes/static/index.html", nil, ""},
 	{"pterodactyl-panel", "v1.11.11", "pterodactyl/panel v1.11.11 的 panel.tar.gz 中的 resources/views/templates/wrapper.blade.php", nil, ""},
 	{"pterodactyl-panel", "v2.0.0", "pterodactyl/panel v2.0.0 的 panel.tar.gz 中的 resources/views/templates/wrapper.blade.php", nil, ""},
+	{"quantumnous-new-api", "v0.9.0.9.1", "QuantumNous/new-api v0.9.0.9.1 的 new-api 内嵌的页面", map[string]string{"X-Oneapi-Request-Id": "20261224000000000000000example"}, ""},
+	{"quantumnous-new-api", "v0.10.0", "QuantumNous/new-api v0.10.0 的 new-api-v0.10.0 内嵌的页面", map[string]string{"X-Oneapi-Request-Id": "20261224000000000000000example"}, ""},
+	{"quantumnous-new-api", "v0.13.2", "new-api-v0.13.2 内嵌的页面", map[string]string{"X-New-Api-Version": "v0.13.2", "X-Oneapi-Request-Id": "20261224000000000000000example"}, "0.13.2"},
+	{"quantumnous-new-api", "v1.0.0-rc.53", "new-api-v1.0.0-rc.53 内嵌的页面", map[string]string{"X-New-Api-Version": "v1.0.0-rc.53", "X-Oneapi-Request-Id": "20261224000000000000000example"}, "1.0.0-rc.53"},
 	{"redash", "v7.0.0", "getredash/redash v7.0.0 的 login.html 拼入 layouts/signed_out.html", nil, ""},
 	{"redash", "v26.9.0", "getredash/redash v26.9.0 的 login.html 拼入 layouts/signed_out.html", nil, ""},
 	{"redhat-openshift", "4.19.0", "镜像 quay.io/openshift/origin-console:4.19.0 中的 opt/bridge/static/index.html", nil, ""},
@@ -463,6 +472,8 @@ var releasePages = []releasePage{
 	{"xxl-job", "3.5.0", "镜像 xuxueli/xxl-job-admin:3.5.0 中的 app.jar!BOOT-INF/classes/templates/framework/base/login.ftl", nil, ""},
 	{"yisier-nps", "v0.26.42", "yisier/nps v0.26.42 的 linux_amd64_server.tar.gz 中 nps 内嵌的页面", nil, ""},
 	{"yisier-nps", "v0.26.43", "yisier/nps v0.26.43 的 linux_amd64_server.tar.gz 中 nps 内嵌的页面", nil, ""},
+	{"zabbix", "2.4.8", "zabbix-2.4.8.tar.gz 的 CPageHeader.php", nil, ""},
+	{"zabbix", "7.4.5", "zabbix-7.4.5.tar.gz 的 CHtmlPageHeader.php 与 CBrandHelper.php", nil, ""},
 	{"zabbly-incus-ui", "7.7-ubuntu24.04-202612061645", "incus-ui-canonical_7.7-ubuntu24.04-202612061645_amd64.deb 中的 opt/incus/ui/index.html", nil, ""},
 	{"zabbly-incus-ui", "7.8-ubuntu24.04-202612181622", "incus-ui-canonical_7.8-ubuntu24.04-202612181622_amd64.deb 中的 opt/incus/ui/index.html", nil, ""},
 	{"zephyruso-zashboard", "v1.108.0", "Zephyruso/zashboard v1.108.0 的 dist.zip 中的 index.html", nil, ""},

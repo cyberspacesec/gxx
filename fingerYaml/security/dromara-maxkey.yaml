@@ -23,5 +23,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title id=\"maxkey_title\"") || (response.body.ibcontains(b"<title>MaxKey单点登录认证系统</title>") && response.body.ibcontains(b"<app-root></app-root>"))
+    expression: (response.body.ibcontains(b"<title id=\"maxkey_title\"") || response.body.ibcontains(b"<title>MaxKey单点登录认证系统</title>")) && response.body.ibcontains(b"<app-root")
 expression: r0()
