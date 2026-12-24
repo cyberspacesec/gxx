@@ -11,6 +11,7 @@ import (
 	"hash"
 	"io"
 	"net/http"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -273,15 +274,21 @@ func (r *Recorder) copyHeader(header http.Header) http.Header {
 	return out
 }
 
-// clipHead 把响应头原文限制在 MaxHeader 字节内，只保留完整的行。
-func (r *Recorder) clipHead(head string) string {
-	if r.limits.MaxHeader < 0 {
-		return ""
-	}
+// clipHead 把响应头原文限制在 MaxHeader 字节内，只保留完整的行：结尾恰好在上限处的行也保留。
+// 截断后的原文与名称不再引用整块原文，后者最长 1 MiB，而记录可能长期保留。
+func (r *Recorder) clipHead(head string, names []string) (string, []string) {
 	if len(head) <= r.limits.MaxHeader {
-		return head
+		return head, names
 	}
-	return head[:max(strings.LastIndex(head[:r.limits.MaxHeader], "\r\n"), 0)]
+	owned := slices.Clone(names)
+	for i, name := range owned {
+		owned[i] = strings.Clone(name)
+	}
+	if r.limits.MaxHeader < 0 {
+		return "", owned
+	}
+	limit := min(r.limits.MaxHeader+len("\r\n"), len(head))
+	return strings.Clone(head[:max(strings.LastIndex(head[:limit], "\r\n"), 0)]), owned
 }
 
 // boundedError 截断错误文本，不把任意长度的远端内容写进记录。
@@ -358,8 +365,7 @@ func (r *Recorder) observeResponse(ex Exchange, resp *http.Response, details *re
 	ex.StatusCode = resp.StatusCode
 	ex.Proto, ex.Status = resp.Proto, truncateText(resp.Status, maxExchangeError)
 	ex.ResponseHeader = r.copyHeader(resp.Header)
-	ex.ResponseHeaderOrder = details.headerOrder
-	ex.ResponseHead = r.clipHead(details.head)
+	ex.ResponseHead, ex.ResponseHeaderOrder = r.clipHead(details.head, details.headerOrder)
 	if resp.TLS != nil {
 		ex.Certificates = resp.TLS.PeerCertificates
 	}

@@ -6,6 +6,8 @@ import (
 	"io"
 	"net"
 	"net/http"
+	"reflect"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -139,4 +141,52 @@ func TestResponseHeadBeforeRequestBodySent(t *testing.T) {
 			t.Fatalf("响应头原文 %q，期望 %q", got, head)
 		}
 	}
+}
+
+// 截断只丢弃放不下的行：上限恰好在行尾、落在行尾的 CRLF 之间时，该行完整保留。
+func TestClipHead(t *testing.T) {
+	const first, second = "HTTP/1.1 200 OK", "HTTP/1.1 200 OK\r\nA: 1"
+	const head = second + "\r\nB: 2"
+	names := []string{"A", "B"}
+	for limit, want := range map[int]string{
+		-1:              "",
+		len(first) - 1:  "",
+		len(first):      first,
+		len(first) + 1:  first,
+		len(second) - 1: first,
+		len(second):     second,
+		len(second) + 1: second,
+		len(second) + 2: second,
+		len(head) - 1:   second,
+		len(head):       head,
+	} {
+		rec := &Recorder{limits: ExchangeLimits{MaxHeader: limit}}
+		if got, order := rec.clipHead(head, names); got != want || !reflect.DeepEqual(order, names) {
+			t.Fatalf("上限 %d：%q %q，期望 %q", limit, got, order, want)
+		}
+	}
+}
+
+// 截断后的记录只占用留下的内容，不引用整块响应头。
+func TestClippedHeadReleasesOriginal(t *testing.T) {
+	const count = 32
+	rec := NewRecorder(nil, ExchangeLimits{MaxHeader: 64})
+	heads, orders := make([]string, count), make([][]string, count)
+	var before, after runtime.MemStats
+	runtime.GC()
+	runtime.ReadMemStats(&before)
+	for i := range count {
+		head := "HTTP/1.1 200 OK\r\nServer: demo\r\nX-Pad: " + strings.Repeat("x", 1<<20)
+		heads[i], orders[i] = rec.clipHead(head, headerNames(head))
+	}
+	runtime.GC()
+	runtime.ReadMemStats(&after)
+	if held := int64(after.HeapAlloc) - int64(before.HeapAlloc); held > 4<<20 {
+		t.Fatalf("%d 条截断后的记录占用 %d MiB", count, held>>20)
+	}
+	if heads[0] != "HTTP/1.1 200 OK\r\nServer: demo" || !reflect.DeepEqual(orders[0], []string{"Server", "X-Pad"}) {
+		t.Fatalf("%q %q", heads[0], orders[0])
+	}
+	runtime.KeepAlive(heads)
+	runtime.KeepAlive(orders)
 }
