@@ -40,6 +40,61 @@ func serveWire(t *testing.T, handle func(conn net.Conn, r *http.Request) bool) s
 	return "http://" + ln.Addr().String()
 }
 
+// 响应头原文与服务器发送的一致：冒号后的空白、空值、行尾空白、没有原因短语的状态行与重复的行都不整理，
+// 普通请求与 Raw 请求相同。
+func TestResponseHeadVerbatim(t *testing.T) {
+	for name, head := range map[string]string{
+		"空白":    "HTTP/1.1 200 OK\r\nServer:nginx\r\nX-Empty:\r\nX-Pad:   v  \r\nset-cookie:a=1\r\nSet-Cookie:  b=2\r\nContent-Length: 2",
+		"无原因短语": "HTTP/1.1 200\r\nServer: a\r\nContent-Length: 2",
+	} {
+		t.Run(name, func(t *testing.T) {
+			target := serveWire(t, func(conn net.Conn, _ *http.Request) bool {
+				_, _ = io.WriteString(conn, head+"\r\n\r\nok")
+				return false
+			})
+			client := NewHTTPClient()
+			defer client.Close()
+			options := OptionsRequest{Timeout: 5 * time.Second}
+			plain, err := client.SendRequestHttp(context.Background(), http.MethodGet, target+"/", "", options)
+			if err != nil {
+				t.Fatal(err)
+			}
+			raw, err := client.SendRawRequest(context.Background(), "GET / HTTP/1.1\nHost: {{Hostname}}\n\n", target, options)
+			if err != nil {
+				t.Fatal(err)
+			}
+			for kind, resp := range map[string]*http.Response{"普通请求": plain, "Raw 请求": raw} {
+				body, err := io.ReadAll(resp.Body)
+				_ = resp.Body.Close()
+				if err != nil || string(body) != "ok" {
+					t.Fatalf("%s 的正文 %q: %v", kind, body, err)
+				}
+				if got := ResponseHead(resp); got != head {
+					t.Fatalf("%s 的原文 %q，期望 %q", kind, got, head)
+				}
+			}
+		})
+	}
+}
+
+// Raw 请求以收到的第一个响应为结果，1xx 也不例外，原文与它对应。
+func TestRawResponseHeadInterim(t *testing.T) {
+	target := serveWire(t, func(conn net.Conn, _ *http.Request) bool {
+		_, _ = io.WriteString(conn, "HTTP/1.1 103 Early Hints\r\nLink:</a>\r\n\r\nHTTP/1.1 200 OK\r\nContent-Length: 0\r\n\r\n")
+		return false
+	})
+	client := NewHTTPClient()
+	defer client.Close()
+	resp, err := client.SendRawRequest(context.Background(), "GET / HTTP/1.1\nHost: {{Hostname}}\n\n", target, OptionsRequest{Timeout: 5 * time.Second})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp.Body.Close()
+	if got := ResponseHead(resp); resp.StatusCode != http.StatusEarlyHints || got != "HTTP/1.1 103 Early Hints\r\nLink:</a>" {
+		t.Fatalf("状态 %d，原文 %q", resp.StatusCode, got)
+	}
+}
+
 // 服务器在请求正文发完之前回应时，之后写入的正文不影响已收到的响应头。
 func TestResponseHeadBeforeRequestBodySent(t *testing.T) {
 	const head = "HTTP/1.1 413 Too Large\r\nServer: demo\r\nContent-Length: 2"
