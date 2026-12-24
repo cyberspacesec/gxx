@@ -6,21 +6,25 @@ import (
 	"strings"
 
 	"github.com/cyberspacesec/gxx/utils/common"
+	"golang.org/x/text/encoding"
 	"golang.org/x/text/encoding/htmlindex"
+	"golang.org/x/text/encoding/unicode"
 )
 
 var (
-	// 从 Content-Type 头提取 charset。
+	// 从 Content-Type 头及 <meta http-equiv="Content-Type"> 的 content 中提取 charset。
 	contentTypeCharsetRe = regexp.MustCompile(`(?i)charset\s*=\s*["']?([\w.:+-]+)`)
-	// 从正文内的 <meta> 声明提取 charset（覆盖 <meta charset=...> 与 http-equiv 两种写法）。
-	metaCharsetRe = regexp.MustCompile(`(?i)<meta[^>]+charset\s*=\s*["']?([\w.:+-]+)`)
+	// 从 XML 声明中提取 encoding。
+	xmlEncodingRe = regexp.MustCompile(`^<\?xml[^>]*?encoding[\x00-\x20]*=[\x00-\x20]*(?:"([^"\x00-\x20>]+)"|'([^'\x00-\x20>]+)')`)
 )
+
+// maxCharsetScan 是正文中查找字符集声明的范围，与 HTML 标准相同。
+const maxCharsetScan = 1024
 
 // decodeHTMLBody 将响应正文解码为 UTF-8。
 //
-// 仅在存在明确字符集声明（Content-Type 头或正文前部的 <meta charset>）且该字符集
-// 非 UTF-8 时，用对应解码器转换，修复此前把 Big5 / Shift_JIS / ISO-8859-1 等页面
-// 统一按 GB18030 解码造成的乱码与关键字漏匹配。
+// 仅在存在明确字符集声明（见 declaredEncoding）且该字符集非 UTF-8 时，用对应解码器
+// 转换，避免把 Big5 / Shift_JIS / ISO-8859-1 等页面按 GB18030 解码造成乱码与关键字漏匹配。
 //
 // 无明确声明时不做字符集猜测（避免把中文 GBK 页面误判为 windows-1252）：
 // 合法（含末尾被截断的多字节序列）UTF-8 原样保留，其余按 GB18030 兜底——
@@ -31,11 +35,9 @@ func decodeHTMLBody(body []byte, contentType string) []byte {
 	if len(body) == 0 {
 		return body
 	}
-	if name := explicitCharset(contentType, body); name != "" && name != "utf-8" && name != "utf8" {
-		if enc, err := htmlindex.Get(name); err == nil {
-			if decoded, derr := enc.NewDecoder().Bytes(body); derr == nil && len(decoded) > 0 {
-				return decoded
-			}
+	if enc := declaredEncoding(contentType, body); enc != nil && enc != unicode.UTF8 {
+		if decoded, err := enc.NewDecoder().Bytes(body); err == nil && len(decoded) > 0 {
+			return decoded
 		}
 	}
 	if common.ValidUTF8Truncated(body) {
@@ -44,34 +46,63 @@ func decodeHTMLBody(body []byte, contentType string) []byte {
 	return []byte(common.Str2UTF8(string(body)))
 }
 
-// explicitCharset 返回响应明确声明的字符集名称（小写），不存在时返回空字符串。
-// 优先 Content-Type 头，其次扫描正文前 1024 字节内的 <meta> 声明，注释中的声明不算。
-func explicitCharset(contentType string, body []byte) string {
-	if m := contentTypeCharsetRe.FindStringSubmatch(contentType); len(m) >= 2 {
-		return strings.ToLower(m[1])
+// declaredEncoding 返回响应明确声明的字符集，没有可识别的声明时返回 nil。先后与 HTML 标准相同：
+// 字节顺序标记、Content-Type 头、正文前部的 <meta> 声明、XML 声明。
+func declaredEncoding(contentType string, body []byte) encoding.Encoding {
+	switch {
+	case bytes.HasPrefix(body, []byte("\xef\xbb\xbf")):
+		return unicode.UTF8
+	case bytes.HasPrefix(body, []byte("\xff\xfe")), bytes.HasPrefix(body, []byte("\xfe\xff")):
+		return unicode.UTF16(unicode.LittleEndian, unicode.UseBOM)
 	}
-	head := body
-	if len(head) > 1024 {
-		head = head[:1024]
+	if m := contentTypeCharsetRe.FindStringSubmatch(contentType); m != nil {
+		if enc, err := htmlindex.Get(m[1]); err == nil {
+			return enc
+		}
 	}
-	for {
-		comment := bytes.Index(head, []byte("<!--"))
-		visible := head
-		if comment >= 0 {
-			visible = head[:comment]
-		}
-		if m := metaCharsetRe.FindSubmatch(visible); len(m) >= 2 {
-			return strings.ToLower(string(m[1]))
-		}
-		if comment < 0 {
-			return ""
-		}
-		// 结束标记可以与开头共用连字符：<!--> 与 <!---> 是空注释。
-		head = head[comment+2:]
-		end := bytes.Index(head, []byte("-->"))
-		if end < 0 {
-			return ""
-		}
-		head = head[end+3:]
+	head := body[:min(len(body), maxCharsetScan)]
+	if enc := metaEncoding(head); enc != nil {
+		return enc
 	}
+	if m := xmlEncodingRe.FindSubmatch(head); m != nil {
+		return embeddedEncoding(string(m[1]) + string(m[2]))
+	}
+	return nil
+}
+
+// metaEncoding 返回第一个有效的 <meta charset> 或 <meta http-equiv="Content-Type"> 声明；注释、脚本与其他
+// <meta>（如页面描述）中的写法不是声明。
+func metaEncoding(head []byte) encoding.Encoding {
+	for lexer := (metadataLexer[[]byte]{body: head}); ; {
+		tok, ok := lexer.next()
+		if !ok {
+			return nil
+		}
+		if tok.end || !metadataEqualFold(tok.name, "meta") {
+			continue
+		}
+		// 无引号的 <meta charset=big5/> 中斜杠属于属性值，这里仍按 big5 识别。
+		name := strings.TrimSuffix(metadataAttribute(tok.attrs, "charset"), "/")
+		if name == "" && strings.EqualFold(strings.TrimSpace(metadataAttribute(tok.attrs, "http-equiv")), "content-type") {
+			if m := contentTypeCharsetRe.FindStringSubmatch(metadataAttribute(tok.attrs, "content")); m != nil {
+				name = m[1]
+			}
+		}
+		if enc := embeddedEncoding(name); enc != nil {
+			return enc
+		}
+	}
+}
+
+// embeddedEncoding 返回写在正文中的字符集名称对应的编码，无法识别时返回 nil。能按 ASCII 读到声明的正文
+// 不会是 UTF-16，这样的声明按 UTF-8 处理。
+func embeddedEncoding(name string) encoding.Encoding {
+	enc, err := htmlindex.Get(name)
+	if err != nil {
+		return nil
+	}
+	if canonical, err := htmlindex.Name(enc); err == nil && strings.HasPrefix(canonical, "utf-16") {
+		return unicode.UTF8
+	}
+	return enc
 }

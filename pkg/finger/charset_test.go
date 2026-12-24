@@ -3,6 +3,11 @@ package finger
 import (
 	"strings"
 	"testing"
+
+	"golang.org/x/text/encoding"
+	"golang.org/x/text/encoding/simplifiedchinese"
+	"golang.org/x/text/encoding/traditionalchinese"
+	"golang.org/x/text/encoding/unicode"
 )
 
 // decodeHTMLBody 必须按声明的字符集解码，不能再把所有非 UTF-8 正文一律当作 GB18030。
@@ -65,6 +70,47 @@ func TestDecodeHTMLBodyIgnoresCommentedCharset(t *testing.T) {
 		}
 		if got := PageTitle([]byte(body), "text/html"); got != want {
 			t.Fatalf("%s: got=%q want=%q", name, got, want)
+		}
+	}
+}
+
+// 字符集声明的先后与识别范围同 HTML 标准：字节顺序标记优先于响应头与 <meta>，响应头优先于 <meta>，
+// <meta> 优先于 XML 声明；页面描述、脚本与属性值中的写法不是声明，无法识别的名称不影响之后的声明。
+func TestDecodeHTMLBodyDeclarationOrder(t *testing.T) {
+	encode := func(enc encoding.Encoding, text string) string {
+		out, err := enc.NewEncoder().String(text)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return out
+	}
+	const page = "<title>管理平台</title>"
+	gbk := encode(simplifiedchinese.GBK, page)
+	big5 := encode(traditionalchinese.Big5, "<title>測試</title>")
+	for _, tc := range []struct{ name, contentType, body, want string }{
+		{"UTF-8 标记优先于响应头", "text/html; charset=gbk", "\xef\xbb\xbf" + page, "管理平台"},
+		{"UTF-8 标记优先于 meta", "text/html", "\xef\xbb\xbf<meta charset=gbk>" + page, "管理平台"},
+		{"UTF-16LE 标记", "text/html", encode(unicode.UTF16(unicode.LittleEndian, unicode.UseBOM), page), "管理平台"},
+		{"UTF-16BE 标记优先于响应头", "text/html; charset=utf-8", encode(unicode.UTF16(unicode.BigEndian, unicode.UseBOM), page), "管理平台"},
+		{"响应头优先于 meta", "text/html; charset=big5", `<meta charset="gbk">` + big5, "測試"},
+		{"响应头名称无法识别", "text/html; charset=x-unknown", `<meta charset="big5">` + big5, "測試"},
+		{"meta 声明 UTF-16", "text/html", `<meta charset="utf-16">` + page, "管理平台"},
+		{"meta 名称无法识别", "text/html", `<meta charset="x-unknown"><meta charset="big5">` + big5, "測試"},
+		{"meta 大小写与空白", "text/html", "<META HTTP-EQUIV=' Content-Type ' CONTENT='text/html; CHARSET = Big5'>" + big5, "測試"},
+		{"meta 属性顺序", "text/html", `<meta content="text/html; charset=big5" http-equiv=Content-Type>` + big5, "測試"},
+		{"meta 无引号", "text/html", `<meta charset=big5/>` + big5, "測試"},
+		{"页面描述中的写法", "text/html", `<meta name="description" content="set charset=big5 in page"><meta charset="gbk">` + gbk, "管理平台"},
+		{"脚本中的写法", "text/html", `<script>document.write('<meta charset="gbk">')</script><meta charset="big5">` + big5, "測試"},
+		{"属性值中的注释开头", "text/html", `<meta name=x content="<!--"><meta charset="big5">` + big5, "測試"},
+		{"以 --!> 结束的注释", "text/html", `<!-- a --!><meta charset="big5">` + big5, "測試"},
+		{"旧式脚本注释", "text/html", "<script><!--\nvar a;\n//--></script><meta charset=\"big5\">" + big5, "測試"},
+		{"XML 声明", "application/xhtml+xml", `<?xml version="1.0" encoding="big5"?>` + big5, "測試"},
+		{"XML 声明单引号", "application/xml", `<?xml version='1.0' encoding = 'Big5' ?>` + big5, "測試"},
+		{"XML 声明 UTF-16", "application/xml", `<?xml version="1.0" encoding="utf-16"?>` + page, "管理平台"},
+		{"meta 优先于 XML 声明", "text/html", `<?xml version="1.0" encoding="gbk"?><meta charset="big5">` + big5, "測試"},
+	} {
+		if got := PageTitle([]byte(tc.body), tc.contentType); got != tc.want {
+			t.Errorf("%s: got=%q want=%q", tc.name, got, tc.want)
 		}
 	}
 }

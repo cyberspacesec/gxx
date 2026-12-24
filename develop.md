@@ -312,7 +312,7 @@ Finger {
 
 #### 5.3.3 信息提取子模块
 
-- **`charset.go`**：`decodeHTMLBody(body, contentType)` 统一字符集解码。按显式声明（Content-Type 头或正文前部 `<meta charset>`）用 `golang.org/x/text/encoding/htmlindex` 解码，支持 UTF-8/GBK/GB18030/Big5/Shift_JIS/ISO-8859-1 等；无声明时合法（含末尾截断）UTF-8 原样保留，其余按 GB18030 兜底。基础响应（`req.go`）与标题提取（`title.go`）共用
+- **`charset.go`**：`decodeHTMLBody(body, contentType)` 统一字符集解码。按显式声明（字节顺序标记、Content-Type 头、正文前部的 `<meta>` 声明、XML 声明，先后与 HTML 标准相同）用 `golang.org/x/text/encoding/htmlindex` 解码，支持 UTF-8/GBK/GB18030/Big5/Shift_JIS/ISO-8859-1 等；无声明时合法（含末尾截断）UTF-8 原样保留，其余按 GB18030 兜底。基础响应（`req.go`）与标题提取（`title.go`）共用
 - **`title.go`**：3 层兜底（HTML `<title>` → JS `document.title` → i18n JS 文件中的 `top.login.title`），正文经 `decodeHTMLBody` 解码后再提取
 - **`icp.go`**：扫描可见文本中的短候选，处理实体、行内标签、全角和 GB18030；排除脚本、注释、模板与属性样例，备案官网锚文本优先
 - **`icon_extract.go` / `icon.go` / `icon_stream.go`**：依次验证声明图标、根路径和图片线索，按固定块计算完整资源的 Mmh3 Hash；资源缓存属于当前 HTTP 客户端。入口页和根路径 GET 的 HTML 响应提取图标，其他规则路径不提取；带自定义请求头的规则只在表达式或输出用到 `icon_hash` 时提取
