@@ -23,5 +23,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: 'response.body.ibcontains(b"content=\"Headlamp: Kubernetes Web UI\"") && response.body.ibcontains(b"data-headlamp-product-name")'
+    expression: 'response.body.ibcontains(b"content=\"Headlamp: Kubernetes Web UI\"") && "(?i)<div[^>]*\\sid=[\"'']?root\\b".bmatches(response.body)'
 expression: r0()

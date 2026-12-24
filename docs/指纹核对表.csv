@@ -2405,7 +2405,7 @@ web-zzzcms,zzzcms,zzzcms.zzzcms,ZZZcms,,cms,product,verified,high,,页面含 pow
 ,mhsanaei-3x-ui,mhsanaei.3x-ui,3x-ui,,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，新版页面写入的变量 X_UI_BASE_PATH，或 2.x 登录脚本中的 panel/ 跳转与 ant-design-vue 目录同时出现。
 ,prometheus-alertmanager,prometheus.alertmanager,Alertmanager,,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，标题 Alertmanager。
 ,louislam-uptime-kuma,louislam.uptime-kuma,Uptime Kuma,,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，标题 Uptime Kuma。
-,ccfos-nightingale,ccfos.nightingale,夜莺监控,,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，标题 Nightingale 与图标路径同时出现，或加载提示 Loading Nightingale。
+,ccfos-nightingale,ccfos.nightingale,夜莺监控,,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，标题 Nightingale 与图标路径同时出现，或加载提示 Loading Nightingale。〔修正：7.0 至 8.1 的页面没有标题，标题与图标的组合不成立，改用页面自带的版权声明与根元素同时出现；依据：前端 n9e/fe v6.0.0、v7.7.0、v8.0.0 与夜莺 v9.4.1 的发布包〕
 ,opensearch-dashboards,opensearch.dashboards,OpenSearch Dashboards,,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，默认标题 OpenSearch Dashboards 与元素 osd-injected-metadata 同时出现。
 ,provectus-kafka-ui,provectus.kafka-ui,UI for Apache Kafka,Provectus,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，标题 UI for Apache Kafka。
 ,apache-dubbo-admin,apache.dubbo-admin,Apache Dubbo Admin,Apache Software Foundation,application,product,verified,high,,2026-12-23 新增：依据官方仓库的页面模板，标题 Dubbo Admin。
@@ -2428,7 +2428,7 @@ web-zzzcms,zzzcms,zzzcms.zzzcms,ZZZcms,,cms,product,verified,high,,页面含 pow
 ,wg-easy,wg-easy.wg-easy,WireGuard Easy,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 WireGuard 与页脚的项目链接同时出现。
 ,pritunl,pritunl.pritunl,Pritunl,Pritunl,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Pritunl 与登录页的默认密码提示同时出现。
 ,redhat-openshift,redhat.openshift,OpenShift 控制台,Red Hat,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，页面启动变量 SERVER_FLAGS 与应用名声明同时出现。
-,headlamp,headlamp.headlamp,Headlamp,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，页面描述与标题元素自带的属性同时出现。
+,headlamp,headlamp.headlamp,Headlamp,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，页面描述与标题元素自带的属性同时出现。〔修正：标题元素的自带属性只有较新的版本才有，改为页面描述与根元素同时出现；依据：v0.37.0 与 v0.47.0 的官方镜像〕
 ,fit2cloud-kubepi,fit2cloud.kubepi,KubePi,飞致云,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 KubePi 与图标文件名 fav.png 同时出现。
 ,louislam-dockge,louislam.dockge,Dockge,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Dockge 与关闭脚本时的提示元素同时出现。
 ,swarmpit,swarmpit.swarmpit,Swarmpit,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 swarmpit 与页面描述同时出现。
@@ -2461,12 +2461,12 @@ web-zzzcms,zzzcms,zzzcms.zzzcms,ZZZcms,,cms,product,verified,high,,页面含 pow
 ,amir20-dozzle,amir20.dozzle,Dozzle,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Dozzle 与页面描述同时出现。
 ,nicolargo-glances,nicolargo.glances,Glances,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Glances 与自带脚本名或启动变量同时出现。
 ,google-cadvisor,google.cadvisor,cAdvisor,Google,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题前缀与页面容器样式同时出现。
-,nezhahq-nezha,nezhahq.nezha,哪吒监控,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 哪吒监控 Nezha Monitoring 与图标路径同时出现。
+,nezhahq-nezha,nezhahq.nezha,哪吒监控,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 哪吒监控 Nezha Monitoring 与图标路径同时出现。〔修正：后台与访客页的图标路径不同，改为标题与根元素同时出现；依据：v1.14.10 与 v2.13.0 的发布包〕
 ,sentry,sentry.sentry,Sentry,Sentry,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，两个页面启动变量同时出现。
-,joeferner-redis-commander,joeferner.redis-commander,Redis Commander,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题前缀与自带的树形控件目录同时出现。
+,joeferner-redis-commander,joeferner.redis-commander,Redis Commander,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题前缀与自带的树形控件目录同时出现。〔补充识别方式：1.0 重写后的入口页，标题与根元素同时出现；依据：redis-commander 1.0.2 的 npm 包〕
 ,redis-redis-insight,redis.redis-insight,Redis Insight,Redis,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Redis Insight 与页面占位元素同时出现。
-,bytebase,bytebase.bytebase,Bytebase,Bytebase,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Bytebase 与页面根元素同时出现。
-,hhyo-archery,hhyo.archery,Archery,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，登录页标题与自带样式路径同时出现。
+,bytebase,bytebase.bytebase,Bytebase,Bytebase,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Bytebase 与页面根元素同时出现。〔修正：较早版本没有 react-app 元素，改为标题与 react-app 或 capture-container 同时出现；依据：3.12.1 与 3.26.0 的官方镜像〕
+,hhyo-archery,hhyo.archery,Archery,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，登录页标题与自带样式路径同时出现。〔修正：登录页标题随界面语言与版本不同，改为三种标题之一与自带样式路径、登录框样式名同时出现；依据：官方仓库 v1.7.13 与 v1.14.0 的 login.html〕
 ,kafbat-kafka-ui,kafbat.kafka-ui,Kafbat UI,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Kafbat UI 与页面根元素同时出现。
 ,tchiotludo-akhq,tchiotludo.akhq,AKHQ,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 AKHQ 与页面描述同时出现。
 ,obsidiandynamics-kafdrop,obsidiandynamics.kafdrop,Kafdrop,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题前缀与图标文件名同时出现。
@@ -2489,8 +2489,8 @@ web-zzzcms,zzzcms,zzzcms.zzzcms,ZZZcms,,cms,product,verified,high,,页面含 pow
 ,envoyproxy-envoy-admin,envoyproxy.envoy-admin,Envoy 管理接口,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Envoy Admin 与命令表格的样式名同时出现。
 ,kong-kong-manager,kong.kong-manager,Kong Manager,Kong Inc.,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Kong Manager OSS 与配置脚本 kconfig.js 同时出现。
 ,azkaban,azkaban.azkaban,Azkaban,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，登录页自带的脚本路径。
-,apache-elasticjob-ui,apache.elasticjob-ui,ShardingSphere ElasticJob UI,Apache Software Foundation,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 ShardingSphere ElasticJob UI 与页面根元素同时出现。
-,ouqiang-gocron,ouqiang.gocron,gocron,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 gocron - 定时任务系统 与页面根元素同时出现。
+,apache-elasticjob-ui,apache.elasticjob-ui,ShardingSphere ElasticJob UI,Apache Software Foundation,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 ShardingSphere ElasticJob UI 与页面根元素同时出现。〔修正：构建产物的属性不带引号，根元素改为不依赖引号的写法；依据：3.0.0 与 3.0.2 的发布包〕
+,ouqiang-gocron,ouqiang.gocron,gocron,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 gocron - 定时任务系统 与页面根元素同时出现。〔修正：构建产物的属性不带引号，根元素改为不依赖引号的写法；依据：v1.5 与 v1.5.3 的发布包〕
 ,jhuckaby-cronicle,jhuckaby.cronicle,Cronicle,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，页面描述与作者声明同时出现。
 ,crawlab,crawlab.crawlab,Crawlab,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Crawlab 与自带脚本名同时出现。
 ,kestra,kestra.kestra,Kestra,Kestra,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Kestra 与页面启动变量 KESTRA_UI_PATH 同时出现。
@@ -2519,7 +2519,7 @@ web-zzzcms,zzzcms,zzzcms.zzzcms,ZZZcms,,cms,product,verified,high,,页面含 pow
 ,pi-hole,pi-hole.pi-hole,Pi-hole,Pi-hole,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题前缀与图标目录同时出现。
 ,technitium-dns-server,technitium.dns-server,Technitium DNS Server,Technitium,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Technitium DNS Server 与登录区元素标识 pageLogin 同时出现。
 ,powerdns-admin,powerdns-admin.powerdns-admin,PowerDNS-Admin,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，登录页标题前缀与页脚署名同时出现。
-,aapanel,aapanel.aapanel,aaPanel,,hosting-panel,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，登录页的找回密码链接。
+,aapanel,aapanel.aapanel,aaPanel,,hosting-panel,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，登录页的找回密码链接。〔修正：找回密码链接的路径随版本不同，改为链接末段与登录页文案键同时出现；依据：官方仓库 v7.58.0 与 7.65.0 的 login.html〕
 ,usmannasir-cyberpanel,usmannasir.cyberpanel,CyberPanel,,hosting-panel,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，登录页标题与自带样式目录同时出现。
 ,vestacp-vesta,vestacp.vesta,Vesta Control Panel,,hosting-panel,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，登录页的徽标元素。
 ,froxlor,froxlor.froxlor,Froxlor,,hosting-panel,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题前缀与模板资源目录同时出现。
@@ -2528,11 +2528,11 @@ web-zzzcms,zzzcms,zzzcms.zzzcms,ZZZcms,,cms,product,verified,high,,页面含 pow
 ,pterodactyl-panel,pterodactyl.panel,Pterodactyl Panel,,hosting-panel,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，页面启动变量与图标目录同时出现。
 ,appsmith,appsmith.appsmith,Appsmith,Appsmith,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Appsmith 与页面启动变量同时出现。
 ,budibase,budibase.budibase,Budibase,Budibase,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Budibase 与构建器的资源目录同时出现。
-,nocobase,nocobase.nocobase,NocoBase,NocoBase,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，页面描述与加载提示元素同时出现。
+,nocobase,nocobase.nocobase,NocoBase,NocoBase,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，页面描述与加载提示元素同时出现。〔补充识别方式：1.x 与 2.x 发布包的入口页没有页面描述，两个启动变量同时出现；原条件适用于尚未发布的 3.x 模板；依据：@nocobase/app 1.9.31 与 2.2.64 的 npm 包〕
 ,redash,redash.redash,Redash,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Login to Redash 与徽标路径同时出现。
-,fit2cloud-dataease,fit2cloud.dataease,DataEase,飞致云,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，页面图标与容器样式名同时出现。
+,fit2cloud-dataease,fit2cloud.dataease,DataEase,飞致云,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，页面图标与容器样式名同时出现。〔修正：发布包的页面没有标题，也不引用原来的图标，改为带产品名的前端脚本文件名；依据：v2.10.11、v2.10.29 与 v3.3.1 的官方镜像〕
 ,apache-kyuubi,apache.kyuubi,Apache Kyuubi,Apache Software Foundation,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Apache Kyuubi Dashboard 与页面根元素同时出现。
-,trino,trino.trino,Trino,Trino Software Foundation,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Cluster Overview - Trino 与自带样式路径同时出现。
+,trino,trino.trino,Trino,Trino Software Foundation,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Cluster Overview - Trino 与自带样式路径同时出现。〔补充识别方式：新版界面的标题 Trino 与图标路径同时出现，关闭界面后的提示页改看图标路径；依据：trino-web-ui 484 的 Maven 包〕
 ,prestodb-presto,prestodb.presto,Presto,Presto Foundation,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Cluster Overview - Presto 与自带样式路径同时出现。
 ,airbyte,airbyte.airbyte,Airbyte,Airbyte,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Airbyte 与版本声明 airbyte:version 同时出现。
 ,open-metadata-openmetadata,open-metadata.openmetadata,OpenMetadata,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 OpenMetadata 与页面描述同时出现。
@@ -2540,7 +2540,7 @@ web-zzzcms,zzzcms,zzzcms.zzzcms,ZZZcms,,cms,product,verified,high,,页面含 pow
 ,bitwarden-web-vault,bitwarden.web-vault,Bitwarden 网页密码库,Bitwarden,security,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题元素及其自带的属性。
 ,dani-garcia-vaultwarden,dani-garcia.vaultwarden,Vaultwarden,,security,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，管理页标题与静态资源目录同时出现，以及网页密码库的标题元素及其自带的属性。
 ,passbolt,passbolt.passbolt,Passbolt,Passbolt,security,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，页面根元素的样式名。
-,infisical,infisical.infisical,Infisical,Infisical,security,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题元素及其标识。
+,infisical,infisical.infisical,Infisical,Infisical,security,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题元素及其标识。〔补充识别方式：较早版本的标题元素没有标识，标题、图标与根元素同时出现；依据：v0.154.6 与 v0.167.31 的官方镜像〕
 ,keycloak,keycloak.keycloak,Keycloak,,security,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，登录模板的两个元素标识同时出现，以及管理控制台的页面描述。
 ,goauthentik-authentik,goauthentik.authentik,authentik,Authentik Security,security,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，登录流程页自带的两个元素同时出现。
 ,authelia,authelia.authelia,Authelia,,security,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，页面根元素的两个配置属性同时出现。
@@ -2562,5 +2562,5 @@ web-zzzcms,zzzcms,zzzcms.zzzcms,ZZZcms,,cms,product,verified,high,,页面含 pow
 ,mailhog,mailhog.mailhog,MailHog,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 MailHog 与前端应用名 mailhogApp 同时出现。
 ,axllent-mailpit,axllent.mailpit,Mailpit,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的源码与页面模板，标题 Mailpit 与页面根元素的配置属性同时出现。
 ,rspamd,rspamd.rspamd,Rspamd,,application,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Rspamd Web Interface 与自带样式路径同时出现。
-,dependencytrack-dependency-track,dependencytrack.dependency-track,Dependency-Track,OWASP,security,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Dependency-Track 与页面主体的样式名同时出现。
-,greenbone-security-assistant,greenbone.security-assistant,Greenbone Security Assistant,Greenbone,security,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Greenbone Security Assistant 与页面根元素同时出现。
+,dependencytrack-dependency-track,dependencytrack.dependency-track,Dependency-Track,OWASP,security,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Dependency-Track 与页面主体的样式名同时出现。〔修正：构建产物的属性不带引号，样式名改为不依赖引号的写法；依据：前端 4.8.1 与 5.2.3 的发布包〕
+,greenbone-security-assistant,greenbone.security-assistant,Greenbone Security Assistant,Greenbone,security,product,verified,high,,2026-12-24 新增：依据官方仓库的页面模板，标题 Greenbone Security Assistant 与页面根元素同时出现。〔修正：较新版本的标题为 OPENVAS，根元素改为不依赖引号的写法；依据：v22.4.1 与 v28.10.0 的发布包〕

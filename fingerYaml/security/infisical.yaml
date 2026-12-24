@@ -6,6 +6,8 @@ info:
   description: 识别密钥管理平台 Infisical
   reference:
     - https://github.com/Infisical/infisical/blob/aa8ffa15054b3d1420f6805279d81c86fe2d0c5b/frontend/index.html
+    - https://hub.docker.com/r/infisical/infisical/tags?name=v0.167.31
+    - https://hub.docker.com/r/infisical/infisical/tags?name=v0.154.6
   created: 2026/12/24
   product:
     id: infisical.infisical
@@ -22,4 +24,9 @@ rules:
       method: GET
       path: /
     expression: response.body.ibcontains(b"<title id=\"initial-document-title\">Infisical</title>")
-expression: r0()
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"<title>Infisical</title>") && response.body.ibcontains(b"/infisical.ico") && "(?i)<div[^>]*\\sid=[\"']?root\\b".bmatches(response.body)
+expression: r0() || r1()

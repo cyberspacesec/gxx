@@ -6,6 +6,8 @@ info:
   description: 识别数据库变更管理平台 Bytebase 的控制台
   reference:
     - https://github.com/bytebase/bytebase/blob/b8eefddebe1bef1180f8000df8b03521cf59a83e/frontend/index.html
+    - https://hub.docker.com/r/bytebase/bytebase/tags?name=3.26.0
+    - https://hub.docker.com/r/bytebase/bytebase/tags?name=3.12.1
   created: 2026/12/24
   product:
     id: bytebase.bytebase
@@ -25,5 +27,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>Bytebase</title>") && response.body.ibcontains(b"<div id=\"react-app\">")
+    expression: response.body.ibcontains(b"<title>Bytebase</title>") && (response.body.ibcontains(b"react-app") || response.body.ibcontains(b"capture-container"))
 expression: r0()

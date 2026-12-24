@@ -3,10 +3,14 @@ info:
   name: 夜莺监控
   author: kkx600
   verified: false
-  description: 识别监控告警平台夜莺（Nightingale）的登录页；7.0 至 8.1 的页面模板没有可用的产品标识，识别不到
+  description: 识别监控告警平台夜莺（Nightingale）的登录页；多数版本的页面没有标题，以前端页面自带的版权声明与加载提示识别
   reference:
     - https://github.com/n9e/fe/blob/v6.0.0/index.html
     - https://github.com/n9e/fe/blob/v8.2.0/index.html
+    - https://github.com/n9e/fe/releases/tag/v6.0.0
+    - https://github.com/n9e/fe/releases/tag/v7.7.0
+    - https://github.com/n9e/fe/releases/tag/v8.0.0
+    - https://github.com/ccfos/nightingale/releases/tag/v9.4.1
   created: 2026/12/23
   product:
     id: ccfos.nightingale
@@ -27,5 +31,10 @@ rules:
     request:
       method: GET
       path: /
-    expression: (response.body.ibcontains(b"<title>Nightingale</title>") && response.body.ibcontains(b"/favicon.svg")) || response.body.ibcontains(b"aria-label=\"Loading Nightingale\"")
-expression: r0()
+    expression: response.body.ibcontains(b"Copyright 2022 Nightingale Team") && "(?i)<div[^>]*\\sid=[\"']?root\\b".bmatches(response.body)
+  r1:
+    request:
+      method: GET
+      path: /
+    expression: response.body.ibcontains(b"aria-label=\"Loading Nightingale\"")
+expression: r0() || r1()

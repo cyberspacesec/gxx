@@ -3,9 +3,11 @@ info:
   name: DataEase
   author: kkx600
   verified: false
-  description: 识别数据可视化平台 DataEase；标题由管理员设置，依据页面图标与容器样式
+  description: 识别数据可视化工具 DataEase 2.x 与 3.x 的页面；多数版本的页面没有标题，以前端构建产物的文件名识别
   reference:
     - https://github.com/dataease/dataease/blob/62a7f86fdd7f4f7a87c7f081d7c93ebfe86e7488/core/core-frontend/index.html
+    - https://github.com/dataease/dataease/blob/v2.10.11/core/core-frontend/config/base.ts
+    - https://github.com/dataease/dataease/releases/tag/v2.10.29
   created: 2026/12/24
   product:
     id: fit2cloud.dataease
@@ -23,5 +25,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"/dataease.svg") && response.body.ibcontains(b"de-main_scrollbar")
+    expression: 'response.body.ibcontains(b"-dataease.js") && "(?i)/js/index-[0-9][0-9.]*-dataease[.]js".bmatches(response.body)'
 expression: r0()

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login To Archery{{ custom_title_suffix }}</title>
+    {% load static %}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 引入 Bootstrap -->
+    <link href="{% static 'bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'dist/css/login.css' %}" rel="stylesheet">
+    <!-- HTML5 Shim 和 Respond.js 用于让 IE8 支持 HTML5元素和媒体查询 -->
+    <!-- 注意： 如果通过 file://  引入 Respond.js 文件，则该文件无法起效果 -->
+<link rel="shortcut icon" href="{% static 'img/favicon.ico' %}" />
+</head>
+<body style="background-color:#edeff1;">
+<div class="row lsb-login">
+    <div class="col-sm-4 login-form-wrapper">
+        <h3 class="text-center">Login To Archery{{ custom_title_suffix }}</h3>

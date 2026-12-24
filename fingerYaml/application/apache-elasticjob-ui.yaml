@@ -6,6 +6,7 @@ info:
   description: 识别分布式任务调度 ElasticJob 的控制台
   reference:
     - https://github.com/apache/shardingsphere-elasticjob-ui/blob/7a55f4e6fc63a298103daaeed6b40f5447c6508a/shardingsphere-elasticjob-lite-ui/shardingsphere-elasticjob-lite-ui-frontend/index.html
+    - https://archive.apache.org/dist/shardingsphere/elasticjob-ui-3.0.2/
   created: 2026/12/24
   product:
     id: apache.elasticjob-ui
@@ -24,5 +25,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>ShardingSphere ElasticJob UI</title>") && response.body.ibcontains(b"<div id=\"app\"></div>")
+    expression: response.body.ibcontains(b"<title>ShardingSphere ElasticJob UI</title>") && "(?i)<div[^>]*\\sid=[\"']?app\\b".bmatches(response.body)
 expression: r0()

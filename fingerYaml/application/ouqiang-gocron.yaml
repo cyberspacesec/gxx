@@ -6,6 +6,7 @@ info:
   description: 识别定时任务管理系统 gocron
   reference:
     - https://github.com/ouqiang/gocron/blob/960fc988b11ab32a121e4448f600c5ea089962b4/web/vue/index.html
+    - https://github.com/ouqiang/gocron/releases/tag/v1.5.3
   created: 2026/12/24
   product:
     id: ouqiang.gocron
@@ -23,5 +24,5 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title>gocron - 定时任务系统</title>") && response.body.ibcontains(b"<div id=\"app\"></div>")
+    expression: response.body.ibcontains(b"<title>gocron - 定时任务系统</title>") && "(?i)<div[^>]*\\sid=[\"']?app\\b".bmatches(response.body)
 expression: r0()
