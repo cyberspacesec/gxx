@@ -160,9 +160,14 @@ func nest(depth int, end bool) int {
 // containsFold 报告正文是否包含 lower，不区分大小写。lower 为小写且至少含一个非字母字节：以它定位，
 // 没有大小写之分，正文只扫描一遍，不随候选数量重复扫描。
 func containsFold(body []byte, lower string) bool {
+	return containsFoldBy(body, lower, bytes.IndexByte)
+}
+
+// containsFoldBy 是 containsFold 的实现；index 查找一个字节，测试据此统计读过的正文长度。
+func containsFoldBy(body []byte, lower string, index func([]byte, byte) int) bool {
 	anchor := strings.IndexFunc(lower, func(r rune) bool { return r < 'a' || r > 'z' })
 	for at := anchor; at < len(body); at++ {
-		i := bytes.IndexByte(body[at:], lower[anchor])
+		i := index(body[at:], lower[anchor])
 		if i < 0 {
 			return false
 		}
