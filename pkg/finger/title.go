@@ -103,47 +103,104 @@ func PageTitle(body []byte, contentType string) string {
 // documentTitle 从已解码为 UTF-8 的正文取 <title> 与脚本中 document.title 给出的标题，不读取外部脚本。
 // 返回值可能引用正文。
 func documentTitle(log logger.Sink, body []byte) string {
-	var title string
-
-	if text, ok := titleElement(body); ok {
-		title = cleanTitle(string(text))
-		log.Debug("识别到标题: %s", title)
+	text, ok := titleElement(body)
+	if !ok {
+		return ""
 	}
+	title := cleanTitle(string(text))
+	log.Debug("识别到标题: %s", title)
 
-	// 在JavaScript中查找document.title
-	domTitleRegex := titlePattern4
-	var domTitleMatches [][]byte
-	// 该模式必须含左括号；缺失时无需运行整页正则。
-	if bytes.Contains(body, []byte("(")) {
-		domTitleMatches = domTitleRegex.FindSubmatch(body)
-	}
-	if len(domTitleMatches) > 1 {
-		domSource := string(domTitleMatches[1])
-		log.Debug("识别到DOM渲染的标题: %s", domSource)
-		domTitle := strings.ReplaceAll(domSource, "\"", "")
-
-		invalidTitles := []string{"title", ".title", "top.", ".login", "=", "||", "''", "null"}
-		isInvalid := false
-		for _, invalid := range invalidTitles {
-			if strings.Contains(domTitle, invalid) {
-				isInvalid = true
-				break
-			}
+	// <title> 明显更长时多为占位或宣传文字，采用脚本给出的标题。
+	if len(title) > titleScriptMargin {
+		if scripted := scriptTitle(body); scripted != "" && len(title)-len(scripted) > titleScriptMargin {
+			log.Debug("采用脚本中的标题: %s", scripted)
+			title = scripted
 		}
-		if !isInvalid && len(domTitle) > 0 {
-			lowerDomTitle := strings.ToLower(domTitle)
-			if !strings.Contains(lowerDomTitle, "null") && !strings.Contains(lowerDomTitle, "--") && !strings.Contains(title, ".title") && !strings.Contains(title, "document") && len(title)-len(domTitle) > 30 {
-				log.Debug("DOM标题符合要求，更新标题")
-				title = domTitle
-			} else {
-				log.Debug("DOM标题不符合要求，跳过")
-			}
-		} else {
-			log.Debug("DOM标题不符合要求，跳过")
-		}
-
 	}
 	return title
+}
+
+// titleScriptMargin 是采用脚本中的标题时，<title> 至少要多出的字节数。
+const titleScriptMargin = 30
+
+// scriptTitle 返回页面自带的脚本以 document.title = ("标题") 给出的标题，没有时返回空串。
+// 外链脚本、非脚本类型以及 <noscript> 与 <template> 中的脚本不会由浏览器在页面中执行，不参与识别。
+func scriptTitle(body []byte) string {
+	property := []byte("document.title")
+	if !bytes.Contains(body, property) {
+		return ""
+	}
+	template := 0
+	for lexer := (metadataLexer[[]byte]{body: body}); ; {
+		tok, ok := lexer.next()
+		if !ok {
+			return ""
+		}
+		switch {
+		case metadataEqualFold(tok.name, "template"):
+			template = nest(template, tok.end)
+		case tok.end:
+		case metadataEqualFold(tok.name, "noscript"):
+			lexer.rawTag = "noscript"
+		case metadataEqualFold(tok.name, "script") && template == 0 && inlineScript(tok.attrs):
+			if tok, ok = lexer.next(); ok && tok.raw && bytes.Contains(tok.text, property) {
+				if title := assignedTitle(string(tok.text)); title != "" {
+					return title
+				}
+			}
+		}
+	}
+}
+
+// assignedTitle 返回脚本中第一个 document.title = ("标题") 的标题。括号内必须只有一个字符串字面量，
+// 语句到右括号为止：比较语句、函数参数、变量与拼接的结果要执行脚本才能确定，不采用；条件分支中的赋值
+// 不一定执行，与脚本跳转相同，也不采用。
+func assignedTitle(source string) string {
+	s := scriptScanner{src: source}
+	punct := func(text string) bool {
+		tok := s.next()
+		return tok.kind == scriptPunct && tok.text == text
+	}
+	var flow redirectContext
+	var owner, previous scriptToken
+	for {
+		tok := s.next()
+		if tok.kind == scriptEOF {
+			return ""
+		}
+		flow.observe(tok)
+		// 前面有 . 时，只有当前窗口的 document 才是本页面；单独扫描的页面没有外层窗口，top 与 parent 就是它自己。
+		here := previous.kind != scriptPunct || previous.text != "."
+		if !here && owner.kind == scriptIdent {
+			switch owner.text {
+			case "window", "self", "top", "parent", "globalThis":
+				here = true
+			}
+		}
+		owner, previous = previous, tok
+		if tok.kind != scriptIdent || tok.text != "document" || !here || flow.conditional() {
+			continue
+		}
+		mark := s.mark()
+		if punct(".") {
+			if name := s.next(); name.kind == scriptIdent && name.text == "title" && punct("=") && punct("(") {
+				if literal := s.next(); literal.kind == scriptString && !literal.dynamic && punct(")") && statementEnds(s.next()) {
+					if title := strings.Join(strings.Fields(literal.text), " "); title != "" {
+						return title
+					}
+				}
+			}
+		}
+		s.reset(mark)
+	}
+}
+
+// statementEnds 判断右括号之后的记号是否说明赋值到此为止；换行后以标点开头时表达式仍在继续。
+func statementEnds(tok scriptToken) bool {
+	if tok.kind == scriptPunct {
+		return tok.text == ";" || tok.text == "}" || tok.text == ","
+	}
+	return tok.kind == scriptEOF || tok.newline
 }
 
 // titleElement 返回第一个 HTML <title> 元素的原文，取法与浏览器的 document.title 相同：脚本、样式、
@@ -312,7 +369,6 @@ func cleanTitle(title string) string {
 }
 
 var (
-	titlePattern4 = regexp.MustCompile(`(?i)document\.title.*?=.*?\((.*?)\)`)
 	// titlePattern5 匹配 <script> 标签的属性部分。
 	titlePattern5 = regexp.MustCompile(`(?i)type="text/javascript".*?src="(.*?)"`)
 	titlePattern6 = regexp.MustCompile(`"top\.login\.title": "(.*?)",`)

@@ -62,6 +62,9 @@ func TestPageTitleHTMLRules(t *testing.T) {
 		{"带引号的结束符", `<title data-text="a>b">控制台</title>`, "控制台"},
 		{"大小写与空白", "<TITLE\n ID='t' >控制台</Title\n>", "控制台"},
 		{"相似标签名", `<titlebar>窗口</titlebar><title>控制台</title>`, "控制台"},
+		{"脚本字符串中的标题", `<script>var page = '<title>示例</title>';</script><title>控制台</title>`, "控制台"},
+		{"脚本模板字符串中的标题", "<script>const page = `<head><title>${name}</title></head>`</script><title>控制台</title>", "控制台"},
+		{"模板脚本中的标题", `<script type="text/template"><title>{{name}}</title></script><title>控制台</title>`, "控制台"},
 		{"注释中的标题", `<!-- <title>旧标题</title> --><title>新标题</title>`, "新标题"},
 		{"只有注释中的标题", `<!-- <title>旧标题</title> -->`, ""},
 		{"条件注释", `<!--[if lt IE 9]><title>浏览器过旧</title><![endif]--><title>控制台</title>`, "控制台"},
@@ -102,6 +105,70 @@ func TestPageTitleHTMLRules(t *testing.T) {
 				t.Fatalf("标题: got=%q want=%q", got, tc.want)
 			}
 		})
+	}
+}
+
+// 脚本中 document.title 的取舍：只有把括号内的字符串字面量直接赋给它时才是标题，比较语句、函数参数、变量名、
+// 拼接与正文、注释、字符串里的写法都不是。<title> 比脚本给出的文字长 30 字节以上时才会用到脚本。
+func TestPageTitleScriptAssignment(t *testing.T) {
+	const static = "综合业务管理平台登录入口 - 统一身份认证"
+	for _, tc := range []struct{ name, body, want string }{
+		{"括号内的字面量", `<script>document.title = ("控制台")</script>`, "控制台"},
+		{"单引号、分号与空白", "<script>\n  window.document.title=( '控制台  首页' ) ; init()</script>", "控制台 首页"},
+		{"模板字符串", "<script>document.title = (`控制台`)\nrun()</script>", "控制台"},
+		{"转义字符", `<script>document.title = ("\u63a7\u5236\u53f0")</script>`, "控制台"},
+		{"函数中的赋值", `<script>window.onload = function () { document.title = ("控制台") }</script>`, "控制台"},
+		{"比较语句之后的赋值", `<script>if (document.title == "x") { alert(1) } document.title = ("控制台");</script>`, "控制台"},
+		{"注释之后的赋值", "<script>// document.title = (\"旧标题\")\ndocument.title = (\"控制台\")</script>", "控制台"},
+		{"比较语句", `<script>if(document.title=="x"){alert(1)}</script>`, static},
+		{"比较后调用函数", `<script>if (document.title === '') { setTitle(name) }</script>`, static},
+		{"函数参数", `<script>document.title = getText("登录")</script>`, static},
+		{"函数的变量参数", `<script>document.title = decodeURIComponent(name);</script>`, static},
+		{"选择器", `<script>document.title = $("#name").text();</script>`, static},
+		{"括号内的变量", `<script>document.title = (siteName)</script>`, static},
+		{"括号内的表达式", `<script>document.title = ("控制台" + version)</script>`, static},
+		{"括号之后拼接", `<script>document.title = ("控制台") + version</script>`, static},
+		{"条件表达式", `<script>document.title = ("控制台") ? a : b</script>`, static},
+		{"带插值的模板字符串", "<script>document.title = (`${name} 控制台`)</script>", static},
+		{"字面量文字里的括号", `<script>document.title = "控制台(测试)";</script>`, static},
+		{"条件分支", `<script>if (expired) { document.title = ("会话已过期") }</script>`, static},
+		{"不带花括号的条件分支", `<script>if (expired) document.title = ("会话已过期");</script>`, static},
+		{"短路求值", `<script>expired && (document.title = ("会话已过期"))</script>`, static},
+		{"读取标题", `<script>var old = document.title; if (old == "") { track("空标题") }</script>`, static},
+		{"追加文字", `<script>document.title += (" 未读")</script>`, static},
+		{"其他窗口的标题", `<script>opener.document.title = ("控制台")</script>`, static},
+		{"标题的属性", `<script>document.title.text = ("控制台")</script>`, static},
+		{"空字面量", `<script>document.title = ("")</script>`, static},
+		{"脚本注释", `<script>/* document.title = ("旧标题") */</script>`, static},
+		{"脚本字符串", `<script>var tip = 'document.title = ("示例")';</script>`, static},
+		{"页面注释", `<!-- <script>document.title = ("旧标题")</script> -->`, static},
+		{"正文中的代码示例", `<pre>document.title = ("示例")</pre>`, static},
+		{"文本区中的代码示例", `<textarea><script>document.title = ("示例")</script></textarea>`, static},
+		{"模板中的脚本", `<template><script>document.title = ("示例")</script></template>`, static},
+		{"禁用脚本时的内容", `<noscript><script>document.title = ("示例")</script></noscript>`, static},
+		{"不执行的脚本类型", `<script type="text/template">document.title = ("示例")</script>`, static},
+		{"外链脚本中的内容", `<script src="/app.js">document.title = ("示例")</script>`, static},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			for _, body := range []string{
+				"<html><head><title>" + static + "</title></head><body>" + tc.body + "</body></html>",
+				"<title>" + static + "</title>" + tc.body,
+			} {
+				if got := PageTitle([]byte(body), "text/html; charset=utf-8"); got != tc.want {
+					t.Fatalf("标题: got=%q want=%q", got, tc.want)
+				}
+			}
+		})
+	}
+	// <title> 不比脚本给出的文字长 30 字节以上、为空或不存在时，不取脚本中的文字。
+	for body, want := range map[string]string{
+		`<title>控制台首页</title><script>document.title = ("控制台")</script>`: "控制台首页",
+		`<title></title><script>document.title = ("控制台")</script>`:      "",
+		`<script>document.title = ("控制台")</script>`:                     "",
+	} {
+		if got := PageTitle([]byte(body), "text/html; charset=utf-8"); got != want {
+			t.Fatalf("标题: body=%q got=%q want=%q", body, got, want)
+		}
 	}
 }
 
