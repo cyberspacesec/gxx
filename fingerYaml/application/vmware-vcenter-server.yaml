@@ -14,6 +14,7 @@ info:
     assurance: inferred
     tags:
       - virtualization
+      - admin-console
     aliases:
       - VMware VirtualCenter
       - VMware vSphere
@@ -23,7 +24,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"VMware VirtualCenter")
+    expression: response.body.ibcontains(b"content=\"VMware VirtualCenter is virtual infrastructure software for partitioning")
   r1:
     request:
       method: GET
@@ -31,5 +32,5 @@ rules:
     expression: response.body.ibcontains(b"ID_VC_Welcome")
   r2:
     request: {method: GET, path: /}
-    expression: response.body.ibcontains(b"<meta name=\"description\" content=\"VMware vSphere")
+    expression: response.body.ibcontains(b"<meta name=\"description\" content=\"VMware vSphere is virtual infrastructure software for partitioning")
 expression: r0() || r1() || r2()

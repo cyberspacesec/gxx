@@ -57,7 +57,7 @@ gxx -u https://example.com -rt 500
 在调用方的 Go 模块内安装 SDK：
 
 ```bash
-go get github.com/cyberspacesec/gxx/sdk@v1.8.13
+go get github.com/cyberspacesec/gxx/sdk@v1.8.14
 ```
 
 发布包见 [GitHub Releases](https://github.com/cyberspacesec/gxx/releases)，自动测试与发布流程见 [构建与发布](docs/构建与发布.md)。
@@ -236,9 +236,9 @@ HTTP Keep-Alive、规则快照和技术栈规则索引可复用。引擎拨号�
 
 ### 发版对比测量
 
-每次发版前用 `scripts/perf/compare.sh` 在同一台机器上交替运行上一版与当前版本，只访问本机模拟站点。1.8.13（2026-12-24，Apple M6，基线 v1.8.12）修正 46 条规则的识别条件，正文字符集改为按 HTML 标准的先后识别：
+每次发版前用 `scripts/perf/compare.sh` 在同一台机器上交替运行上一版与当前版本，只访问本机模拟站点。1.8.14（2026-12-28，Apple M6，基线 v1.8.13）修正脚本中 `document.title` 的识别与 4 个产品的管理控制台标签，测量时减少了站点数与轮数：
 
-- **扫描：** 每个 Web 目标仍为 6 次 HTTP 请求。1,000 个站点 4 轮中位数 3.33 s（v1.8.12 为 3.85 s），500 个 30 ms 延迟站点 1.72 s（v1.8.12 为 1.83 s）；耗时与 CPU 时间都在单轮波动范围内。峰值内存约 103–109 MiB。
+- **扫描：** 每个 Web 目标仍为 6 次 HTTP 请求。200 个站点 2 轮中位数 2.71 s（v1.8.13 为 2.98 s），100 个 30 ms 延迟站点 1.62 s（v1.8.13 为 2.13 s）；耗时与 CPU 时间都在单轮波动范围内。峰值内存约 93–108 MiB。
 - **端口：** 连续 3 轮不等待也没有端口耗尽，本机 TIME_WAIT 不累积。
 - **识别结果：** 每一轮都与上一版一致。
 
