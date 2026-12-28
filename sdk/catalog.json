@@ -7254,7 +7254,8 @@
       "identity": "product",
       "assurance": "inferred",
       "tags": [
-        "remote-access"
+        "remote-access",
+        "admin-console"
       ],
       "aliases": [
         "Integrated Dell Remote Access Controller"
@@ -14225,7 +14226,8 @@
       "identity": "product",
       "assurance": "inferred",
       "tags": [
-        "remote-access"
+        "remote-access",
+        "admin-console"
       ],
       "aliases": [
         "ibm-imm"
@@ -32057,7 +32059,8 @@
       "identity": "product",
       "assurance": "inferred",
       "tags": [
-        "virtualization"
+        "virtualization",
+        "admin-console"
       ],
       "aliases": [
         "VMware ESX"
@@ -32155,7 +32158,8 @@
       "identity": "product",
       "assurance": "inferred",
       "tags": [
-        "virtualization"
+        "virtualization",
+        "admin-console"
       ],
       "aliases": [
         "VMware VirtualCenter",

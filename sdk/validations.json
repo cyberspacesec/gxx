@@ -7,7 +7,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -20,7 +20,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -33,7 +33,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -46,7 +46,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 6,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -59,7 +59,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -72,7 +72,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -84,7 +84,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -97,7 +97,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -110,7 +110,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -123,7 +123,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -136,7 +136,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -148,7 +148,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -161,7 +161,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -174,7 +174,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 3,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -187,7 +187,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 4,
       "negative_samples": 8,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -200,7 +200,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -212,7 +212,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -225,7 +225,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -238,7 +238,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -250,7 +250,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -262,7 +262,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -275,7 +275,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -288,7 +288,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -301,7 +301,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -314,7 +314,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 6,
       "negative_samples": 3,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -327,7 +327,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -340,7 +340,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -353,7 +353,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -366,7 +366,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -379,7 +379,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -392,7 +392,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -405,7 +405,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -418,7 +418,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 4,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -431,7 +431,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -444,7 +444,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -457,7 +457,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -470,7 +470,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 4,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -483,7 +483,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -496,7 +496,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -509,7 +509,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -522,7 +522,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -534,7 +534,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -547,7 +547,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -559,7 +559,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -571,7 +571,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -584,7 +584,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -597,7 +597,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -609,7 +609,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -621,7 +621,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -634,7 +634,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 3,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -647,7 +647,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -660,7 +660,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -673,7 +673,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -686,7 +686,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -699,7 +699,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 6,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -712,7 +712,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -725,7 +725,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -738,7 +738,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -750,7 +750,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -763,7 +763,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -775,7 +775,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -788,7 +788,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -801,7 +801,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 5,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -814,7 +814,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -827,7 +827,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -840,7 +840,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -853,7 +853,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -866,7 +866,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -879,7 +879,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -892,7 +892,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -905,7 +905,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -918,7 +918,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -930,7 +930,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -943,7 +943,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 3,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -956,7 +956,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -969,7 +969,20 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 4,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "dell-idrac",
+    "rule_sha256": "80a0f767e5037df411888ec496765fd9e5a8fc82cf3d2823337a0267a531623a",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 1,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -982,7 +995,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -995,7 +1008,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1008,7 +1021,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1020,7 +1033,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1033,7 +1046,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1046,7 +1059,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1059,7 +1072,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 3,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1072,7 +1085,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1084,7 +1097,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1097,7 +1110,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1109,7 +1122,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1122,7 +1135,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1135,7 +1148,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1148,7 +1161,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 3,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1161,7 +1174,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1174,7 +1187,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1187,7 +1200,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1199,7 +1212,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1212,7 +1225,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1225,7 +1238,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1238,7 +1251,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1251,7 +1264,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 3,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1264,7 +1277,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 3,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1277,7 +1290,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1290,7 +1303,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 6,
       "negative_samples": 3,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1303,7 +1316,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1315,7 +1328,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1327,7 +1340,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1340,7 +1353,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1353,7 +1366,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1366,7 +1379,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 4,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1378,7 +1391,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1391,7 +1404,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1404,7 +1417,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1417,7 +1430,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1430,7 +1443,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1442,7 +1455,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1455,7 +1468,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1468,7 +1481,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1481,7 +1494,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1494,7 +1507,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1507,7 +1520,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1520,7 +1533,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1532,7 +1545,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1545,7 +1558,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1558,7 +1571,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1570,7 +1583,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1583,7 +1596,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1596,7 +1609,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1608,7 +1621,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1621,7 +1634,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1634,7 +1647,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1647,7 +1660,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1660,7 +1673,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1673,7 +1686,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1686,7 +1699,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1699,7 +1712,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1712,7 +1725,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1724,7 +1737,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1737,7 +1750,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1750,7 +1763,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1763,7 +1776,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 3,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1775,7 +1788,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1787,7 +1800,20 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "ibm-imm",
+    "rule_sha256": "eaa7d669d5dd0e01671e3b3fa0f3d7128adf75e09fe1e1326092fab64efd737c",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 2,
+      "negative_samples": 1,
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1800,7 +1826,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1813,7 +1839,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1826,7 +1852,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1838,7 +1864,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1851,7 +1877,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1864,7 +1890,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1876,7 +1902,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1888,7 +1914,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1900,7 +1926,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1913,7 +1939,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1926,7 +1952,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1939,7 +1965,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1952,7 +1978,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 5,
       "negative_samples": 3,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1965,7 +1991,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1978,7 +2004,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -1991,7 +2017,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2004,7 +2030,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2016,7 +2042,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2029,7 +2055,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2042,7 +2068,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2055,7 +2081,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 3,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2067,7 +2093,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2080,7 +2106,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2093,7 +2119,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2106,7 +2132,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 5,
       "negative_samples": 4,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2119,7 +2145,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2131,7 +2157,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2143,7 +2169,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2155,7 +2181,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2167,7 +2193,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2180,7 +2206,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2193,7 +2219,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2205,7 +2231,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2218,7 +2244,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2230,7 +2256,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2243,7 +2269,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2256,7 +2282,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2268,7 +2294,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2281,7 +2307,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2293,7 +2319,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2306,7 +2332,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2319,7 +2345,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2332,7 +2358,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2344,7 +2370,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2357,7 +2383,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2369,7 +2395,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2381,7 +2407,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2394,7 +2420,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2407,7 +2433,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2420,7 +2446,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2432,7 +2458,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2445,7 +2471,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2457,7 +2483,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2470,7 +2496,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2483,7 +2509,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2496,7 +2522,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2509,7 +2535,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2522,7 +2548,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2535,7 +2561,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2548,7 +2574,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 4,
       "negative_samples": 3,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2560,7 +2586,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2573,7 +2599,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2586,7 +2612,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2599,7 +2625,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2612,7 +2638,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2625,7 +2651,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2638,7 +2664,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2650,7 +2676,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2662,7 +2688,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2674,7 +2700,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2687,7 +2713,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2699,7 +2725,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2711,7 +2737,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2724,7 +2750,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2737,7 +2763,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2750,7 +2776,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2763,7 +2789,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2776,7 +2802,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2789,7 +2815,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2802,7 +2828,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2815,7 +2841,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2828,7 +2854,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2841,7 +2867,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 3,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2854,7 +2880,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 3,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2867,7 +2893,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2880,7 +2906,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2893,7 +2919,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2906,7 +2932,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2919,7 +2945,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2932,7 +2958,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2945,7 +2971,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2957,7 +2983,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2969,7 +2995,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2982,7 +3008,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -2995,7 +3021,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3008,7 +3034,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3021,7 +3047,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3034,7 +3060,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3046,7 +3072,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3058,7 +3084,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3071,7 +3097,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3084,7 +3110,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3097,7 +3123,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3110,7 +3136,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3122,7 +3148,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3135,7 +3161,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 3,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3148,7 +3174,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3160,7 +3186,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3172,7 +3198,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3185,7 +3211,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3198,7 +3224,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3211,7 +3237,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3223,7 +3249,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3235,7 +3261,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3247,7 +3273,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3260,7 +3286,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3272,7 +3298,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3285,7 +3311,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 5,
       "negative_samples": 4,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3297,7 +3323,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3310,7 +3336,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3323,7 +3349,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3336,7 +3362,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3349,7 +3375,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3362,7 +3388,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3374,7 +3400,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3387,7 +3413,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3400,7 +3426,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3413,7 +3439,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3426,7 +3452,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3438,7 +3464,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3451,7 +3477,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3464,7 +3490,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3477,7 +3503,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3490,7 +3516,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3502,7 +3528,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3515,7 +3541,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 5,
       "negative_samples": 5,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3528,7 +3554,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 3,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3540,7 +3566,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3553,7 +3579,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3566,7 +3592,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 5,
       "negative_samples": 3,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3579,7 +3605,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3592,7 +3618,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3605,7 +3631,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 3,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3618,7 +3644,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3631,7 +3657,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3643,7 +3669,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3656,7 +3682,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3668,7 +3694,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3680,7 +3706,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3693,7 +3719,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3705,7 +3731,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3717,7 +3743,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3729,7 +3755,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3742,7 +3768,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3754,7 +3780,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3767,7 +3793,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3780,7 +3806,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3793,7 +3819,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 4,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3806,7 +3832,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3819,7 +3845,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3831,7 +3857,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3844,7 +3870,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3857,7 +3883,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3869,7 +3895,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3882,7 +3908,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3895,7 +3921,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3907,7 +3933,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3920,7 +3946,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3933,7 +3959,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3946,7 +3972,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3959,7 +3985,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3972,7 +3998,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3985,7 +4011,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -3998,7 +4024,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4011,7 +4037,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4023,7 +4049,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4036,7 +4062,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4048,7 +4074,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4060,7 +4086,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4073,7 +4099,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4085,7 +4111,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4097,7 +4123,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4109,7 +4135,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4122,7 +4148,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4135,7 +4161,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 4,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4148,7 +4174,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4161,7 +4187,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4173,7 +4199,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4185,7 +4211,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4197,7 +4223,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4210,7 +4236,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4223,7 +4249,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4235,7 +4261,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4248,7 +4274,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4261,7 +4287,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4274,7 +4300,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4286,7 +4312,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4299,7 +4325,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4312,7 +4338,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 3,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4325,7 +4351,33 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "vmware-esxi",
+    "rule_sha256": "48a43630c89d7a2102eb4454218b302d83c33c72a3055bac0fa6c58652256445",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 8,
+      "negative_samples": 3,
+      "reviewed_at": "2026-12-28",
+      "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
+    },
+    "confidence": null
+  },
+  {
+    "rule_id": "vmware-vcenter-server",
+    "rule_sha256": "f239ab00c84d8f5a8d7828c302b099b03b20f7a2741f091e581fb043c2a37aef",
+    "validation": {
+      "status": "sample-tested",
+      "method": "synthetic-http-fixtures",
+      "positive_samples": 3,
+      "negative_samples": 2,
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4338,7 +4390,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4350,7 +4402,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4363,7 +4415,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4376,7 +4428,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4388,7 +4440,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4401,7 +4453,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4413,7 +4465,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4426,7 +4478,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4439,7 +4491,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4452,7 +4504,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4465,7 +4517,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4478,7 +4530,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 6,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4490,7 +4542,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4502,7 +4554,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4514,7 +4566,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4526,7 +4578,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4538,7 +4590,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4551,7 +4603,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 3,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4564,7 +4616,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4577,7 +4629,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4589,7 +4641,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4602,7 +4654,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4615,7 +4667,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4628,7 +4680,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4641,7 +4693,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4654,7 +4706,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4666,7 +4718,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4678,7 +4730,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4691,7 +4743,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4704,7 +4756,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 2,
       "negative_samples": 2,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4717,7 +4769,7 @@
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
       "negative_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null
@@ -4729,7 +4781,7 @@
       "status": "sample-tested",
       "method": "synthetic-http-fixtures",
       "positive_samples": 1,
-      "reviewed_at": "2026-12-24",
+      "reviewed_at": "2026-12-28",
       "scope": "受控 HTTP 响应的特征匹配与阴性排除；不代表真实产品准确率。"
     },
     "confidence": null

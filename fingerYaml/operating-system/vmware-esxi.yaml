@@ -14,6 +14,7 @@ info:
     assurance: inferred
     tags:
       - virtualization
+      - admin-console
     aliases:
       - VMware ESX
 rules:
@@ -26,12 +27,12 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"<title ng-bind=\"$root.title\">") && response.body.ibcontains(b"VMware")
+    expression: response.body.ibcontains(b"<title ng-bind=\"$root.title\">") && response.body.ibcontains(b"esxUiApp")
   r2:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"vmware esxi")
+    expression: response.body.ibcontains(b"content=\"vmware esxi") && response.body.ibcontains(b"is virtual infrastructure software for partitioning")
   r3:
     request:
       method: GET
@@ -46,7 +47,7 @@ rules:
     request:
       method: GET
       path: /
-    expression: response.body.ibcontains(b"content=\"vmware esx ")
+    expression: response.body.ibcontains(b"content=\"vmware esx server is virtual infrastructure software for partitioning")
   r6:
     request:
       method: GET

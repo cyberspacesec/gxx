@@ -3,7 +3,8 @@ package sdk_test
 func init() { productSamples = append(productSamples, consoleRuleSamples...) }
 
 // 管理后台与登录入口的规则：阴性样本是只含同名标题、只提到产品名或同类产品的页面，阳性样本见 releasePages。
-// 这里保留的阳性样本只有响应头识别的情形，以及没有公开发布产物、只能按已知特征写出的 AnyShare 与深信服产品。
+// 这里保留的阳性样本只有响应头识别的情形，以及没有公开发布产物、只能按已知特征写出的 AnyShare、深信服、VMware
+// 与服务器带外管理产品。
 var consoleRuleSamples = []productSample{
 	// 已有规则的修正与补充。
 	{"nacos-article", "alibaba-nacos", nil, `<title>Nacos 配置中心入门</title><p>Nacos Console 的使用</p>`, 200, false, ""},
@@ -51,6 +52,28 @@ var consoleRuleSamples = []productSample{
 	{"sangfor-sip-logger-not-sip", "sangfor-sip-logger", nil, `<title>安全感知平台</title><script>$.ajax({ url: '../auth_manage/auth_manage/on_login', type: 'POST' });</script>`, 200, false, ""},
 	{"sangfor-sip-logger-not-log-audit", "sangfor-sip-logger", nil, `<title>深信服日志审计系统</title><div id="app"></div>`, 200, false, ""},
 	{"sangfor-sip-logger-not-support-site", "sangfor-sip-logger", nil, `<title>最新动态-日志分析管理系统Sip-Logger-深信服技术支持</title><p>深信服日志分析管理系统 SIP-Logger 产品白皮书</p>`, 200, false, ""},
+	// VMware 的欢迎页取公开的 ESX 4.1 页面与 WhatWeb、EyeWitness 收录的原文；只有页面描述的样本用来核对收紧后的条件。
+	{"esxi-host-client", "vmware-esxi", nil, `<!DOCTYPE html><html lang="en" ng-app="esxUiApp"><head><title ng-bind="$root.title"></title></head><body><div ui-view></div></body></html>`, 200, true, ""},
+	{"esxi-host-client-script", "vmware-esxi", nil, `<title ng-bind="$root.title"></title><script>angular.bootstrap(document, ["esxUiApp"]);</script>`, 200, true, ""},
+	{"esxi-ui-redirect", "vmware-esxi", nil, `<html lang="en"><head><meta http-equiv="content-type" content="text/html; charset=utf8"><meta http-equiv="refresh" content="0;URL='/ui'"/></head></html>`, 200, true, ""},
+	{"esxi-welcome-title", "vmware-esxi", nil, `<script type="text/javascript">document.write("<title>" + ID_EESX_Welcome + "</title>");</script>`, 200, true, ""},
+	{"esxi-welcome-description", "vmware-esxi", nil, `<meta name="description" content="VMware ESXi is virtual infrastructure software for partitioning, consolidating, and managing systems in mission-critical environments.">`, 200, true, ""},
+	{"esxi-server-welcome-description", "vmware-esxi", nil, `<meta name="description" content="VMware ESXi Server is virtual infrastructure software for partitioning, consolidating, and managing systems in mission-critical environments.">`, 200, true, ""},
+	{"esx-welcome-description", "vmware-esxi", nil, `<meta name="description" content="VMware ESX Server is virtual infrastructure software for partitioning, consolidating, and managing systems in mission-critical environments.">`, 200, true, ""},
+	{"esx-welcome-client", "vmware-esxi", nil, `<p><script type="text/javascript">document.write(ID_ESX_VIClientDesc);</script></p>`, 200, true, ""},
+	{"esxi-article", "vmware-esxi", nil, `<meta name="description" content="VMware ESXi 8.0 安装教程"><title>VMware ESXi 安装教程</title><p>VMware ESXi 是虚拟化平台</p>`, 200, false, ""},
+	{"esx-article", "vmware-esxi", nil, `<meta name="description" content="VMware ESX 与 ESXi 的区别"><title>虚拟化选型</title>`, 200, false, ""},
+	{"esxi-angular-site", "vmware-esxi", nil, `<html ng-app="shop"><title ng-bind="$root.title">虚拟化产品</title><p>VMware 授权代理</p></html>`, 200, false, ""},
+	{"vcenter-welcome-title", "vmware-vcenter-server", nil, `<script type="text/javascript">document.write("<title>" + ID_VC_Welcome + "</title>");</script>`, 200, true, ""},
+	{"vcenter-welcome-description", "vmware-vcenter-server", nil, `<meta name="description" content="VMware vSphere is virtual infrastructure software for partitioning, consolidating and managing systems in mission-critical environments.">`, 200, true, ""},
+	{"virtualcenter-welcome-description", "vmware-vcenter-server", nil, `<title>Welcome to VMware vSphere</title><meta content="VMware VirtualCenter is virtual infrastructure software for partitioning, consolidating and managing systems in mission-critical environments.">`, 200, true, ""},
+	{"vsphere-article", "vmware-vcenter-server", nil, `<meta name="description" content="VMware vSphere 是服务器虚拟化平台"><title>VMware vSphere 入门</title>`, 200, false, ""},
+	{"virtualcenter-article", "vmware-vcenter-server", nil, `<meta name="description" content="VMware VirtualCenter 升级说明"><title>VMware VirtualCenter 升级</title>`, 200, false, ""},
+	{"idrac-login", "dell-idrac", nil, `<html><head><title>Dell Remote Management Controller</title></head><body></body></html>`, 200, true, ""},
+	{"idrac-article", "dell-idrac", nil, `<title>Dell Remote Management Controller 使用说明</title><p>Dell Remote Management Controller</p>`, 200, false, ""},
+	{"imm-noscript", "ibm-imm", nil, `<noscript><meta http-equiv="refresh" content="0;url=/designs/imm/noscript/noscript_en.php" /></noscript>`, 200, true, ""},
+	{"imm-login", "ibm-imm", nil, `<script src="/designs/imm/login.js"></script><script src="/ibmdojo/dojo/dojo.js"></script>`, 200, true, ""},
+	{"imm-article", "ibm-imm", nil, `<title>IBM IMM 使用说明</title><p>Integrated Management Module 的地址是 /designs/imm/index.php</p>`, 200, false, ""},
 	// 新增的规则。
 	{"metacubex-metacubexd-not-nuxt-site", "metacubex-metacubexd", nil, `<title>Shop</title><div id="__nuxt"></div><script>window.__NUXT__={}</script>`, 200, false, ""},
 	{"metacubex-metacubexd-article", "metacubex-metacubexd", nil, `<title>MetaCubeXD 安装教程</title><p>本文介绍 MetaCubeXD 的部署与升级。</p>`, 200, false, ""},
